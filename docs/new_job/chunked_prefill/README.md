@@ -10,7 +10,7 @@
 
 本阶段没有修改调度实现。上游 `BatchEngine` 已经提供：
 
-- [`_schedule()`](../../../minideepinfer/batch_engine.py:96) 先给已有 decode 各一个 token，再用剩余预算推进未完成的 prompt，最后按 FIFO 接纳新请求；
+- [`_schedule()`](../../../minideepinfer/batch_engine.py) 先给已有 decode 各一个 token，再用剩余预算推进未完成的 prompt，最后按 FIFO 接纳新请求；
 - `chunked_prefill=True` 时按 `max_num_batched_tokens` 切分长 prompt；
 - 同一批可以同时包含 prefill 和 decode，`ModelRunner.prepare_batch()` 用请求隔离加因果 mask 一次前向计算整批；
 - 请求完整预留 `prompt + max_new_tokens - 1` 个 KV 槽位，结束时统一回收。
@@ -110,10 +110,10 @@ DeepInfer 把职责拆成调度、在途状态、worker 模型执行和结果提
 
 | 关注点 | 本仓库入口 | DeepInfer 对应概念 |
 | --- | --- | --- |
-| 每轮选择哪些请求、各多少 token | [`BatchEngine._schedule()`](../../../minideepinfer/batch_engine.py:96) | 请求调度、token 预算 |
-| 把 prompt 切成连续块 | [`planning.plan_step()`](../../../minideepinfer/planning.py:8) | prompt 分块与位置规划 |
-| 一批请求一次前向 | [`ModelRunner.prepare_batch()`](../../../minideepinfer/model_runner.py:110) | worker 模型执行与批输入准备 |
-| 提交 token、结束与回收 | [`BatchEngine._commit()`](../../../minideepinfer/batch_engine.py:209) | 结果提交与状态生命周期 |
+| 每轮选择哪些请求、各多少 token | [`BatchEngine._schedule()`](../../../minideepinfer/batch_engine.py) | 请求调度、token 预算 |
+| 把 prompt 切成连续块 | [`planning.plan_step()`](../../../minideepinfer/planning.py) | prompt 分块与位置规划 |
+| 一批请求一次前向 | [`ModelRunner.prepare_batch()`](../../../minideepinfer/model_runner.py) | worker 模型执行与批输入准备 |
+| 提交 token、结束与回收 | [`BatchEngine._commit()`](../../../minideepinfer/batch_engine.py) | 结果提交与状态生命周期 |
 
 本阶段的工作是**观测与测量这条路径**，不是复现上游完整调度器。它能说明这些机制为什么存在，以及代价落在哪里。
 

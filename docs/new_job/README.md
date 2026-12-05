@@ -12,15 +12,20 @@
 | --- | --- | --- | --- |
 | Ascend 单卡基线与常驻多轮对话 | 已完成 | [ascend_baseline](ascend_baseline/README.md) | Qwen3.5-0.8B 真实权重跑通；51 次跨轮前向对照，最大误差 `5.15e-5` |
 | Chunked Prefill 混合调度 | 已完成 | [chunked_prefill](chunked_prefill/README.md) | 预算 8→512：decode 最大停顿 68.8→435.8 ms，长请求 TTFT 1382.8→435.8 ms |
-| PD 分离 | 待开始 | `pd_disaggregation/` | 计划先在单机 1P1D 上明确 K/V、卷积窗口、递推状态和待处理 token 的所有权 |
-| 低比特 KV Cache | 待开始 | `kv_cache_quant/` | 计划从全注意力层 INT8 K/V 起步，对照字节数、logits 误差和 decode 时延 |
-| MoE / EPLB | 待开始 | `moe_eplb/` | 计划先用小型 MoE 验证路由与聚合，再用偏斜负载观察专家分布和尾延迟 |
+| PD 分离 | 已完成 | [pd_disaggregation](pd_disaggregation/README.md) | 双卡 1P1D token 与首步 logits 完全一致；同卡交接开销 16–19 ms；状态 22.56 MB |
+| 低比特 KV Cache | 已完成 | [kv_cache_quant](kv_cache_quant/README.md) | INT8 全注意力 KV 缩小 3.94×，计入递推状态后总缓存 1.22×；输出一致，时延 +4% |
+| MoE / EPLB | 已完成（合成原型） | [moe_eplb](moe_eplb/README.md) | 热点专家不均衡 2.0→1.0，输出与 oracle 一致；尚未加载 397B 权重 |
+
+当前边界：所有真实权重实验都在单台 Ascend、Qwen3.5-0.8B、FP32 eager、短上下文上完成；PD 是单进程主机中转原型，MoE/EPLB 是合成负载算法验证，尚未加载 397B 权重或接入生产 serving。
 
 ## 阅读与面试顺序
 
 1. 先看 [单卡基线](ascend_baseline/README.md)：容器怎样访问 Ascend、模型怎样常驻、为什么多轮对话下一轮仍要重新 prefill 历史。
 2. 再看 [混合调度实验](chunked_prefill/README.md)：token 预算怎样改变每轮 prefill/decode 计划，以及 TTFT、ITL、吞吐之间怎样权衡。
-3. 后续每项工作都保留“上游起点、改动入口、复现命令、实测结果、局限、面试追问”六部分。
+3. 然后看 [PD 分离](pd_disaggregation/README.md)：交接清单、状态大小、首步 logits 一致性和同卡对照。
+4. 接着看 [INT8 KV](kv_cache_quant/README.md)：为什么 KV 缩小 3.94× 但总缓存只缩小 1.22×。
+5. 最后看 [MoE/EPLB](moe_eplb/README.md)：路由、专家并行和热点副本重映射。
+6. 后续每项工作都保留“上游起点、改动入口、复现命令、实测结果、局限、面试追问”六部分。
 
 ## 记录约定
 
@@ -41,4 +46,18 @@ python -m minideepinfer.benchmark_schedule --device cpu --repeats 3 \
 MODEL_DIR=/path/to/Qwen3.5-0.8B NPU_ID=10 bash scripts/run-local-npu.sh \
   -m minideepinfer.benchmark_schedule --model /model --device npu:0 \
   --repeats 3 --output /outputs/schedule-npu.json
+
+# PD：双卡 1P1D 与同卡对照
+MODEL_DIR=/path/to/Qwen3.5-0.8B NPU_ID_P=8 NPU_ID_D=6 \
+bash scripts/run-pd-local.sh --repeats 2 --output /outputs/pd.json
+MODEL_DIR=/path/to/Qwen3.5-0.8B NPU_ID=10 bash scripts/run-local-npu.sh \
+  -m minideepinfer.verify_pd --model /model --p-device npu:0 --d-device npu:0 \
+  --repeats 2 --output /outputs/pd-same-device.json
+
+# INT8 KV 与 MoE/EPLB
+MODEL_DIR=/path/to/Qwen3.5-0.8B NPU_ID=10 bash scripts/run-local-npu.sh \
+  -m minideepinfer.benchmark_kv_quant --model /model --device npu:0 \
+  --repeats 3 --output /outputs/kv-quant.json
+python -m minideepinfer.moe_eplb --device cpu --seeds 2026,2027,2028 \
+  --tokens 4096 --output outputs/moe-eplb.json
 ```
