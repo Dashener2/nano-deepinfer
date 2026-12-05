@@ -1,6 +1,8 @@
 # 第一项扩展：Chunked Prefill 的混合调度实验
 
-[返回实验笔记](NANO_LAB.md) · [批处理课程](BATCHING.md) · [源码映射](SOURCE_MAP.md)
+[返回实验目录](../README.md) · [上一项：单卡基线](../ascend_baseline/README.md) · [批处理课程](../../BATCHING.md) · [源码映射](../../SOURCE_MAP.md)
+
+记录提交：`59c49d1`。
 
 目标不是重写调度器，而是回答一个可测量的问题：**短请求已经在逐 token 输出时，一个长 prompt 应该在每轮占用多少 token 预算？** 预算小，正在输出的请求更平滑，但长 prompt 的首 token 更晚；预算大，长 prompt 更快，但 decode 会被一次长计算挡住。这个实验把两种代价放在同一负载、同一模型和同一设备上比较。
 
@@ -8,7 +10,7 @@
 
 本阶段没有修改调度实现。上游 `BatchEngine` 已经提供：
 
-- [`_schedule()`](../minideepinfer/batch_engine.py:96) 先给已有 decode 各一个 token，再用剩余预算推进未完成的 prompt，最后按 FIFO 接纳新请求；
+- [`_schedule()`](../../../minideepinfer/batch_engine.py:96) 先给已有 decode 各一个 token，再用剩余预算推进未完成的 prompt，最后按 FIFO 接纳新请求；
 - `chunked_prefill=True` 时按 `max_num_batched_tokens` 切分长 prompt；
 - 同一批可以同时包含 prefill 和 decode，`ModelRunner.prepare_batch()` 用请求隔离加因果 mask 一次前向计算整批；
 - 请求完整预留 `prompt + max_new_tokens - 1` 个 KV 槽位，结束时统一回收。
@@ -17,7 +19,7 @@
 
 ## 新增了什么
 
-新增 [`benchmark_schedule.py`](../minideepinfer/benchmark_schedule.py)，其中：
+新增 [`benchmark_schedule.py`](../../../minideepinfer/benchmark_schedule.py)，其中：
 
 - `drive()` 在两个 `BatchEngine.step()` 之间按逻辑轮次提交新请求，模拟“运行中到达”；
 - 每轮记录实际计划：哪些请求做 prefill/decode、各多少 token、提交了哪些 token、槽位和等待数；
@@ -25,7 +27,7 @@
 - 比较多个 token 预算，保持相同负载、相同模型、相同并发与容量；
 - 统计真正同时出现 prefill 与 decode 的轮次数，避免只凭“开了 chunked”就声称混合调度发生过。
 
-对应 CPU 测试在 [`tests/test_benchmark_schedule.py`](../tests/test_benchmark_schedule.py)，不加载模型，检查到达时刻、混合轮次、提交计数和非法输入。
+对应 CPU 测试在 [`tests/test_benchmark_schedule.py`](../../../tests/test_benchmark_schedule.py)，不加载模型，检查到达时刻、混合轮次、提交计数和非法输入。
 
 ## 负载设计
 
@@ -98,7 +100,7 @@ C 在第 8 轮到达。预算 8 时 A 还剩很多 prefill 块，C 必须等 A �
 
 四个预算下，B/A/C/D 的完整输出 token 序列完全一致（24/12/16/12 个 token，3 次重复均无分歧）；每轮结束后 512/512 槽位归还，前缀和线性状态清空，所有请求以固定长度结束。CPU 小模型报告也得到相同趋势和精确一致的输出。
 
-这只说明本负载下的 greedy 输出未被调度改变。它不替代完整 logits 数值验收；真实权重跨轮路径的 logits 对照见 [实验笔记](NANO_LAB.md)（51 次前向，最大绝对误差 `5.14984130859375e-05`）。
+这只说明本负载下的 greedy 输出未被调度改变。它不替代完整 logits 数值验收；真实权重跨轮路径的 logits 对照见 [单卡基线](../ascend_baseline/README.md)（51 次前向，最大绝对误差 `5.14984130859375e-05`）。
 
 > 局限：单设备、FP32 eager、0.8B、短上下文、一个固定负载、3 次重复；时间戳是“整批提交完成”的粒度，包含同批其他请求和每轮清理，不是 HTTP 客户端延迟，也不包含分词；没有 profiler，不能把吞吐差异精确归因到某一算子；没有 P99 或生产并发结论。逻辑到达轮次不等于真实墙钟到达，真实服务中的到达分布可能改变权衡。
 
@@ -108,10 +110,10 @@ DeepInfer 把职责拆成调度、在途状态、worker 模型执行和结果提
 
 | 关注点 | 本仓库入口 | DeepInfer 对应概念 |
 | --- | --- | --- |
-| 每轮选择哪些请求、各多少 token | [`BatchEngine._schedule()`](../minideepinfer/batch_engine.py:96) | 请求调度、token 预算 |
-| 把 prompt 切成连续块 | [`planning.plan_step()`](../minideepinfer/planning.py:8) | prompt 分块与位置规划 |
-| 一批请求一次前向 | [`ModelRunner.prepare_batch()`](../minideepinfer/model_runner.py:110) | worker 模型执行与批输入准备 |
-| 提交 token、结束与回收 | [`BatchEngine._commit()`](../minideepinfer/batch_engine.py:209) | 结果提交与状态生命周期 |
+| 每轮选择哪些请求、各多少 token | [`BatchEngine._schedule()`](../../../minideepinfer/batch_engine.py:96) | 请求调度、token 预算 |
+| 把 prompt 切成连续块 | [`planning.plan_step()`](../../../minideepinfer/planning.py:8) | prompt 分块与位置规划 |
+| 一批请求一次前向 | [`ModelRunner.prepare_batch()`](../../../minideepinfer/model_runner.py:110) | worker 模型执行与批输入准备 |
+| 提交 token、结束与回收 | [`BatchEngine._commit()`](../../../minideepinfer/batch_engine.py:209) | 结果提交与状态生命周期 |
 
 本阶段的工作是**观测与测量这条路径**，不是复现上游完整调度器。它能说明这些机制为什么存在，以及代价落在哪里。
 
@@ -133,7 +135,7 @@ DeepInfer 把职责拆成调度、在途状态、worker 模型执行和结果提
 | --- | --- |
 | [`results/2026-12-05/schedule-npu.json`](results/2026-12-05/schedule-npu.json) | 3 次重复 × 4 个预算；逐轮计划、提交时间、每请求 ITL、输出、源码 SHA、配置 SHA |
 | [`results/2026-12-05/schedule-cpu.json`](results/2026-12-05/schedule-cpu.json) | 无权重 CPU 小模型复现 |
-| [`tests/test_benchmark_schedule.py`](../tests/test_benchmark_schedule.py) | 到达、混合轮次、比较与非法输入检查 |
+| [`tests/test_benchmark_schedule.py`](../../../tests/test_benchmark_schedule.py) | 到达、混合轮次、比较与非法输入检查 |
 
 ## 下一步
 
