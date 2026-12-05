@@ -26,7 +26,7 @@ Ascend 910C 是这个项目的实机平台，Qwen3.5 用来验证这些机制。
 
 <br clear="both" />
 
-本仓库的 Ascend 容器运行方法、多轮对话入口和后续开发记录见 [nano-deepinfer 实验笔记](docs/NANO_LAB.md)。
+本仓库的 Ascend 容器运行方法、多轮对话入口和后续开发记录见 [nano-deepinfer 实验笔记](docs/NANO_LAB.md)；第一份调度实验记录见 [Chunked Prefill 混合调度](docs/MIXED_SCHEDULE.md)。
 
 ## 快速开始
 
