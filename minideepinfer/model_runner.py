@@ -47,18 +47,18 @@ class PrefixState:
 
 
 class ModelRunner:
-    def __init__(self, model, cache_capacity=512):
+    def __init__(self, model, cache_capacity=512, *, quantize_kv=False):
         self.model = model.eval()
         weight = next(model.parameters())
         self.device = weight.device
         cache_type = HybridCache if hasattr(model.config, "layer_types") else TensorKVCache
-        self.cache = cache_type(model.config, cache_capacity, self.device, weight.dtype)
+        self.cache = cache_type(model.config, cache_capacity, self.device, weight.dtype, quantize=quantize_kv)
         self._request_id = None
         self._cached_slots = ()
         self._prefixes: dict[str, PrefixState] = {}
 
     @classmethod
-    def from_pretrained(cls, directory, device="npu:0", dtype=torch.bfloat16, cache_capacity=512):
+    def from_pretrained(cls, directory, device="npu:0", dtype=torch.bfloat16, cache_capacity=512, *, quantize_kv=False):
         target = select_device(device)
         data = json.loads((Path(directory) / "config.json").read_text(encoding="utf-8"))
         model_type = data.get("model_type", "qwen2")
@@ -68,7 +68,7 @@ class ModelRunner:
         else:
             implementation = Qwen2ForCausalLM
         model = implementation.from_pretrained(directory, dtype=dtype).to(target)
-        return cls(model, cache_capacity)
+        return cls(model, cache_capacity, quantize_kv=quantize_kv)
 
     def prepare_input(self, step: Step) -> ModelInput:
         prefix = self._cached_slots if step.request_id == self._request_id else None

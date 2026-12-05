@@ -6,13 +6,13 @@ from .tensor_cache import TensorKVCache
 
 
 class HybridCache(TensorKVCache):
-    def __init__(self, config, capacity, device, dtype):
+    def __init__(self, config, capacity, device, dtype, quantize=False):
         self.full_layers = {layer: index for index, layer in enumerate(
             i for i, kind in enumerate(config.layer_types) if kind == "full_attention")}
         compact = SimpleNamespace(num_hidden_layers=len(self.full_layers),
                                   num_key_value_heads=config.num_key_value_heads,
                                   head_dim=config.head_dim)
-        super().__init__(compact, capacity, device, dtype)
+        super().__init__(compact, capacity, device, dtype, quantize)
         # Each entry is (last K-1 projected inputs, FP32 delta-rule matrix).
         # Allocate on first use; release with the request, including partial prompts.
         self.linear_states = {}
