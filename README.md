@@ -26,6 +26,8 @@ Ascend 910C 是这个项目的实机平台，Qwen3.5 用来验证这些机制。
 
 <br clear="both" />
 
+本仓库的 Ascend 容器运行方法、多轮对话入口和后续开发记录见 [nano-deepinfer 实验笔记](docs/NANO_LAB.md)。
+
 ## 快速开始
 
 先看引擎怎样处理请求。下面的例子只需要 Python 3.10+，不用安装依赖或下载模型权重。在终端运行：
