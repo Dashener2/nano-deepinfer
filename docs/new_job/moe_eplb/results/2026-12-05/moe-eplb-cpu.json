@@ -1,0 +1,352 @@
+{
+  "device": "cpu",
+  "scope": "synthetic MoE routing + expert-parallel load simulation; not a trained model or the 397B checkpoint; no tokenizer or quality claim",
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "cases": [
+    {
+      "seed": 2026,
+      "tokens": 4096,
+      "hidden": 64,
+      "experts": 8,
+      "top_k": 2,
+      "devices": 2,
+      "extra_replicas": 2,
+      "expert_loads": [
+        2797,
+        2714,
+        2681,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "base_placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "eplb_placement": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0,
+          1
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "added_replicas": [
+        {
+          "expert": 0,
+          "device": 1,
+          "imbalance": 1.317138671875,
+          "remote_calls": 4113
+        },
+        {
+          "expert": 2,
+          "device": 1,
+          "imbalance": 1.0,
+          "remote_calls": 3486
+        }
+      ],
+      "base": {
+        "device_loads": [
+          8192,
+          0
+        ],
+        "remote_calls": 4096,
+        "bytes_moved": 1048576,
+        "mean": 4096.0,
+        "imbalance": 2.0
+      },
+      "eplb": {
+        "device_loads": [
+          4096,
+          4096
+        ],
+        "remote_calls": 3486,
+        "bytes_moved": 892416,
+        "mean": 4096.0,
+        "imbalance": 1.0
+      },
+      "imbalance_reduction": 2.0,
+      "output_max_abs": 0.0,
+      "output_allclose": true,
+      "planned_output_allclose": true,
+      "grouped_matches_planned": true,
+      "elapsed_ms": 2249.67674
+    },
+    {
+      "seed": 2027,
+      "tokens": 4096,
+      "hidden": 64,
+      "experts": 8,
+      "top_k": 2,
+      "devices": 2,
+      "extra_replicas": 2,
+      "expert_loads": [
+        2698,
+        2701,
+        2793,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "base_placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "eplb_placement": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0,
+          1
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "added_replicas": [
+        {
+          "expert": 2,
+          "device": 1,
+          "imbalance": 1.318115234375,
+          "remote_calls": 4129
+        },
+        {
+          "expert": 0,
+          "device": 1,
+          "imbalance": 1.0,
+          "remote_calls": 3510
+        }
+      ],
+      "base": {
+        "device_loads": [
+          8192,
+          0
+        ],
+        "remote_calls": 4096,
+        "bytes_moved": 1048576,
+        "mean": 4096.0,
+        "imbalance": 2.0
+      },
+      "eplb": {
+        "device_loads": [
+          4096,
+          4096
+        ],
+        "remote_calls": 3510,
+        "bytes_moved": 898560,
+        "mean": 4096.0,
+        "imbalance": 1.0
+      },
+      "imbalance_reduction": 2.0,
+      "output_max_abs": 0.0,
+      "output_allclose": true,
+      "planned_output_allclose": true,
+      "grouped_matches_planned": true,
+      "elapsed_ms": 2259.927134
+    },
+    {
+      "seed": 2028,
+      "tokens": 4096,
+      "hidden": 64,
+      "experts": 8,
+      "top_k": 2,
+      "devices": 2,
+      "extra_replicas": 2,
+      "expert_loads": [
+        2781,
+        2657,
+        2753,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "base_placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "eplb_placement": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0,
+          1
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "added_replicas": [
+        {
+          "expert": 0,
+          "device": 1,
+          "imbalance": 1.321044921875,
+          "remote_calls": 4093
+        },
+        {
+          "expert": 2,
+          "device": 1,
+          "imbalance": 1.0,
+          "remote_calls": 3534
+        }
+      ],
+      "base": {
+        "device_loads": [
+          8191,
+          1
+        ],
+        "remote_calls": 4095,
+        "bytes_moved": 1048320,
+        "mean": 4096.0,
+        "imbalance": 1.999755859375
+      },
+      "eplb": {
+        "device_loads": [
+          4096,
+          4096
+        ],
+        "remote_calls": 3534,
+        "bytes_moved": 904704,
+        "mean": 4096.0,
+        "imbalance": 1.0
+      },
+      "imbalance_reduction": 1.999755859375,
+      "output_max_abs": 0.0,
+      "output_allclose": true,
+      "planned_output_allclose": true,
+      "grouped_matches_planned": true,
+      "elapsed_ms": 2289.601603
+    }
+  ],
+  "median_imbalance_reduction": 2.0,
+  "all_outputs_close": true,
+  "source_sha256": {
+    "minideepinfer/moe_eplb.py": "b6be61860c7e2d62f80fb2dc56a126d884871d3e237011f6f6a4e30e5510dc78"
+  }
+}
