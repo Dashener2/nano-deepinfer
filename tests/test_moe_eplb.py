@@ -6,7 +6,8 @@ import unittest
 AVAILABLE = importlib.util.find_spec("torch") is not None
 if AVAILABLE:
     import torch
-    from minideepinfer.moe_eplb import build_toy_moe, block_placement, plan_eplb, run_case, simulate
+    from minideepinfer.moe_eplb import (build_toy_moe, block_placement, plan_eplb, rebalance,
+                                        run_case, run_scaled_case, simulate)
 
 
 @unittest.skipUnless(AVAILABLE, "install torch")
@@ -28,6 +29,17 @@ class MoeEplbTests(unittest.TestCase):
         self.assertLess(row["eplb"]["imbalance"], row["base"]["imbalance"])
         self.assertGreater(row["imbalance_reduction"], 1.0)
         self.assertTrue(all(len(devices) >= 1 for devices in row["eplb_placement"].values()))
+
+    def test_scaled_rebalance_balances_and_reports_moves(self):
+        row = run_scaled_case(seed=3, tokens=128, hidden=16, experts=8, top_k=2,
+                              devices=4, replicas=0, device="cpu")
+        self.assertLess(row["eplb"]["imbalance"], row["base"]["imbalance"])
+        self.assertGreater(row["moved_experts"], 0)
+        placement, loads, replicated = rebalance([10, 8, 2, 0], 2, 0)
+        self.assertEqual(sum(loads), 20)
+        self.assertEqual(replicated, 0)
+        self.assertEqual(sorted(device for devices_ in placement.values() for device in devices_),
+                         [0, 0, 1, 1])
 
     def test_placement_and_simulation_validation(self):
         with self.assertRaises(ValueError):

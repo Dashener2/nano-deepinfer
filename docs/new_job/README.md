@@ -11,12 +11,12 @@
 | 工作 | 状态 | 目录 | 一句话结果 |
 | --- | --- | --- | --- |
 | Ascend 单卡基线与常驻多轮对话 | 已完成 | [ascend_baseline](ascend_baseline/README.md) | Qwen3.5-0.8B 真实权重跑通；51 次跨轮前向对照，最大误差 `5.15e-5` |
-| Chunked Prefill 混合调度 | 已完成 | [chunked_prefill](chunked_prefill/README.md) | 预算 8→512：decode 最大停顿 68.8→435.8 ms，长请求 TTFT 1382.8→435.8 ms |
+| Chunked Prefill 混合调度 | 已完成 | [chunked_prefill](chunked_prefill/README.md) | 预算 8→512：decode 最大停顿 64.5→413.8 ms，长请求 TTFT 1281.7→413.8 ms |
 | PD 分离 | 已完成 | [pd_disaggregation](pd_disaggregation/README.md) | 双卡 1P1D token 与首步 logits 完全一致；同卡交接开销 16–19 ms；状态 22.56 MB |
-| 低比特 KV Cache | 已完成 | [kv_cache_quant](kv_cache_quant/README.md) | INT8 全注意力 KV 缩小 3.94×，计入递推状态后总缓存 1.22×；输出一致，时延 +4% |
-| MoE / EPLB | 已完成（合成原型） | [moe_eplb](moe_eplb/README.md) | 热点专家不均衡 2.0→1.0，输出与 oracle 一致；尚未加载 397B 权重 |
+| 低比特 KV Cache | 已完成 | [kv_cache_quant](kv_cache_quant/README.md) | INT8 全注意力 KV 缩小 3.94×；128 token 总缓存 1.22×，4096 token 到 2.64×；输出一致 |
+| MoE / EPLB | 已完成（合成原型） | [moe_eplb](moe_eplb/README.md) | 8 专家热点不均衡 2.0→1.0；512 专家/8 卡负载模拟 8.0→1.002；尚未加载 397B 权重 |
 
-当前边界：所有真实权重实验都在单台 Ascend、Qwen3.5-0.8B、FP32 eager、短上下文上完成；PD 是单进程主机中转原型，MoE/EPLB 是合成负载算法验证，尚未加载 397B 权重或接入生产 serving。
+当前边界：真实权重实验在单台 Ascend、Qwen3.5-0.8B、FP32 eager 上完成，KV 扫描最长 4096 token；PD 是单进程主机中转原型；MoE/EPLB 是合成负载算法验证（含 512 专家负载规划），尚未加载 397B 权重或接入生产 serving。
 
 ## 阅读与面试顺序
 

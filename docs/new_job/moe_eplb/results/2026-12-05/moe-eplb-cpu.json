@@ -1,5 +1,6 @@
 {
   "device": "cpu",
+  "mode": "toy",
   "scope": "synthetic MoE routing + expert-parallel load simulation; not a trained model or the 397B checkpoint; no tokenizer or quality claim",
   "python": "3.11.15",
   "torch": "2.10.0+cpu",
@@ -115,7 +116,7 @@
       "output_allclose": true,
       "planned_output_allclose": true,
       "grouped_matches_planned": true,
-      "elapsed_ms": 2249.67674
+      "elapsed_ms": 2227.064068
     },
     {
       "seed": 2027,
@@ -228,7 +229,7 @@
       "output_allclose": true,
       "planned_output_allclose": true,
       "grouped_matches_planned": true,
-      "elapsed_ms": 2259.927134
+      "elapsed_ms": 2254.748718
     },
     {
       "seed": 2028,
@@ -341,12 +342,12 @@
       "output_allclose": true,
       "planned_output_allclose": true,
       "grouped_matches_planned": true,
-      "elapsed_ms": 2289.601603
+      "elapsed_ms": 2255.88933
     }
   ],
   "median_imbalance_reduction": 2.0,
   "all_outputs_close": true,
   "source_sha256": {
-    "minideepinfer/moe_eplb.py": "b6be61860c7e2d62f80fb2dc56a126d884871d3e237011f6f6a4e30e5510dc78"
+    "minideepinfer/moe_eplb.py": "2a77ba954c9f78e0291b01b31ff0fc450d0f672d0f818122585ce33ed261fec1"
   }
 }

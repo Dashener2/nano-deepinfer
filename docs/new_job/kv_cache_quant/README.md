@@ -32,9 +32,56 @@ Qwen3.5-0.8B，单 Ascend，FP32，prompt 128 token，输出 24 token，容量 2
 
 INT8 不是免费加速：每步都要量化写入和反量化读取，本次端到端反而慢约 4%。如果目标是吞吐，需要融合反量化 kernel、按 group 调整 scale，或把递推状态也做成低比特表示；这些尚未实现。
 
+## 长上下文扫描与 group-wise 量化
+
+上面的 1.22× 来自 128 token 的短负载。为了看收益随上下文怎样变化，新增 [kv_group.py](../../../minideepinfer/kv_group.py)（每 token、每 head、每 32 个 channel 一个 scale）和 [benchmark_kv_long.py](../../../minideepinfer/benchmark_kv_long.py)，对照：
+
+- `fp32`：原始 FP32；
+- `int8_head`：每个 token/head 一个 scale（前面的 3.94× 方案）；
+- `int8_group`：每 32 个 channel 一个 scale（group-wise，理论 KV 压缩 3.56×）。
+
+| context | FP32 总缓存 | head INT8 总缓存 | group32 总缓存 | head 总缓存压缩 | group32 总缓存压缩 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 128 | 22.45 MiB | 20.07 MiB | 20.16 MiB | 1.12× | 1.11× |
+| 512 | 31.45 MiB | 22.36 MiB | 22.69 MiB | 1.41× | 1.39× |
+| 2048 | 67.45 MiB | 31.50 MiB | 32.82 MiB | 2.14× | 2.06× |
+| 4096 | 115.36 MiB | 43.66 MiB | 46.29 MiB | **2.64×** | **2.49×** |
+
+全注意力 KV 单独看，head INT8 始终是 3.94×，group32 是 3.56×；总缓存收益随上下文增长，是因为约 20.2 MiB 的线性注意力状态基本不变，而 KV 随 token 线性增长。到 4096 token 时，总缓存已经接近 KV 的压缩比；更长的上下文会继续靠近 3.94×。
+
+注意：顶部 128 token 结果使用容量 256，长上下文表按 `context + max_new_tokens` 分配容量，因此两者的总缓存基线和 1.22×/1.12× 不可直接比较；看趋势时应使用同一张表内的数据。
+
+group-wise 的 logits 误差更低（相同 context 下约为 head 方案的 0.6 倍）：
+
+| context | head 最大绝对差 | group32 最大绝对差 | 输出 token |
+| ---: | ---: | ---: | --- |
+| 128 | 0.2065 | 0.1245 | 两者都与 FP32 完全一致 |
+| 512 | 0.1332 | 0.0797 | 完全一致 |
+| 2048 | 0.1093 | 0.0634 | 完全一致 |
+| 4096 | 0.1040 | 0.0645 | 完全一致 |
+
+代价是 group scale 更多：KV 只压缩 3.56× 而不是 3.94×，总缓存也略高。4096 token 的实测耗时（1 次重复）三者约 13.7–13.9 s，差异小于 1%，不能说明量化加速或减速；短上下文 128/512/2048 的 2 次中位数也在 1% 左右波动。
+
+复现：
+
+```bash
+MODEL_DIR=/path/to/Qwen3.5-0.8B NPU_ID=10 \
+bash scripts/run-local-npu.sh -m minideepinfer.benchmark_kv_long \
+  --model /model --device npu:0 --contexts 128,512,2048 \
+  --repeats 2 --max-new-tokens 8 --output /outputs/kv-long.json
+
+# 4096 token 单独跑一次，降低总耗时
+MODEL_DIR=/path/to/Qwen3.5-0.8B NPU_ID=10 \
+bash scripts/run-local-npu.sh -m minideepinfer.benchmark_kv_long \
+  --model /model --device npu:0 --contexts 4096 \
+  --repeats 1 --max-new-tokens 4 --output /outputs/kv-long-4096.json
+```
+
+原始报告：[`kv-long-npu.json`](results/2026-12-05/kv-long-npu.json)（128/512/2048，2 次）和 [`kv-long-4096-npu.json`](results/2026-12-05/kv-long-4096-npu.json)（4096，1 次）。
+
 ## 正确性边界
 
-- 只测了一个 128 token prompt 和 24 个输出；top-1 与输出一致只说明这个负载，不等于所有语料/长上下文都不受影响。
+- 长上下文扫描仍是单一 prompt 和贪心输出；每个 context 只测一个固定语料，top-1/输出一致不等于任务质量或采样质量。
 - 固定 logits 最大差 0.1503，是 FP32 logits 尺度下的偏差；没有做概率分布、困惑度或任务指标。
 - 输出完全一致可能对贪心较宽容；采样、长上下文、BF16 和更大模型需要重新测。
 - scale 按每 token、每 head 一个标量，遇到强离群通道时精度会下降；group-wise 或 per-channel 方案是后续方向。
@@ -57,12 +104,12 @@ bash scripts/run-local-npu.sh -m minideepinfer.benchmark_kv_quant \
 
 **问：为什么只量化 full-attention 层？** 线性和卷积状态是 Qwen3.5 的递推状态，不是按 token 追加的 KV；量化方式、误差传播和读取路径都不同，先把范围限定在标准 KV。
 
-**问：为什么总缓存只小 1.22×？** 短 prompt 下 18 层递推状态占主导。报告把 KV 和线性状态分开计量，避免拿 KV 的 3.94× 冒充总内存收益。
+**问：为什么总缓存只小 1.22×，而 4096 token 能到 2.64×？** 短 prompt 下约 20.2 MiB 的 18 层递推状态占主导；KV 随 token 线性增长，所以上下文越长，总收益越接近 KV 本身的 3.94×。报告把两者分开计量，避免用 KV 的压缩比冒充总内存收益。
 
 **问：为什么 INT8 更慢？** 反量化是额外算子，且当前是 Python/eager 路径；没有融合 kernel。这里报告真实观测，不假设低比特一定更快。
 
-**问：下一步怎么提升？** group-wise scale、per-channel 量化、量化递推状态、融合 dequant attention，以及在长上下文和多 prompt 上重测精度与 P99。
+**问：group-wise 值得吗？** 相同 context 下 logits 误差约为 per-head 的一半，但 KV 压缩从 3.94× 降到 3.56×；如果精度优先，可以选 group32；如果内存优先，per-head 更激进。没有任务指标前不宣布哪一个更好。
 
 ## 局限
 
-单模型、单请求、FP32 eager、短上下文；没有多 prompt 质量集、长上下文、采样、BF16 或生产并发；缓存字节是分配量而非峰值显存；时延包含 prefill 和 Python 开销，未做 profiler。
+单模型、单请求、FP32 eager；上下文最长测到 4096 token，但每个长度只有一个固定 prompt、贪心输出；没有多 prompt 质量集、采样、BF16 或生产并发；缓存字节是分配量而非峰值显存；时延包含 prefill 和 Python 开销，未做 profiler。

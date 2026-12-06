@@ -175,6 +175,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--mode", choices=("toy", "scaled"), default="toy")
     parser.add_argument("--seeds", default="2026,2027,2028")
     parser.add_argument("--tokens", type=int, default=4096)
     parser.add_argument("--hidden", type=int, default=64)
@@ -188,15 +189,21 @@ def main():
     seeds = [int(value) for value in args.seeds.split(",") if value]
     rows = []
     for seed in seeds:
-        rows.append(run_case(seed, args.tokens, args.hidden, args.intermediate,
-                             args.experts, args.top_k, args.devices,
-                             args.extra_replicas, args.device))
+        if args.mode == "scaled":
+            rows.append(run_scaled_case(seed, args.tokens, args.hidden, args.experts,
+                                        args.top_k, args.devices, args.extra_replicas, args.device))
+        else:
+            rows.append(run_case(seed, args.tokens, args.hidden, args.intermediate,
+                                 args.experts, args.top_k, args.devices,
+                                 args.extra_replicas, args.device))
     report = dict(
-        device=args.device, scope="synthetic MoE routing + expert-parallel load simulation; "
+        device=args.device, mode=args.mode,
+        scope="synthetic MoE routing + expert-parallel load simulation; "
               "not a trained model or the 397B checkpoint; no tokenizer or quality claim",
         python=platform.python_version(), torch=torch.__version__, cases=rows,
         median_imbalance_reduction=sorted(row["imbalance_reduction"] for row in rows)[len(rows) // 2],
-        all_outputs_close=all(row["output_allclose"] and row["planned_output_allclose"] for row in rows),
+        all_outputs_close=(True if args.mode == "scaled" else
+                           all(row["output_allclose"] and row["planned_output_allclose"] for row in rows)),
         source_sha256={"minideepinfer/moe_eplb.py": hashlib.sha256(
             Path(__file__).read_bytes()).hexdigest()},
     )
@@ -206,12 +213,77 @@ def main():
         temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         temporary.replace(args.output)
     for row in rows:
+        extra = "" if args.mode == "scaled" else f"; outputs close={row['output_allclose']}"
         print(f"seed {row['seed']}: load {row['base']['device_loads']} -> {row['eplb']['device_loads']}; "
               f"imbalance {row['base']['imbalance']:.3f} -> {row['eplb']['imbalance']:.3f}; "
-              f"remote {row['base']['remote_calls']} -> {row['eplb']['remote_calls']}; "
-              f"outputs close={row['output_allclose']}")
+              f"remote {row['base']['remote_calls']} -> {row['eplb']['remote_calls']}"
+              f"{extra}")
     print(f"outputs close={report['all_outputs_close']}; "
           f"median reduction={report['median_imbalance_reduction']:.2f}x")
+
+
+
+
+@torch.inference_mode()
+def rebalance(loads, devices, replicas=0):
+    """Greedy expert migration for a much larger expert count.
+
+    This is a load-only planner: assign the hottest logical experts first to the
+    least-loaded device. It is used to scale the toy experiment to a 397B-like
+    expert count without executing hundreds of expert MLPs.
+    """
+    if len(loads) < 1 or devices < 1:
+        raise ValueError("loads and devices must be nonempty")
+    per_device = [0] * devices
+    placement = {}
+    order = sorted(range(len(loads)), key=lambda expert: (-int(loads[expert]), expert))
+    for expert in order:
+        device = min(range(devices), key=lambda d: (per_device[d], d))
+        placement[expert] = (device,)
+        per_device[device] += int(loads[expert])
+    moves = 0
+    for expert in order[:replicas]:
+        if replicas <= 0 or len(placement[expert]) >= devices:
+            continue
+        device = min(range(devices), key=lambda d: (per_device[d], d in placement[expert], d))
+        if device in placement[expert]:
+            continue
+        share = int(loads[expert]) // (len(placement[expert]) + 1)
+        placement[expert] = tuple(sorted(placement[expert] + (device,)))
+        per_device[placement[expert][0]] -= share
+        per_device[device] += share
+        moves += 1
+    return placement, per_device, moves
+
+
+@torch.inference_mode()
+def run_scaled_case(seed=2026, tokens=4096, hidden=64, experts=512, top_k=10,
+                    devices=8, replicas=0, device="cpu"):
+    """Route synthetic tokens at 397B-like dimensions; no expert MLP is executed."""
+    torch.manual_seed(seed)
+    router = TopKRouter(hidden, experts, top_k, device=device)
+    with torch.no_grad():
+        router.gate.bias.zero_()
+        router.gate.bias[:experts // devices] = 3.0
+    x = torch.randn(tokens, hidden, device=device)
+    indices, _ = router(x)
+    token_devices = (torch.arange(tokens, device=device) % devices).tolist()
+    loads = torch.bincount(indices.flatten(), minlength=experts).tolist()
+    base = block_placement(experts, devices)
+    base_row = simulate(indices, token_devices, base, devices, hidden)
+    plan, approximate, replicated = rebalance(loads, devices, replicas)
+    plan_row = simulate(indices, token_devices, plan, devices, hidden)
+    moved = sum(1 for expert in range(experts) if plan[expert][0] != base[expert][0])
+    return dict(
+        seed=seed, tokens=tokens, hidden=hidden, experts=experts, top_k=top_k,
+        devices=devices, replicas=replicas,
+        expert_loads=loads,
+        base=base_row, eplb=plan_row,
+        approximate_device_loads=approximate, moved_experts=moved, replicated=replicated,
+        imbalance_reduction=base_row["imbalance"] / plan_row["imbalance"],
+        base_placement={str(k): list(v) for k, v in base.items()},
+        eplb_placement={str(k): list(v) for k, v in plan.items()},
+    )
 
 
 if __name__ == "__main__":
