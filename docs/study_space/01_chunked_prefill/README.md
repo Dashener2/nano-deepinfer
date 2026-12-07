@@ -16,7 +16,7 @@
 
 | 资料名称与链接 | 阅读日期/版本 | 解决的问题 | 对应笔记 |
 | --- | --- | --- | --- |
-| 待补充 | — | — | — |
+| [本次讨论的参考资料索引](2026-12-07_chunked_prefill_and_varlen_attention.md#参考资料与继续阅读) | 整理于 2026-12-07；接口使用时固定版本 | 分块调度、packed 输入、KV 隔离与变长注意力 | [完整学习笔记](2026-12-07_chunked_prefill_and_varlen_attention.md) |
 
 ## 仓库阅读入口
 
@@ -50,4 +50,7 @@
 
 ## 我的笔记索引
 
-待补充，可按 `YYYY-MM-DD_主题.md` 新建专题。
+- [2026-12-07：从 Chunked Prefill 到变长注意力——混合批次究竟怎样计算](2026-12-07_chunked_prefill_and_varlen_attention.md)
+  - 包含 5 个 decode + 3 个 prefill 的打包算例、位置与缓存映射、整批返回时机、稠密 mask 的计算浪费、Q/K 长度边界及因果对齐。
+
+后续可按 `YYYY-MM-DD_主题.md` 新建专题并追加索引。
