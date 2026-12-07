@@ -16,6 +16,8 @@ def parse_args(argv=None):
     parser.add_argument("--raw", action="store_true", help="skip the checkpoint's chat template")
     parser.add_argument("--thinking", action="store_true", help="enable thinking if the chat template supports it")
     parser.add_argument("--chunked-prefill", action="store_true", help="split prompts by the batch token budget")
+    parser.add_argument("--prefill-policy", choices=("fifo", "admit_first", "round_robin", "round_robin_backfill"),
+                        default="fifo", help="batch prefill policy (requires the BatchEngine text path)")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--deferred", action="store_true", help="launch and collect each batch separately")
     modes.add_argument("--pipeline", action="store_true", help="use cross-round device-token execution (FP32)")
@@ -41,6 +43,10 @@ def parse_args(argv=None):
     args = parser.parse_args(argv)
     if args.pipeline and (args.prepare_during_step or args.dtype != 'float32'):
         parser.error('--pipeline requires float32 and cannot use --prepare-during-step')
+    if args.prefill_policy != 'fifo' and (args.pipeline or args.single or args.speculative):
+        parser.error('--prefill-policy requires the batch text path; pipeline/single/speculative do not use it')
+    if args.prefill_policy != 'fifo' and not args.chunked_prefill:
+        parser.error('--prefill-policy requires --chunked-prefill')
     if args.stagger_prompts and not args.pipeline:
         parser.error('--stagger-prompts requires --pipeline')
     if args.trace_rounds and not (args.pipeline or args.speculative or args.single):

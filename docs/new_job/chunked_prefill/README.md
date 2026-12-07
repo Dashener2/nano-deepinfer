@@ -1,8 +1,8 @@
 # 第一项扩展：Chunked Prefill 的混合调度实验
 
-[返回实验目录](../README.md) · [上一项：单卡基线](../ascend_baseline/README.md) · [下一阶段：固定时间与公平调度](FAIR_SCHEDULE.md) · [批处理课程](../../BATCHING.md) · [源码映射](../../SOURCE_MAP.md)
+[返回实验目录](../README.md) · [上一项：单卡基线](../ascend_baseline/README.md) · [固定时间与公平调度](FAIR_SCHEDULE.md) · [第二轮收尾](HARDENING.md) · [批处理课程](../../BATCHING.md) · [源码映射](../../SOURCE_MAP.md)
 
-记录提交：`59c49d1`。后续固定时间到达与公平 prefill 的对照见 [第二阶段](FAIR_SCHEDULE.md)。
+记录提交：`59c49d1`。后续固定时间到达与公平 prefill 的对照见 [第二阶段](FAIR_SCHEDULE.md)，接口修正、回填和消融见 [第二轮收尾](HARDENING.md)。
 
 目标不是重写调度器，而是回答一个可测量的问题：**短请求已经在逐 token 输出时，一个长 prompt 应该在每轮占用多少 token 预算？** 预算小，正在输出的请求更平滑，但长 prompt 的首 token 更晚；预算大，长 prompt 更快，但 decode 会被一次长计算挡住。这个实验把两种代价放在同一负载、同一模型和同一设备上比较。
 

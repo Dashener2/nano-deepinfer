@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import platform
+import random
 from statistics import median
 import time
 from time import perf_counter_ns
@@ -38,6 +39,55 @@ def build_workload(tokenizer):
             for entry in SPEC]
 
 
+def synthetic_workload(count=0, seed=2026, span_ms=6000):
+    entries = SPEC if not count else None
+    if entries is None:
+        rng = random.Random(seed)
+        entries = []
+        for index in range(count):
+            draw = rng.random()
+            length = rng.randint(8, 24) if draw < 0.6 else (
+                rng.randint(32, 96) if draw < 0.85 else rng.randint(128, 192))
+            entries.append(dict(name=f"r{index:03d}", prompt_tokens=length,
+                                max_new_tokens=8, arrival_ms=rng.randint(0, span_ms)))
+    return [dict(entry, prompt_ids=list(2 + (index * 7 + offset) % 90
+                                         for offset in range(entry["prompt_tokens"])))
+            for index, entry in enumerate(entries)]
+
+
+def scaled_workload(tokenizer, count=128, seed=2026, span_ms=6000):
+    """Create a mixed arrival workload without changing the client-side table per policy."""
+    if type(count) is not int or count < 1:
+        raise ValueError("scale count must be positive")
+    rng = random.Random(seed)
+    entries = []
+    for index in range(count):
+        draw = rng.random()
+        if draw < 0.6:
+            length = rng.randint(8, 24)
+        elif draw < 0.85:
+            length = rng.randint(32, 96)
+        else:
+            length = rng.randint(128, 192)
+        entries.append(dict(name=f"r{index:03d}", prompt_tokens=length,
+                            prompt_ids=list(prompt_ids(tokenizer, length)),
+                            max_new_tokens=8, arrival_ms=rng.randint(0, span_ms)))
+    return sorted(entries, key=lambda entry: (entry["arrival_ms"], entry["name"]))
+
+
+def percentile(values, fraction):
+    ordered = sorted(values)
+    if not ordered:
+        return None
+    if len(ordered) == 1:
+        return ordered[0]
+    position = (len(ordered) - 1) * fraction
+    lower = int(position)
+    upper = min(lower + 1, len(ordered) - 1)
+    weight = position - lower
+    return ordered[lower] * (1 - weight) + ordered[upper] * weight
+
+
 def validate_workload(workload):
     if not workload:
         raise ValueError("provide at least one request")
@@ -54,8 +104,8 @@ def validate_workload(workload):
 
 
 def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
-               chunked_prefill, prefill_policy="fifo", clock=perf_counter_ns,
-               sleep=time.sleep):
+               chunked_prefill, prefill_policy="fifo", prefill_backfill=False,
+               clock=perf_counter_ns, sleep=time.sleep):
     """Run one workload with scheduled arrival timestamps and shared accounting."""
     from .batch_engine import BatchEngine
     from .engine import Status
@@ -63,8 +113,12 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
     pending = validate_workload(workload)
     if type(token_budget) is not int or token_budget < max_num_seqs:
         raise ValueError("token budget must be an integer >= max_num_seqs")
+    if prefill_policy == "round_robin_backfill":
+        engine_policy, backfill = "round_robin", True
+    else:
+        engine_policy, backfill = prefill_policy, prefill_backfill
     engine = BatchEngine(runner, capacity, max_num_seqs, token_budget, chunked_prefill,
-                         prefill_policy=prefill_policy)
+                         prefill_policy=engine_policy, prefill_backfill=backfill)
     records, rounds, captured = {}, [], []
     original_run_batch = runner.run_batch
     batch_start = [None]
@@ -177,7 +231,8 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
                      and len(record["request"].output_ids) == record["request"].max_new_tokens
                      for record in records.values())
     return dict(
-        policy=prefill_policy, token_budget=token_budget, chunked_prefill=chunked_prefill,
+        policy=prefill_policy, engine_policy=engine_policy, prefill_backfill=backfill,
+        token_budget=token_budget, chunked_prefill=chunked_prefill,
         max_num_seqs=max_num_seqs, capacity=capacity, elapsed_ms=elapsed_ms,
         output_tokens=total_tokens, output_tokens_per_s=total_tokens * 1000 / elapsed_ms,
         forward_calls=len(rounds), mixed_rounds=sum(
@@ -209,6 +264,14 @@ def max_stall(names_in_round, name):
     return longest
 
 
+def compare_outputs(trials):
+    """Return True/False against FIFO, or None when no FIFO baseline was run."""
+    baseline = next((trial for trial in trials if trial["policy"] == "fifo"), None)
+    if baseline is None:
+        return None
+    return all(trial["outputs"] == baseline["outputs"] for trial in trials)
+
+
 def summarize(trials, policy):
     group = [trial for trial in trials if trial["policy"] == policy]
     if not group:
@@ -217,14 +280,16 @@ def summarize(trials, policy):
         return [row[field] for trial in group for row in trial["requests"].values()
                 if short is None or row["short"] == short]
     return dict(
-        trials=len(group),
+        trials=len(group), sample_requests=len(values("ttft_ms")),
         median_elapsed_ms=median(trial["elapsed_ms"] for trial in group),
         median_output_tokens_per_s=median(trial["output_tokens_per_s"] for trial in group),
         median_ttft_ms=median(values("ttft_ms")),
         max_ttft_ms=max(values("ttft_ms")),
         median_short_ttft_ms=median(values("ttft_ms", True)) if values("ttft_ms", True) else None,
+        p95_short_ttft_ms=percentile(values("ttft_ms", True), 0.95) if values("ttft_ms", True) else None,
         max_short_ttft_ms=max(values("ttft_ms", True)) if values("ttft_ms", True) else None,
         median_long_ttft_ms=median(values("ttft_ms", False)) if values("ttft_ms", False) else None,
+        p95_long_ttft_ms=percentile(values("ttft_ms", False), 0.95) if values("ttft_ms", False) else None,
         max_long_ttft_ms=max(values("ttft_ms", False)) if values("ttft_ms", False) else None,
         max_enqueue_ms=max(values("enqueue_ms")),
         median_queue_wait_ms=median(values("queue_wait_ms")),
@@ -232,6 +297,8 @@ def summarize(trials, policy):
         median_max_itl_ms=median(row["max_itl_ms"] for trial in group
                                  for row in trial["requests"].values()),
         max_itl_ms=max(values("max_itl_ms")),
+        p95_max_itl_ms=percentile(values("max_itl_ms"), 0.95),
+        p95_ttft_ms=percentile(values("ttft_ms"), 0.95),
         median_wait_rounds=median(values("wait_rounds")),
         max_wait_rounds=max(values("wait_rounds")),
         median_max_stall_rounds=median(values("max_stall_rounds")),
@@ -245,31 +312,51 @@ def summarize(trials, policy):
 
 def run(model_directory, device="npu:0", repeats=3, policies=("fifo", "round_robin"),
         output=None, workload_path=None, workload_out=None,
-        capacity=512, max_num_seqs=3, token_budget=16):
+        capacity=512, max_num_seqs=3, token_budget=16, scale_requests=0,
+        scale_seed=2026, scale_span_ms=6000, synthetic=False):
     if type(repeats) is not int or not 1 <= repeats <= 5:
         raise ValueError("repeats must be between 1 and 5")
-    if len(set(policies)) != len(policies) or any(
-            policy not in ("fifo", "round_robin") for policy in policies):
-        raise ValueError("policies must be fifo and/or round_robin")
+    allowed = ("fifo", "admit_first", "round_robin", "round_robin_backfill")
+    if len(set(policies)) != len(policies) or any(policy not in allowed for policy in policies):
+        raise ValueError("policies must be fifo, admit_first, round_robin and/or round_robin_backfill")
     import torch
     from transformers import AutoTokenizer
     from .model_runner import ModelRunner
 
     torch.set_num_threads(1)
-    tokenizer = AutoTokenizer.from_pretrained(model_directory, local_files_only=True)
-    if workload_path:
-        data = json.loads(Path(workload_path).read_text(encoding="utf-8"))
-        workload = data["requests"] if isinstance(data, dict) else data
+    if synthetic:
+        from .models.qwen3_5 import Qwen3_5Config, Qwen3_5ForCausalLM
+        from .model_runner import select_device
+        torch.manual_seed(2043)
+        config = Qwen3_5Config(97, 32, 48, 4, 2, 1, 16, 2, 4, 8, 8,
+                               ("linear_attention",) * 3 + ("full_attention",),
+                               max_position_embeddings=512, partial_rotary_factor=0.5)
+        model = Qwen3_5ForCausalLM(config).to(select_device(device)).eval()
+        name = "tiny-random-Qwen3.5"
+        if workload_path:
+            data = json.loads(Path(workload_path).read_text(encoding="utf-8"))
+            workload = data["requests"] if isinstance(data, dict) else data
+        else:
+            workload = synthetic_workload(scale_requests, scale_seed, scale_span_ms)
     else:
-        workload = build_workload(tokenizer)
+        tokenizer = AutoTokenizer.from_pretrained(model_directory, local_files_only=True)
+        if workload_path:
+            data = json.loads(Path(workload_path).read_text(encoding="utf-8"))
+            workload = data["requests"] if isinstance(data, dict) else data
+        elif scale_requests:
+            workload = scaled_workload(tokenizer, scale_requests, scale_seed, scale_span_ms)
+        else:
+            workload = build_workload(tokenizer)
     workload = validate_workload(workload)
     if workload_out:
         path = Path(workload_out)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(dict(model=Path(model_directory).name, requests=workload),
-                                   ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(dict(model=(name if synthetic else Path(model_directory).name),
+                                        requests=workload), ensure_ascii=False, indent=2) + "\n",
+                        encoding="utf-8")
     budget = token_budget
-    model = ModelRunner.from_pretrained(model_directory, device, torch.float32, capacity).model
+    if not synthetic:
+        model = ModelRunner.from_pretrained(model_directory, device, torch.float32, capacity).model
     if device.startswith("npu"):
         torch.npu.synchronize(device)
     warm = ModelRunner(model, capacity)
@@ -288,17 +375,17 @@ def run(model_directory, device="npu:0", repeats=3, policies=("fifo", "round_rob
                                prefill_policy=policy)
             trial.update(repeat=repeat)
             trials.append(trial)
-    baseline = next((trial for trial in trials if trial["policy"] == "fifo"), None)
+    baseline_match = compare_outputs(trials)
     for trial in trials:
-        trial["outputs_match_fifo"] = (baseline is None or trial["outputs"] == baseline["outputs"])
+        trial["outputs_match_fifo"] = baseline_match
     checks = dict(
         driver_completed=all(trial["lengths_ok"] for trial in trials),
         resources_clean=all(trial["clean"] for trial in trials),
-        outputs_match_fifo=all(trial["outputs_match_fifo"] for trial in trials),
+        outputs_match_fifo=baseline_match,
         numerical_logits="not_run",
     )
     report = dict(
-        model=Path(model_directory).name, device=device, dtype="float32",
+        model=name, device=device, dtype="float32",
         python=platform.python_version(), torch=torch.__version__,
         repeats=repeats, capacity=capacity, max_num_seqs=max_num_seqs,
         token_budget=budget, chunked_prefill=True, eos_disabled=True,
@@ -317,8 +404,9 @@ def run(model_directory, device="npu:0", repeats=3, policies=("fifo", "round_rob
     if device.startswith("npu"):
         import torch_npu
         report["torch_npu"] = torch_npu.__version__
-    report["checkpoint_config_sha256"] = hashlib.sha256(
-        (Path(model_directory) / "config.json").read_bytes()).hexdigest()
+    if not synthetic:
+        report["checkpoint_config_sha256"] = hashlib.sha256(
+            (Path(model_directory) / "config.json").read_bytes()).hexdigest()
     report["mechanical_passed"] = checks["driver_completed"] and checks["resources_clean"]
     if output is not None:
         output = Path(output)
@@ -331,7 +419,8 @@ def run(model_directory, device="npu:0", repeats=3, policies=("fifo", "round_rob
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True)
+    parser.add_argument("--model")
+    parser.add_argument("--synthetic", action="store_true")
     parser.add_argument("--device", default="npu:0")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--policies", default="fifo,round_robin")
@@ -340,19 +429,27 @@ def main():
     parser.add_argument("--capacity", type=int, default=512)
     parser.add_argument("--max-num-seqs", type=int, default=3)
     parser.add_argument("--token-budget", type=int, default=16)
+    parser.add_argument("--scale-requests", type=int, default=0)
+    parser.add_argument("--scale-seed", type=int, default=2026)
+    parser.add_argument("--scale-span-ms", type=int, default=6000)
     parser.add_argument("--output", type=Path, default=Path("outputs/arrivals-time.json"))
     args = parser.parse_args()
+    if not args.synthetic and not args.model:
+        parser.error("--model is required unless --synthetic is used")
     policies = tuple(value for value in args.policies.split(",") if value)
     report = run(args.model, args.device, args.repeats, policies, args.output,
                  args.workload, args.workload_out, args.capacity,
-                 args.max_num_seqs, args.token_budget)
+                 args.max_num_seqs, args.token_budget, args.scale_requests,
+                 args.scale_seed, args.scale_span_ms, args.synthetic)
     for policy, row in report["summary"].items():
         print(f"{policy}: short TTFT {row['median_short_ttft_ms']:.1f} / {row['max_short_ttft_ms']:.1f} ms; "
               f"long TTFT {row['median_long_ttft_ms']:.1f} / {row['max_long_ttft_ms']:.1f} ms; "
               f"max ITL {row['max_itl_ms']:.1f} ms; throughput {row['median_output_tokens_per_s']:.1f} tok/s; "
               f"forwards {row['median_forward_calls']:.0f}; schedule {row['median_schedule_ms']:.1f} ms")
+    match = report['checks']['outputs_match_fifo']
+    match_text = "not_run" if match is None else str(match)
     print(f"mechanical_passed={report['mechanical_passed']}; outputs_match_fifo="
-          f"{report['checks']['outputs_match_fifo']}; numerical_logits={report['checks']['numerical_logits']}")
+          f"{match_text}; numerical_logits={report['checks']['numerical_logits']}")
 
 
 if __name__ == "__main__":

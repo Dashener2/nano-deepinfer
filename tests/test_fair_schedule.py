@@ -66,9 +66,74 @@ class FairScheduleTests(unittest.TestCase):
         list(engine.run())
         self.assertEqual(engine.cache.free_count, 64)
 
-    def test_invalid_policy_is_rejected(self):
+    def test_invalid_policy_and_non_chunked_combinations_are_rejected(self):
         with self.assertRaises(ValueError):
             BatchEngine(ConstantRunner(), 8, 1, 4, True, prefill_policy="shortest")
+        with self.assertRaises(ValueError):
+            BatchEngine(ConstantRunner(), 8, 1, 4, False, prefill_policy="round_robin")
+        with self.assertRaises(ValueError):
+            BatchEngine(ConstantRunner(), 8, 1, 4, True, prefill_policy="fifo",
+                        prefill_backfill=True)
+        with self.assertRaises(ValueError):
+            BatchEngine(ConstantRunner(), 8, 1, 4, True, prefill_policy="admit_first",
+                        prefill_backfill=True)
+
+    def test_backfill_uses_unused_budget_without_duplicate_steps(self):
+        engine = BatchEngine(ConstantRunner(), 128, 2, 16, True,
+                             prefill_policy="round_robin", prefill_backfill=True)
+        engine.submit((1,), 1)
+        engine.submit(tuple(range(20, 120)), 1)
+        engine.step()
+        plans = engine.runner.batches[0]
+        self.assertEqual(len(plans), 2)
+        self.assertEqual(sum(len(step.input_ids) for step in plans), 16)
+        self.assertEqual([len(step.input_ids) for step in plans], [1, 15])
+        self.assertEqual(plans[1].positions, tuple(range(15)))
+        self.assertFalse(plans[1].is_last_prompt_chunk)
+        list(engine.run())
+        self.assertEqual(engine.cache.free_count, 128)
+
+    def test_admit_first_separates_admission_from_share(self):
+        fifo = BatchEngine(ConstantRunner(), 128, 2, 4, True)
+        admit = BatchEngine(ConstantRunner(), 128, 2, 4, True, prefill_policy="admit_first",
+                            prefill_backfill=False)
+        fair = BatchEngine(ConstantRunner(), 128, 2, 4, True, prefill_policy="round_robin")
+        for engine in (fifo, admit, fair):
+            engine.submit(tuple(range(1, 13)), 1)
+            engine.step()
+            engine.submit(tuple(range(20, 28)), 1)
+            engine.step()
+        self.assertEqual([s.request_id for s in admit.runner.batches[1]], ["req-0"])
+        self.assertEqual([len(s.input_ids) for s in fair.runner.batches[1]], [2, 2])
+        for engine in (fifo, admit, fair):
+            list(engine.run())
+            self.assertEqual(engine.cache.free_count, 128)
+
+    def test_cancellation_eos_and_capacity_with_round_robin(self):
+        engine = BatchEngine(ConstantRunner(), 16, 2, 4, True, prefill_policy="round_robin")
+        a = engine.submit(tuple(range(1, 13)), 4)  # needs 16 slots
+        engine.submit(tuple(range(20, 28)), 2)
+        engine.step()
+        engine.cancel(a.request_id)
+        list(engine.run())
+        self.assertEqual(engine.cache.free_count, 16)
+
+        engine = BatchEngine(ConstantRunner(), 32, 1, 4, True, prefill_policy="round_robin")
+        request = engine.submit((1, 2, 3, 4, 5), 4, eos_token_id=7)
+        list(engine.run())
+        self.assertEqual(request.finish_reason, "eos")
+        self.assertEqual(engine.cache.free_count, 32)
+
+    def test_malformed_round_robin_batch_fails_without_committing(self):
+        class BadRunner(ConstantRunner):
+            def run_batch(self, steps):
+                return tuple(1 for _ in steps)  # partial chunks must return None
+        engine = BatchEngine(BadRunner(), 32, 1, 4, True, prefill_policy="round_robin")
+        request = engine.submit((1, 2, 3, 4, 5, 6), 2)
+        with self.assertRaises(ValueError):
+            engine.step()
+        self.assertEqual(request.status.value, "failed")
+        self.assertEqual(engine.cache.free_count, 32)
 
 
 if __name__ == "__main__":

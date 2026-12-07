@@ -55,7 +55,7 @@ class BatchEngine:
 
     def __init__(self, runner: BatchRunner | DeferredBatchRunner, cache_capacity=128,
                  max_num_seqs=4, max_num_batched_tokens=None, chunked_prefill=False,
-                 *, deferred=False, prefill_policy="fifo"):
+                 *, deferred=False, prefill_policy="fifo", prefill_backfill=False):
         budget = cache_capacity if max_num_batched_tokens is None else max_num_batched_tokens
         if type(max_num_seqs) is not int or max_num_seqs < 1:
             raise ValueError("max_num_seqs must be a positive integer")
@@ -65,8 +65,14 @@ class BatchEngine:
             raise ValueError("chunked_prefill must be a boolean")
         if type(deferred) is not bool:
             raise ValueError("deferred must be a boolean")
-        if prefill_policy not in ("fifo", "round_robin"):
-            raise ValueError("prefill_policy must be fifo or round_robin")
+        if prefill_policy not in ("fifo", "admit_first", "round_robin"):
+            raise ValueError("prefill_policy must be fifo, admit_first or round_robin")
+        if prefill_policy != "fifo" and not chunked_prefill:
+            raise ValueError("non-fifo prefill policies require chunked_prefill")
+        if type(prefill_backfill) is not bool:
+            raise ValueError("prefill_backfill must be a boolean")
+        if prefill_backfill and prefill_policy != "round_robin":
+            raise ValueError("prefill_backfill requires the round_robin policy")
         self.runner = runner
         self.cache = SlotPool(cache_capacity)
         self._requests: dict[str, Request] = {}
@@ -77,6 +83,7 @@ class BatchEngine:
         self._running: dict[str, tuple[int, ...]] = {}
         self.deferred = deferred
         self.prefill_policy = prefill_policy
+        self.prefill_backfill = prefill_backfill
         self._prefill_cursor = 0
         self._plans: tuple[Step, ...] = ()
         self._pending: BatchResult | None = None
@@ -106,6 +113,8 @@ class BatchEngine:
     def _schedule(self) -> tuple[Step, ...]:
         if self.prefill_policy == "round_robin":
             return self._schedule_round_robin()
+        if self.prefill_policy == "admit_first":
+            return self._schedule_admit_first()
         plans = []
         for request_id, slots in self._running.items():
             request = self._requests[request_id]
@@ -135,21 +144,7 @@ class BatchEngine:
             budget -= len(plan.input_ids)
         return tuple(plans)
 
-    def _schedule_round_robin(self) -> tuple[Step, ...]:
-        """Decode first, then rotate a capped prefill share with waiting admission."""
-        plans = []
-        for request_id, slots in self._running.items():
-            request = self._requests[request_id]
-            if request.num_cached_tokens >= len(request.prompt_ids):
-                plans.append(self._plan(request, slots, 1))
-        budget = self.max_num_batched_tokens - len(plans)
-        if budget <= 0:
-            return tuple(plans)
-        prefill_ids = [request_id for request_id, slots in self._running.items()
-                       if self._requests[request_id].num_cached_tokens <
-                       len(self._requests[request_id].prompt_ids)]
-        # Give a waiting request a seat before an existing prefill can consume
-        # the whole remaining budget. Capacity and FIFO-head fit rules still apply.
+    def _admit_waiting(self, prefill_ids, budget):
         while self._waiting and len(self._running) < self.max_num_seqs and budget:
             request = self._requests[self._waiting[0]]
             if request.status == Status.CANCELLED:
@@ -163,19 +158,85 @@ class BatchEngine:
             self._running[request.request_id] = self.cache.reserve(request.request_id, required)
             request.status = Status.RUNNING
             prefill_ids.append(request.request_id)
-        if not prefill_ids:
+        return prefill_ids
+
+    def _decode_plans(self):
+        plans = []
+        for request_id, slots in self._running.items():
+            request = self._requests[request_id]
+            if request.num_cached_tokens >= len(request.prompt_ids):
+                plans.append(self._plan(request, slots, 1))
+        return plans
+
+    def _schedule_admit_first(self) -> tuple[Step, ...]:
+        """Admit waiting requests first, but let prefills consume budget in FIFO order."""
+        plans = self._decode_plans()
+        budget = self.max_num_batched_tokens - len(plans)
+        if budget <= 0:
             return tuple(plans)
-        share = max(1, budget // len(prefill_ids))
-        start = self._prefill_cursor % len(prefill_ids)
-        for offset in range(len(prefill_ids)):
+        prefill_ids = [request_id for request_id, slots in self._running.items()
+                       if self._requests[request_id].num_cached_tokens <
+                       len(self._requests[request_id].prompt_ids)]
+        prefill_ids = self._admit_waiting(prefill_ids, budget)
+        for request_id in prefill_ids:
             if budget <= 0:
                 break
-            request_id = prefill_ids[(start + offset) % len(prefill_ids)]
-            request = self._requests[request_id]
-            plan = self._plan(request, self._running[request_id], min(share, budget))
+            plan = self._plan(self._requests[request_id], self._running[request_id], budget)
             plans.append(plan)
             budget -= len(plan.input_ids)
-        self._prefill_cursor = (start + 1) % len(prefill_ids)
+        return tuple(plans)
+
+    def _schedule_round_robin(self) -> tuple[Step, ...]:
+        """Decode first, admit waiting requests, then rotate a capped prefill share."""
+        plans = self._decode_plans()
+        budget = self.max_num_batched_tokens - len(plans)
+        if budget <= 0:
+            return tuple(plans)
+        prefill_ids = [request_id for request_id, slots in self._running.items()
+                       if self._requests[request_id].num_cached_tokens <
+                       len(self._requests[request_id].prompt_ids)]
+        prefill_ids = self._admit_waiting(prefill_ids, budget)
+        if not prefill_ids:
+            return tuple(plans)
+        count = len(prefill_ids)
+        start = self._prefill_cursor % count
+        ordered = [prefill_ids[(start + offset) % count] for offset in range(count)]
+        share = max(1, budget // count)
+        remaining = budget
+        allocations = {}
+        for request_id in ordered:
+            request = self._requests[request_id]
+            unmet = len(request.prompt_ids) - request.num_cached_tokens
+            amount = min(share, unmet, remaining)
+            allocations[request_id] = amount
+            remaining -= amount
+            if remaining <= 0:
+                break
+        if self.prefill_backfill and remaining:
+            # Use unused shares without ever adding two steps for one request.
+            while remaining:
+                progressed = False
+                for request_id in ordered:
+                    request = self._requests[request_id]
+                    unmet = (len(request.prompt_ids) - request.num_cached_tokens
+                             - allocations[request_id])
+                    extra = min(share, unmet, remaining)
+                    if extra <= 0:
+                        continue
+                    allocations[request_id] += extra
+                    remaining -= extra
+                    progressed = True
+                    if remaining <= 0:
+                        break
+                if not progressed:
+                    break
+        for request_id in ordered:
+            amount = allocations[request_id]
+            if amount <= 0:
+                continue
+            plan = self._plan(self._requests[request_id], self._running[request_id], amount)
+            plans.append(plan)
+        self._prefill_cursor = (start + 1) % count
         return tuple(plans)
 
     def _plan(self, request, slots, budget):

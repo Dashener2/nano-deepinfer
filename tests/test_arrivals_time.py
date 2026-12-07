@@ -2,7 +2,7 @@
 
 import unittest
 
-from minideepinfer.benchmark_arrivals_time import drive_time
+from minideepinfer.benchmark_arrivals_time import compare_outputs, drive_time, percentile
 
 
 class FakeClock:
@@ -49,6 +49,35 @@ class ArrivalTimeTests(unittest.TestCase):
         self.assertTrue(result["clean"])
         self.assertTrue(result["lengths_ok"])
         self.assertEqual(result["outputs"]["X"], [7, 7])
+
+    def test_output_comparison_is_not_run_without_fifo(self):
+        rr = dict(policy="round_robin", outputs={"A": [1]})
+        self.assertIsNone(compare_outputs([rr]))
+        fifo = dict(policy="fifo", outputs={"A": [1]})
+        self.assertTrue(compare_outputs([fifo, rr]))
+        self.assertFalse(compare_outputs([fifo, dict(rr, outputs={"A": [2]})]))
+
+    def test_percentile_interpolates(self):
+        self.assertEqual(percentile([1, 2, 3, 4], 0.5), 2.5)
+        self.assertEqual(percentile([1, 2, 3], 0.0), 1)
+        self.assertEqual(percentile([1, 2, 3], 1.0), 3)
+        self.assertIsNone(percentile([], 0.95))
+
+    def test_backfill_label_reaches_the_engine(self):
+        clock = FakeClock()
+        workload = [
+            dict(name="A", prompt_ids=(1,), max_new_tokens=1, arrival_ms=0),
+            dict(name="B", prompt_ids=tuple(range(20, 120)), max_new_tokens=1, arrival_ms=0),
+        ]
+        result = drive_time(SlowRunner(clock), workload, capacity=256, max_num_seqs=2,
+                            token_budget=4, chunked_prefill=True,
+                            prefill_policy="round_robin_backfill",
+                            clock=clock.clock, sleep=clock.sleep)
+        first = result["rounds"][0]
+        self.assertEqual(result["engine_policy"], "round_robin")
+        self.assertTrue(result["prefill_backfill"])
+        self.assertEqual(first["prefill_tokens"], 4)
+        self.assertTrue(result["lengths_ok"])
 
     def test_same_workload_can_run_under_two_policies(self):
         workload = [
