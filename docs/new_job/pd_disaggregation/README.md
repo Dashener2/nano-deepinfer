@@ -1,6 +1,8 @@
 # PD 分离：把 prefill 和 decode 拆给两个 worker
 
-[返回实验目录](../README.md) · [上一项：混合调度](../chunked_prefill/README.md) · [下一项：INT8 KV](../kv_cache_quant/README.md) · [源码映射](../../SOURCE_MAP.md)
+[返回实验目录](../README.md) · [M0/M1 多请求 1P1D](M0_M1.md) · [上一项：混合调度](../chunked_prefill/README.md) · [下一项：INT8 KV](../kv_cache_quant/README.md) · [源码映射](../../SOURCE_MAP.md)
+
+M0/M1 的多请求异步版本见 [M0_M1.md](M0_M1.md)；本页保留单请求状态交接原型。
 
 目标是在单机双卡上做一个可验证的 1P1D 原型：P 负责把 prompt 算成 KV 和递推状态，并产生第一个 token；D 导入这些状态后继续 decode。重点不是吞吐，而是**交接清单和正确性**：哪些张量必须传、传错会怎样、首步 logits 是否一致。
 
