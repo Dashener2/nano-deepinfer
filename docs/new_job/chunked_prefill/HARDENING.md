@@ -2,7 +2,7 @@
 
 [返回混合调度](README.md) · [第一轮公平调度](FAIR_SCHEDULE.md) · [工作目录](../README.md)
 
-这一轮对应 GPT 建议 SCHED-004～SCHED-008，目标是把第一轮的公平调度从“能跑的实验”收紧为可冻结的接口和验收边界。代码和测试已完成；真实 NPU 第二轮性能复跑受设备占用影响，单独标注 `not_run`，没有用 synthetic 结果替代实机结论。
+这一轮对应 GPT 建议 SCHED-004～SCHED-008，目标是把第一轮的公平调度从“能跑的实验”收紧为可冻结的接口和验收边界。代码、测试和真实 NPU 补跑均已完成；synthetic 只保留为 CPU 驱动验证，不作为实机性能结论。
 
 ## SCHED-004：配置语义与三态验收
 
@@ -35,7 +35,7 @@ chunked_prefill=False, prefill_policy=round_robin
 - 不回填：A=1、B=8，合计 9，剩余 7；
 - 回填：A=1、B=15，合计 16。
 
-覆盖测试：`test_backfill_uses_unused_budget_without_duplicate_steps`。真实 NPU 的 TTFT/ITL/吞吐对照因设备占用暂未运行，不给出性能结论。
+覆盖测试：`test_backfill_uses_unused_budget_without_duplicate_steps`。真实 NPU 主设置中，回填相对纯轮转把 C 的 TTFT 从 249.5 拉回 320.8 ms，但 D/E 和吞吐略好（D 827.6→800.7 ms，E 1346.9→1304.8 ms，吞吐 29.6→30.2 tok/s）。回填不是单向优化，见 [实机对照](FAIR_SCHEDULE.md#sched-003同一负载上的实机对照)。
 
 ## SCHED-006：消融接口
 
@@ -59,7 +59,16 @@ bash scripts/run-local-npu.sh -m minideepinfer.benchmark_arrivals_time \
   --workload /outputs/workload.json --output /outputs/arrivals-ablation.json
 ```
 
-`admit_first` 只改变准入，不改变 prefill 分配顺序，用于把“C 提前准入”和“预算共享”的贡献拆开。真实 NPU 消融报告：`not_run`（设备被其他训练任务占用），不伪造数字。
+`admit_first` 只改变准入，不改变 prefill 分配顺序，用于把“C 提前准入”和“预算共享”的贡献拆开。真实 NPU 主设置 3 次重复：
+
+| 策略 | C TTFT | A TTFT | 短请求中位/最大 | 吞吐 |
+| --- | ---: | ---: | ---: | ---: |
+| fifo | 713.2 ms | 883.9 ms | 713.2/763.2 ms | 30.5 tok/s |
+| admit_first | 695.3 ms | 864.9 ms | 695.3/753.3 ms | 30.7 tok/s |
+| round_robin | **249.5 ms** | 1078.2 ms | **249.5**/840.4 ms | 29.6 tok/s |
+| round_robin_backfill | 320.8 ms | 1061.3 ms | 320.8/842.7 ms | 30.2 tok/s |
+
+结论：只提前准入几乎不改善 C（713→695 ms），主要收益来自预算共享；共享又让 A/E 变慢。完整报告：[arrivals-ablation-npu.json](results/2026-12-09/arrivals-ablation-npu.json)。
 
 ## SCHED-007：生命周期与数值回归
 
@@ -85,16 +94,18 @@ bash scripts/run-local-npu.sh -m minideepinfer.benchmark_arrivals_time \
 - 非 `fifo` 策略必须同时开启 `--chunked-prefill`，否则参数解析阶段报错。
 - `round_robin_backfill` 映射到引擎的 `round_robin + prefill_backfill=True`。
 
-真实权重 CPU smoke（不是 NPU 性能数据）：
+真实权重 NPU smoke（`round_robin_backfill`，两个 prompt）：
 
 ```text
-$ ... -m minideepinfer.generate --model /model --device cpu --dtype float32 \
-    --prompt 'What is 1 plus 1? Answer briefly.' --max-new-tokens 2 \
-    --cache-capacity 64 --max-batched-tokens 8 --chunked-prefill \
-    --prefill-policy round_robin
+req-0: What is 1 plus 1? Answer briefly.
 2
 
-[eos; 2 output tokens; free KV slots 64/64]
+[eos; 2 output tokens; free KV slots 256/256]
+
+req-1: What is a KV cache? Answer in one sentence.
+A KV cache is a memory structure that
+
+[length; 8 output tokens; free KV slots 256/256]
 ```
 
 ## SCHED-008-B：扩大评测入口
@@ -105,7 +116,17 @@ $ ... -m minideepinfer.generate --model /model --device cpu --dtype float32 \
 - `--synthetic` 使用 tiny random Qwen3.5 在 CPU 上验证驱动和 p95 统计，不需要 NPU；
 - summary 增加 `p95_ttft_ms`、`p95_short/long_ttft_ms`、`p95_max_itl_ms`、`sample_requests`。
 
-synthetic 128 请求 × 2 次重复（**不是实机性能结论**）：FIFO 短请求 TTFT 中位/p95/最大 100.5/238.8/312.6 ms，RR 101.2/297.6/363.4 ms；FIFO 长请求 127.4/250.9/308.1 ms，RR 213.4/391.7/426.9 ms；吞吐约 168 tok/s。它只证明驱动、p95 和策略切换可扩展到 128 请求；真实 Qwen3.5-0.8B NPU 扩展报告 `not_run`，因为 16 张芯片正被其他用户的多卡训练占用。
+真实 Qwen3.5-0.8B、128 请求、2 次重复（同一生成器，到达跨度 6 s）：
+
+| 指标 | FIFO | round_robin |
+| --- | ---: | ---: |
+| 短请求 TTFT 中位/p95/最大 | 21598/35574/38197 ms | 22510/37815/39088 ms |
+| 长请求 TTFT 中位/p95/最大 | 19704/37123/39883 ms | 20785/40434/41077 ms |
+| 总 p95 TTFT | 36584 ms | 38380 ms |
+| 吞吐 | 22.95 tok/s | 21.79 tok/s |
+| p95 最大 ITL | 95.8 ms | **85.8 ms** |
+
+这是一个负结果：在这个高排队负载下，round_robin 没有降低 TTFT，也没有提升吞吐，只有 p95 最大 ITL 稍好。5 请求小负载的短请求收益不能外推到过载场景。synthetic 128 仍保留为 CPU 驱动验证，不替代上表。
 
 报告：
 - [synthetic 128](../chunked_prefill/results/2026-12-07/arrivals-time-synth-128.json)
@@ -114,16 +135,14 @@ synthetic 128 请求 × 2 次重复（**不是实机性能结论**）：FIFO 短
 
 ## 报告时效说明
 
-`arrivals-time-npu.json`、`arrivals-time-seq4-npu.json`、`arrivals-time-cap256-npu.json` 和第一阶段的 `schedule-npu.json` 生成于 SCHED-004/005 修改之前；它们的 `source_sha256` 现在与 `batch_engine.py` / `benchmark_arrivals_time.py` 不匹配。保留它们作为历史对照，不把它们当作当前源码的验收证据。`arrivals-time-synth-main.json` 和 `arrivals-time-synth-128.json` 与当前源码匹配，但只是 CPU tiny-random 驱动验证。
-
-真实 NPU 复跑因设备被其他用户训练任务占用而 `not_run`；设备释放后应重跑主设置、消融、第一轮调度报告和 128 请求扩展，再更新本页和反馈。
+2026-12-09 已用当前源码补跑主设置、四策略消融、并发 4、容量 256、第一阶段预算报告和 128 请求扩展；报告在 [`results/2026-12-09/`](results/2026-12-09/) 与 [`results/2026-12-05/schedule-npu.json`](results/2026-12-05/schedule-npu.json)，源码 hash 已校验。2026-12-07 的 NPU 报告保留为历史数据，不再作为当前源码验收证据；synthetic 报告与当前源码匹配，仅用于 CPU 驱动验证。
 
 ## 当前完成度
 
-- SCHED-004、SCHED-005（代码/测试）、SCHED-006（实现）、SCHED-007、SCHED-008-A：完成；
-- SCHED-005/006/008-B 的真实 NPU 性能对照：`not_run`，原因是设备被其他任务占用；
-- 第一轮真实 NPU 报告仍然有效于当时的代码，但本轮修改了 `batch_engine.py`，冻结前必须用当前源码重跑并更新报告；
-- 因此现在可以冻结“接口与测试”，不能冻结“最终实机数据”。
+- SCHED-004、SCHED-005、SCHED-006、SCHED-007、SCHED-008-A/B 均完成代码、测试和真实 NPU 补跑；
+- 2026-12-09 的主设置、消融、并发 4、容量 256、第一阶段预算和 128 请求报告均匹配当前源码；
+- 9 项 `test_qwen3_5` 仍受本机 Transformers 版本限制，未放宽断言；
+- 可以冻结为“固定时间基准 + 可切换公平策略 + 已知收益/负收益边界”，但不能写成“全面降低延迟”或“消除饥饿”。
 
 ## 面试复盘
 

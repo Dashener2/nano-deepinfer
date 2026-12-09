@@ -340,6 +340,7 @@ def run(model_directory, device="npu:0", repeats=3, policies=("fifo", "round_rob
             workload = synthetic_workload(scale_requests, scale_seed, scale_span_ms)
     else:
         tokenizer = AutoTokenizer.from_pretrained(model_directory, local_files_only=True)
+        name = Path(model_directory).name
         if workload_path:
             data = json.loads(Path(workload_path).read_text(encoding="utf-8"))
             workload = data["requests"] if isinstance(data, dict) else data
