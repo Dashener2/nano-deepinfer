@@ -79,6 +79,28 @@ class ArrivalTimeTests(unittest.TestCase):
         self.assertEqual(first["prefill_tokens"], 4)
         self.assertTrue(result["lengths_ok"])
 
+    def test_admission_and_first_execution_are_separate_events(self):
+        workload = [
+            dict(name="A", prompt_ids=tuple(range(1, 13)), max_new_tokens=1, arrival_ms=0),
+            dict(name="B", prompt_ids=tuple(range(20, 28)), max_new_tokens=1, arrival_ms=0),
+        ]
+        admit_clock = FakeClock()
+        admit = drive_time(SlowRunner(admit_clock), workload, capacity=64, max_num_seqs=2,
+                           token_budget=4, chunked_prefill=True,
+                           prefill_policy="admit_first", clock=admit_clock.clock,
+                           sleep=admit_clock.sleep)
+        fifo_clock = FakeClock()
+        fifo = drive_time(SlowRunner(fifo_clock), workload, capacity=64, max_num_seqs=2,
+                          token_budget=4, chunked_prefill=True, prefill_policy="fifo",
+                          clock=fifo_clock.clock, sleep=fifo_clock.sleep)
+        b_admit = admit["requests"]["B"]
+        b_fifo = fifo["requests"]["B"]
+        self.assertEqual(b_admit["admit_ms"], 0)
+        self.assertEqual(b_admit["admit_to_execute_rounds"], 3)
+        self.assertEqual(b_admit["admit_to_execute_ms"], 300)
+        self.assertGreater(b_fifo["queue_wait_ms"], 0)
+        self.assertEqual(b_fifo["admit_to_execute_ms"], 0)
+
     def test_same_workload_can_run_under_two_policies(self):
         workload = [
             dict(name="A", prompt_ids=tuple(range(1, 9)), max_new_tokens=2, arrival_ms=0),

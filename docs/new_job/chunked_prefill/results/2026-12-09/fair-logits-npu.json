@@ -1,0 +1,241 @@
+{
+  "model": "model",
+  "device": "npu:0",
+  "dtype": "float32",
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "scope": "real Qwen3.5 FP32, two requests, chunked RR and RR+backfill; each step against a fresh full-prefix cache; no performance claim",
+  "policies": [
+    {
+      "policy": "round_robin",
+      "engine_policy": "round_robin",
+      "prefill_backfill": false,
+      "prompt_tokens": {
+        "A": 20,
+        "B": 12
+      },
+      "max_new_tokens": 3,
+      "outputs": {
+        "req-0": [
+          11,
+          279,
+          1558
+        ],
+        "req-1": [
+          321,
+          279,
+          6937
+        ]
+      },
+      "records": 6,
+      "checks": [
+        {
+          "request": "req-0",
+          "phase": "prefill",
+          "inputs": 8,
+          "max_abs": 0.0,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 2.09808349609375e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 1.3828277587890625e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 0.0,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 3.0517578125e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 1.9729137420654297e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 1.811981201171875e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "decode",
+          "inputs": 1,
+          "max_abs": 1.71661376953125e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "decode",
+          "inputs": 1,
+          "max_abs": 1.6450881958007812e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "decode",
+          "inputs": 1,
+          "max_abs": 1.71661376953125e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "decode",
+          "inputs": 1,
+          "max_abs": 1.3828277587890625e-05,
+          "allclose": true
+        }
+      ],
+      "max_abs": 3.0517578125e-05,
+      "all_close": true,
+      "free_slots": 128,
+      "clean": true
+    },
+    {
+      "policy": "round_robin_backfill",
+      "engine_policy": "round_robin",
+      "prefill_backfill": true,
+      "prompt_tokens": {
+        "A": 20,
+        "B": 12
+      },
+      "max_new_tokens": 3,
+      "outputs": {
+        "req-0": [
+          11,
+          279,
+          1558
+        ],
+        "req-1": [
+          321,
+          279,
+          6937
+        ]
+      },
+      "records": 6,
+      "checks": [
+        {
+          "request": "req-0",
+          "phase": "prefill",
+          "inputs": 8,
+          "max_abs": 0.0,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 2.09808349609375e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 1.3828277587890625e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 0.0,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 3.0517578125e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 1.9729137420654297e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "prefill",
+          "inputs": 4,
+          "max_abs": 1.811981201171875e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "decode",
+          "inputs": 1,
+          "max_abs": 1.71661376953125e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "decode",
+          "inputs": 1,
+          "max_abs": 1.6450881958007812e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-0",
+          "phase": "decode",
+          "inputs": 1,
+          "max_abs": 1.71661376953125e-05,
+          "allclose": true
+        },
+        {
+          "request": "req-1",
+          "phase": "decode",
+          "inputs": 1,
+          "max_abs": 1.3828277587890625e-05,
+          "allclose": true
+        }
+      ],
+      "max_abs": 3.0517578125e-05,
+      "all_close": true,
+      "free_slots": 128,
+      "clean": true
+    }
+  ],
+  "numerical_logits": true,
+  "mechanical_clean": true,
+  "atol": 0.0001,
+  "rtol": 0.0002,
+  "source_sha256": {
+    "minideepinfer/verify_fair_logits.py": "6bbd8820afe2f4bf0f8665126dc3cb789cda5040509324054e09239e38fd01b4",
+    "minideepinfer/batch_engine.py": "bdad0c28f1629fe8147a278056e7a50871209c3d53f489acabb9d35ace9668c6",
+    "minideepinfer/model_runner.py": "b4301af59381e8eecf9e69872fc171bc27116b747b1f6a0bf07d178f047bf3e0",
+    "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
+    "minideepinfer/engine.py": "53d9b3d045983136ff433f71ca55be14c0dd718a2cfa80ec92f62927c51d015a",
+    "minideepinfer/schedule_policy.py": "502082762cdd77e12a391606a8dd88b3395c9b72d24434e81f57df3935b6ae5d",
+    "minideepinfer/kv_cache.py": "69e684c4716882a5760bf560ff4383634d6d00da3833694184f42f16c1e342d5",
+    "minideepinfer/hybrid_cache.py": "a82a85743b9e8a880a93dd30370f2375b1e73797063adb76d28a93c8c8d6ee70",
+    "minideepinfer/tensor_cache.py": "110035c67e8e39427c250cffd2485f1db0c5b89098486b9451e666592738abd5",
+    "minideepinfer/models/qwen3_5.py": "91d0bcfce1782387d4ce0563a48e91817f0a74b6929e7cc86cfb5b02b01c9ae8"
+  },
+  "torch_npu": "2.10.0",
+  "checkpoint_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "passed": true
+}

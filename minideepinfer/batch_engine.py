@@ -55,7 +55,8 @@ class BatchEngine:
 
     def __init__(self, runner: BatchRunner | DeferredBatchRunner, cache_capacity=128,
                  max_num_seqs=4, max_num_batched_tokens=None, chunked_prefill=False,
-                 *, deferred=False, prefill_policy="fifo", prefill_backfill=False):
+                 *, deferred=False, prefill_policy="fifo", prefill_backfill=False,
+                 admission_observer=None):
         budget = cache_capacity if max_num_batched_tokens is None else max_num_batched_tokens
         if type(max_num_seqs) is not int or max_num_seqs < 1:
             raise ValueError("max_num_seqs must be a positive integer")
@@ -73,6 +74,8 @@ class BatchEngine:
             raise ValueError("prefill_backfill must be a boolean")
         if prefill_backfill and prefill_policy != "round_robin":
             raise ValueError("prefill_backfill requires the round_robin policy")
+        if admission_observer is not None and not callable(admission_observer):
+            raise ValueError("admission_observer must be callable or None")
         self.runner = runner
         self.cache = SlotPool(cache_capacity)
         self._requests: dict[str, Request] = {}
@@ -84,6 +87,7 @@ class BatchEngine:
         self.deferred = deferred
         self.prefill_policy = prefill_policy
         self.prefill_backfill = prefill_backfill
+        self.admission_observer = admission_observer
         self._prefill_cursor = 0
         self._plans: tuple[Step, ...] = ()
         self._pending: BatchResult | None = None
@@ -139,6 +143,7 @@ class BatchEngine:
             self._waiting.popleft()
             self._running[request.request_id] = self.cache.reserve(request.request_id, required)
             request.status = Status.RUNNING
+            self._notify_admit(request.request_id)
             plan = self._plan(request, self._running[request.request_id], budget)
             plans.append(plan)
             budget -= len(plan.input_ids)
@@ -157,8 +162,13 @@ class BatchEngine:
             self._waiting.popleft()
             self._running[request.request_id] = self.cache.reserve(request.request_id, required)
             request.status = Status.RUNNING
+            self._notify_admit(request.request_id)
             prefill_ids.append(request.request_id)
         return prefill_ids
+
+    def _notify_admit(self, request_id):
+        if self.admission_observer is not None:
+            self.admission_observer("admit", request_id)
 
     def _decode_plans(self):
         plans = []

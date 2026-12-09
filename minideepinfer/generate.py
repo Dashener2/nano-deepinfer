@@ -112,9 +112,14 @@ def run_generation(runner, tokenizer, args, *, on_round=None):
     if args.deferred:
         from .deferred_runner import DeferredRunner
         runner = DeferredRunner(runner)
-    engine = (Engine(runner, args.cache_capacity) if len(prompts) == 1 and not args.chunked_prefill and not args.deferred else
+    from .schedule_policy import engine_config
+    policy, backfill = engine_config(args.prefill_policy)
+    engine = (Engine(runner, args.cache_capacity)
+              if len(prompts) == 1 and not args.chunked_prefill and not args.deferred
+              and policy == "fifo" else
               BatchEngine(runner, args.cache_capacity, args.max_num_seqs,
-                          args.max_batched_tokens, args.chunked_prefill, deferred=args.deferred))
+                          args.max_batched_tokens, args.chunked_prefill, deferred=args.deferred,
+                          prefill_policy=policy, prefill_backfill=backfill))
     if args.prepare_during_step:
         pairs = run_text_requests(engine, tokenizer, prompts, max_new_tokens=args.max_new_tokens,
                                   raw=args.raw, thinking=args.thinking, prepare_during_step=True)
@@ -241,6 +246,8 @@ def main(argv=None):
         args.model, args.device, getattr(torch, args.dtype), args.cache_capacity
     )
     pairs, pool = run_generation(runner, tokenizer, args, on_round=print_round if args.trace_rounds else None)
+    if args.prefill_policy != "fifo":
+        print(f"prefill_policy={args.prefill_policy}")
     for request, prompt in pairs:
         if len(pairs) > 1:
             print(f"\n{request.request_id}: {prompt}")

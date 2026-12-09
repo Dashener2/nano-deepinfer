@@ -113,13 +113,21 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
     pending = validate_workload(workload)
     if type(token_budget) is not int or token_budget < max_num_seqs:
         raise ValueError("token budget must be an integer >= max_num_seqs")
-    if prefill_policy == "round_robin_backfill":
-        engine_policy, backfill = "round_robin", True
-    else:
-        engine_policy, backfill = prefill_policy, prefill_backfill
-    engine = BatchEngine(runner, capacity, max_num_seqs, token_budget, chunked_prefill,
-                         prefill_policy=engine_policy, prefill_backfill=backfill)
+    from .schedule_policy import engine_config
+    engine_policy, backfill = engine_config(prefill_policy)
+    backfill = backfill or prefill_backfill
     records, rounds, captured = {}, [], []
+    completed = 0
+
+    def observe(event, request_id):
+        record = records.get(request_id)
+        if event == "admit" and record is not None and record["admit_ns"] is None:
+            record["admit_ns"] = clock()
+            record["admit_round"] = completed
+
+    engine = BatchEngine(runner, capacity, max_num_seqs, token_budget, chunked_prefill,
+                         prefill_policy=engine_policy, prefill_backfill=backfill,
+                         admission_observer=observe)
     original_run_batch = runner.run_batch
     batch_start = [None]
 
@@ -129,14 +137,15 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
         captured.append(tuple(steps))
         for step in steps:
             record = records[step.request_id]
-            if record["admit_ns"] is None:
-                record["admit_ns"] = stamp
-                record["admit_round"] = completed
+            if record["first_execute_ns"] is None:
+                record["first_execute_ns"] = stamp
+                record["first_execute_round"] = completed
+                if record["admit_ns"] is None:
+                    raise RuntimeError("admission observer did not fire before execution")
         return original_run_batch(steps)
 
     runner.run_batch = capture
     start_ns = clock()
-    completed = 0
 
     def active():
         return any(record["request"].status in (Status.WAITING, Status.RUNNING)
@@ -154,7 +163,8 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
                 records[request.request_id] = dict(
                     name=entry["name"], scheduled_ns=start_ns + entry["arrival_ms"] * 1e6,
                     enqueue_ns=stamp, enqueue_round=completed, admit_ns=None,
-                    admit_round=None, commit_ns=[], finish_ns=None,
+                    admit_round=None, first_execute_ns=None, first_execute_round=None,
+                    commit_ns=[], finish_ns=None,
                     prompt_tokens=len(entry["prompt_ids"]), request=request)
             if not due and pending and not active():
                 target = start_ns + pending[0]["arrival_ms"] * 1e6
@@ -200,8 +210,9 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
         runner.run_batch = original_run_batch
 
     end_ns = clock()
-    if any(record["admit_ns"] is None or not record["commit_ns"] for record in records.values()):
-        raise RuntimeError("a request never received a plan or output")
+    if any(record["admit_ns"] is None or record["first_execute_ns"] is None
+           or not record["commit_ns"] for record in records.values()):
+        raise RuntimeError("a request never received admission, a plan or output")
     names_in_round = [{step["request"] for step in row["steps"]} for row in rounds]
     requests = {}
     for record in records.values():
@@ -213,7 +224,9 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
             enqueue_ms=(record["enqueue_ns"] - scheduled) / 1e6,
             admit_ms=(record["admit_ns"] - scheduled) / 1e6,
             queue_wait_ms=(record["admit_ns"] - record["enqueue_ns"]) / 1e6,
+            admit_to_execute_ms=(record["first_execute_ns"] - record["admit_ns"]) / 1e6,
             wait_rounds=record["admit_round"] - record["enqueue_round"],
+            admit_to_execute_rounds=record["first_execute_round"] - record["admit_round"],
             ttft_ms=(times[0] - scheduled) / 1e6,
             e2e_ms=(times[-1] - scheduled) / 1e6,
             itl_ms=[(b - a) / 1e6 for a, b in zip(times, times[1:])],
@@ -294,10 +307,13 @@ def summarize(trials, policy):
         max_enqueue_ms=max(values("enqueue_ms")),
         median_queue_wait_ms=median(values("queue_wait_ms")),
         max_queue_wait_ms=max(values("queue_wait_ms")),
+        median_admit_to_execute_ms=median(values("admit_to_execute_ms")),
+        max_admit_to_execute_ms=max(values("admit_to_execute_ms")),
+        max_admit_to_execute_rounds=max(values("admit_to_execute_rounds")),
         median_max_itl_ms=median(row["max_itl_ms"] for trial in group
                                  for row in trial["requests"].values()),
         max_itl_ms=max(values("max_itl_ms")),
-        p95_max_itl_ms=percentile(values("max_itl_ms"), 0.95),
+        p95_per_request_max_itl_ms=percentile(values("max_itl_ms"), 0.95),
         p95_ttft_ms=percentile(values("ttft_ms"), 0.95),
         median_wait_rounds=median(values("wait_rounds")),
         max_wait_rounds=max(values("wait_rounds")),
