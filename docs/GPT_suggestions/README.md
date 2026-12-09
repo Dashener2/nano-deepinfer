@@ -26,6 +26,7 @@
 | 2026-12-07 / Chunked Prefill 第二轮 | [SCHED-004～008](01_chunked_prefill/2026-12-07_02.md) | [首轮实现反馈](01_chunked_prefill/2026-12-07_feedback_01.md) | 修正接口与验证口径，增加预算回填对照，补回归与真实入口后完成阶段收尾 |
 | 2026-12-09 / Chunked Prefill 第三轮 | [SCHED-009～012](01_chunked_prefill/2026-12-09_03.md) | [第二轮反馈](01_chunked_prefill/2026-12-07_feedback_02.md) / [实机补跑](01_chunked_prefill/2026-12-09_feedback_03.md) | 修复生成入口未传策略和准入计时混淆，补实际模型数值验证，统一报告与完成口径 |
 | 2026-12-09 / PD 分离第二轮 | [PD-004～007](02_pd_disaggregation/2026-12-09_02.md) | [首轮 PD 建议](02_pd_disaggregation/2026-12-07_01.md) | 先实现多请求异步 1P1D，再验证 1P2D/2P1D/2P2D，固定 4 设备评估配比 |
+| 2026-12-09 / PD 分离第三轮 | [PD-008～013](02_pd_disaggregation/2026-12-09_03.md) | [M0/M1 反馈](02_pd_disaggregation/2026-12-09_feedback_01.md) | 修正失败判定和字节预算，补退出清理、计时与接续验证，稳定线程版后再推进独立进程 |
 
 同一模块优先阅读最新建议，并结合原建议和反馈理解背景。后续轮次不覆盖历史记录；是否完成以实现和验证反馈为准。
 
