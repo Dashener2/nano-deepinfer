@@ -3,11 +3,11 @@
   "capacity": 512,
   "max_inflight": 2,
   "max_inflight_bytes": 67108864,
-  "start_ns": 4233019519253564,
-  "end_ns": 4233023269925028,
-  "service_elapsed_ms": 1944.44663,
-  "elapsed_ms": 3750.671464,
-  "reference_ms": 1806.004046,
+  "start_ns": 4240130593001868,
+  "end_ns": 4240134244321908,
+  "service_elapsed_ms": 1776.976351,
+  "elapsed_ms": 3651.32004,
+  "reference_ms": 1874.11713,
   "requests": {
     "A": {
       "prompt_len": 96,
@@ -30,26 +30,26 @@
         264,
         2018
       ],
-      "p_prefill_ms": 686.303115,
-      "export_ms": 7.308335,
-      "import_ms": 17.275428,
-      "transfer_ms": 17.688235,
-      "p_first_token_ms": 686.541134,
-      "d_first_decode_ms": 824.896978,
-      "first_delivery_ms": 712.022334,
-      "e2e_ms": 1556.643012,
+      "p_prefill_ms": 625.792073,
+      "export_ms": 5.97628,
+      "import_ms": 14.630077,
+      "transfer_ms": 15.054524,
+      "p_first_token_ms": 626.087215,
+      "d_first_decode_ms": 765.338594,
+      "first_delivery_ms": 647.503215,
+      "e2e_ms": 1603.988539,
       "itl_ms": [
-        113.233348,
-        94.281212,
-        91.206337,
-        88.595742,
-        88.466207,
-        89.980888,
-        61.381641,
-        54.357848,
-        54.43262,
-        54.527345,
-        54.15749
+        117.906871,
+        96.057935,
+        93.356347,
+        88.276282,
+        90.838966,
+        89.96115,
+        59.726717,
+        85.435238,
+        79.070514,
+        78.00339,
+        77.851914
       ],
       "output_tokens": 12,
       "d_steps": 11,
@@ -61,10 +61,10 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
-        1
+        2,
+        2,
+        2,
+        2
       ],
       "reference": [
         2468,
@@ -85,8 +85,8 @@
       "first_logits_allclose": true,
       "state_bytes": 22560768,
       "error": null,
-      "p_prefill_start_ms": 0.238019,
-      "p_prefill_end_ms": 686.541134
+      "p_prefill_start_ms": 0.295142,
+      "p_prefill_end_ms": 626.087215
     },
     "B": {
       "prompt_len": 64,
@@ -94,13 +94,13 @@
       "arrival_ms": 0.0,
       "status": "cancelled",
       "finish": null,
-      "first_token": null,
+      "first_token": 321,
       "output": [],
-      "p_prefill_ms": null,
-      "export_ms": null,
+      "p_prefill_ms": 358.854741,
+      "export_ms": 6.583644,
       "import_ms": null,
       "transfer_ms": null,
-      "p_first_token_ms": null,
+      "p_first_token_ms": 991.195577,
       "d_first_decode_ms": null,
       "first_delivery_ms": null,
       "e2e_ms": null,
@@ -112,10 +112,10 @@
       "output_match": null,
       "first_logits_max_abs": null,
       "first_logits_allclose": null,
-      "state_bytes": 0,
+      "state_bytes": 21774336,
       "error": null,
-      "p_prefill_start_ms": null,
-      "p_prefill_end_ms": null
+      "p_prefill_start_ms": 632.340836,
+      "p_prefill_end_ms": 991.195577
     },
     "C": {
       "prompt_len": 32,
@@ -134,30 +134,30 @@
         2468,
         3817
       ],
-      "p_prefill_ms": 189.579814,
-      "export_ms": 6.621628,
-      "import_ms": 7.335267,
-      "transfer_ms": 262.837096,
-      "p_first_token_ms": 1294.603037,
-      "d_first_decode_ms": 1618.845496,
-      "first_delivery_ms": 1264.181756,
-      "e2e_ms": 1644.325845,
+      "p_prefill_ms": 183.931862,
+      "export_ms": 7.116116,
+      "import_ms": 6.014931,
+      "transfer_ms": 100.057975,
+      "p_first_token_ms": 1182.330218,
+      "d_first_decode_ms": 1369.410705,
+      "first_delivery_ms": 989.676306,
+      "e2e_ms": 1476.874787,
       "itl_ms": [
-        54.692461,
-        54.267664,
-        54.123009,
-        54.082746,
-        54.054566,
-        54.594327,
-        54.329316
+        79.75759,
+        78.844154,
+        77.99167,
+        77.867125,
+        57.525999,
+        57.387183,
+        57.82476
       ],
       "output_tokens": 8,
       "d_steps": 7,
       "d_batch_sizes": [
-        1,
-        1,
-        1,
-        1,
+        2,
+        2,
+        2,
+        2,
         1,
         1,
         1
@@ -173,36 +173,56 @@
         3817
       ],
       "output_match": true,
-      "first_logits_max_abs": 0.0,
+      "first_logits_max_abs": 1.2874603271484375e-05,
       "first_logits_allclose": true,
       "state_bytes": 20987904,
       "error": null,
-      "p_prefill_start_ms": 1105.023223,
-      "p_prefill_end_ms": 1294.603037
+      "p_prefill_start_ms": 998.398356,
+      "p_prefill_end_ms": 1182.330218
     }
   },
   "overlaps": [
     {
-      "p_request": "C",
+      "p_request": "B",
       "d_request": "A",
-      "overlap_ms": 89.989478
+      "overlap_ms": 118.126441
+    },
+    {
+      "p_request": "B",
+      "d_request": "A",
+      "overlap_ms": 94.976362
+    },
+    {
+      "p_request": "B",
+      "d_request": "A",
+      "overlap_ms": 92.127827
     },
     {
       "p_request": "C",
       "d_request": "A",
-      "overlap_ms": 82.585469
+      "overlap_ms": 90.922809
     },
     {
       "p_request": "C",
       "d_request": "A",
-      "overlap_ms": 16.934064
+      "overlap_ms": 47.312879
+    },
+    {
+      "p_request": "C",
+      "d_request": "A",
+      "overlap_ms": 44.505816
+    },
+    {
+      "p_request": "B",
+      "d_request": "A",
+      "overlap_ms": 36.482974
     }
   ],
   "overlap_scope": "host-side worker function intervals; not a synchronized NPU device timeline",
   "peak_state_bytes": 44335104,
-  "max_d_batch": 1,
+  "max_d_batch": 2,
   "reserve_rejections": 0,
-  "backpressure_events": 63,
+  "backpressure_events": 76,
   "clean_prefill": true,
   "clean_decode": true,
   "workers_stopped": true,
@@ -449,8 +469,8 @@
   ],
   "source_sha256": {
     "minideepinfer/verify_pd_multi.py": "7ae5738bccfae50743c634c8cb4e7773040d63336464e14dbc7c2d7492037dfd",
-    "minideepinfer/pd_runtime.py": "e9cc5e0d2e16a86cbb59a184fe2eea0e9aeb94c220d92b5917e0a664ac7d12f0",
-    "minideepinfer/pd_state.py": "c1cdb71e79daace2fe942f18cc7ada2dc28dbdb815b02e292dadc3f439b54448",
+    "minideepinfer/pd_runtime.py": "7f07a38b857e9103b2eb4551009d8e6145c34930048c12d6858cfdd14d646440",
+    "minideepinfer/pd_state.py": "7339faafe1d803fd735efb5efdcdeabfe3e10a13d0bbce4bcd3fd65df13bff4f",
     "minideepinfer/model_runner.py": "b4301af59381e8eecf9e69872fc171bc27116b747b1f6a0bf07d178f047bf3e0",
     "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
     "minideepinfer/engine.py": "53d9b3d045983136ff433f71ca55be14c0dd718a2cfa80ec92f62927c51d015a",

@@ -22,7 +22,7 @@
 - 协调端以每个请求的 `accounted_bytes` 唯一记账：提交时用估算值，P 导出后用实际值，D import 后归零；held 状态不再重复加自身，修复“40 MiB 被算成 80 MiB”的死锁。
 - 单请求估算超过 `max_inflight_bytes` 时明确 failed，不静默等待。
 - D reserve 失败时保留状态并重试；`reserve_rejections` 单独记录。
-- 真实容量压力报告 [pd-multi-capacity-npu.json](results/2026-12-09/pd-multi-capacity-npu.json)：3 个 200-token prompt、输出 32、容量 512、在途 3；`reserve_rejections=5`，最终三个请求都完成，输出与参考一致，D batch=2，资源清空。峰值 staging 50,233,344 B。
+- 真实容量压力报告 [pd-multi-capacity-npu.json](results/2026-12-09/pd-multi-capacity-npu.json)：3 个 200-token prompt、输出 32、容量 512、在途 3；`reserve_rejections=8`，最终三个请求都完成，输出与参考一致，D batch=2，资源清空。峰值 staging 50,233,344 B。
 - 该预算约束的是主机交接 staging；D 自己的 KV/递推缓存和 P 源缓存有各自生命周期，不能混在同一个计数器里。
 
 ## PD-010：停止、异常和取消
@@ -54,7 +54,7 @@
 - 非连续 D 槽位测试现在继续在 D 上做一次 decode，并与独立参考首步 logits 对照，不再只检查前缀存在。
 - 状态层集合、形状、dtype、请求/交接身份、模型身份不匹配会明确拒绝。
 - `PdBoundary*` 测试加依赖 skip；`unittest.main()` 移到所有测试类之后。
-- `tests/test_pd_runtime.py` 8 项通过；`tests/test_pd.py` 2 项通过。真实报告记录 finished/cancelled/failed、数值比较数和资源清理，不用单个 `passed` 覆盖所有维度。
+- `tests/test_pd_runtime.py` 9 项通过；`tests/test_pd.py` 2 项通过。真实报告记录 finished/cancelled/failed、数值比较数和资源清理，不用单个 `passed` 覆盖所有维度。
 
 ## PD-013：阶段命名
 
@@ -68,6 +68,38 @@
 ```
 
 不是“独立进程 Worker 已验收”，也不是多 P/D 或 RDMA 版本。
+
+## 第四轮：取消确认、安全释放和额度（PD-014～017）
+
+### PD-014：取消命令与确认分离
+
+- P/D 的 `cancelled` 消息带 source（prefill/decode）；协调端为每个请求记录 `cancel_pending`/`cancel_acks`。
+- 协调端只在预期两侧都确认后完成取消；确认分支不再调用 `decode.cancel`，避免 cancel→确认→cancel 循环。
+- 已 finished 的请求收到迟到取消确认不会改回 cancelled；failed 根因保留，取消确认只清理状态。
+- CPU 测试覆盖全取消、取消后另一个请求继续、预算取消；真实取消报告 2 finished + 1 cancelled，资源清空。
+
+### PD-015：同步失败不归还槽位
+
+- P 导出/P prefill 和 D forward 异常分为“同步成功”和“同步失败”：
+  - 同步成功：按确认范围 release，报告 failed，可继续；
+  - 同步失败：Worker 标记 unsafe，停止接收后续请求，不 release 未确认资源，保留原始计算错误和同步错误。
+- `stop()` 只有在线程真正退出时报告 stopped；unsafe 资源存在时 `clean_prefill/clean_decode=False`，不伪造空闲。
+- CPU 注入 forward 失败、forward+sync 双失败均覆盖；正常实机报告 clean。
+
+### PD-016：额度在持有者确认释放后归还
+
+- 取消进入 `cancelling`，不立即从 `outstanding` 删除；P/D 两侧确认后才把 `accounted_bytes` 归零、释放 held/源状态并结束请求。
+- 预算测试覆盖“单状态小于预算、两个状态总和超过预算”和“取消一个后另一个继续推进”；额度不在 ACK 前复用。
+- 容量压力报告 `reserve_rejections=8`，三个请求最终完成、输出匹配参考、资源清空。
+- `max_inflight_bytes` 是主机 staging 的预算账面值；D 缓存和 P 源缓存所有权分别记录。
+
+### PD-017：导入前协议校验
+
+- `import_state` 在修改目标缓存前校验：KV 层集合/长度/head layout/dtype、卷积窗口 channels/window、递推矩阵 value-head/key/value-dim、request/handoff 身份、first token/输出预算/EOS 元数据。
+- 测试扰动卷积 shape、KV 长度、handoff ID 和模型身份，导入均明确失败；有效的非连续 D 槽位继续 decode 并与参考 logits 对照。
+- 真实报告仍通过；单请求/多请求都使用同一协议。
+
+当前 `tests/test_pd_runtime.py` 9 项通过；完整测试集 307 项、298 通过，9 项是 `test_qwen3_5` 的参考环境失败。
 
 ## 证据
 

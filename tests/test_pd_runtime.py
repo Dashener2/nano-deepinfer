@@ -89,7 +89,14 @@ class PdRuntimeTests(unittest.TestCase):
         torch.testing.assert_close(row, expected, atol=1e-5, rtol=1e-5)
         with self.assertRaises(ValueError):
             import_state(d, state, "y", d_slots, model_id="other", prompt_len=8)
+        with self.assertRaises(ValueError):
+            import_state(d, state, "x", d_slots, model_id="tiny", prompt_len=8,
+                         handoff_id="other")
         bad = dict(state, kv={k: (v[0][:-1], v[1][:-1]) for k, v in state["kv"].items()})
+        with self.assertRaises(ValueError):
+            import_state(d, bad, "x", d_slots, model_id="tiny", prompt_len=8)
+        bad = dict(state, linear={layer: (history[:-1], recurrent)
+                                  for layer, (history, recurrent) in state["linear"].items()})
         with self.assertRaises(ValueError):
             import_state(d, bad, "x", d_slots, model_id="tiny", prompt_len=8)
 
@@ -148,6 +155,7 @@ class PdBoundaryTests(unittest.TestCase):
         report = coordinator.run(work, timeout_seconds=30)
         self.assertTrue(report["outputs_match_reference"])
         self.assertTrue(report["clean_prefill"] and report["clean_decode"])
+
 
         coordinator = PDCoordinator(ModelRunner(self.model_holder, 64),
                                     ModelRunner(self.model_holder, 64), "tiny",
@@ -215,6 +223,21 @@ class PdBoundaryFailureTests(unittest.TestCase):
         self.assertIsNone(report["numerical_logits_checked"])
         self.assertTrue(report["clean_prefill"] and report["clean_decode"])
 
+        class UnsafeRunner(FailRunner):
+            def synchronize(self):
+                raise RuntimeError("injected synchronize failure")
+
+        coordinator = PDCoordinator(ModelRunner(self.model, 64), UnsafeRunner(self.model, 64),
+                                    "tiny", capacity=64, capture_logits=True,
+                                    max_inflight=1, budget=4)
+        coordinator.start()
+        report = coordinator.run([dict(name="A", prompt_ids=tuple(range(1, 9)),
+                                       max_new_tokens=3, eos_token_id=None, arrival_ms=0)],
+                                 timeout_seconds=30)
+        self.assertEqual(report["requests"]["A"]["status"], "failed")
+        self.assertFalse(report["passed"])
+        self.assertFalse(report["clean_decode"])
+
 
 
 @unittest.skipUnless(AVAILABLE, "install the model extra for PD cancellation tests")
@@ -248,3 +271,37 @@ class PdAllCancelledTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+@unittest.skipUnless(AVAILABLE, "install the model extra for PD cancellation budget tests")
+class PdCancelBudgetTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import torch
+        from minideepinfer.models.qwen3_5 import Qwen3_5Config, Qwen3_5ForCausalLM
+        torch.set_num_threads(1)
+        torch.manual_seed(2054)
+        cls.model = Qwen3_5ForCausalLM(Qwen3_5Config(
+            97, 32, 48, 4, 2, 1, 16, 2, 4, 8, 8,
+            ("linear_attention",) * 3 + ("full_attention",),
+            max_position_embeddings=64, partial_rotary_factor=0.5)).eval()
+
+    def test_cancelled_request_keeps_budget_until_ack_then_next_proceeds(self):
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import PDCoordinator
+        from minideepinfer.pd_state import estimate_state_bytes
+        prompt = tuple(range(1, 9))
+        estimate = estimate_state_bytes(self.model.config, 8)
+        work = [dict(name="A", prompt_ids=prompt, max_new_tokens=3,
+                     eos_token_id=None, arrival_ms=0),
+                dict(name="B", prompt_ids=prompt, max_new_tokens=3,
+                     eos_token_id=None, arrival_ms=0)]
+        coordinator = PDCoordinator(ModelRunner(self.model, 64), ModelRunner(self.model, 64),
+                                    "tiny", capacity=64, capture_logits=True,
+                                    max_inflight=2, max_inflight_bytes=estimate + 1, budget=4)
+        coordinator.start()
+        report = coordinator.run(work, cancel_after={"A": 0}, timeout_seconds=30)
+        self.assertEqual(report["requests"]["A"]["status"], "cancelled")
+        self.assertEqual(report["requests"]["B"]["status"], "finished")
+        self.assertEqual(report["outstanding"], [])
+        self.assertTrue(report["clean_prefill"] and report["clean_decode"])

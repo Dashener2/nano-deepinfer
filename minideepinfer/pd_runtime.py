@@ -67,6 +67,7 @@ class PrefillWorker(threading.Thread):
         self.inbox, self.pending, self.cancelled = queue.Queue(), {}, set()
         self.stop_event = threading.Event()
         self.budget = budget
+        self.unsafe = False
 
     def submit(self, request_id, prompt_ids, max_new_tokens, eos_token_id):
         self.inbox.put(dict(cmd="submit", request_id=request_id, prompt_ids=tuple(prompt_ids),
@@ -109,17 +110,24 @@ class PrefillWorker(threading.Thread):
         try:
             request, first, _ = prefill_request(self.runner, request, slots, self.budget)
         except Exception as error:
+            sync_error = None
             try:
                 self.runner.synchronize()
-            finally:
+            except Exception as failure:
+                sync_error = failure
+                self.unsafe = True
+            if sync_error is None:
                 self._release(request_id)
-            self._fail(request_id, error)
+            self.outbox.put(dict(event="failed", request_id=request_id,
+                                 error=f"{type(error).__name__}: {error}",
+                                 sync_error=None if sync_error is None else str(sync_error),
+                                 unsafe=sync_error is not None))
             return
         ended = perf_counter_ns()
         if request_id in self.cancelled:
             self._release(request_id)
             self.outbox.put(dict(event="cancelled", request_id=request_id,
-                                 prefill_start_ns=began, prefill_end_ns=ended))
+                                 source="prefill", prefill_start_ns=began, prefill_end_ns=ended))
             return
         if first == eos or max_new == 1:
             outputs = [first]
@@ -139,11 +147,18 @@ class PrefillWorker(threading.Thread):
                                  prompt_len=len(prompt), max_new_tokens=max_new,
                                  eos_token_id=eos, first_token=first)
         except Exception as error:
+            sync_error = None
             try:
                 self.runner.synchronize()
-            finally:
+            except Exception as failure:
+                sync_error = failure
+                self.unsafe = True
+            if sync_error is None:
                 self._release(request_id)
-            self._fail(request_id, error)
+            self.outbox.put(dict(event="failed", request_id=request_id,
+                                 error=f"{type(error).__name__}: {error}",
+                                 sync_error=None if sync_error is None else str(sync_error),
+                                 unsafe=sync_error is not None))
             return
         export_end = perf_counter_ns()
         self.pending[request_id] = state
@@ -169,16 +184,19 @@ class PrefillWorker(threading.Thread):
                 self.cancelled.add(request_id)
                 if request_id in self.pending:
                     self._release(request_id)
-                    self.outbox.put(dict(event="cancelled", request_id=request_id))
+                self.outbox.put(dict(event="cancelled", request_id=request_id, source="prefill"))
                 continue
             if kind == "release":
                 self._release(command["request_id"])
                 continue
             if kind == "submit":
                 self._prefill(command)
-        for request_id in list(self.pending):
-            self._release(request_id)
-        self.runner.synchronize()
+                if self.unsafe:
+                    break
+        if not self.unsafe:
+            for request_id in list(self.pending):
+                self._release(request_id)
+            self.runner.synchronize()
 
 
 class DecodeWorker(threading.Thread):
@@ -190,10 +208,12 @@ class DecodeWorker(threading.Thread):
         self.reservations, self.active = {}, {}
         self.stop_event = threading.Event()
         self.capture_logits = capture_logits
+        self.unsafe = False
 
-    def reserve(self, request_id, prompt_len, max_new_tokens, eos_token_id):
+    def reserve(self, request_id, prompt_len, max_new_tokens, eos_token_id, handoff_id=None):
         self.inbox.put(dict(cmd="reserve", request_id=request_id, prompt_len=prompt_len,
-                            max_new_tokens=max_new_tokens, eos_token_id=eos_token_id))
+                            max_new_tokens=max_new_tokens, eos_token_id=eos_token_id,
+                            handoff_id=handoff_id if handoff_id is not None else request_id))
 
     def import_state(self, request_id, state):
         self.inbox.put(dict(cmd="import", request_id=request_id, state=state))
@@ -225,7 +245,8 @@ class DecodeWorker(threading.Thread):
             return
         self.reservations[request_id] = dict(
             slots=slots, prompt_len=command["prompt_len"],
-            max_new_tokens=command["max_new_tokens"], eos=command["eos_token_id"])
+            max_new_tokens=command["max_new_tokens"], eos=command["eos_token_id"],
+            handoff_id=command.get("handoff_id", request_id))
         self.outbox.put(dict(event="reserved", request_id=request_id, ok=True,
                              reserved_ns=perf_counter_ns()))
 
@@ -240,7 +261,8 @@ class DecodeWorker(threading.Thread):
         began = perf_counter_ns()
         try:
             info = import_state(self.runner, state, request_id, reservation["slots"],
-                                model_id=self.model_id, prompt_len=reservation["prompt_len"])
+                                model_id=self.model_id, prompt_len=reservation["prompt_len"],
+                                handoff_id=reservation["handoff_id"])
         except Exception as error:
             self._release(request_id)
             self.outbox.put(dict(event="failed", request_id=request_id,
@@ -275,13 +297,23 @@ class DecodeWorker(threading.Thread):
             logits = self.runner.forward_batch(tuple(steps))
             self.runner.synchronize()
         except Exception as error:
+            sync_error = None
             try:
                 self.runner.synchronize()
-            finally:
+            except Exception as failure:
+                sync_error = failure
+                self.unsafe = True
+            if sync_error is None:
                 for request_id in list(self.active):
                     self._release(request_id)
                     self.outbox.put(dict(event="failed", request_id=request_id,
-                                         error=f"{type(error).__name__}: {error}"))
+                                         error=f"{type(error).__name__}: {error}",
+                                         sync_error=None, unsafe=False))
+            else:
+                for request_id in list(self.active):
+                    self.outbox.put(dict(event="failed", request_id=request_id,
+                                         error=f"{type(error).__name__}: {error}",
+                                         sync_error=str(sync_error), unsafe=True))
             return
         device_end = perf_counter_ns()
         finished = []
@@ -329,12 +361,16 @@ class DecodeWorker(threading.Thread):
                     self._import(command)
                 elif kind == "cancel":
                     self._release(command["request_id"])
-                    self.outbox.put(dict(event="cancelled", request_id=command["request_id"]))
+                    self.outbox.put(dict(event="cancelled", request_id=command["request_id"],
+                                         source="decode"))
             if self.active:
                 self._step()
-        for request_id in set(self.reservations) | set(self.active):
-            self._release(request_id)
-        self.runner.synchronize()
+                if self.unsafe:
+                    break
+        if not self.unsafe:
+            for request_id in set(self.reservations) | set(self.active):
+                self._release(request_id)
+            self.runner.synchronize()
 
 
 class PDCoordinator:
@@ -366,6 +402,25 @@ class PDCoordinator:
         self.prefill.cancel(request_id)
         self.decode.cancel(request_id)
 
+    def _begin_cancel(self, record):
+        record["cancel_pending"] = {"prefill", "decode"}
+        record["cancel_acks"] = set()
+        if record["status"] != "failed":
+            record["status"] = "cancelling"
+        self.prefill.cancel(record["name"])
+        self.decode.cancel(record["name"])
+
+    def _ack_cancel(self, record, source):
+        if source is None:
+            return False
+        record["cancel_acks"].add(source)
+        if record["cancel_pending"] and record["cancel_pending"].issubset(record["cancel_acks"]):
+            if record["status"] != "failed":
+                record["status"] = "cancelled"
+            record["cancel_pending"] = set()
+            return True
+        return False
+
     def run(self, workload, cancel_after=None, timeout_seconds=300):
         cancel_after = dict(cancel_after or {})
         self._cancel_after = set(cancel_after)
@@ -387,6 +442,7 @@ class PDCoordinator:
                 d_events=[], d_first_logits=None, d_first_decode_ns=None, error=None,
                 state=None, state_bytes=0, accounted_bytes=0,
                 estimate_bytes=0, d_batch_sizes=[], cancel_requested=False,
+                cancel_pending=set(), cancel_acks=set(), unsafe=False,
             )
         pending = list(records.values())
         outstanding, held, reserve_sent = set(), {}, set()
@@ -404,16 +460,10 @@ class PDCoordinator:
                 break
             for name, after_ms in cancel_after.items():
                 record = records[name]
-                if (now - start) / 1e6 >= after_ms and record["status"] not in ("finished", "cancelled", "failed"):
-                    if record in pending:
-                        pending.remove(record)
-                    self.cancel(name)
+                if (now - start) / 1e6 >= after_ms and record["status"] not in (
+                        "finished", "cancelled", "failed", "cancelling") and not record["cancel_requested"]:
                     record["cancel_requested"] = True
-                    record["status"] = "cancelled"
-                    done.add(name)
-                    outstanding.discard(name)
-                    held.pop(name, None)
-                    reserve_sent.discard(name)
+                    self._begin_cancel(record)
             # Submit due arrivals only while below the in-flight/byte caps.
             from .pd_state import estimate_state_bytes
             for record in list(pending):
@@ -453,7 +503,7 @@ class PDCoordinator:
                 held_record["status"] = "waiting_for_D"
                 self.decode.reserve(name, len(held_record["prompt_ids"]),
                                     held_record["max_new_tokens"],
-                                    held_record["eos_token_id"])
+                                    held_record["eos_token_id"], handoff_id=name)
             if not pending and not outstanding and not held:
                 finished = True
                 continue
@@ -549,16 +599,40 @@ class PDCoordinator:
                 record["delivery_times"].append(delivered)
                 max_batch = max(max_batch, event["batch_size"])
             elif kind in ("cancelled", "failed"):
-                record["status"] = kind
-                record["error"] = event.get("error")
-                done.add(name)
-                outstanding.discard(name)
-                held.pop(name, None)
-                reserve_sent.discard(name)
-                record["accounted_bytes"] = 0
-                record["state"] = None
-                self.prefill.release(name)
-                self.decode.cancel(name)
+                source = event.get("source")
+                if kind == "failed":
+                    if record["status"] in ("cancelled", "failed"):
+                        record["unsafe"] = bool(event.get("unsafe"))
+                        record_done = False
+                    elif record["status"] == "finished":
+                        record_done = False
+                    else:
+                        record["status"] = "failed"
+                        record["error"] = event.get("error")
+                        record["unsafe"] = bool(event.get("unsafe"))
+                        if record["unsafe"]:
+                            record_done = True
+                        else:
+                            if not record["cancel_pending"]:
+                                self._begin_cancel(record)
+                            record_done = False
+                else:
+                    if record["status"] in ("cancelling", "failed"):
+                        record_done = self._ack_cancel(record, source)
+                    elif record["status"] in ("prefilling", "waiting_for_D", "transferring", "decoding"):
+                        # A worker confirmed a cancellation initiated outside the coordinator.
+                        record["status"] = "cancelled"
+                        record_done = True
+                    else:
+                        record_done = False
+                if record_done:
+                    done.add(name)
+                    outstanding.discard(name)
+                    held.pop(name, None)
+                    reserve_sent.discard(name)
+                    record["accounted_bytes"] = 0
+                    record["state"] = None
+                    self.prefill.release(name)
             # D finish events arrive as `finished`; free capacity may unblock held states.
             if kind in ("finished", "cancelled", "failed"):
                 for held_name in list(held):
@@ -567,7 +641,8 @@ class PDCoordinator:
                         continue
                     reserve_sent.add(held_name)
                     self.decode.reserve(held_name, len(record2["prompt_ids"]),
-                                        record2["max_new_tokens"], record2["eos_token_id"])
+                                        record2["max_new_tokens"], record2["eos_token_id"],
+                                        handoff_id=held_name)
                     record2["status"] = "waiting_for_D"
         # Stop workers before the local reference and cleanup checks.
         service_end = perf_counter_ns()

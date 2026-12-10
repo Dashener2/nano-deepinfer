@@ -79,13 +79,15 @@ def validate_state(state, *, model_id, prompt_len=None):
         raise ValueError("PD state is not FP32")
 
 
-def import_state(runner, state, request_id, slots, *, model_id, prompt_len):
+def import_state(runner, state, request_id, slots, *, model_id, prompt_len, handoff_id=None):
     """Write logical prefix order into the receiver's own (possibly different) slots."""
     from .model_runner import PrefixState
 
     validate_state(state, model_id=model_id, prompt_len=prompt_len)
     if state.get("request_id") != request_id:
         raise ValueError("PD state request identity does not match")
+    if handoff_id is not None and state.get("handoff_id") != handoff_id:
+        raise ValueError("PD state handoff identity does not match")
     if getattr(runner.cache, "quantized", False) or runner.cache.dtype != torch.float32:
         raise ValueError("the first PD protocol supports FP32 cache only")
     expected_kv = set(runner.cache.full_layers)
@@ -100,6 +102,20 @@ def import_state(runner, state, request_id, slots, *, model_id, prompt_len):
             raise ValueError("PD state KV shape does not match the reserved prompt")
         if keys.shape[1:] != (runner.cache.keys.shape[2], runner.cache.keys.shape[3]):
             raise ValueError("PD state KV head layout does not match")
+    config = runner.model.config
+    channels = (2 * config.linear_num_key_heads * config.linear_key_head_dim
+                + config.linear_num_value_heads * config.linear_value_head_dim)
+    history_shape = (channels, config.linear_conv_kernel_dim - 1)
+    recurrent_shape = (config.linear_num_value_heads, config.linear_key_head_dim,
+                       config.linear_value_head_dim)
+    for layer, (history, recurrent) in state["linear"].items():
+        if history.shape != history_shape or recurrent.shape != recurrent_shape:
+            raise ValueError("PD state linear shape does not match the receiver")
+    first_token = state.get("first_token")
+    if (type(first_token) is not int or not 0 <= first_token < config.vocab_size
+            or state.get("output_ids") != [first_token]
+            or type(state.get("max_new_tokens")) is not int or state["max_new_tokens"] < 1):
+        raise ValueError("PD state token metadata is inconsistent")
     index = torch.tensor(list(slots[:prompt_len]), dtype=torch.long, device=runner.device)
     with torch.no_grad():
         for layer, (keys, values) in state["kv"].items():
