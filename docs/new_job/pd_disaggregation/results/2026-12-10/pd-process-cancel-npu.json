@@ -1,0 +1,788 @@
+{
+  "protocol_version": 1,
+  "capacity": 512,
+  "max_inflight": 2,
+  "max_inflight_bytes": 67108864,
+  "start_ns": 4248964212321420,
+  "end_ns": 4248973188906196,
+  "service_elapsed_ms": 1520.357055,
+  "elapsed_ms": 8976.584776,
+  "reference_ms": 3135.214258,
+  "requests": {
+    "A": {
+      "prompt_len": 96,
+      "max_new_tokens": 12,
+      "arrival_ms": 0.0,
+      "status": "finished",
+      "finish": "length",
+      "first_token": 357,
+      "output": [
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829
+      ],
+      "p_prefill_ms": 597.026803,
+      "export_ms": 7.821833,
+      "import_ms": 89.853683,
+      "transfer_ms": 172.937305,
+      "p_first_token_ms": 597.92952,
+      "d_first_decode_ms": 992.492537,
+      "first_delivery_ms": 778.914207,
+      "e2e_ms": 1452.443179,
+      "itl_ms": [
+        213.670874,
+        38.560402,
+        37.940357,
+        37.156936,
+        43.629744,
+        36.01313,
+        87.184627,
+        46.049571,
+        44.661606,
+        44.25957,
+        44.402155
+      ],
+      "output_tokens": 12,
+      "d_steps": 11,
+      "d_batch_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "reference": [
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829
+      ],
+      "output_match": true,
+      "first_logits_max_abs": 0.0,
+      "first_logits_allclose": true,
+      "state_bytes": 22560768,
+      "error": null,
+      "release_ack": true,
+      "p_prefill_start_ms": 0.902717,
+      "p_prefill_end_ms": 597.92952
+    },
+    "B": {
+      "prompt_len": 64,
+      "max_new_tokens": 10,
+      "arrival_ms": 0.0,
+      "status": "cancelled",
+      "finish": null,
+      "first_token": null,
+      "output": [],
+      "p_prefill_ms": null,
+      "export_ms": null,
+      "import_ms": null,
+      "transfer_ms": null,
+      "p_first_token_ms": null,
+      "d_first_decode_ms": null,
+      "first_delivery_ms": null,
+      "e2e_ms": null,
+      "itl_ms": [],
+      "output_tokens": 0,
+      "d_steps": 0,
+      "d_batch_sizes": [],
+      "reference": null,
+      "output_match": null,
+      "first_logits_max_abs": null,
+      "first_logits_allclose": null,
+      "state_bytes": 0,
+      "error": null,
+      "release_ack": false,
+      "p_prefill_start_ms": null,
+      "p_prefill_end_ms": null
+    },
+    "C": {
+      "prompt_len": 32,
+      "max_new_tokens": 8,
+      "arrival_ms": 300.0,
+      "status": "finished",
+      "finish": "length",
+      "first_token": 11525,
+      "output": [
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401
+      ],
+      "p_prefill_ms": 106.018669,
+      "export_ms": 6.557052,
+      "import_ms": 6.194958,
+      "transfer_ms": 120.111413,
+      "p_first_token_ms": 1099.152822,
+      "d_first_decode_ms": 1273.997434,
+      "first_delivery_ms": 925.967073,
+      "e2e_ms": 1220.307043,
+      "itl_ms": [
+        48.941127,
+        44.351854,
+        44.665056,
+        44.249149,
+        44.419126,
+        33.785401,
+        33.928257
+      ],
+      "output_tokens": 8,
+      "d_steps": 7,
+      "d_batch_sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "reference": [
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401
+      ],
+      "output_match": true,
+      "first_logits_max_abs": 1.33514404296875e-05,
+      "first_logits_allclose": true,
+      "state_bytes": 20987904,
+      "error": null,
+      "release_ack": true,
+      "p_prefill_start_ms": 993.134153,
+      "p_prefill_end_ms": 1099.152822
+    }
+  },
+  "overlaps": [
+    {
+      "p_request": "C",
+      "d_request": "A",
+      "overlap_ms": 37.917356
+    },
+    {
+      "p_request": "C",
+      "d_request": "A",
+      "overlap_ms": 36.837693
+    },
+    {
+      "p_request": "C",
+      "d_request": "A",
+      "overlap_ms": 29.051862
+    }
+  ],
+  "overlap_scope": "host-side worker function intervals; not a synchronized NPU device timeline",
+  "peak_state_bytes": 44335104,
+  "max_d_batch": 2,
+  "backpressure_trace": [
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    }
+  ],
+  "reserve_rejections": 0,
+  "backpressure_events": 71,
+  "clean_prefill": true,
+  "clean_decode": true,
+  "workers_stopped": true,
+  "outputs_match_reference": true,
+  "numerical_logits_checked": true,
+  "numerical_rows_compared": 2,
+  "expected_terminals": {
+    "A": "finished",
+    "B": "cancelled",
+    "C": "finished"
+  },
+  "unexpected_failures": [],
+  "finished_count": 2,
+  "cancelled_count": 1,
+  "failed_count": 0,
+  "passed": true,
+  "outstanding": [],
+  "model": "model",
+  "p_device": "npu:0",
+  "d_device": "npu:1",
+  "dtype": "float32",
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "model_id": "d08dbde99f429726",
+  "budget": 32,
+  "startup_ms": 6311.544109,
+  "workers": {
+    "decode": {
+      "event": "ready",
+      "worker": "decode",
+      "pid": 18057,
+      "device": "npu:1",
+      "model_id": "d08dbde99f429726",
+      "protocol": 1
+    },
+    "prefill": {
+      "event": "ready",
+      "worker": "prefill",
+      "pid": 18056,
+      "device": "npu:0",
+      "model_id": "d08dbde99f429726",
+      "protocol": 1
+    }
+  },
+  "worker_status": {
+    "decode": {
+      "worker": "decode",
+      "clean": true,
+      "pid": 18057
+    },
+    "prefill": {
+      "worker": "prefill",
+      "clean": true,
+      "pid": 18056
+    }
+  },
+  "p_pid": 18056,
+  "d_pid": 18057,
+  "scope": "independent P/D processes on two logical Ascend devices; host-staged versioned state protocol; no RDMA or multi P/D claim",
+  "workload": [
+    {
+      "name": "A",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13
+      ],
+      "max_new_tokens": 12,
+      "eos_token_id": null,
+      "arrival_ms": 0
+    },
+    {
+      "name": "B",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279
+      ],
+      "max_new_tokens": 10,
+      "eos_token_id": null,
+      "arrival_ms": 0
+    },
+    {
+      "name": "C",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320
+      ],
+      "max_new_tokens": 8,
+      "eos_token_id": null,
+      "arrival_ms": 300
+    }
+  ],
+  "source_sha256": {
+    "minideepinfer/verify_pd_process.py": "6a996ba4e88841db4e7c5131694865cc88eea0acb109333a2fae76f7b07e150e",
+    "minideepinfer/pd_process.py": "254eb5d5564c3614bcec943fedec23f269bcfda624ce52c0cb71ad76738ebcb3",
+    "minideepinfer/pd_codec.py": "fddacd609dd871bf1f69d17332309d300e7a0bd69fb8bdb3173d9f89ff95a5d1",
+    "minideepinfer/pd_runtime.py": "4b6ef8dfc7a9efcd2f405af15a1246bfb11413e613c72a734e1821bf7533f1ec",
+    "minideepinfer/pd_state.py": "75ada6d57efc11f83301eeafeaadb56e02e443ce6ec25d9e86b72a35ce766653",
+    "minideepinfer/model_runner.py": "b4301af59381e8eecf9e69872fc171bc27116b747b1f6a0bf07d178f047bf3e0",
+    "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
+    "minideepinfer/engine.py": "53d9b3d045983136ff433f71ca55be14c0dd718a2cfa80ec92f62927c51d015a",
+    "minideepinfer/kv_cache.py": "69e684c4716882a5760bf560ff4383634d6d00da3833694184f42f16c1e342d5",
+    "minideepinfer/hybrid_cache.py": "a82a85743b9e8a880a93dd30370f2375b1e73797063adb76d28a93c8c8d6ee70",
+    "minideepinfer/tensor_cache.py": "110035c67e8e39427c250cffd2485f1db0c5b89098486b9451e666592738abd5",
+    "minideepinfer/models/qwen3_5.py": "91d0bcfce1782387d4ce0563a48e91817f0a74b6929e7cc86cfb5b02b01c9ae8"
+  },
+  "torch_npu": "2.10.0",
+  "checkpoint_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+}

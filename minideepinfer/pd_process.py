@@ -1,0 +1,112 @@
+"""Independent-process P/D workers and parent-side queue proxies."""
+
+import json
+import os
+import queue
+import time
+
+from .model_runner import ModelRunner
+from .pd_codec import decode_state, encode_state
+from .pd_runtime import DecodeWorker, PrefillWorker
+from .pd_state import model_identity
+
+
+def prefill_process_main(model_directory, device, capacity, budget, inbox, events, ready, status):
+    try:
+        runner = ModelRunner.from_pretrained(model_directory, device, __import__("torch").float32, capacity)
+        worker = PrefillWorker(runner, model_identity(model_directory), events, capacity, budget,
+                               encode_state_fn=encode_state)
+        worker.inbox = inbox
+        ready.put(dict(event="ready", worker="prefill", pid=os.getpid(), device=device,
+                       model_id=worker.model_id, protocol=1))
+        worker.run()
+        clean = (worker.pool.free_count == capacity and not runner._prefixes
+                 and not runner.cache.linear_states and not worker.unsafe)
+        status.put(dict(worker="prefill", clean=clean, pid=os.getpid()))
+    except BaseException as error:
+        ready.put(dict(event="error", worker="prefill", pid=os.getpid(),
+                       error=f"{type(error).__name__}: {error}"))
+        status.put(dict(worker="prefill", clean=False, pid=os.getpid()))
+
+
+def decode_process_main(model_directory, device, capacity, inbox, events, ready, status):
+    try:
+        runner = ModelRunner.from_pretrained(model_directory, device, __import__("torch").float32, capacity)
+        worker = DecodeWorker(runner, model_identity(model_directory), events, capacity,
+                              capture_logits=True, decode_state_fn=decode_state)
+        worker.inbox = inbox
+        ready.put(dict(event="ready", worker="decode", pid=os.getpid(), device=device,
+                       model_id=worker.model_id, protocol=1))
+        worker.run()
+        clean = (worker.pool.free_count == capacity and not runner._prefixes
+                 and not runner.cache.linear_states and not worker.unsafe)
+        status.put(dict(worker="decode", clean=clean, pid=os.getpid()))
+    except BaseException as error:
+        ready.put(dict(event="error", worker="decode", pid=os.getpid(),
+                       error=f"{type(error).__name__}: {error}"))
+        status.put(dict(worker="decode", clean=False, pid=os.getpid()))
+
+
+class ProcessProxy:
+    def __init__(self, inbox, process):
+        self.inbox, self.process = inbox, process
+
+    def start(self):
+        return None
+
+    def stop(self):
+        self.inbox.put(dict(cmd="stop"))
+
+    def join(self, timeout=10):
+        self.process.join(timeout)
+
+    def is_alive(self):
+        return self.process.is_alive()
+
+    def submit(self, request_id, prompt_ids, max_new_tokens, eos_token_id):
+        self.inbox.put(dict(cmd="submit", request_id=request_id, prompt_ids=tuple(prompt_ids),
+                            max_new_tokens=max_new_tokens, eos_token_id=eos_token_id))
+
+    def release(self, request_id):
+        self.inbox.put(dict(cmd="release", request_id=request_id))
+
+    def cancel(self, request_id):
+        self.inbox.put(dict(cmd="cancel", request_id=request_id))
+
+    def reserve(self, request_id, prompt_len, max_new_tokens, eos_token_id, handoff_id=None):
+        self.inbox.put(dict(cmd="reserve", request_id=request_id, prompt_len=prompt_len,
+                            max_new_tokens=max_new_tokens, eos_token_id=eos_token_id,
+                            handoff_id=handoff_id or request_id))
+
+    def import_state(self, request_id, state):
+        self.inbox.put(dict(cmd="import", request_id=request_id, state=state))
+
+
+def get_ready(ready, timeout=60):
+    expected = {"prefill", "decode"}
+    rows = {}
+    deadline = time.time() + timeout
+    while expected - set(rows) and time.time() < deadline:
+        try:
+            event = ready.get(timeout=min(1, max(0.01, deadline - time.time())))
+        except queue.Empty:
+            continue
+        if event.get("event") == "error":
+            raise RuntimeError(f"{event.get('worker')} worker failed: {event.get('error')}")
+        if event.get("event") == "ready":
+            rows[event["worker"]] = event
+    if expected - set(rows):
+        raise TimeoutError(f"workers not ready: {sorted(expected - set(rows))}")
+    return rows
+
+
+def collect_status(status, timeout=10):
+    rows = {}
+    deadline = time.time() + timeout
+    while len(rows) < 2 and time.time() < deadline:
+        try:
+            row = status.get(timeout=0.2)
+        except queue.Empty:
+            continue
+        rows[row["worker"]] = row
+    return rows

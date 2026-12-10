@@ -61,7 +61,7 @@ def local_reference(model, prompt, max_new_tokens, eos_token_id, capacity, budge
 
 class PrefillWorker(threading.Thread):
     def __init__(self, runner, model_id, outbox, capacity, budget=32,
-                 release_gate=None, release_entered=None):
+                 release_gate=None, release_entered=None, encode_state_fn=None):
         super().__init__(name="prefill-worker", daemon=True)
         self.runner, self.model_id, self.outbox = runner, model_id, outbox
         self.pool = SlotPool(capacity)
@@ -71,6 +71,7 @@ class PrefillWorker(threading.Thread):
         self.unsafe = False
         self.release_gate = release_gate
         self.release_entered = release_entered
+        self.encode_state_fn = encode_state_fn
 
     def submit(self, request_id, prompt_ids, max_new_tokens, eos_token_id):
         self.inbox.put(dict(cmd="submit", request_id=request_id, prompt_ids=tuple(prompt_ids),
@@ -165,7 +166,8 @@ class PrefillWorker(threading.Thread):
             return
         export_end = perf_counter_ns()
         self.pending[request_id] = state
-        self.outbox.put(dict(event="prefilled", request_id=request_id, state=state,
+        wire_state = self.encode_state_fn(state) if self.encode_state_fn is not None else state
+        self.outbox.put(dict(event="prefilled", request_id=request_id, state=wire_state,
                              prefill_start_ns=began, prefill_end_ns=ended,
                              prefilled_ns=export_end,
                              p_prefill_ms=(ended - began) / 1e6,
@@ -209,7 +211,8 @@ class PrefillWorker(threading.Thread):
 
 
 class DecodeWorker(threading.Thread):
-    def __init__(self, runner, model_id, outbox, capacity, capture_logits=False):
+    def __init__(self, runner, model_id, outbox, capacity, capture_logits=False,
+                 decode_state_fn=None):
         super().__init__(name="decode-worker", daemon=True)
         self.runner, self.model_id, self.outbox = runner, model_id, outbox
         self.pool = SlotPool(capacity)
@@ -217,6 +220,7 @@ class DecodeWorker(threading.Thread):
         self.reservations, self.active = {}, {}
         self.stop_event = threading.Event()
         self.capture_logits = capture_logits
+        self.decode_state_fn = decode_state_fn
         self.unsafe = False
 
     def reserve(self, request_id, prompt_len, max_new_tokens, eos_token_id, handoff_id=None):
@@ -266,7 +270,8 @@ class DecodeWorker(threading.Thread):
             self.outbox.put(dict(event="failed", request_id=request_id,
                                  error="import without reservation"))
             return
-        state = command["state"]
+        state = (self.decode_state_fn(command["state"])
+                 if self.decode_state_fn is not None else command["state"])
         began = perf_counter_ns()
         try:
             info = import_state(self.runner, state, request_id, reservation["slots"],
@@ -404,13 +409,20 @@ class PDCoordinator:
 
     def __init__(self, prefill_runner, decode_runner, model_id, capacity=512,
                  capture_logits=False, max_inflight=2, max_inflight_bytes=64 * 1024 * 1024,
-                 budget=32, prefill_release_gate=None, prefill_release_entered=None):
+                 budget=32, prefill_release_gate=None, prefill_release_entered=None,
+                 prefill_worker=None, decode_worker=None, events=None,
+                 model_config=None, reference_fn=None, clean_fn=None):
         self.p_runner, self.d_runner = prefill_runner, decode_runner
         self.model_id, self.capacity = model_id, capacity
-        self.events = queue.Queue()
-        self.prefill = PrefillWorker(prefill_runner, model_id, self.events, capacity, budget,
-                                     prefill_release_gate, prefill_release_entered)
-        self.decode = DecodeWorker(decode_runner, model_id, self.events, capacity, capture_logits)
+        self.events = events or queue.Queue()
+        self.prefill = prefill_worker or PrefillWorker(
+            prefill_runner, model_id, self.events, capacity, budget,
+            prefill_release_gate, prefill_release_entered)
+        self.decode = decode_worker or DecodeWorker(
+            decode_runner, model_id, self.events, capacity, capture_logits)
+        self.model_config = model_config or (prefill_runner.model.config if prefill_runner else None)
+        self.reference_fn = reference_fn
+        self.clean_fn = clean_fn
         self.max_inflight = max_inflight
         self.max_inflight_bytes = max_inflight_bytes
 
@@ -517,7 +529,7 @@ class PDCoordinator:
                     backpressure += 1
                     backpressure_trace.append(dict(request=record["name"], reason="inflight"))
                     break
-                estimate = estimate_state_bytes(self.p_runner.model.config, len(record["prompt_ids"]))
+                estimate = estimate_state_bytes(self.model_config, len(record["prompt_ids"]))
                 if estimate > self.max_inflight_bytes:
                     pending.remove(record)
                     record["status"] = "failed"
@@ -714,8 +726,13 @@ class PDCoordinator:
                 if record["status"] not in ("finished", "cancelled", "failed"):
                     continue
                 if record["status"] == "finished":
-                    ref = local_reference(self.p_runner.model, record["prompt_ids"],
-                                          record["max_new_tokens"], record["eos_token_id"], self.capacity)
+                    if self.reference_fn is not None:
+                        ref = self.reference_fn(record["prompt_ids"], record["max_new_tokens"],
+                                                record["eos_token_id"])
+                    else:
+                        ref = local_reference(self.p_runner.model, record["prompt_ids"],
+                                              record["max_new_tokens"], record["eos_token_id"],
+                                              self.capacity)
                     record["reference"] = ref["tokens"]
                     record["output_match"] = ref["tokens"] == record["output"]
                     if record.get("d_first_logits") is not None and ref["first_decode_logits"] is not None:
@@ -730,12 +747,15 @@ class PDCoordinator:
                 else:
                     record["reference"] = None
         reference_ms = (perf_counter_ns() - reference_began) / 1e6
-        clean_p = (workers_stopped
-                   and getattr(self.prefill, "pool").free_count == self.capacity
-                   and not self.p_runner._prefixes and not self.p_runner.cache.linear_states)
-        clean_d = (workers_stopped
-                   and getattr(self.decode, "pool").free_count == self.capacity
-                   and not self.d_runner._prefixes and not self.d_runner.cache.linear_states)
+        if self.clean_fn is not None:
+            clean_p, clean_d = self.clean_fn()
+        else:
+            clean_p = (workers_stopped
+                       and getattr(self.prefill, "pool").free_count == self.capacity
+                       and not self.p_runner._prefixes and not self.p_runner.cache.linear_states)
+            clean_d = (workers_stopped
+                       and getattr(self.decode, "pool").free_count == self.capacity
+                       and not self.d_runner._prefixes and not self.d_runner.cache.linear_states)
         end = perf_counter_ns()
         return self._report(records, start, service_end, end, outstanding, clean_p, clean_d,
                             peak_bytes, max_batch, reserve_rejections, backpressure,

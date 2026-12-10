@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | Ascend 单卡基线与常驻多轮对话 | 已完成 | [ascend_baseline](ascend_baseline/README.md) | Qwen3.5-0.8B 真实权重跑通；51 次跨轮前向对照，最大误差 `5.15e-5` |
 | Chunked Prefill 混合调度 | 已完成 | [chunked_prefill](chunked_prefill/README.md) | 预算 8→512 decode 最大停顿 75.5→474.9 ms；四策略消融 C 703→299 ms，但长请求与吞吐有代价；入口/事件计时/真实 logits 已在 THIRD_ROUND 收尾 |
-| PD 分离 | M0/M1 已完成 | [pd_disaggregation](pd_disaggregation/README.md) | 多请求异步 1P1D：P(B) 与 D(A) 主机区间重叠约 94 ms，D batch=2，输出/首步 logits 对齐；容量 reject 已实机恢复；M2/M3 未做 |
+| PD 分离 | M0/M1 已完成 | [pd_disaggregation](pd_disaggregation/README.md) | 线程版多请求 1P1D 已冻结；独立进程 1P1D 正常/取消 smoke 完成（不同 PID，D batch=2），故障矩阵未做；M2/M3 未开始 |
 | 低比特 KV Cache | 已完成 | [kv_cache_quant](kv_cache_quant/README.md) | INT8 全注意力 KV 缩小 3.94×；128 token 总缓存 1.22×，4096 token 到 2.64×；输出一致 |
 | MoE / EPLB | 已完成（合成原型） | [moe_eplb](moe_eplb/README.md) | 8 专家热点不均衡 2.0→1.0；512 专家/8 卡负载模拟 8.0→1.002；尚未加载 397B 权重 |
 

@@ -11,9 +11,14 @@ STATE_FORMAT = "fp32"
 
 
 def model_identity(directory):
-    data = json.loads((Path(directory) / "config.json").read_text(encoding="utf-8"))
-    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()[:16]
-
+    root = Path(directory)
+    data = (root / "config.json").read_bytes()
+    index = root / "model.safetensors.index.json"
+    shards = sorted(root.glob("*.safetensors"))
+    fingerprint = {"config": hashlib.sha256(data).hexdigest(),
+                   "index": hashlib.sha256(index.read_bytes()).hexdigest() if index.exists() else None,
+                   "shards": [(path.name, path.stat().st_size) for path in shards]}
+    return hashlib.sha256(json.dumps(fingerprint, sort_keys=True).encode()).hexdigest()[:16]
 
 def _cpu(tensor):
     return tensor.detach().to("cpu").clone()
