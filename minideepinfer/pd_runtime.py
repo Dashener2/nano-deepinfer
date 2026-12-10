@@ -109,7 +109,10 @@ class PrefillWorker(threading.Thread):
         try:
             request, first, _ = prefill_request(self.runner, request, slots, self.budget)
         except Exception as error:
-            self._release(request_id)
+            try:
+                self.runner.synchronize()
+            finally:
+                self._release(request_id)
             self._fail(request_id, error)
             return
         ended = perf_counter_ns()
@@ -130,18 +133,25 @@ class PrefillWorker(threading.Thread):
                                  p_first_token_ns=ended))
             return
         from .pd_state import export_state
+        export_start = perf_counter_ns()
         try:
             state = export_state(self.runner, request_id, slots, model_id=self.model_id,
                                  prompt_len=len(prompt), max_new_tokens=max_new,
                                  eos_token_id=eos, first_token=first)
         except Exception as error:
-            self._release(request_id)
+            try:
+                self.runner.synchronize()
+            finally:
+                self._release(request_id)
             self._fail(request_id, error)
             return
+        export_end = perf_counter_ns()
         self.pending[request_id] = state
         self.outbox.put(dict(event="prefilled", request_id=request_id, state=state,
                              prefill_start_ns=began, prefill_end_ns=ended,
+                             prefilled_ns=export_end,
                              p_prefill_ms=(ended - began) / 1e6,
+                             export_ms=(export_end - export_start) / 1e6,
                              first_token=first, first_token_ns=ended,
                              nbytes=state["nbytes"]))
 
@@ -263,13 +273,17 @@ class DecodeWorker(threading.Thread):
             ids.append(request_id)
         try:
             logits = self.runner.forward_batch(tuple(steps))
+            self.runner.synchronize()
         except Exception as error:
-            for request_id in list(self.active):
-                self._release(request_id)
-                self.outbox.put(dict(event="failed", request_id=request_id,
-                                     error=f"{type(error).__name__}: {error}"))
+            try:
+                self.runner.synchronize()
+            finally:
+                for request_id in list(self.active):
+                    self._release(request_id)
+                    self.outbox.put(dict(event="failed", request_id=request_id,
+                                         error=f"{type(error).__name__}: {error}"))
             return
-        ended = perf_counter_ns()
+        device_end = perf_counter_ns()
         finished = []
         for request_id, step, row in zip(ids, steps, logits):
             record = self.active[request_id]
@@ -281,8 +295,10 @@ class DecodeWorker(threading.Thread):
             token = int(row[-1].argmax())
             request.num_cached_tokens += 1
             request.output_ids.append(token)
+            sample_end = perf_counter_ns()
             self.outbox.put(dict(event="decoded", request_id=request_id, token=token,
-                                 step_start_ns=began, step_end_ns=ended,
+                                 step_start_ns=began, step_end_ns=sample_end,
+                                 device_end_ns=device_end, sample_ns=sample_end,
                                  batch_size=len(steps)))
             if token == request.eos_token_id or len(request.output_ids) == request.max_new_tokens:
                 finished.append(request_id)
@@ -294,7 +310,7 @@ class DecodeWorker(threading.Thread):
             self._release(request_id)
             self.outbox.put(dict(event="finished", request_id=request_id, outputs=outputs,
                                  source="decode", finish=finish, first_token=record["first_token"],
-                                 finish_ns=ended))
+                                 finish_ns=sample_end))
 
     def run(self):
         while not self.stop_event.is_set():
@@ -344,6 +360,7 @@ class PDCoordinator:
         self.decode.stop()
         self.prefill.join(timeout=10)
         self.decode.join(timeout=10)
+        return not (self.prefill.is_alive() or self.decode.is_alive())
 
     def cancel(self, request_id):
         self.prefill.cancel(request_id)
@@ -351,6 +368,7 @@ class PDCoordinator:
 
     def run(self, workload, cancel_after=None, timeout_seconds=300):
         cancel_after = dict(cancel_after or {})
+        self._cancel_after = set(cancel_after)
         start = perf_counter_ns()
         records = {}
         for entry in sorted(workload, key=lambda item: item["arrival_ms"]):
@@ -365,9 +383,10 @@ class PDCoordinator:
                 p_first_token_ns=None, p_prefill_ms=None,
                 prefilled_ns=None, imported_ns=None, transfer_ms=None,
                 first_delivery_ns=None, first_token=None, output=[],
-                d_events=[], d_first_logits=None, error=None,
-                state=None, state_bytes=0, d_batch_sizes=[],
-                cancel_requested=False,
+                delivery_times=[], export_ms=None, import_ms=None,
+                d_events=[], d_first_logits=None, d_first_decode_ns=None, error=None,
+                state=None, state_bytes=0, accounted_bytes=0,
+                estimate_bytes=0, d_batch_sizes=[], cancel_requested=False,
             )
         pending = list(records.values())
         outstanding, held, reserve_sent = set(), {}, set()
@@ -395,32 +414,46 @@ class PDCoordinator:
                     outstanding.discard(name)
                     held.pop(name, None)
                     reserve_sent.discard(name)
-            # Submit due arrivals only while below the in-flight cap.
+            # Submit due arrivals only while below the in-flight/byte caps.
+            from .pd_state import estimate_state_bytes
             for record in list(pending):
                 if record["arrival_ns"] > now:
                     continue
                 if len(outstanding) >= self.max_inflight:
                     backpressure += 1
                     break
+                estimate = estimate_state_bytes(self.p_runner.model.config, len(record["prompt_ids"]))
+                if estimate > self.max_inflight_bytes:
+                    pending.remove(record)
+                    record["status"] = "failed"
+                    record["error"] = "estimated state exceeds max_inflight_bytes"
+                    record["estimate_bytes"] = estimate
+                    done.add(record["name"])
+                    continue
+                accounted = sum(rows["accounted_bytes"] for name, rows in records.items()
+                                if name in outstanding)
+                if accounted + estimate > self.max_inflight_bytes:
+                    backpressure += 1
+                    break
                 pending.remove(record)
                 record["submitted"] = True
                 record["status"] = "prefilling"
+                record["estimate_bytes"] = estimate
+                record["accounted_bytes"] = estimate
                 outstanding.add(record["name"])
                 self.prefill.submit(record["name"], record["prompt_ids"],
                                     record["max_new_tokens"], record["eos_token_id"])
                 record["enqueue_ns"] = now
-            # Retry held states when capacity or the byte budget is available.
+            # Held states are already accounted once; never add their own size twice.
             for name in list(held):
-                record = records[name]
                 if name in reserve_sent:
                     continue
-                if sum(rows["state_bytes"] for rows in held.values()) + record["state_bytes"] > self.max_inflight_bytes:
-                    backpressure += 1
-                    continue
                 reserve_sent.add(name)
-                record["status"] = "waiting_for_D"
-                self.decode.reserve(name, len(record["prompt_ids"]), record["max_new_tokens"],
-                                    record["eos_token_id"])
+                held_record = records[name]
+                held_record["status"] = "waiting_for_D"
+                self.decode.reserve(name, len(held_record["prompt_ids"]),
+                                    held_record["max_new_tokens"],
+                                    held_record["eos_token_id"])
             if not pending and not outstanding and not held:
                 finished = True
                 continue
@@ -445,9 +478,13 @@ class PDCoordinator:
                               p_prefill_ms=event["p_prefill_ms"],
                               p_first_token_ns=event["first_token_ns"],
                               first_token=event["first_token"], state=event["state"],
-                              state_bytes=event["nbytes"], prefilled_ns=event["prefill_end_ns"])
+                              state_bytes=event["nbytes"], accounted_bytes=event["nbytes"],
+                              prefilled_ns=event.get("prefilled_ns", event["prefill_end_ns"]),
+                              export_ms=event.get("export_ms"))
                 held[name] = record
-                peak_bytes = max(peak_bytes, sum(row["state_bytes"] for row in held.values()))
+                peak_bytes = max(peak_bytes, sum(row["state_bytes"] for row in held.values()),
+                                 sum(rows["accounted_bytes"] for rows in records.values()
+                                     if rows["name"] in outstanding))
             elif kind == "finished" and record["status"] in ("prefilling", "waiting_for_D", "decoding"):
                 outputs = event["outputs"]
                 if event.get("source") == "prefill":
@@ -460,6 +497,10 @@ class PDCoordinator:
                 record["status"] = "finished"
                 record["finish"] = event.get("finish")
                 record["finished_ns"] = event.get("finish_ns", perf_counter_ns())
+                if event.get("source") == "prefill":
+                    delivered = perf_counter_ns()
+                    record["first_delivery_ns"] = delivered
+                    record["delivery_times"] = [delivered]
                 if record["p_first_token_ns"] is None:
                     record["p_first_token_ns"] = event.get("p_first_token_ns")
                 record["first_delivery_ns"] = record["first_delivery_ns"] or record["p_first_token_ns"] or record["finished_ns"]
@@ -468,6 +509,8 @@ class PDCoordinator:
                 outstanding.discard(name)
                 held.pop(name, None)
                 reserve_sent.discard(name)
+                record["accounted_bytes"] = 0
+                record["state"] = None
                 self.prefill.release(name)
             elif kind == "reserved":
                 if not event["ok"]:
@@ -482,19 +525,28 @@ class PDCoordinator:
             elif kind == "imported":
                 record["status"] = "decoding"
                 record["imported_ns"] = event["imported_ns"]
+                record["import_ms"] = event.get("import_ms")
                 record["transfer_ms"] = (event["imported_ns"] - record["prefilled_ns"]) / 1e6
-                record["first_delivery_ns"] = event["imported_ns"]
+                delivered = perf_counter_ns()
+                record["first_delivery_ns"] = delivered
+                record["delivery_times"] = [delivered]
                 record["output"] = [record["first_token"]]
                 self.prefill.release(name)
                 held.pop(name, None)
                 reserve_sent.discard(name)
                 record["state"] = None
+                record["accounted_bytes"] = 0
             elif kind == "first_logits":
                 record["d_first_logits"] = event["logits"]
             elif kind == "decoded":
+                delivered = perf_counter_ns()
+                event = dict(event, delivered_ns=delivered)
                 record["d_events"].append(event)
                 record["output"].append(event["token"])
                 record["d_batch_sizes"].append(event["batch_size"])
+                if record["d_first_decode_ns"] is None:
+                    record["d_first_decode_ns"] = event["sample_ns"]
+                record["delivery_times"].append(delivered)
                 max_batch = max(max_batch, event["batch_size"])
             elif kind in ("cancelled", "failed"):
                 record["status"] = kind
@@ -503,6 +555,8 @@ class PDCoordinator:
                 outstanding.discard(name)
                 held.pop(name, None)
                 reserve_sent.discard(name)
+                record["accounted_bytes"] = 0
+                record["state"] = None
                 self.prefill.release(name)
                 self.decode.cancel(name)
             # D finish events arrive as `finished`; free capacity may unblock held states.
@@ -511,47 +565,54 @@ class PDCoordinator:
                     record2 = records[held_name]
                     if held_name in reserve_sent:
                         continue
-                    if sum(row["state_bytes"] for row in held.values()) + record2["state_bytes"] <= self.max_inflight_bytes:
-                        reserve_sent.add(held_name)
-                        self.decode.reserve(held_name, len(record2["prompt_ids"]),
-                                            record2["max_new_tokens"], record2["eos_token_id"])
-                        record2["status"] = "waiting_for_D"
+                    reserve_sent.add(held_name)
+                    self.decode.reserve(held_name, len(record2["prompt_ids"]),
+                                        record2["max_new_tokens"], record2["eos_token_id"])
+                    record2["status"] = "waiting_for_D"
         # Stop workers before the local reference and cleanup checks.
-        self.stop()
+        service_end = perf_counter_ns()
+        workers_stopped = self.stop()
         for record in records.values():
             if record["status"] not in ("finished", "cancelled", "failed"):
                 record["status"] = "failed"
                 record["error"] = record["error"] or "coordinator drained without final event"
         # Local reference and optional logits comparison after PD has stopped.
-        for record in records.values():
-            if record["status"] not in ("finished", "cancelled", "failed"):
-                continue
-            if record["status"] == "finished":
-                ref = local_reference(self.p_runner.model, record["prompt_ids"],
-                                      record["max_new_tokens"], record["eos_token_id"], self.capacity)
-                record["reference"] = ref["tokens"]
-                record["output_match"] = ref["tokens"] == record["output"]
-                if record.get("d_first_logits") is not None and ref["first_decode_logits"] is not None:
-                    delta = (record["d_first_logits"].float() -
-                             ref["first_decode_logits"].float()).abs()
-                    record["first_logits_max_abs"] = float(delta.max())
-                    record["first_logits_allclose"] = bool(torch_allclose(
-                        record["d_first_logits"], ref["first_decode_logits"]))
+        reference_began = perf_counter_ns()
+        if workers_stopped:
+            for record in records.values():
+                if record["status"] not in ("finished", "cancelled", "failed"):
+                    continue
+                if record["status"] == "finished":
+                    ref = local_reference(self.p_runner.model, record["prompt_ids"],
+                                          record["max_new_tokens"], record["eos_token_id"], self.capacity)
+                    record["reference"] = ref["tokens"]
+                    record["output_match"] = ref["tokens"] == record["output"]
+                    if record.get("d_first_logits") is not None and ref["first_decode_logits"] is not None:
+                        delta = (record["d_first_logits"].float() -
+                                 ref["first_decode_logits"].float()).abs()
+                        record["first_logits_max_abs"] = float(delta.max())
+                        record["first_logits_allclose"] = bool(torch_allclose(
+                            record["d_first_logits"], ref["first_decode_logits"]))
+                    else:
+                        record["first_logits_max_abs"] = None
+                        record["first_logits_allclose"] = None
                 else:
-                    record["first_logits_max_abs"] = None
-                    record["first_logits_allclose"] = None
-            else:
-                record["reference"] = None
-        clean_p = (getattr(self.prefill, "pool").free_count == self.capacity
+                    record["reference"] = None
+        reference_ms = (perf_counter_ns() - reference_began) / 1e6
+        clean_p = (workers_stopped
+                   and getattr(self.prefill, "pool").free_count == self.capacity
                    and not self.p_runner._prefixes and not self.p_runner.cache.linear_states)
-        clean_d = (getattr(self.decode, "pool").free_count == self.capacity
+        clean_d = (workers_stopped
+                   and getattr(self.decode, "pool").free_count == self.capacity
                    and not self.d_runner._prefixes and not self.d_runner.cache.linear_states)
         end = perf_counter_ns()
-        return self._report(records, start, end, outstanding, clean_p, clean_d,
-                            peak_bytes, max_batch, reserve_rejections, backpressure)
+        return self._report(records, start, service_end, end, outstanding, clean_p, clean_d,
+                            peak_bytes, max_batch, reserve_rejections, backpressure,
+                            workers_stopped, reference_ms)
 
-    def _report(self, records, start, end, outstanding, clean_p, clean_d,
-                peak_bytes, max_batch, reserve_rejections, backpressure):
+    def _report(self, records, start, service_end, end, outstanding, clean_p, clean_d,
+                peak_bytes, max_batch, reserve_rejections, backpressure,
+                workers_stopped, reference_ms):
         intervals_p = []
         intervals_d = []
         rows = {}
@@ -561,17 +622,19 @@ class PDCoordinator:
             for event in record["d_events"]:
                 intervals_d.append((name, event["step_start_ns"], event["step_end_ns"]))
             first = record["first_token"]
-            commits = []
-            if record["p_first_token_ns"] is not None:
-                commits.append(record["p_first_token_ns"])
-            commits.extend(event["step_end_ns"] for event in record["d_events"])
+            commits = list(record.get("delivery_times", []))
             row = dict(
                 prompt_len=len(record["prompt_ids"]), max_new_tokens=record["max_new_tokens"],
                 arrival_ms=(record["arrival_ns"] - start) / 1e6,
                 status=record["status"], finish=record.get("finish"),
                 first_token=first, output=record["output"],
                 p_prefill_ms=record["p_prefill_ms"],
+                export_ms=record.get("export_ms"), import_ms=record.get("import_ms"),
                 transfer_ms=record["transfer_ms"],
+                p_first_token_ms=((record["p_first_token_ns"] - start) / 1e6
+                                  if record["p_first_token_ns"] else None),
+                d_first_decode_ms=((record["d_first_decode_ns"] - start) / 1e6
+                                   if record["d_first_decode_ns"] else None),
                 first_delivery_ms=((record["first_delivery_ns"] - record["arrival_ns"]) / 1e6
                                    if record["first_delivery_ns"] else None),
                 e2e_ms=((commits[-1] - record["arrival_ns"]) / 1e6 if commits else None),
@@ -597,21 +660,39 @@ class PDCoordinator:
                                          overlap_ms=overlap / 1e6))
         numerical = [row for row in rows.values() if row["status"] == "finished"]
         numeric_rows = [row for row in numerical if row["first_logits_max_abs"] is not None]
+        outputs_match = all(row["output_match"] for row in numerical) if numerical else None
         numerical_checked = (all(row["first_logits_allclose"] for row in numeric_rows)
-                             and all(row["output_match"] for row in numerical))
-        outputs_match = all(row["output_match"] for row in numerical)
+                             if numeric_rows else None)
+        expected = {name: ("cancelled" if name in self._cancel_after else "finished")
+                    for name in rows}
+        unexpected_failed = [name for name, row in rows.items()
+                             if row["status"] == "failed"]
+        expected_ok = all(row["status"] == expected[name] for name, row in rows.items())
+        termination_ok = not outstanding and expected_ok and not unexpected_failed
+        passed = (termination_ok and clean_p and clean_d
+                  and outputs_match is not False and numerical_checked is not False
+                  and workers_stopped)
         return dict(
             protocol_version=1, capacity=self.capacity, max_inflight=self.max_inflight,
             max_inflight_bytes=self.max_inflight_bytes,
-            start_ns=start, end_ns=end, elapsed_ms=(end - start) / 1e6,
+            start_ns=start, end_ns=end,
+            service_elapsed_ms=(service_end - start) / 1e6,
+            elapsed_ms=(end - start) / 1e6, reference_ms=reference_ms,
             requests=rows, overlaps=sorted(overlaps, key=lambda row: -row["overlap_ms"]),
+            overlap_scope="host-side worker function intervals; not a synchronized NPU device timeline",
             peak_state_bytes=peak_bytes, max_d_batch=max_batch,
             reserve_rejections=reserve_rejections, backpressure_events=backpressure,
             clean_prefill=clean_p, clean_decode=clean_d,
+            workers_stopped=workers_stopped,
             outputs_match_reference=outputs_match,
             numerical_logits_checked=numerical_checked,
             numerical_rows_compared=len(numeric_rows),
-            passed=(outputs_match and numerical_checked and clean_p and clean_d),
+            expected_terminals=expected,
+            unexpected_failures=unexpected_failed,
+            finished_count=sum(row["status"] == "finished" for row in rows.values()),
+            cancelled_count=sum(row["status"] == "cancelled" for row in rows.values()),
+            failed_count=sum(row["status"] == "failed" for row in rows.values()),
+            passed=passed,
             outstanding=sorted(outstanding),
         )
 

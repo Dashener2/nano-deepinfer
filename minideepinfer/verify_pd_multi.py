@@ -37,13 +37,21 @@ def workload(tokenizer):
     ]
 
 
+def capacity_workload(tokenizer):
+    return [
+        dict(name=f"L{index}", prompt_ids=prompt_ids(tokenizer, 200), max_new_tokens=32,
+             eos_token_id=None, arrival_ms=index * 20)
+        for index in range(3)
+    ]
+
+
 def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budget=32,
         max_inflight=2, max_inflight_bytes=64 * 1024 * 1024, output=None,
-        cancel_after=None):
+        cancel_after=None, capacity_stress=False):
     from transformers import AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(model_directory, local_files_only=True)
-    work = workload(tokenizer)
+    work = capacity_workload(tokenizer) if capacity_stress else workload(tokenizer)
     model_id = model_identity(model_directory)
     p_runner = ModelRunner.from_pretrained(model_directory, p_device, torch.float32, capacity)
     d_runner = ModelRunner.from_pretrained(model_directory, d_device, torch.float32, capacity)
@@ -93,11 +101,14 @@ def main():
     parser.add_argument("--max-inflight-bytes", type=int, default=64 * 1024 * 1024)
     parser.add_argument("--cancel", help="request name to cancel")
     parser.add_argument("--cancel-after-ms", type=int, default=1000)
+    parser.add_argument("--capacity-stress", action="store_true",
+                        help="three 200-token requests; force D reservation pressure")
     parser.add_argument("--output", type=Path, default=Path("outputs/pd-multi.json"))
     args = parser.parse_args()
     cancel_after = {args.cancel: args.cancel_after_ms} if args.cancel else None
     report = run(args.model, args.p_device, args.d_device, args.capacity, args.budget,
-                 args.max_inflight, args.max_inflight_bytes, args.output, cancel_after)
+                 args.max_inflight, args.max_inflight_bytes, args.output, cancel_after,
+                 args.capacity_stress)
     for name, row in report["requests"].items():
         print(f"{name}: status={row['status']} tokens={row['output_tokens']} "
               f"p_prefill={row['p_prefill_ms']}ms transfer={row['transfer_ms']}ms "

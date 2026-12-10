@@ -3,9 +3,11 @@
   "capacity": 512,
   "max_inflight": 2,
   "max_inflight_bytes": 67108864,
-  "start_ns": 4169299302892849,
-  "end_ns": 4169303275772655,
-  "elapsed_ms": 3972.879806,
+  "start_ns": 4233019519253564,
+  "end_ns": 4233023269925028,
+  "service_elapsed_ms": 1944.44663,
+  "elapsed_ms": 3750.671464,
+  "reference_ms": 1806.004046,
   "requests": {
     "A": {
       "prompt_len": 96,
@@ -28,22 +30,26 @@
         264,
         2018
       ],
-      "p_prefill_ms": 743.536312,
-      "transfer_ms": 16.855808,
-      "first_delivery_ms": 760.587118,
-      "e2e_ms": 1657.49568,
+      "p_prefill_ms": 686.303115,
+      "export_ms": 7.308335,
+      "import_ms": 17.275428,
+      "transfer_ms": 17.688235,
+      "p_first_token_ms": 686.541134,
+      "d_first_decode_ms": 824.896978,
+      "first_delivery_ms": 712.022334,
+      "e2e_ms": 1556.643012,
       "itl_ms": [
-        124.848696,
-        104.307418,
-        98.533242,
-        96.99113,
-        98.214949,
-        72.648735,
-        63.796514,
-        63.518483,
-        63.542714,
-        63.737862,
-        63.624627
+        113.233348,
+        94.281212,
+        91.206337,
+        88.595742,
+        88.466207,
+        89.980888,
+        61.381641,
+        54.357848,
+        54.43262,
+        54.527345,
+        54.15749
       ],
       "output_tokens": 12,
       "d_steps": 11,
@@ -79,8 +85,8 @@
       "first_logits_allclose": true,
       "state_bytes": 22560768,
       "error": null,
-      "p_prefill_start_ms": 0.194998,
-      "p_prefill_end_ms": 743.73131
+      "p_prefill_start_ms": 0.238019,
+      "p_prefill_end_ms": 686.541134
     },
     "B": {
       "prompt_len": 64,
@@ -91,7 +97,11 @@
       "first_token": null,
       "output": [],
       "p_prefill_ms": null,
+      "export_ms": null,
+      "import_ms": null,
       "transfer_ms": null,
+      "p_first_token_ms": null,
+      "d_first_decode_ms": null,
       "first_delivery_ms": null,
       "e2e_ms": null,
       "itl_ms": [],
@@ -124,18 +134,22 @@
         2468,
         3817
       ],
-      "p_prefill_ms": 180.755448,
-      "transfer_ms": 374.472936,
-      "first_delivery_ms": 1364.825719,
-      "e2e_ms": 1806.0398,
+      "p_prefill_ms": 189.579814,
+      "export_ms": 6.621628,
+      "import_ms": 7.335267,
+      "transfer_ms": 262.837096,
+      "p_first_token_ms": 1294.603037,
+      "d_first_decode_ms": 1618.845496,
+      "first_delivery_ms": 1264.181756,
+      "e2e_ms": 1644.325845,
       "itl_ms": [
-        437.590773,
-        63.93917,
-        63.053994,
-        62.557494,
-        62.589995,
-        62.942589,
-        63.013002
+        54.692461,
+        54.267664,
+        54.123009,
+        54.082746,
+        54.054566,
+        54.594327,
+        54.329316
       ],
       "output_tokens": 8,
       "d_steps": 7,
@@ -163,36 +177,47 @@
       "first_logits_allclose": true,
       "state_bytes": 20987904,
       "error": null,
-      "p_prefill_start_ms": 1109.597335,
-      "p_prefill_end_ms": 1290.352783
+      "p_prefill_start_ms": 1105.023223,
+      "p_prefill_end_ms": 1294.603037
     }
   },
   "overlaps": [
     {
       "p_request": "C",
       "d_request": "A",
-      "overlap_ms": 97.375175
+      "overlap_ms": 89.989478
     },
     {
       "p_request": "C",
       "d_request": "A",
-      "overlap_ms": 58.814461
+      "overlap_ms": 82.585469
     },
     {
       "p_request": "C",
       "d_request": "A",
-      "overlap_ms": 22.903025
+      "overlap_ms": 16.934064
     }
   ],
-  "peak_state_bytes": 22560768,
+  "overlap_scope": "host-side worker function intervals; not a synchronized NPU device timeline",
+  "peak_state_bytes": 44335104,
   "max_d_batch": 1,
   "reserve_rejections": 0,
   "backpressure_events": 63,
   "clean_prefill": true,
   "clean_decode": true,
+  "workers_stopped": true,
   "outputs_match_reference": true,
   "numerical_logits_checked": true,
   "numerical_rows_compared": 2,
+  "expected_terminals": {
+    "A": "finished",
+    "B": "cancelled",
+    "C": "finished"
+  },
+  "unexpected_failures": [],
+  "finished_count": 2,
+  "cancelled_count": 1,
+  "failed_count": 0,
   "passed": true,
   "outstanding": [],
   "model": "model",
@@ -423,9 +448,9 @@
     }
   ],
   "source_sha256": {
-    "minideepinfer/verify_pd_multi.py": "3977300f1be1450cc4a5979cc07af465441e8d11b69931fd4c6d8bab8bd9c65d",
-    "minideepinfer/pd_runtime.py": "29980dfbb0aba62ad1a0fe0db34146b7c914479ccfe078ad5bc34aa0b3967362",
-    "minideepinfer/pd_state.py": "d942f4d6a75b6fc8276824879a732dd242f2e1f24080166c3691ac41ccdca316",
+    "minideepinfer/verify_pd_multi.py": "7ae5738bccfae50743c634c8cb4e7773040d63336464e14dbc7c2d7492037dfd",
+    "minideepinfer/pd_runtime.py": "e9cc5e0d2e16a86cbb59a184fe2eea0e9aeb94c220d92b5917e0a664ac7d12f0",
+    "minideepinfer/pd_state.py": "c1cdb71e79daace2fe942f18cc7ada2dc28dbdb815b02e292dadc3f439b54448",
     "minideepinfer/model_runner.py": "b4301af59381e8eecf9e69872fc171bc27116b747b1f6a0bf07d178f047bf3e0",
     "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
     "minideepinfer/engine.py": "53d9b3d045983136ff433f71ca55be14c0dd718a2cfa80ec92f62927c51d015a",

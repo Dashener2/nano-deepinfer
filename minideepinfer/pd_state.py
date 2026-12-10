@@ -19,6 +19,19 @@ def _cpu(tensor):
     return tensor.detach().to("cpu").clone()
 
 
+def estimate_state_bytes(config, prompt_len):
+    """Conservative host staging estimate for admission before P exports."""
+    full_layers = sum(kind == "full_attention" for kind in getattr(config, "layer_types", ()))
+    kv = full_layers * 2 * prompt_len * config.num_key_value_heads * config.head_dim * 4
+    linear_layers = sum(kind == "linear_attention" for kind in getattr(config, "layer_types", ()))
+    value_state = (config.linear_num_value_heads * config.linear_key_head_dim
+                   * config.linear_value_head_dim * 4)
+    channels = (2 * config.linear_num_key_heads * config.linear_key_head_dim
+                + config.linear_num_value_heads * config.linear_value_head_dim)
+    history = channels * (config.linear_conv_kernel_dim - 1) * 4
+    return kv + linear_layers * (value_state + history)
+
+
 def export_state(runner, request_id, slots, *, model_id, prompt_len, max_new_tokens,
                  eos_token_id, first_token, handoff_id=None):
     """Copy one computed prefix to host tensors; source slots are not transferred."""
@@ -60,6 +73,10 @@ def validate_state(state, *, model_id, prompt_len=None):
         raise ValueError("PD state prefix length is inconsistent")
     if not state.get("kv") and not state.get("linear"):
         raise ValueError("PD state contains no model state")
+    tensors = [tensor for pair in state.get("kv", {}).values() for tensor in pair]
+    tensors += [tensor for pair in state.get("linear", {}).values() for tensor in pair]
+    if any(tensor.dtype != torch.float32 for tensor in tensors):
+        raise ValueError("PD state is not FP32")
 
 
 def import_state(runner, state, request_id, slots, *, model_id, prompt_len):
@@ -67,8 +84,22 @@ def import_state(runner, state, request_id, slots, *, model_id, prompt_len):
     from .model_runner import PrefixState
 
     validate_state(state, model_id=model_id, prompt_len=prompt_len)
-    if getattr(runner.cache, "quantized", False):
+    if state.get("request_id") != request_id:
+        raise ValueError("PD state request identity does not match")
+    if getattr(runner.cache, "quantized", False) or runner.cache.dtype != torch.float32:
         raise ValueError("the first PD protocol supports FP32 cache only")
+    expected_kv = set(runner.cache.full_layers)
+    layer_types = getattr(runner.model.config, "layer_types", ())
+    expected_linear = {index for index, kind in enumerate(layer_types) if kind == "linear_attention"}
+    if set(state["kv"]) != expected_kv:
+        raise ValueError("PD state full-attention layer set does not match")
+    if set(state["linear"]) != expected_linear:
+        raise ValueError("PD state linear layer set does not match")
+    for layer, (keys, values) in state["kv"].items():
+        if keys.shape != values.shape or keys.ndim != 3 or keys.shape[0] != prompt_len:
+            raise ValueError("PD state KV shape does not match the reserved prompt")
+        if keys.shape[1:] != (runner.cache.keys.shape[2], runner.cache.keys.shape[3]):
+            raise ValueError("PD state KV head layout does not match")
     index = torch.tensor(list(slots[:prompt_len]), dtype=torch.long, device=runner.device)
     with torch.no_grad():
         for layer, (keys, values) in state["kv"].items():

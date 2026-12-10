@@ -65,27 +65,38 @@ class PdRuntimeTests(unittest.TestCase):
         self.assertTrue(report["clean_prefill"] and report["clean_decode"])
         self.assertIn(report["requests"]["long"]["status"], ("finished", "cancelled"))
 
-    def test_import_rejects_model_mismatch_and_accepts_noncontiguous_slots(self):
+    def test_import_rejects_bad_state_and_decodes_on_noncontiguous_slots(self):
         p, d = ModelRunner(self.model, 64), ModelRunner(self.model, 64)
+        from minideepinfer.engine import Request
         from minideepinfer.kv_cache import SlotPool
+        from minideepinfer.pd_runtime import local_reference, prefill_request
+        from minideepinfer.planning import plan_step
         p_slots = SlotPool(64).reserve("x", 12)
-        request = __import__("minideepinfer.engine", fromlist=["Request"]).Request("x", tuple(range(1, 9)), 3)
-        from minideepinfer.pd_runtime import prefill_request
+        request = Request("x", tuple(range(1, 9)), 3)
         request, first, _ = prefill_request(p, request, p_slots, 4)
         state = export_state(p, "x", p_slots, model_id="tiny", prompt_len=8,
                              max_new_tokens=3, eos_token_id=None, first_token=first)
         d_slots = SlotPool(64).reserve("x", 12)
-        # Deliberately move D's allocation to a noncontiguous logical order.
+        # Deliberately use a noncontiguous logical order on D.
         import_state(d, state, "x", tuple(reversed(d_slots)), model_id="tiny", prompt_len=8)
         self.assertIn("x", d._prefixes)
+        d_slots_ordered = tuple(reversed(d_slots))
+        decode = Request("x", tuple([0]) * 8, 3)
+        decode.num_cached_tokens, decode.output_ids = 8, [first]
+        step = plan_step(decode, d_slots_ordered, 8, 1, first)
+        row = d.forward_batch((step,))[0][-1].float().cpu()
+        expected = local_reference(self.model, request.prompt_ids, 3, None, 64)["first_decode_logits"]
+        torch.testing.assert_close(row, expected, atol=1e-5, rtol=1e-5)
         with self.assertRaises(ValueError):
             import_state(d, state, "y", d_slots, model_id="other", prompt_len=8)
+        bad = dict(state, kv={k: (v[0][:-1], v[1][:-1]) for k, v in state["kv"].items()})
+        with self.assertRaises(ValueError):
+            import_state(d, bad, "x", d_slots, model_id="tiny", prompt_len=8)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
+@unittest.skipUnless(AVAILABLE, "install the model extra for PD boundary tests")
 class PdBoundaryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -119,6 +130,35 @@ class PdBoundaryTests(unittest.TestCase):
         self.assertTrue(report["clean_prefill"] and report["clean_decode"])
         self.assertEqual(report["requests"]["one"]["output_tokens"], 1)
 
+    def test_budget_admission_and_drain_without_double_count(self):
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import PDCoordinator
+        from minideepinfer.pd_state import estimate_state_bytes
+        prompt = tuple(range(1, 9))
+        estimate = estimate_state_bytes(self.model_holder.config, 8)
+        work = [dict(name="A", prompt_ids=prompt, max_new_tokens=2,
+                     eos_token_id=None, arrival_ms=0),
+                dict(name="B", prompt_ids=prompt, max_new_tokens=2,
+                     eos_token_id=None, arrival_ms=0)]
+        coordinator = PDCoordinator(ModelRunner(self.model_holder, 64),
+                                    ModelRunner(self.model_holder, 64), "tiny",
+                                    capacity=64, capture_logits=True, max_inflight=2,
+                                    max_inflight_bytes=estimate * 3 // 2, budget=4)
+        coordinator.start()
+        report = coordinator.run(work, timeout_seconds=30)
+        self.assertTrue(report["outputs_match_reference"])
+        self.assertTrue(report["clean_prefill"] and report["clean_decode"])
+
+        coordinator = PDCoordinator(ModelRunner(self.model_holder, 64),
+                                    ModelRunner(self.model_holder, 64), "tiny",
+                                    capacity=64, capture_logits=True, max_inflight=2,
+                                    max_inflight_bytes=max(1, estimate - 1), budget=4)
+        coordinator.start()
+        report = coordinator.run(work[:1], timeout_seconds=30)
+        self.assertEqual(report["requests"]["A"]["status"], "failed")
+        self.assertFalse(report["passed"])
+        self.assertTrue(report["clean_prefill"] and report["clean_decode"])
+
     def test_decode_capacity_and_duplicate_reservations_are_rejected(self):
         import queue
         from minideepinfer.model_runner import ModelRunner
@@ -139,6 +179,7 @@ class PdBoundaryTests(unittest.TestCase):
         worker.join(timeout=5)
 
 
+@unittest.skipUnless(AVAILABLE, "install the model extra for PD failure tests")
 class PdBoundaryFailureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -168,4 +209,42 @@ class PdBoundaryFailureTests(unittest.TestCase):
                                        max_new_tokens=3, eos_token_id=None, arrival_ms=0)],
                                  timeout_seconds=30)
         self.assertEqual(report["requests"]["A"]["status"], "failed")
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["unexpected_failures"], ["A"])
+        self.assertIsNone(report["outputs_match_reference"])
+        self.assertIsNone(report["numerical_logits_checked"])
         self.assertTrue(report["clean_prefill"] and report["clean_decode"])
+
+
+
+@unittest.skipUnless(AVAILABLE, "install the model extra for PD cancellation tests")
+class PdAllCancelledTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import torch
+        from minideepinfer.models.qwen3_5 import Qwen3_5Config, Qwen3_5ForCausalLM
+        torch.set_num_threads(1)
+        torch.manual_seed(2053)
+        cls.model = Qwen3_5ForCausalLM(Qwen3_5Config(
+            97, 32, 48, 4, 2, 1, 16, 2, 4, 8, 8,
+            ("linear_attention",) * 3 + ("full_attention",),
+            max_position_embeddings=64, partial_rotary_factor=0.5)).eval()
+
+    def test_all_expected_cancellations_can_pass_without_output_claims(self):
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import PDCoordinator
+        coordinator = PDCoordinator(ModelRunner(self.model, 64), ModelRunner(self.model, 64),
+                                    "tiny", capacity=64, capture_logits=True,
+                                    max_inflight=1, budget=4)
+        coordinator.start()
+        report = coordinator.run([dict(name="A", prompt_ids=tuple(range(1, 9)),
+                                       max_new_tokens=3, eos_token_id=None, arrival_ms=0)],
+                                 cancel_after={"A": 0}, timeout_seconds=30)
+        self.assertEqual(report["cancelled_count"], 1)
+        self.assertIsNone(report["outputs_match_reference"])
+        self.assertIsNone(report["numerical_logits_checked"])
+        self.assertTrue(report["clean_prefill"] and report["clean_decode"])
+
+
+if __name__ == '__main__':
+    unittest.main()
