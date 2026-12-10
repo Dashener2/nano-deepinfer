@@ -92,6 +92,17 @@ class PdRuntimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             import_state(d, state, "x", d_slots, model_id="tiny", prompt_len=8,
                          handoff_id="other")
+        with self.assertRaises(ValueError):
+            import_state(d, state, "x", d_slots, model_id="tiny", prompt_len=8,
+                         max_new_tokens=4)
+        with self.assertRaises(ValueError):
+            import_state(d, state, "x", d_slots, model_id="tiny", prompt_len=8,
+                         eos_token_id=1)
+        with self.assertRaises(ValueError):
+            import_state(d, state, "x", d_slots, model_id="tiny", prompt_len=7)
+        wrong_token = dict(state, first_token=999999, output_ids=[999999])
+        with self.assertRaises(ValueError):
+            import_state(d, wrong_token, "x", d_slots, model_id="tiny", prompt_len=8)
         bad = dict(state, kv={k: (v[0][:-1], v[1][:-1]) for k, v in state["kv"].items()})
         with self.assertRaises(ValueError):
             import_state(d, bad, "x", d_slots, model_id="tiny", prompt_len=8)
@@ -360,6 +371,101 @@ class PdCancelOrderingTests(unittest.TestCase):
         self.assertEqual(report["requests"]["A"]["status"], "failed")
         self.assertFalse(report["passed"])
         self.assertFalse(report["clean_decode"])
+
+
+
+@unittest.skipUnless(AVAILABLE, "install the model extra for PD partial import tests")
+class PdPartialImportTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import torch
+        from minideepinfer.models.qwen3_5 import Qwen3_5Config, Qwen3_5ForCausalLM
+        torch.set_num_threads(1)
+        torch.manual_seed(2056)
+        cls.model = Qwen3_5ForCausalLM(Qwen3_5Config(
+            97, 32, 48, 4, 2, 1, 16, 2, 4, 8, 8,
+            ("linear_attention",) * 3 + ("full_attention",),
+            max_position_embeddings=64, partial_rotary_factor=0.5)).eval()
+
+    def test_copy_failure_after_first_write_does_not_set_prefix(self):
+        from unittest.mock import patch
+        from minideepinfer.engine import Request
+        from minideepinfer.kv_cache import SlotPool
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import prefill_request
+        from minideepinfer.pd_state import export_state, import_state
+        p = ModelRunner(self.model, 64)
+        p_slots = SlotPool(64).reserve("x", 12)
+        request = Request("x", tuple(range(1, 9)), 3)
+        request, first, _ = prefill_request(p, request, p_slots, 4)
+        state = export_state(p, "x", p_slots, model_id="tiny", prompt_len=8,
+                             max_new_tokens=3, eos_token_id=None, first_token=first)
+        d = ModelRunner(self.model, 64)
+        d_slots = SlotPool(64).reserve("x", 12)
+        original = torch.Tensor.index_copy_
+        calls = 0
+        def flaky(tensor, *args, **kwargs):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise RuntimeError("partial copy failure")
+            return original(tensor, *args, **kwargs)
+        with patch.object(torch.Tensor, "index_copy_", flaky):
+            with self.assertRaises(RuntimeError):
+                import_state(d, state, "x", d_slots, model_id="tiny", prompt_len=8)
+        self.assertNotIn("x", d._prefixes)
+        self.assertGreaterEqual(calls, 2)
+
+
+
+@unittest.skipUnless(AVAILABLE, "install the model extra for PD release budget tests")
+class PdReleaseBudgetTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import torch
+        from minideepinfer.models.qwen3_5 import Qwen3_5Config, Qwen3_5ForCausalLM
+        torch.set_num_threads(1)
+        torch.manual_seed(2057)
+        cls.model = Qwen3_5ForCausalLM(Qwen3_5Config(
+            97, 32, 48, 4, 2, 1, 16, 2, 4, 8, 8,
+            ("linear_attention",) * 3 + ("full_attention",),
+            max_position_embeddings=64, partial_rotary_factor=0.5)).eval()
+
+    def test_release_gate_keeps_staging_budget_until_ack(self):
+        import threading
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import PDCoordinator
+        from minideepinfer.pd_state import estimate_state_bytes
+        prompt = tuple(range(1, 9))
+        estimate = estimate_state_bytes(self.model.config, 8)
+        gate, entered = threading.Event(), threading.Event()
+        coordinator = PDCoordinator(ModelRunner(self.model, 64), ModelRunner(self.model, 64),
+                                    "tiny", capacity=64, capture_logits=True,
+                                    max_inflight=2, max_inflight_bytes=estimate + 1,
+                                    budget=4, prefill_release_gate=gate,
+                                    prefill_release_entered=entered)
+        coordinator.start()
+        work = [dict(name="A", prompt_ids=prompt, max_new_tokens=3,
+                     eos_token_id=None, arrival_ms=0),
+                dict(name="B", prompt_ids=prompt, max_new_tokens=3,
+                     eos_token_id=None, arrival_ms=0)]
+        result = []
+        thread = threading.Thread(target=lambda: result.append(coordinator.run(work, timeout_seconds=30)))
+        thread.start()
+        self.assertTrue(entered.wait(10), "P release gate was not reached")
+        # While P release is paused, B must not have completed/prefilled using A's staging bytes.
+        self.assertTrue(thread.is_alive())
+        gate.set()
+        thread.join(timeout=30)
+        self.assertFalse(thread.is_alive())
+        report = result[0]
+        self.assertEqual(report["requests"]["A"]["status"], "finished")
+        self.assertEqual(report["requests"]["B"]["status"], "finished")
+        self.assertTrue(report["requests"]["A"]["release_ack"])
+        self.assertTrue(report["requests"]["B"]["release_ack"])
+        self.assertTrue(any(row["request"] == "B" and row["reason"] == "staging_bytes"
+                            for row in report["backpressure_trace"]))
+        self.assertEqual(report["outstanding"], [])
 
 
 if __name__ == '__main__':

@@ -22,7 +22,7 @@
 - 协调端以每个请求的 `accounted_bytes` 唯一记账：提交时用估算值，P 导出后用实际值，D import 后归零；held 状态不再重复加自身，修复“40 MiB 被算成 80 MiB”的死锁。
 - 单请求估算超过 `max_inflight_bytes` 时明确 failed，不静默等待。
 - D reserve 失败时保留状态并重试；`reserve_rejections` 单独记录。
-- 真实容量压力报告 [pd-multi-capacity-npu.json](results/2026-12-09/pd-multi-capacity-npu.json)：3 个 200-token prompt、输出 32、容量 512、在途 3；`reserve_rejections=9`，最终三个请求都完成，输出与参考一致，D batch=2，资源清空。峰值 staging 50,233,344 B。
+- 真实容量压力报告 [pd-multi-capacity-npu.json](results/2026-12-09/pd-multi-capacity-npu.json)：3 个 200-token prompt、输出 32、容量 512、在途 3；`reserve_rejections=7`，最终三个请求都完成，输出与参考一致，D batch=2，资源清空。峰值 staging 50,233,344 B。
 - 该预算约束的是主机交接 staging；D 自己的 KV/递推缓存和 P 源缓存有各自生命周期，不能混在同一个计数器里。
 
 ## PD-010：停止、异常和取消
@@ -54,7 +54,7 @@
 - 非连续 D 槽位测试现在继续在 D 上做一次 decode，并与独立参考首步 logits 对照，不再只检查前缀存在。
 - 状态层集合、形状、dtype、请求/交接身份、模型身份不匹配会明确拒绝。
 - `PdBoundary*` 测试加依赖 skip；`unittest.main()` 移到所有测试类之后。
-- `tests/test_pd_runtime.py` 12 项通过；`tests/test_pd.py` 2 项通过。真实报告记录 finished/cancelled/failed、数值比较数和资源清理，不用单个 `passed` 覆盖所有维度。
+- `tests/test_pd_runtime.py` 14 项通过；`tests/test_pd.py` 2 项通过。真实报告记录 finished/cancelled/failed、数值比较数和资源清理，不用单个 `passed` 覆盖所有维度。
 
 ## PD-013：阶段命名
 
@@ -90,7 +90,7 @@
 
 - 取消进入 `cancelling`，不立即从 `outstanding` 删除；P/D 两侧确认后才把 `accounted_bytes` 归零、释放 held/源状态并结束请求。
 - 预算测试覆盖“单状态小于预算、两个状态总和超过预算”和“取消一个后另一个继续推进”；额度不在 ACK 前复用。
-- 容量压力报告 `reserve_rejections=9`，三个请求最终完成、输出匹配参考、资源清空。
+- 容量压力报告 `reserve_rejections=7`，三个请求最终完成、输出匹配参考、资源清空。
 - `max_inflight_bytes` 是主机 staging 的预算账面值；D 缓存和 P 源缓存所有权分别记录。
 
 ### PD-017：导入前协议校验
@@ -99,7 +99,7 @@
 - 测试扰动卷积 shape、KV 长度、handoff ID 和模型身份，导入均明确失败；有效的非连续 D 槽位继续 decode 并与参考 logits 对照。
 - 真实报告仍通过；单请求/多请求都使用同一协议。
 
-当前 `tests/test_pd_runtime.py` 12 项通过；完整测试集 310 项、301 通过，9 项是 `test_qwen3_5` 的参考环境失败。
+当前 `tests/test_pd_runtime.py` 14 项通过；完整测试集 312 项、303 通过，9 项是 `test_qwen3_5` 的参考环境失败。
 
 ## 第五轮：取消状态机与 release ACK（PD-018～021）
 
@@ -107,8 +107,20 @@
 - **PD-019**：加入集中式事件守卫 `_event_allowed()`：`cancelling` 只接受取消/失败确认，迟到 prefilled/reserved/imported/decoded/finished 不恢复调度、不交付 token；已终止请求的迟到确认幂等。额度只在双方确认后归零。
 - **PD-020**：P 的 release 命令现在返回 `released` 确认；D import ACK 后协调端保留 held/staging 额度，直到 P release ACK 才清零。主报告每个 D 路径请求 `release_ack=True`；`outstanding` 在 release 确认前不会收敛。
 - **PD-021**：导入异常区分校验失败与复制失败；校验失败可直接释放，复制异常先同步，同步失败则隔离资源。测试入口移到文件末尾，边界类均有依赖 skip。
-- 当前 `tests/test_pd_runtime.py` 12 项通过；完整测试集 310 项、301 通过，9 项是 `test_qwen3_5` 的环境失败。
-- 真实主报告 3/3 finished，输出/logits 对齐，D batch=2，主机区间最大重叠约 108.0 ms；取消 B 后 A/C 完成；容量压力 `reserve_rejections=9` 后全部完成并清理。
+- 当前 `tests/test_pd_runtime.py` 14 项通过；完整测试集 312 项、303 通过，9 项是 `test_qwen3_5` 的环境失败。
+- 真实主报告 3/3 finished，输出/logits 对齐，D batch=2，主机区间最大重叠约 108.0 ms；取消 B 后 A/C 完成；容量压力 `reserve_rejections=7` 后全部完成并清理。
+
+## 第六轮：导入元数据、部分写入和 release ACK 预算（PD-022～023）
+
+- **PD-022**：`import_state` 在写缓存前比较 state 与 reservation 的 `max_new_tokens`、`eos_token_id`，并校验 EOS 类型/范围、prompt/prefix/position、first token 和 handoff；错误报告字段级不一致，不做部分写入。测试分别扰动 prompt 长度、max_new、EOS、first token、handoff。
+- **PD-023A**：新增真实“首个 KV 写入成功、第二次复制失败”的注入测试；`torch.Tensor.index_copy_` 第二调用抛错后验证 `_prefixes` 未设置。导入同步失败路径已在 Worker 测试中覆盖，sync 成功才清理，sync 失败保持 unsafe。
+- **PD-023B**：增加 P release 可控 gate：D import 后 P 暂停发送 `released`，新请求因 staging 额度被背压；放行 P 后新请求推进，最终 `release_ack=True`、`outstanding=[]`。测试覆盖 ACK 前额度不复用。
+- **PD-023C**：`_event_allowed` 表断言 `cancelling` 下 prefilled/reserved/imported/decoded/finished 全部被隔离；迟到 imported 不交付、不改额度，双方取消确认后才释放。
+- 当前 `tests/test_pd_runtime.py` 14 项通过；完整测试集 312 项、303 通过，9 项是 `test_qwen3_5` 的环境失败。
+
+真实主报告：A/B/C 完成，输出/logits 对齐，D batch=2，主机区间最大重叠约 150.1 ms，三个请求 `release_ack=True`；取消 smoke B cancelled/A/C finished；容量压力 `reserve_rejections=7` 后三个请求全部完成并清理。
+
+线程版现在可以冻结为“双设备、多请求、同进程双线程、主机中转，取消/迟到事件/容量背压/释放确认已验证”的原型。独立进程 1P1D 仍按 PD-024 单独推进。
 
 ## 证据
 

@@ -3,11 +3,11 @@
   "capacity": 512,
   "max_inflight": 3,
   "max_inflight_bytes": 67108864,
-  "start_ns": 4245607378764289,
-  "end_ns": 4245622675058978,
-  "service_elapsed_ms": 6077.745017,
-  "elapsed_ms": 15296.294689,
-  "reference_ms": 9218.26341,
+  "start_ns": 4247401967020000,
+  "end_ns": 4247419484584398,
+  "service_elapsed_ms": 7325.807174,
+  "elapsed_ms": 17517.564398,
+  "reference_ms": 10191.014414,
   "requests": {
     "L0": {
       "prompt_len": 200,
@@ -50,46 +50,46 @@
         13,
         220
       ],
-      "p_prefill_ms": 933.140105,
-      "export_ms": 5.844664,
-      "import_ms": 12.561784,
-      "transfer_ms": 13.021283,
-      "p_first_token_ms": 933.315582,
-      "d_first_decode_ms": 1057.413242,
-      "first_delivery_ms": 952.378627,
-      "e2e_ms": 4021.198012,
+      "p_prefill_ms": 1261.718282,
+      "export_ms": 10.326454,
+      "import_ms": 16.839966,
+      "transfer_ms": 17.886718,
+      "p_first_token_ms": 1262.042115,
+      "d_first_decode_ms": 1471.11874,
+      "first_delivery_ms": 1290.738296,
+      "e2e_ms": 5099.669364,
       "itl_ms": [
-        105.068206,
-        103.355487,
-        104.681761,
-        96.43213,
-        97.119237,
-        96.781673,
-        96.1834,
-        94.976301,
-        93.6974,
-        94.234832,
-        93.007632,
-        89.847775,
-        90.516123,
-        135.194645,
-        128.780637,
-        126.751677,
-        127.206114,
-        123.757826,
-        124.226755,
-        125.560769,
-        125.155282,
-        113.367069,
-        75.728199,
-        75.667896,
-        75.467789,
-        75.77037,
-        75.880175,
-        75.611564,
-        75.74344,
-        75.614264,
-        77.432957
+        180.508939,
+        157.179234,
+        154.461135,
+        143.500875,
+        144.942273,
+        142.055227,
+        142.63468,
+        139.565548,
+        140.279886,
+        140.565177,
+        146.955114,
+        145.11877,
+        90.000699,
+        92.686907,
+        136.349919,
+        126.863598,
+        122.262953,
+        122.877408,
+        128.055146,
+        128.743213,
+        130.089877,
+        119.401589,
+        119.637638,
+        120.478412,
+        82.874594,
+        83.142764,
+        83.582562,
+        83.03494,
+        88.217658,
+        89.943248,
+        82.921085
       ],
       "output_tokens": 32,
       "d_steps": 31,
@@ -107,7 +107,7 @@
         1,
         1,
         1,
-        2,
+        1,
         2,
         2,
         2,
@@ -166,8 +166,8 @@
       "state_bytes": 25116672,
       "error": null,
       "release_ack": true,
-      "p_prefill_start_ms": 0.175477,
-      "p_prefill_end_ms": 933.315582
+      "p_prefill_start_ms": 0.323833,
+      "p_prefill_end_ms": 1262.042115
     },
     "L1": {
       "prompt_len": 200,
@@ -210,46 +210,46 @@
         13,
         220
       ],
-      "p_prefill_ms": 1144.636122,
-      "export_ms": 6.72664,
-      "import_ms": 7.328054,
-      "transfer_ms": 124.792348,
-      "p_first_token_ms": 2083.936144,
-      "d_first_decode_ms": 2343.835433,
-      "first_delivery_ms": 2195.68081,
-      "e2e_ms": 4967.738818,
+      "p_prefill_ms": 1868.146793,
+      "export_ms": 15.184779,
+      "import_ms": 8.356196,
+      "transfer_ms": 103.338485,
+      "p_first_token_ms": 3140.792683,
+      "d_first_decode_ms": 3388.0754,
+      "first_delivery_ms": 3239.676781,
+      "e2e_ms": 6199.479245,
       "itl_ms": [
-        128.200705,
-        128.544848,
-        126.755597,
-        127.224565,
-        123.737595,
-        124.233045,
-        125.556529,
-        125.147272,
-        113.484174,
-        75.76937,
-        75.678987,
-        75.483779,
-        75.75066,
-        75.898035,
-        75.591554,
-        75.741259,
-        75.628135,
-        77.366794,
-        57.743877,
-        80.538032,
-        75.339903,
-        75.330823,
-        75.097204,
-        74.944207,
-        75.173257,
-        75.180527,
-        74.847753,
-        74.789791,
-        74.863714,
-        75.139536,
-        77.276481
+        128.501873,
+        126.40962,
+        122.302425,
+        122.868008,
+        128.054165,
+        128.685211,
+        130.15565,
+        119.402599,
+        119.672619,
+        120.66218,
+        82.926825,
+        82.821232,
+        83.868514,
+        82.765949,
+        88.464128,
+        89.700647,
+        82.870454,
+        60.489356,
+        89.081442,
+        81.794821,
+        80.752038,
+        80.713407,
+        80.713797,
+        80.837592,
+        80.570952,
+        80.451086,
+        81.060341,
+        81.263049,
+        80.435426,
+        80.720998,
+        80.78606
       ],
       "output_tokens": 32,
       "d_steps": 31,
@@ -271,8 +271,8 @@
         2,
         2,
         2,
-        2,
         1,
+        2,
         2,
         2,
         2,
@@ -321,13 +321,13 @@
         220
       ],
       "output_match": true,
-      "first_logits_max_abs": 1.1920928955078125e-05,
+      "first_logits_max_abs": 1.2874603271484375e-05,
       "first_logits_allclose": true,
       "state_bytes": 25116672,
       "error": null,
       "release_ack": true,
-      "p_prefill_start_ms": 939.300022,
-      "p_prefill_end_ms": 2083.936144
+      "p_prefill_start_ms": 1272.64589,
+      "p_prefill_end_ms": 3140.792683
     },
     "L2": {
       "prompt_len": 200,
@@ -370,46 +370,46 @@
         13,
         220
       ],
-      "p_prefill_ms": 1218.213194,
-      "export_ms": 11.755692,
-      "import_ms": 6.262382,
-      "transfer_ms": 764.105842,
-      "p_first_token_ms": 3309.42293,
-      "d_first_decode_ms": 4160.029673,
-      "first_delivery_ms": 4045.516793,
-      "e2e_ms": 6037.5676,
+      "p_prefill_ms": 1331.200538,
+      "export_ms": 12.648048,
+      "import_ms": 7.425828,
+      "transfer_ms": 666.426617,
+      "p_first_token_ms": 4488.155999,
+      "d_first_decode_ms": 5249.891149,
+      "first_delivery_ms": 5127.524046,
+      "e2e_ms": 7285.589515,
       "itl_ms": [
-        74.554322,
-        75.180527,
-        75.329163,
-        74.952697,
-        75.086063,
-        75.166557,
-        75.194607,
-        74.840913,
-        74.794952,
-        74.863374,
-        75.142995,
-        77.298072,
-        57.845931,
-        58.189135,
-        58.105862,
-        59.389293,
-        58.767128,
-        60.217727,
-        57.456735,
-        58.896684,
-        57.146833,
-        56.466836,
-        56.432514,
-        56.350961,
-        56.278829,
-        56.286678,
-        56.242407,
-        56.172514,
-        56.294539,
-        56.110372,
-        56.995587
+        82.432696,
+        81.403134,
+        80.754639,
+        80.724487,
+        80.703507,
+        80.832482,
+        80.465667,
+        80.583232,
+        81.03059,
+        81.110512,
+        80.596643,
+        80.717917,
+        80.826272,
+        60.470855,
+        63.169043,
+        61.284838,
+        61.114061,
+        60.401022,
+        61.380312,
+        61.419933,
+        60.879862,
+        61.318299,
+        61.136102,
+        61.33091,
+        60.889382,
+        66.738036,
+        60.982786,
+        60.916743,
+        60.868261,
+        60.792658,
+        60.790588
       ],
       "output_tokens": 32,
       "d_steps": 31,
@@ -426,7 +426,7 @@
         2,
         2,
         2,
-        1,
+        2,
         1,
         1,
         1,
@@ -481,182 +481,1467 @@
         220
       ],
       "output_match": true,
-      "first_logits_max_abs": 1.2636184692382812e-05,
+      "first_logits_max_abs": 1.1920928955078125e-05,
       "first_logits_allclose": true,
       "state_bytes": 25116672,
       "error": null,
       "release_ack": true,
-      "p_prefill_start_ms": 2091.209736,
-      "p_prefill_end_ms": 3309.42293
+      "p_prefill_start_ms": 3156.955461,
+      "p_prefill_end_ms": 4488.155999
     }
   },
   "overlaps": [
     {
-      "p_request": "L2",
-      "d_request": "L1",
-      "overlap_ms": 128.33813
-    },
-    {
-      "p_request": "L2",
+      "p_request": "L1",
       "d_request": "L0",
-      "overlap_ms": 127.922783
+      "overlap_ms": 180.693037
     },
     {
-      "p_request": "L2",
-      "d_request": "L1",
-      "overlap_ms": 127.460485
-    },
-    {
-      "p_request": "L2",
+      "p_request": "L1",
       "d_request": "L0",
-      "overlap_ms": 127.255857
+      "overlap_ms": 155.949304
     },
     {
-      "p_request": "L2",
-      "d_request": "L1",
-      "overlap_ms": 126.09982
-    },
-    {
-      "p_request": "L2",
+      "p_request": "L1",
       "d_request": "L0",
-      "overlap_ms": 125.908912
+      "overlap_ms": 153.390672
     },
     {
-      "p_request": "L2",
-      "d_request": "L1",
-      "overlap_ms": 125.608331
-    },
-    {
-      "p_request": "L2",
+      "p_request": "L1",
       "d_request": "L0",
-      "overlap_ms": 125.433694
+      "overlap_ms": 145.86484
     },
     {
-      "p_request": "L2",
-      "d_request": "L1",
-      "overlap_ms": 124.464894
-    },
-    {
-      "p_request": "L2",
+      "p_request": "L1",
       "d_request": "L0",
-      "overlap_ms": 124.278877
+      "overlap_ms": 144.000285
     },
     {
-      "p_request": "L2",
-      "d_request": "L1",
-      "overlap_ms": 124.011756
-    },
-    {
-      "p_request": "L2",
+      "p_request": "L1",
       "d_request": "L0",
-      "overlap_ms": 123.822098
+      "overlap_ms": 143.813128
     },
     {
-      "p_request": "L2",
-      "d_request": "L1",
-      "overlap_ms": 123.136101
-    },
-    {
-      "p_request": "L2",
+      "p_request": "L1",
       "d_request": "L0",
-      "overlap_ms": 122.946634
+      "overlap_ms": 142.353419
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 141.634191
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 140.791166
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 139.230094
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 139.186973
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 138.413832
     },
     {
       "p_request": "L2",
       "d_request": "L1",
-      "overlap_ms": 122.624821
+      "overlap_ms": 129.063566
     },
     {
       "p_request": "L2",
       "d_request": "L0",
-      "overlap_ms": 122.454594
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 105.178681
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 103.578526
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 102.251503
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 96.023523
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 95.671409
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 95.326616
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 95.084255
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 93.880057
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 93.137447
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 92.600406
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 91.903968
-    },
-    {
-      "p_request": "L2",
-      "d_request": "L0",
-      "overlap_ms": 90.483301
-    },
-    {
-      "p_request": "L2",
-      "d_request": "L0",
-      "overlap_ms": 83.291312
+      "overlap_ms": 128.802105
     },
     {
       "p_request": "L2",
       "d_request": "L1",
-      "overlap_ms": 83.291312
-    },
-    {
-      "p_request": "L1",
-      "d_request": "L0",
-      "overlap_ms": 54.956945
+      "overlap_ms": 128.684301
     },
     {
       "p_request": "L2",
       "d_request": "L0",
-      "overlap_ms": 26.292775
+      "overlap_ms": 127.962252
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 127.517144
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 127.239593
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 126.852047
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 126.606908
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 125.239963
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 124.975292
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 121.752803
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 121.514514
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 121.225692
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 121.023263
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 118.572616
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 118.284954
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 118.278614
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 118.059055
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 101.194148
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 101.194148
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 92.27411
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 71.243087
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 1.509371
     }
   ],
   "overlap_scope": "host-side worker function intervals; not a synchronized NPU device timeline",
   "peak_state_bytes": 50233344,
   "max_d_batch": 2,
-  "reserve_rejections": 9,
-  "backpressure_events": 215,
+  "backpressure_trace": [
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    }
+  ],
+  "reserve_rejections": 7,
+  "backpressure_events": 317,
   "clean_prefill": true,
   "clean_decode": true,
   "workers_stopped": true,
@@ -1311,8 +2596,8 @@
   ],
   "source_sha256": {
     "minideepinfer/verify_pd_multi.py": "7ae5738bccfae50743c634c8cb4e7773040d63336464e14dbc7c2d7492037dfd",
-    "minideepinfer/pd_runtime.py": "ac7a63feff12ff18de8d78d81e0467163bca306aa420ba1044f9dd09e1979c30",
-    "minideepinfer/pd_state.py": "7339faafe1d803fd735efb5efdcdeabfe3e10a13d0bbce4bcd3fd65df13bff4f",
+    "minideepinfer/pd_runtime.py": "b8c4057f22a62963fbde7de2871ceddfe0e295d19153841fef1312f166ae04e4",
+    "minideepinfer/pd_state.py": "d436fc9dbc556adc3a22cb9f2b6577776c7e1de57c42a1016f9c15adbc161006",
     "minideepinfer/model_runner.py": "b4301af59381e8eecf9e69872fc171bc27116b747b1f6a0bf07d178f047bf3e0",
     "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
     "minideepinfer/engine.py": "53d9b3d045983136ff433f71ca55be14c0dd718a2cfa80ec92f62927c51d015a",

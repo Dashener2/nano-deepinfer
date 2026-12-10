@@ -60,7 +60,8 @@ def local_reference(model, prompt, max_new_tokens, eos_token_id, capacity, budge
 
 
 class PrefillWorker(threading.Thread):
-    def __init__(self, runner, model_id, outbox, capacity, budget=32):
+    def __init__(self, runner, model_id, outbox, capacity, budget=32,
+                 release_gate=None, release_entered=None):
         super().__init__(name="prefill-worker", daemon=True)
         self.runner, self.model_id, self.outbox = runner, model_id, outbox
         self.pool = SlotPool(capacity)
@@ -68,6 +69,8 @@ class PrefillWorker(threading.Thread):
         self.stop_event = threading.Event()
         self.budget = budget
         self.unsafe = False
+        self.release_gate = release_gate
+        self.release_entered = release_entered
 
     def submit(self, request_id, prompt_ids, max_new_tokens, eos_token_id):
         self.inbox.put(dict(cmd="submit", request_id=request_id, prompt_ids=tuple(prompt_ids),
@@ -188,6 +191,10 @@ class PrefillWorker(threading.Thread):
                 continue
             if kind == "release":
                 request_id = command["request_id"]
+                if self.release_gate is not None:
+                    if self.release_entered is not None:
+                        self.release_entered.set()
+                    self.release_gate.wait()
                 self._release(request_id)
                 self.outbox.put(dict(event="released", request_id=request_id, source="prefill"))
                 continue
@@ -264,7 +271,9 @@ class DecodeWorker(threading.Thread):
         try:
             info = import_state(self.runner, state, request_id, reservation["slots"],
                                 model_id=self.model_id, prompt_len=reservation["prompt_len"],
-                                handoff_id=reservation["handoff_id"])
+                                handoff_id=reservation["handoff_id"],
+                                max_new_tokens=reservation["max_new_tokens"],
+                                eos_token_id=reservation["eos"])
         except ValueError as error:
             self._release(request_id)
             self.outbox.put(dict(event="failed", request_id=request_id,
@@ -395,11 +404,12 @@ class PDCoordinator:
 
     def __init__(self, prefill_runner, decode_runner, model_id, capacity=512,
                  capture_logits=False, max_inflight=2, max_inflight_bytes=64 * 1024 * 1024,
-                 budget=32):
+                 budget=32, prefill_release_gate=None, prefill_release_entered=None):
         self.p_runner, self.d_runner = prefill_runner, decode_runner
         self.model_id, self.capacity = model_id, capacity
         self.events = queue.Queue()
-        self.prefill = PrefillWorker(prefill_runner, model_id, self.events, capacity, budget)
+        self.prefill = PrefillWorker(prefill_runner, model_id, self.events, capacity, budget,
+                                     prefill_release_gate, prefill_release_entered)
         self.decode = DecodeWorker(decode_runner, model_id, self.events, capacity, capture_logits)
         self.max_inflight = max_inflight
         self.max_inflight_bytes = max_inflight_bytes
@@ -479,6 +489,7 @@ class PDCoordinator:
         outstanding, held, reserve_sent = set(), {}, set()
         max_batch, peak_bytes = 0, 0
         reserve_rejections = backpressure = 0
+        backpressure_trace = []
         done = set()
         finished = False
         while not finished:
@@ -504,6 +515,7 @@ class PDCoordinator:
                     continue
                 if len(outstanding) >= self.max_inflight:
                     backpressure += 1
+                    backpressure_trace.append(dict(request=record["name"], reason="inflight"))
                     break
                 estimate = estimate_state_bytes(self.p_runner.model.config, len(record["prompt_ids"]))
                 if estimate > self.max_inflight_bytes:
@@ -517,6 +529,7 @@ class PDCoordinator:
                                 if name in outstanding)
                 if accounted + estimate > self.max_inflight_bytes:
                     backpressure += 1
+                    backpressure_trace.append(dict(request=record["name"], reason="staging_bytes"))
                     break
                 pending.remove(record)
                 record["submitted"] = True
@@ -726,11 +739,11 @@ class PDCoordinator:
         end = perf_counter_ns()
         return self._report(records, start, service_end, end, outstanding, clean_p, clean_d,
                             peak_bytes, max_batch, reserve_rejections, backpressure,
-                            workers_stopped, reference_ms)
+                            workers_stopped, reference_ms, backpressure_trace)
 
     def _report(self, records, start, service_end, end, outstanding, clean_p, clean_d,
                 peak_bytes, max_batch, reserve_rejections, backpressure,
-                workers_stopped, reference_ms):
+                workers_stopped, reference_ms, backpressure_trace):
         intervals_p = []
         intervals_d = []
         rows = {}
@@ -800,6 +813,7 @@ class PDCoordinator:
             requests=rows, overlaps=sorted(overlaps, key=lambda row: -row["overlap_ms"]),
             overlap_scope="host-side worker function intervals; not a synchronized NPU device timeline",
             peak_state_bytes=peak_bytes, max_d_batch=max_batch,
+            backpressure_trace=backpressure_trace,
             reserve_rejections=reserve_rejections, backpressure_events=backpressure,
             clean_prefill=clean_p, clean_decode=clean_d,
             workers_stopped=workers_stopped,

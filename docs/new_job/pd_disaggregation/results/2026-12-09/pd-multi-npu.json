@@ -3,11 +3,11 @@
   "capacity": 512,
   "max_inflight": 2,
   "max_inflight_bytes": 67108864,
-  "start_ns": 4245568407284846,
-  "end_ns": 4245573125888640,
-  "service_elapsed_ms": 2216.895315,
-  "elapsed_ms": 4718.603794,
-  "reference_ms": 2501.46068,
+  "start_ns": 4247361077608286,
+  "end_ns": 4247366448412492,
+  "service_elapsed_ms": 2339.308423,
+  "elapsed_ms": 5370.804206,
+  "reference_ms": 3031.119357,
   "requests": {
     "A": {
       "prompt_len": 96,
@@ -30,26 +30,26 @@
         264,
         2018
       ],
-      "p_prefill_ms": 614.598799,
-      "export_ms": 5.272462,
-      "import_ms": 15.845967,
-      "transfer_ms": 16.276515,
-      "p_first_token_ms": 614.928162,
-      "d_first_decode_ms": 744.605492,
-      "first_delivery_ms": 636.962329,
-      "e2e_ms": 1549.024742,
+      "p_prefill_ms": 680.745661,
+      "export_ms": 5.98895,
+      "import_ms": 15.44819,
+      "transfer_ms": 15.915048,
+      "p_first_token_ms": 681.056604,
+      "d_first_decode_ms": 853.187365,
+      "first_delivery_ms": 703.321226,
+      "e2e_ms": 1730.699264,
       "itl_ms": [
-        107.681665,
-        97.187472,
-        94.699422,
-        64.922673,
-        58.318937,
-        88.008643,
-        79.919977,
-        80.645826,
-        80.604645,
-        80.020571,
-        80.052582
+        149.935871,
+        111.091804,
+        101.332982,
+        66.009947,
+        100.856433,
+        90.086712,
+        80.740927,
+        80.445665,
+        84.782969,
+        82.535379,
+        79.559349
       ],
       "output_tokens": 12,
       "d_steps": 11,
@@ -58,7 +58,7 @@
         1,
         1,
         1,
-        1,
+        2,
         2,
         2,
         2,
@@ -86,8 +86,8 @@
       "state_bytes": 22560768,
       "error": null,
       "release_ack": true,
-      "p_prefill_start_ms": 0.329363,
-      "p_prefill_end_ms": 614.928162
+      "p_prefill_start_ms": 0.310943,
+      "p_prefill_end_ms": 681.056604
     },
     "B": {
       "prompt_len": 64,
@@ -108,24 +108,24 @@
         494,
         279
       ],
-      "p_prefill_ms": 329.483892,
-      "export_ms": 5.95991,
-      "import_ms": 6.390297,
-      "transfer_ms": 110.288759,
-      "p_first_token_ms": 949.791801,
-      "d_first_decode_ms": 1148.122085,
-      "first_delivery_ms": 1066.206597,
-      "e2e_ms": 1793.266753,
+      "p_prefill_ms": 368.114328,
+      "export_ms": 6.627575,
+      "import_ms": 6.73096,
+      "transfer_ms": 76.402463,
+      "p_first_token_ms": 1055.264026,
+      "d_first_decode_ms": 1232.900357,
+      "first_delivery_ms": 1138.513603,
+      "e2e_ms": 1920.512924,
       "itl_ms": [
-        81.934228,
-        79.708959,
-        80.666707,
-        80.476199,
-        80.031982,
-        80.177907,
-        95.997184,
-        89.508183,
-        58.558807
+        94.406555,
+        89.79422,
+        80.8093,
+        80.446905,
+        84.784849,
+        82.531648,
+        79.422614,
+        95.485889,
+        94.317341
       ],
       "output_tokens": 10,
       "d_steps": 9,
@@ -136,7 +136,7 @@
         2,
         2,
         2,
-        1,
+        2,
         1,
         1
       ],
@@ -153,13 +153,13 @@
         279
       ],
       "output_match": true,
-      "first_logits_max_abs": 1.3589859008789062e-05,
+      "first_logits_max_abs": 1.430511474609375e-05,
       "first_logits_allclose": true,
       "state_bytes": 21774336,
       "error": null,
       "release_ack": true,
-      "p_prefill_start_ms": 620.307909,
-      "p_prefill_end_ms": 949.791801
+      "p_prefill_start_ms": 687.149698,
+      "p_prefill_end_ms": 1055.264026
     },
     "C": {
       "prompt_len": 32,
@@ -178,22 +178,22 @@
         2468,
         3817
       ],
-      "p_prefill_ms": 171.828957,
-      "export_ms": 5.859615,
-      "import_ms": 6.273272,
-      "transfer_ms": 72.489698,
-      "p_first_token_ms": 1721.267015,
-      "d_first_decode_ms": 1858.480698,
-      "first_delivery_ms": 1499.743614,
-      "e2e_ms": 1916.7755,
+      "p_prefill_ms": 187.301389,
+      "export_ms": 5.825793,
+      "import_ms": 5.73516,
+      "transfer_ms": 5.900817,
+      "p_first_token_ms": 1918.302695,
+      "d_first_decode_ms": 1988.039701,
+      "first_delivery_ms": 1630.14593,
+      "e2e_ms": 2039.282322,
       "itl_ms": [
-        58.773216,
-        59.6276,
-        59.646711,
-        59.698473,
-        60.051057,
-        59.692953,
-        59.541876
+        57.923852,
+        58.538147,
+        58.421832,
+        58.488335,
+        58.509945,
+        58.578089,
+        58.676192
       ],
       "output_tokens": 8,
       "d_steps": 7,
@@ -222,47 +222,692 @@
       "state_bytes": 20987904,
       "error": null,
       "release_ack": true,
-      "p_prefill_start_ms": 1549.438058,
-      "p_prefill_end_ms": 1721.267015
+      "p_prefill_start_ms": 1731.001306,
+      "p_prefill_end_ms": 1918.302695
     }
   },
   "overlaps": [
     {
       "p_request": "B",
       "d_request": "A",
-      "overlap_ms": 107.971166
+      "overlap_ms": 150.123289
     },
     {
       "p_request": "B",
       "d_request": "A",
-      "overlap_ms": 96.096358
+      "overlap_ms": 109.986519
     },
     {
       "p_request": "C",
       "d_request": "B",
-      "overlap_ms": 94.734193
-    },
-    {
-      "p_request": "B",
-      "d_request": "A",
-      "overlap_ms": 93.599337
+      "overlap_ms": 94.28423
     },
     {
       "p_request": "C",
       "d_request": "B",
-      "overlap_ms": 75.055311
+      "overlap_ms": 91.04649
     },
     {
       "p_request": "B",
       "d_request": "A",
-      "overlap_ms": 12.194631
+      "overlap_ms": 89.861233
     }
   ],
   "overlap_scope": "host-side worker function intervals; not a synchronized NPU device timeline",
   "peak_state_bytes": 44335104,
   "max_d_batch": 2,
+  "backpressure_trace": [
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    }
+  ],
   "reserve_rejections": 0,
-  "backpressure_events": 141,
+  "backpressure_events": 162,
   "clean_prefill": true,
   "clean_decode": true,
   "workers_stopped": true,
@@ -509,8 +1154,8 @@
   ],
   "source_sha256": {
     "minideepinfer/verify_pd_multi.py": "7ae5738bccfae50743c634c8cb4e7773040d63336464e14dbc7c2d7492037dfd",
-    "minideepinfer/pd_runtime.py": "ac7a63feff12ff18de8d78d81e0467163bca306aa420ba1044f9dd09e1979c30",
-    "minideepinfer/pd_state.py": "7339faafe1d803fd735efb5efdcdeabfe3e10a13d0bbce4bcd3fd65df13bff4f",
+    "minideepinfer/pd_runtime.py": "b8c4057f22a62963fbde7de2871ceddfe0e295d19153841fef1312f166ae04e4",
+    "minideepinfer/pd_state.py": "d436fc9dbc556adc3a22cb9f2b6577776c7e1de57c42a1016f9c15adbc161006",
     "minideepinfer/model_runner.py": "b4301af59381e8eecf9e69872fc171bc27116b747b1f6a0bf07d178f047bf3e0",
     "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
     "minideepinfer/engine.py": "53d9b3d045983136ff433f71ca55be14c0dd718a2cfa80ec92f62927c51d015a",
