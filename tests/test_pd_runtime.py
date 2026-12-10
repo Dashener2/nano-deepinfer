@@ -269,9 +269,6 @@ class PdAllCancelledTests(unittest.TestCase):
         self.assertTrue(report["clean_prefill"] and report["clean_decode"])
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 @unittest.skipUnless(AVAILABLE, "install the model extra for PD cancellation budget tests")
 class PdCancelBudgetTests(unittest.TestCase):
@@ -305,3 +302,65 @@ class PdCancelBudgetTests(unittest.TestCase):
         self.assertEqual(report["requests"]["B"]["status"], "finished")
         self.assertEqual(report["outstanding"], [])
         self.assertTrue(report["clean_prefill"] and report["clean_decode"])
+
+
+@unittest.skipUnless(AVAILABLE, "install the model extra for PD cancel ordering tests")
+class PdCancelOrderingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import torch
+        from minideepinfer.models.qwen3_5 import Qwen3_5Config, Qwen3_5ForCausalLM
+        torch.set_num_threads(1)
+        torch.manual_seed(2055)
+        cls.model = Qwen3_5ForCausalLM(Qwen3_5Config(
+            97, 32, 48, 4, 2, 1, 16, 2, 4, 8, 8,
+            ("linear_attention",) * 3 + ("full_attention",),
+            max_position_embeddings=64, partial_rotary_factor=0.5)).eval()
+
+    def test_cancel_before_arrival_never_submits(self):
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import PDCoordinator
+        coordinator = PDCoordinator(ModelRunner(self.model, 64), ModelRunner(self.model, 64),
+                                    "tiny", capacity=64, capture_logits=True,
+                                    max_inflight=1, budget=4)
+        coordinator.start()
+        report = coordinator.run([dict(name="late", prompt_ids=tuple(range(1, 9)),
+                                       max_new_tokens=3, eos_token_id=None, arrival_ms=50)],
+                                 cancel_after={"late": 0}, timeout_seconds=30)
+        row = report["requests"]["late"]
+        self.assertEqual(row["status"], "cancelled")
+        self.assertIsNone(row["p_prefill_start_ms"])
+        self.assertEqual(report["outstanding"], [])
+
+    def test_event_table_isolates_cancelling_requests(self):
+        from minideepinfer.pd_runtime import PDCoordinator
+        for kind in ("prefilled", "reserved", "imported", "decoded", "finished"):
+            self.assertFalse(PDCoordinator._event_allowed({"status": "cancelling"}, kind))
+        self.assertTrue(PDCoordinator._event_allowed({"status": "cancelling"}, "cancelled"))
+        self.assertTrue(PDCoordinator._event_allowed({"status": "cancelling"}, "failed"))
+        self.assertTrue(PDCoordinator._event_allowed({"status": "finished"}, "released"))
+
+    def test_import_failure_with_sync_failure_isolates_resources(self):
+        from unittest.mock import patch
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import PDCoordinator
+
+        class UnsafeRunner(ModelRunner):
+            def synchronize(self):
+                raise RuntimeError("injected import sync failure")
+
+        coordinator = PDCoordinator(ModelRunner(self.model, 64), UnsafeRunner(self.model, 64),
+                                    "tiny", capacity=64, capture_logits=True,
+                                    max_inflight=1, budget=4)
+        coordinator.start()
+        with patch("minideepinfer.pd_runtime.import_state", side_effect=RuntimeError("partial import")):
+            report = coordinator.run([dict(name="A", prompt_ids=tuple(range(1, 9)),
+                                           max_new_tokens=3, eos_token_id=None, arrival_ms=0)],
+                                     timeout_seconds=30)
+        self.assertEqual(report["requests"]["A"]["status"], "failed")
+        self.assertFalse(report["passed"])
+        self.assertFalse(report["clean_decode"])
+
+
+if __name__ == '__main__':
+    unittest.main()

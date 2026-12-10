@@ -187,7 +187,9 @@ class PrefillWorker(threading.Thread):
                 self.outbox.put(dict(event="cancelled", request_id=request_id, source="prefill"))
                 continue
             if kind == "release":
-                self._release(command["request_id"])
+                request_id = command["request_id"]
+                self._release(request_id)
+                self.outbox.put(dict(event="released", request_id=request_id, source="prefill"))
                 continue
             if kind == "submit":
                 self._prefill(command)
@@ -263,10 +265,25 @@ class DecodeWorker(threading.Thread):
             info = import_state(self.runner, state, request_id, reservation["slots"],
                                 model_id=self.model_id, prompt_len=reservation["prompt_len"],
                                 handoff_id=reservation["handoff_id"])
-        except Exception as error:
+        except ValueError as error:
             self._release(request_id)
             self.outbox.put(dict(event="failed", request_id=request_id,
-                                 error=f"{type(error).__name__}: {error}"))
+                                 error=f"{type(error).__name__}: {error}",
+                                 sync_error=None, unsafe=False))
+            return
+        except Exception as error:
+            sync_error = None
+            try:
+                self.runner.synchronize()
+            except Exception as failure:
+                sync_error = failure
+                self.unsafe = True
+            if sync_error is None:
+                self._release(request_id)
+            self.outbox.put(dict(event="failed", request_id=request_id,
+                                 error=f"{type(error).__name__}: {error}",
+                                 sync_error=None if sync_error is None else str(sync_error),
+                                 unsafe=sync_error is not None))
             return
         ended = perf_counter_ns()
         request = Request(request_id, tuple([0]) * reservation["prompt_len"],
@@ -402,6 +419,19 @@ class PDCoordinator:
         self.prefill.cancel(request_id)
         self.decode.cancel(request_id)
 
+    @staticmethod
+    def _event_allowed(record, kind):
+        status = record["status"]
+        if kind == "released":
+            return status in ("transferring", "decoding", "finished")
+        if status in ("cancelled", "failed"):
+            return kind in ("cancelled", "failed")
+        if status == "cancelling":
+            return kind in ("cancelled", "failed")
+        if status == "finished":
+            return False
+        return True
+
     def _begin_cancel(self, record):
         record["cancel_pending"] = {"prefill", "decode"}
         record["cancel_acks"] = set()
@@ -443,6 +473,7 @@ class PDCoordinator:
                 state=None, state_bytes=0, accounted_bytes=0,
                 estimate_bytes=0, d_batch_sizes=[], cancel_requested=False,
                 cancel_pending=set(), cancel_acks=set(), unsafe=False,
+                release_pending=False, release_ack=False, awaiting_release=False,
             )
         pending = list(records.values())
         outstanding, held, reserve_sent = set(), {}, set()
@@ -462,12 +493,14 @@ class PDCoordinator:
                 record = records[name]
                 if (now - start) / 1e6 >= after_ms and record["status"] not in (
                         "finished", "cancelled", "failed", "cancelling") and not record["cancel_requested"]:
+                    if record in pending:
+                        pending.remove(record)
                     record["cancel_requested"] = True
                     self._begin_cancel(record)
             # Submit due arrivals only while below the in-flight/byte caps.
             from .pd_state import estimate_state_bytes
             for record in list(pending):
-                if record["arrival_ns"] > now:
+                if record["arrival_ns"] > now or record["status"] != "queued":
                     continue
                 if len(outstanding) >= self.max_inflight:
                     backpressure += 1
@@ -504,7 +537,8 @@ class PDCoordinator:
                 self.decode.reserve(name, len(held_record["prompt_ids"]),
                                     held_record["max_new_tokens"],
                                     held_record["eos_token_id"], handoff_id=name)
-            if not pending and not outstanding and not held:
+            if (not pending and not outstanding and not held
+                    and not any(record["cancel_pending"] for record in records.values())):
                 finished = True
                 continue
             try:
@@ -520,7 +554,7 @@ class PDCoordinator:
             record = records.get(name)
             if record is None:
                 continue
-            if record["status"] in ("cancelled", "failed") and kind not in ("cancelled", "failed"):
+            if not self._event_allowed(record, kind):
                 continue
             if kind == "prefilled":
                 record.update(status="waiting_for_D", p_prefill_start_ns=event["prefill_start_ns"],
@@ -555,13 +589,16 @@ class PDCoordinator:
                     record["p_first_token_ns"] = event.get("p_first_token_ns")
                 record["first_delivery_ns"] = record["first_delivery_ns"] or record["p_first_token_ns"] or record["finished_ns"]
                 record["d_batch_sizes"] = record.get("d_batch_sizes", [])
-                done.add(name)
-                outstanding.discard(name)
-                held.pop(name, None)
-                reserve_sent.discard(name)
-                record["accounted_bytes"] = 0
-                record["state"] = None
-                self.prefill.release(name)
+                if record.get("release_pending"):
+                    record["awaiting_release"] = True
+                else:
+                    done.add(name)
+                    outstanding.discard(name)
+                    held.pop(name, None)
+                    reserve_sent.discard(name)
+                    record["accounted_bytes"] = 0
+                    record["state"] = None
+                    self.prefill.release(name)
             elif kind == "reserved":
                 if not event["ok"]:
                     reserve_rejections += 1
@@ -581,11 +618,17 @@ class PDCoordinator:
                 record["first_delivery_ns"] = delivered
                 record["delivery_times"] = [delivered]
                 record["output"] = [record["first_token"]]
+                record["release_pending"] = True
                 self.prefill.release(name)
+            elif kind == "released":
+                record["release_pending"] = False
+                record["release_ack"] = True
                 held.pop(name, None)
-                reserve_sent.discard(name)
                 record["state"] = None
                 record["accounted_bytes"] = 0
+                if record["status"] == "finished":
+                    outstanding.discard(name)
+                    done.add(name)
             elif kind == "first_logits":
                 record["d_first_logits"] = event["logits"]
             elif kind == "decoded":
@@ -720,6 +763,7 @@ class PDCoordinator:
                 first_logits_max_abs=record.get("first_logits_max_abs"),
                 first_logits_allclose=record.get("first_logits_allclose"),
                 state_bytes=record["state_bytes"], error=record.get("error"),
+                release_ack=record.get("release_ack", False),
                 p_prefill_start_ms=((record["p_prefill_start_ns"] - start) / 1e6
                                     if record["p_prefill_start_ns"] else None),
                 p_prefill_end_ms=((record["p_prefill_end_ns"] - start) / 1e6
