@@ -122,6 +122,16 @@
 
 线程版现在可以冻结为“双设备、多请求、同进程双线程、主机中转，取消/迟到事件/容量背压/释放确认已验证”的原型。独立进程 1P1D 仍按 PD-024 单独推进。
 
+## 第八轮：独立进程 retry/unsafe/容量（PD-029～032）
+
+- **PD-029**：统一 `_can_reserve()`，held 重试和终态重试在 `cancelling/cancelled/failed/finished`、cancel pending、已有 reserve 或 unsafe Worker 时都拒绝新 reserve；新增取消后 retry 守卫测试。
+- **PD-030**：P/D Worker unsafe 后拒绝新的 submit/reserve/import，停止 decode，但保留未确认资源和进程以响应关闭/故障收敛；测试验证 A unsafe 后 B reserve 返回 rejected。
+- **PD-031**：子进程运行期异常写入 events 的 `worker_failed`；父端 watchdog 监控 PID 退出。目前是通道和失败收敛代码，六项故障矩阵尚未逐项实机运行。
+- **PD-032**：进程版容量压力稳定触发 `reserve_rejections=18`，四个请求最终完成并清理；报告与线程版容量证据分开。
+- 测试：`test_pd_runtime` 16 项、`test_pd_codec` 1 项、`test_pd` 2 项通过；完整 315 项、306 通过，9 项环境失败。
+- 独立进程正常：P/D PIDs 880/881，D batch=2，主机区间最大重叠约 148.8 ms；取消和容量报告通过。
+- 故障矩阵（ready 前退出、import 后 D 崩溃、P export 后退出、父崩溃/孤儿资源）仍未运行；不能宣称进程故障恢复完成。
+
 ## 证据
 
 - 主报告：[pd-multi-npu.json](results/2026-12-09/pd-multi-npu.json)

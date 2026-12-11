@@ -468,5 +468,61 @@ class PdReleaseBudgetTests(unittest.TestCase):
         self.assertEqual(report["outstanding"], [])
 
 
+
+@unittest.skipUnless(AVAILABLE, "install the model extra for PD unsafe worker tests")
+class PdUnsafeWorkerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import torch
+        from minideepinfer.models.qwen3_5 import Qwen3_5Config, Qwen3_5ForCausalLM
+        torch.set_num_threads(1)
+        torch.manual_seed(2058)
+        cls.model = Qwen3_5ForCausalLM(Qwen3_5Config(
+            97, 32, 48, 4, 2, 1, 16, 2, 4, 8, 8,
+            ("linear_attention",) * 3 + ("full_attention",),
+            max_position_embeddings=64, partial_rotary_factor=0.5)).eval()
+
+    def test_cancelling_retry_is_blocked(self):
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import PDCoordinator
+        coordinator = PDCoordinator(ModelRunner(self.model, 64), ModelRunner(self.model, 64),
+                                    "tiny", capacity=64, max_inflight=1, budget=4)
+        record = dict(status="cancelling", cancel_requested=True, cancel_pending={"prefill"},
+                      unsafe_worker=False, name="A")
+        self.assertFalse(coordinator._can_reserve(record))
+        record.update(status="waiting_for_D", cancel_requested=False, cancel_pending=set())
+        self.assertTrue(coordinator._can_reserve(record))
+        record["unsafe_worker"] = True
+        self.assertFalse(coordinator._can_reserve(record))
+
+    def test_unsafe_decode_rejects_later_reserve(self):
+        import queue
+        from unittest.mock import patch
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import DecodeWorker
+
+        class UnsafeRunner(ModelRunner):
+            def synchronize(self):
+                raise RuntimeError("injected sync failure")
+
+        out = queue.Queue()
+        worker = DecodeWorker(UnsafeRunner(self.model, 64), "tiny", out, 64,
+                              capture_logits=True, decode_state_fn=lambda state: state)
+        worker.start()
+        worker.reserve("A", 8, 3, None)
+        self.assertTrue(out.get(timeout=5)["ok"])
+        with patch("minideepinfer.pd_runtime.import_state", side_effect=RuntimeError("partial import")):
+            worker.import_state("A", {})
+            failed = out.get(timeout=5)
+        self.assertEqual(failed["event"], "failed")
+        self.assertTrue(failed["unsafe"])
+        worker.reserve("B", 8, 3, None)
+        rejected = out.get(timeout=5)
+        self.assertFalse(rejected["ok"])
+        self.assertIn("unsafe", rejected["reason"])
+        worker.stop()
+        worker.join(timeout=5)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -47,7 +47,7 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
     tokenizer = AutoTokenizer.from_pretrained(model_directory, local_files_only=True)
     if capacity_stress:
         work = [dict(name=f"L{i}", prompt_ids=prompt_ids(tokenizer, 200), max_new_tokens=32,
-                     eos_token_id=None, arrival_ms=i * 20) for i in range(3)]
+                     eos_token_id=None, arrival_ms=i * 20) for i in range(4)]
     else:
         work = workload(tokenizer)
     config = Qwen3_5Config.from_dict(json.loads((Path(model_directory) / "config.json").read_text()))
@@ -73,6 +73,17 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
         raise
     startup_ms = (time.perf_counter_ns() - started) / 1e6
     p_proxy, d_proxy = ProcessProxy(p_inbox, p_proc), ProcessProxy(d_inbox, d_proc)
+    stopped = __import__("threading").Event()
+    def watch():
+        while not stopped.wait(0.1):
+            if not p_proc.is_alive():
+                events.put(dict(event="worker_failed", worker="prefill", pid=p_proc.pid,
+                                error=f"prefill exited with code {p_proc.exitcode}", unsafe=True))
+            if not d_proc.is_alive():
+                events.put(dict(event="worker_failed", worker="decode", pid=d_proc.pid,
+                                error=f"decode exited with code {d_proc.exitcode}", unsafe=True))
+    watcher = __import__("threading").Thread(target=watch, daemon=True)
+    watcher.start()
     status_rows = {}
 
     def clean():
@@ -95,7 +106,11 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
         prefill_worker=p_proxy, decode_worker=d_proxy, events=events,
         model_config=config, reference_fn=reference, clean_fn=clean)
     coordinator.start()
-    report = coordinator.run(work, cancel_after=cancel_after, timeout_seconds=300)
+    try:
+        report = coordinator.run(work, cancel_after=cancel_after, timeout_seconds=300)
+    finally:
+        stopped.set()
+        watcher.join(timeout=2)
     report.update(
         model=Path(model_directory).name, p_device=p_device, d_device=d_device,
         dtype="float32", python=platform.python_version(), torch=torch.__version__,

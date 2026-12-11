@@ -97,6 +97,10 @@ class PrefillWorker(threading.Thread):
 
     def _prefill(self, command):
         request_id = command["request_id"]
+        if self.unsafe:
+            self.outbox.put(dict(event="failed", request_id=request_id,
+                                 error="prefill worker is unsafe", unsafe=True))
+            return
         if request_id in self.cancelled:
             self.outbox.put(dict(event="cancelled", request_id=request_id))
             return
@@ -202,8 +206,6 @@ class PrefillWorker(threading.Thread):
                 continue
             if kind == "submit":
                 self._prefill(command)
-                if self.unsafe:
-                    break
         if not self.unsafe:
             for request_id in list(self.pending):
                 self._release(request_id)
@@ -245,6 +247,10 @@ class DecodeWorker(threading.Thread):
 
     def _reserve(self, command):
         request_id = command["request_id"]
+        if self.unsafe:
+            self.outbox.put(dict(event="reserved", request_id=request_id, ok=False,
+                                 reason="worker unsafe"))
+            return
         if request_id in self.reservations or request_id in self.active:
             self.outbox.put(dict(event="reserved", request_id=request_id, ok=False,
                                  reason="duplicate"))
@@ -265,6 +271,10 @@ class DecodeWorker(threading.Thread):
 
     def _import(self, command):
         request_id = command["request_id"]
+        if self.unsafe:
+            self.outbox.put(dict(event="failed", request_id=request_id,
+                                 error="decode worker is unsafe", unsafe=True))
+            return
         reservation = self.reservations.get(request_id)
         if reservation is None:
             self.outbox.put(dict(event="failed", request_id=request_id,
@@ -394,10 +404,8 @@ class DecodeWorker(threading.Thread):
                     self._release(command["request_id"])
                     self.outbox.put(dict(event="cancelled", request_id=command["request_id"],
                                          source="decode"))
-            if self.active:
+            if self.active and not self.unsafe:
                 self._step()
-                if self.unsafe:
-                    break
         if not self.unsafe:
             for request_id in set(self.reservations) | set(self.active):
                 self._release(request_id)
@@ -454,6 +462,10 @@ class PDCoordinator:
             return False
         return True
 
+    def _can_reserve(self, record):
+        return (record["status"] == "waiting_for_D" and not record["cancel_requested"]
+                and not record["cancel_pending"] and not record.get("unsafe_worker", False))
+
     def _begin_cancel(self, record):
         record["cancel_pending"] = {"prefill", "decode"}
         record["cancel_acks"] = set()
@@ -504,6 +516,7 @@ class PDCoordinator:
         backpressure_trace = []
         done = set()
         finished = False
+        worker_fault = False
         while not finished:
             now = perf_counter_ns()
             if (now - start) / 1e9 > timeout_seconds:
@@ -523,7 +536,7 @@ class PDCoordinator:
             # Submit due arrivals only while below the in-flight/byte caps.
             from .pd_state import estimate_state_bytes
             for record in list(pending):
-                if record["arrival_ns"] > now or record["status"] != "queued":
+                if worker_fault or record["arrival_ns"] > now or record["status"] != "queued":
                     continue
                 if len(outstanding) >= self.max_inflight:
                     backpressure += 1
@@ -554,11 +567,10 @@ class PDCoordinator:
                 record["enqueue_ns"] = now
             # Held states are already accounted once; never add their own size twice.
             for name in list(held):
-                if name in reserve_sent:
+                if name in reserve_sent or not self._can_reserve(records[name]):
                     continue
                 reserve_sent.add(name)
                 held_record = records[name]
-                held_record["status"] = "waiting_for_D"
                 self.decode.reserve(name, len(held_record["prompt_ids"]),
                                     held_record["max_new_tokens"],
                                     held_record["eos_token_id"], handoff_id=name)
@@ -576,6 +588,18 @@ class PDCoordinator:
                 continue
             kind = event.get("event")
             name = event.get("request_id")
+            if kind == "worker_failed":
+                worker_fault = True
+                for other in records.values():
+                    if other["status"] not in ("finished", "cancelled", "failed"):
+                        other["status"] = "failed"
+                        other["error"] = event.get("error", "worker failed")
+                        other["unsafe"] = True
+                outstanding.clear()
+                held.clear()
+                reserve_sent.clear()
+                pending.clear()
+                continue
             record = records.get(name)
             if record is None:
                 continue
@@ -705,13 +729,12 @@ class PDCoordinator:
             if kind in ("finished", "cancelled", "failed"):
                 for held_name in list(held):
                     record2 = records[held_name]
-                    if held_name in reserve_sent:
+                    if held_name in reserve_sent or not self._can_reserve(record2):
                         continue
                     reserve_sent.add(held_name)
                     self.decode.reserve(held_name, len(record2["prompt_ids"]),
                                         record2["max_new_tokens"], record2["eos_token_id"],
                                         handoff_id=held_name)
-                    record2["status"] = "waiting_for_D"
         # Stop workers before the local reference and cleanup checks.
         service_end = perf_counter_ns()
         workers_stopped = self.stop()
@@ -759,11 +782,11 @@ class PDCoordinator:
         end = perf_counter_ns()
         return self._report(records, start, service_end, end, outstanding, clean_p, clean_d,
                             peak_bytes, max_batch, reserve_rejections, backpressure,
-                            workers_stopped, reference_ms, backpressure_trace)
+                            workers_stopped, reference_ms, backpressure_trace, worker_fault)
 
     def _report(self, records, start, service_end, end, outstanding, clean_p, clean_d,
                 peak_bytes, max_batch, reserve_rejections, backpressure,
-                workers_stopped, reference_ms, backpressure_trace):
+                workers_stopped, reference_ms, backpressure_trace, worker_fault):
         intervals_p = []
         intervals_d = []
         rows = {}
@@ -842,6 +865,7 @@ class PDCoordinator:
             numerical_rows_compared=len(numeric_rows),
             expected_terminals=expected,
             unexpected_failures=unexpected_failed,
+            worker_fault=worker_fault,
             finished_count=sum(row["status"] == "finished" for row in rows.values()),
             cancelled_count=sum(row["status"] == "cancelled" for row in rows.values()),
             failed_count=sum(row["status"] == "failed" for row in rows.values()),

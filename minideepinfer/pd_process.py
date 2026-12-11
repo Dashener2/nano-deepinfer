@@ -24,8 +24,10 @@ def prefill_process_main(model_directory, device, capacity, budget, inbox, event
                  and not runner.cache.linear_states and not worker.unsafe)
         status.put(dict(worker="prefill", clean=clean, pid=os.getpid()))
     except BaseException as error:
-        ready.put(dict(event="error", worker="prefill", pid=os.getpid(),
-                       error=f"{type(error).__name__}: {error}"))
+        message = f"{type(error).__name__}: {error}"
+        ready.put(dict(event="error", worker="prefill", pid=os.getpid(), error=message))
+        events.put(dict(event="worker_failed", worker="prefill", pid=os.getpid(),
+                        error=message, unsafe=True))
         status.put(dict(worker="prefill", clean=False, pid=os.getpid()))
 
 
@@ -42,8 +44,10 @@ def decode_process_main(model_directory, device, capacity, inbox, events, ready,
                  and not runner.cache.linear_states and not worker.unsafe)
         status.put(dict(worker="decode", clean=clean, pid=os.getpid()))
     except BaseException as error:
-        ready.put(dict(event="error", worker="decode", pid=os.getpid(),
-                       error=f"{type(error).__name__}: {error}"))
+        message = f"{type(error).__name__}: {error}"
+        ready.put(dict(event="error", worker="decode", pid=os.getpid(), error=message))
+        events.put(dict(event="worker_failed", worker="decode", pid=os.getpid(),
+                        error=message, unsafe=True))
         status.put(dict(worker="decode", clean=False, pid=os.getpid()))
 
 
