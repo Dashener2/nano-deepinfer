@@ -717,6 +717,23 @@ class PDCoordinator:
                         record["error"] = event.get("error")
                         record["unsafe"] = bool(event.get("unsafe"))
                         if record["unsafe"]:
+                            worker_fault = True
+                            record["unsafe_worker"] = True
+                            if event.get("worker") in self.worker_health:
+                                self.worker_health[event["worker"]] = "failed"
+                            for other in records.values():
+                                if other["cancel_pending"]:
+                                    other["cancel_unconfirmed"] = True
+                                    other["cancel_pending"] = set()
+                                if other["status"] not in ("finished", "cancelled", "failed"):
+                                    other["status"] = "failed"
+                                    other["error"] = f"worker unsafe: {event.get('error')}"
+                                    other["unsafe"] = True
+                                    other["unsafe_worker"] = True
+                            outstanding.clear()
+                            held.clear()
+                            reserve_sent.clear()
+                            pending.clear()
                             record_done = True
                         else:
                             if not record["cancel_pending"]:

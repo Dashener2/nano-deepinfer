@@ -29,20 +29,32 @@
 
 环境：Qwen3.5-0.8B、FP32、P/D 两个独立 PID、主机中转。报告：[pd-process-npu.json](results/2026-12-10/pd-process-npu.json)。
 
-- P PID `6173`，D PID `6174`；启动/加载约 **6987.5 ms**，与稳定服务时间分开。
+- P PID `11380`，D PID `11381`；启动/加载约 **7788.6 ms**，与稳定服务时间分开。
 - A/B/C 全部 finished，输出与独立本地参考一致；D 首步 logits 最大差 `0 / 1.717e-05 / 0`。
-- D 最大 batch=2；P(B) 与 D(A) 主机函数区间最大重叠约 **63.7 ms**。
-- `service_elapsed_ms=2238.8 ms` 不含参考；`reference_ms=3634.3 ms` 单独记录。
+- D 最大 batch=2；P(B) 与 D(A) 主机函数区间最大重叠约 **65.5 ms**。
+- `service_elapsed_ms=2206.0 ms` 不含参考；`reference_ms=4406.9 ms` 单独记录。
 - 三个请求 `release_ack=True`，P/D 前缀、线性状态和槽位清空。
 - 进程版 transfer/import 明显高于线程版（例如 A transfer 171 ms、import 92 ms），说明 IPC/拷贝成本真实存在，不宣称进程版更快。
 
 取消：[pd-process-cancel-npu.json](results/2026-12-10/pd-process-cancel-npu.json)。B 在 900 ms 取消，A/C 成功完成，资源清空；P/D 仍是不同 PID。
 
-容量/背压：[pd-process-capacity-npu.json](results/2026-12-10/pd-process-capacity-npu.json)。4 个 200-token 请求、输出 32、容量 512、在途 4；`reserve_rejections=6`，最终四个请求全部完成、输出匹配参考，D batch=2，资源清空。该报告补上了独立进程的 reject→恢复路径。
+容量/背压：[pd-process-capacity-npu.json](results/2026-12-10/pd-process-capacity-npu.json)。4 个 200-token 请求、输出 32、容量 512、在途 4；`reserve_rejections=4`，最终四个请求全部完成、输出匹配参考，D batch=2，资源清空。该报告补上了独立进程的 reject→恢复路径。
+
+## 故障注入（部分）
+
+已加入 `--corrupt-state`、`--fault-worker`/`--fault-after-ms` 和 watchdog，实机得到 3 个有界失败报告：
+
+| 场景 | 报告 | 观察 |
+| --- | --- | --- |
+| D 收到损坏状态帧 | [pd-process-corrupt-npu.json](results/2026-12-10/pd-process-corrupt-npu.json) | decode health=failed，3 请求 failed，进程以错误码退出，clean_decode=False |
+| D 空闲/准 decode 时被 terminate | [pd-process-kill-d-npu.json](results/2026-12-10/pd-process-kill-d-npu.json) | decode health=failed，worker_fault=True，父端有界退出 |
+| P prefill 时被 terminate | [pd-process-kill-p-npu.json](results/2026-12-10/pd-process-kill-p-npu.json) | prefill health=failed，请求 failed，clean_prefill=False |
+
+这三项证明了“故障会升级到 Worker 级并停止服务”，但六项矩阵中 **ready 前退出、D import 后/release ACK 前退出、父端异常退出** 仍未运行；不能把三项 smoke 写成完整故障验收。
 
 ## 未运行/边界
 
-- PD-027 的启动未 ready、P/D 各阶段崩溃、部分导入后子进程退出、父进程崩溃/孤儿资源测试尚未实现。
+- PD-027/035 的六项故障矩阵目前只跑通 damaged frame、D terminate、P terminate 三项；ready 前退出、D import 后/release ACK 前退出、父进程异常退出仍 `not_run`。
 - 进程版 D 容量压力已形成确定性 reject（6 次），但只验证“拒绝后重试完成”，没有测量背压对入口延迟的细节。
 - 未做多 P/D、RDMA、跨机网络、张量并行；设备时间线仍是主机 Worker 区间，不是同步 NPU 事件时间线。
 - 进程版只验证正常与取消；不能据此宣称故障可恢复或性能提升。
@@ -64,7 +76,7 @@ docker exec -e OMP_NUM_THREADS=1 -w /workspace/deepinfer/mini-deepinfer \
 python -m unittest tests.test_pd_codec tests.test_pd_runtime tests.test_pd -v
 ```
 
-测试：`test_pd_codec` 1 项、`test_pd_runtime` 16 项、`test_pd` 2 项通过；完整 315 项、306 通过，9 项 `test_qwen3_5` 环境失败。
+测试：`test_pd_codec` 1 项、`test_pd_runtime` 17 项、`test_pd` 2 项通过；完整 316 项、307 通过，9 项 `test_qwen3_5` 环境失败。
 
 ## 面试复盘
 

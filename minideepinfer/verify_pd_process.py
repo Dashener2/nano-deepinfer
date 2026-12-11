@@ -187,6 +187,11 @@ def main():
     print(f"p_pid={report['p_pid']} d_pid={report['d_pid']} "
           f"startup={report['startup_ms']:.1f}ms passed={report['passed']} "
           f"clean={report['clean_prefill'] and report['clean_decode']}")
+    import os
+    import sys
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0 if report.get("passed") else 1)
 
 
 if __name__ == "__main__":

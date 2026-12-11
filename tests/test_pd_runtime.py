@@ -498,6 +498,31 @@ class PdUnsafeWorkerTests(unittest.TestCase):
         coordinator.worker_health["decode"] = "failed"
         self.assertFalse(coordinator._can_reserve(record))
 
+    def test_unsafe_failure_promotes_worker_health(self):
+        from unittest.mock import patch
+        from minideepinfer.model_runner import ModelRunner
+        from minideepinfer.pd_runtime import PDCoordinator
+
+        class UnsafeRunner(ModelRunner):
+            def synchronize(self):
+                raise RuntimeError("injected sync failure")
+
+        coordinator = PDCoordinator(ModelRunner(self.model, 64), UnsafeRunner(self.model, 64),
+                                    "tiny", capacity=64, capture_logits=True,
+                                    max_inflight=2, budget=4)
+        coordinator.start()
+        work = [dict(name="A", prompt_ids=tuple(range(1, 9)), max_new_tokens=3,
+                     eos_token_id=None, arrival_ms=0),
+                dict(name="B", prompt_ids=tuple(range(20, 28)), max_new_tokens=3,
+                     eos_token_id=None, arrival_ms=0)]
+        with patch("minideepinfer.pd_runtime.import_state", side_effect=RuntimeError("partial import")):
+            report = coordinator.run(work, timeout_seconds=30)
+        self.assertEqual(report["worker_health"]["decode"], "failed")
+        self.assertTrue(report["worker_fault"])
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["failed_count"], 2)
+        self.assertEqual(report["outstanding"], [])
+
     def test_unsafe_decode_rejects_later_reserve(self):
         import queue
         from unittest.mock import patch

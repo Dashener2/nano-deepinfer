@@ -3,11 +3,11 @@
   "capacity": 512,
   "max_inflight": 2,
   "max_inflight_bytes": 67108864,
-  "start_ns": 4326545191563395,
-  "end_ns": 4326555815899505,
-  "service_elapsed_ms": 2238.820582,
-  "elapsed_ms": 10624.33611,
-  "reference_ms": 3634.314396,
+  "start_ns": 4329935902121471,
+  "end_ns": 4329947777849873,
+  "service_elapsed_ms": 2206.040033,
+  "elapsed_ms": 11875.728402,
+  "reference_ms": 4406.900835,
   "requests": {
     "A": {
       "prompt_len": 96,
@@ -30,26 +30,26 @@
         279,
         829
       ],
-      "p_prefill_ms": 661.421537,
-      "export_ms": 7.978301,
-      "import_ms": 92.262799,
-      "transfer_ms": 214.274853,
-      "p_first_token_ms": 662.145596,
-      "d_first_decode_ms": 1135.569996,
-      "first_delivery_ms": 884.675261,
-      "e2e_ms": 1711.806538,
+      "p_prefill_ms": 672.360842,
+      "export_ms": 14.613562,
+      "import_ms": 134.620605,
+      "transfer_ms": 243.724965,
+      "p_first_token_ms": 673.068171,
+      "d_first_decode_ms": 1143.487711,
+      "first_delivery_ms": 931.853636,
+      "e2e_ms": 1713.664293,
       "itl_ms": [
-        251.210728,
-        36.889092,
-        90.372003,
-        81.308938,
-        49.618225,
-        46.356983,
-        45.065212,
-        45.138114,
-        53.762561,
-        82.390342,
-        45.019079
+        212.696048,
+        42.171209,
+        93.355262,
+        58.228019,
+        65.105148,
+        57.554112,
+        46.914911,
+        51.477036,
+        43.19487,
+        46.972133,
+        64.141909
       ],
       "output_tokens": 12,
       "d_steps": 11,
@@ -87,8 +87,8 @@
       "error": null,
       "release_ack": true,
       "cancel_unconfirmed": false,
-      "p_prefill_start_ms": 0.724059,
-      "p_prefill_end_ms": 662.145596
+      "p_prefill_start_ms": 0.707329,
+      "p_prefill_end_ms": 673.068171
     },
     "B": {
       "prompt_len": 64,
@@ -109,24 +109,24 @@
         1528,
         321
       ],
-      "p_prefill_ms": 243.999498,
-      "export_ms": 5.935689,
-      "import_ms": 6.683618,
-      "transfer_ms": 258.943538,
-      "p_first_token_ms": 948.408223,
-      "d_first_decode_ms": 1263.736198,
-      "first_delivery_ms": 1213.419255,
-      "e2e_ms": 1711.919293,
+      "p_prefill_ms": 282.302438,
+      "export_ms": 11.104179,
+      "import_ms": 5.561275,
+      "transfer_ms": 226.270748,
+      "p_first_token_ms": 997.376611,
+      "d_first_decode_ms": 1280.774893,
+      "first_delivery_ms": 1234.932886,
+      "e2e_ms": 1713.811739,
       "itl_ms": [
-        61.517473,
-        69.828947,
-        49.432947,
-        46.364263,
-        45.085423,
-        45.120723,
-        53.773242,
-        82.407362,
-        44.969658
+        46.760235,
+        56.961978,
+        64.881408,
+        57.563083,
+        46.943712,
+        51.445284,
+        43.1931,
+        46.970483,
+        64.15957
       ],
       "output_tokens": 10,
       "d_steps": 9,
@@ -160,8 +160,8 @@
       "error": null,
       "release_ack": true,
       "cancel_unconfirmed": false,
-      "p_prefill_start_ms": 704.408725,
-      "p_prefill_end_ms": 948.408223
+      "p_prefill_start_ms": 715.074173,
+      "p_prefill_end_ms": 997.376611
     },
     "C": {
       "prompt_len": 32,
@@ -180,22 +180,22 @@
         357,
         16401
       ],
-      "p_prefill_ms": 111.074065,
-      "export_ms": 9.908768,
-      "import_ms": 5.598365,
-      "transfer_ms": 114.709701,
-      "p_first_token_ms": 1823.423815,
-      "d_first_decode_ms": 1988.900787,
-      "first_delivery_ms": 1648.213451,
-      "e2e_ms": 1938.580463,
+      "p_prefill_ms": 111.158384,
+      "export_ms": 15.31382,
+      "import_ms": 6.1809,
+      "transfer_ms": 90.260347,
+      "p_first_token_ms": 1825.427721,
+      "d_first_decode_ms": 1968.233867,
+      "first_delivery_ms": 1631.154185,
+      "e2e_ms": 1904.784952,
       "itl_ms": [
-        41.639434,
-        34.499467,
-        34.82811,
-        34.734246,
-        35.056039,
-        40.980727,
-        68.628989
+        38.406576,
+        44.802725,
+        39.630716,
+        38.278811,
+        34.846832,
+        37.838623,
+        39.826484
       ],
       "output_tokens": 8,
       "d_steps": 7,
@@ -225,15 +225,15 @@
       "error": null,
       "release_ack": true,
       "cancel_unconfirmed": false,
-      "p_prefill_start_ms": 1712.34975,
-      "p_prefill_end_ms": 1823.423815
+      "p_prefill_start_ms": 1714.269337,
+      "p_prefill_end_ms": 1825.427721
     }
   },
   "overlaps": [
     {
       "p_request": "B",
       "d_request": "A",
-      "overlap_ms": 63.66728
+      "overlap_ms": 65.460622
     }
   ],
   "overlap_scope": "host-side worker function intervals; not a synchronized NPU device timeline",
@@ -859,10 +859,22 @@
     {
       "request": "C",
       "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
     }
   ],
   "reserve_rejections": 0,
-  "backpressure_events": 155,
+  "backpressure_events": 158,
   "clean_prefill": true,
   "clean_decode": true,
   "workers_stopped": true,
@@ -894,21 +906,21 @@
   "torch": "2.10.0+cpu",
   "model_id": "d08dbde99f429726",
   "budget": 32,
-  "startup_ms": 6987.506743,
+  "startup_ms": 7788.571891,
   "workers": {
-    "prefill": {
-      "event": "ready",
-      "worker": "prefill",
-      "pid": 6173,
-      "device": "npu:0",
-      "model_id": "d08dbde99f429726",
-      "protocol": 1
-    },
     "decode": {
       "event": "ready",
       "worker": "decode",
-      "pid": 6174,
+      "pid": 11381,
       "device": "npu:1",
+      "model_id": "d08dbde99f429726",
+      "protocol": 1
+    },
+    "prefill": {
+      "event": "ready",
+      "worker": "prefill",
+      "pid": 11380,
+      "device": "npu:0",
       "model_id": "d08dbde99f429726",
       "protocol": 1
     }
@@ -917,16 +929,16 @@
     "decode": {
       "worker": "decode",
       "clean": true,
-      "pid": 6174
+      "pid": 11381
     },
     "prefill": {
       "worker": "prefill",
       "clean": true,
-      "pid": 6173
+      "pid": 11380
     }
   },
-  "p_pid": 6173,
-  "d_pid": 6174,
+  "p_pid": 11380,
+  "d_pid": 11381,
   "fault_injection": null,
   "corrupt_state": false,
   "scope": "independent P/D processes on two logical Ascend devices; host-staged versioned state protocol; no RDMA or multi P/D claim",
@@ -1149,10 +1161,10 @@
     }
   ],
   "source_sha256": {
-    "minideepinfer/verify_pd_process.py": "cc0bcf18a41b1febf8d9f77a23e32beccbf7a13ff5ee70679d627e2ee2d65932",
+    "minideepinfer/verify_pd_process.py": "692c86104ff9eb50dfad1bb2b60d4b77c693d1609afe1fd841ebd38955a77e75",
     "minideepinfer/pd_process.py": "50e642df43c9dff52a3c511549c457cccdb45c998e65743f4cd9199e9d8440f2",
     "minideepinfer/pd_codec.py": "fddacd609dd871bf1f69d17332309d300e7a0bd69fb8bdb3173d9f89ff95a5d1",
-    "minideepinfer/pd_runtime.py": "d6d9e4d8395f8754321fb442976deaa335fc01a3b2eb4d76b5871e4c811b966c",
+    "minideepinfer/pd_runtime.py": "99099dcd55363a171f3ad0536799f18261f5e859043b8aea933978c8b86087df",
     "minideepinfer/pd_state.py": "75ada6d57efc11f83301eeafeaadb56e02e443ce6ec25d9e86b72a35ce766653",
     "minideepinfer/model_runner.py": "b4301af59381e8eecf9e69872fc171bc27116b747b1f6a0bf07d178f047bf3e0",
     "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
