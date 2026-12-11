@@ -127,7 +127,7 @@ class PrefillWorker(threading.Thread):
             if sync_error is None:
                 self._release(request_id)
             self.outbox.put(dict(event="failed", request_id=request_id,
-                                 error=f"{type(error).__name__}: {error}",
+                                 error=f"{type(error).__name__}: {error}", worker="prefill",
                                  sync_error=None if sync_error is None else str(sync_error),
                                  unsafe=sync_error is not None))
             return
@@ -164,7 +164,7 @@ class PrefillWorker(threading.Thread):
             if sync_error is None:
                 self._release(request_id)
             self.outbox.put(dict(event="failed", request_id=request_id,
-                                 error=f"{type(error).__name__}: {error}",
+                                 error=f"{type(error).__name__}: {error}", worker="prefill",
                                  sync_error=None if sync_error is None else str(sync_error),
                                  unsafe=sync_error is not None))
             return
@@ -273,12 +273,13 @@ class DecodeWorker(threading.Thread):
         request_id = command["request_id"]
         if self.unsafe:
             self.outbox.put(dict(event="failed", request_id=request_id,
-                                 error="decode worker is unsafe", unsafe=True))
+                                 error="decode worker is unsafe", worker="decode", unsafe=True))
             return
         reservation = self.reservations.get(request_id)
         if reservation is None:
             self.outbox.put(dict(event="failed", request_id=request_id,
-                                 error="import without reservation"))
+                                 error="import without reservation", worker="decode",
+                                 unsafe=False))
             return
         state = (self.decode_state_fn(command["state"])
                  if self.decode_state_fn is not None else command["state"])
@@ -292,7 +293,7 @@ class DecodeWorker(threading.Thread):
         except ValueError as error:
             self._release(request_id)
             self.outbox.put(dict(event="failed", request_id=request_id,
-                                 error=f"{type(error).__name__}: {error}",
+                                 error=f"{type(error).__name__}: {error}", worker="decode",
                                  sync_error=None, unsafe=False))
             return
         except Exception as error:
@@ -305,7 +306,7 @@ class DecodeWorker(threading.Thread):
             if sync_error is None:
                 self._release(request_id)
             self.outbox.put(dict(event="failed", request_id=request_id,
-                                 error=f"{type(error).__name__}: {error}",
+                                 error=f"{type(error).__name__}: {error}", worker="decode",
                                  sync_error=None if sync_error is None else str(sync_error),
                                  unsafe=sync_error is not None))
             return
@@ -434,6 +435,7 @@ class PDCoordinator:
         self.state_filter = state_filter
         self.max_inflight = max_inflight
         self.max_inflight_bytes = max_inflight_bytes
+        self.worker_health = {"prefill": "ready", "decode": "ready"}
 
     def start(self):
         self.prefill.start()
@@ -465,7 +467,8 @@ class PDCoordinator:
 
     def _can_reserve(self, record):
         return (record["status"] == "waiting_for_D" and not record["cancel_requested"]
-                and not record["cancel_pending"] and not record.get("unsafe_worker", False))
+                and not record["cancel_pending"] and self.worker_health["decode"] == "ready"
+                and not record.get("unsafe_worker", False))
 
     def _begin_cancel(self, record):
         record["cancel_pending"] = {"prefill", "decode"}
@@ -509,6 +512,7 @@ class PDCoordinator:
                 estimate_bytes=0, d_batch_sizes=[], cancel_requested=False,
                 cancel_pending=set(), cancel_acks=set(), unsafe=False,
                 release_pending=False, release_ack=False, awaiting_release=False,
+                cancel_unconfirmed=False,
             )
         pending = list(records.values())
         outstanding, held, reserve_sent = set(), {}, set()
@@ -537,7 +541,8 @@ class PDCoordinator:
             # Submit due arrivals only while below the in-flight/byte caps.
             from .pd_state import estimate_state_bytes
             for record in list(pending):
-                if worker_fault or record["arrival_ns"] > now or record["status"] != "queued":
+                if (worker_fault or self.worker_health["prefill"] != "ready"
+                        or record["arrival_ns"] > now or record["status"] != "queued"):
                     continue
                 if len(outstanding) >= self.max_inflight:
                     backpressure += 1
@@ -591,11 +596,17 @@ class PDCoordinator:
             name = event.get("request_id")
             if kind == "worker_failed":
                 worker_fault = True
+                if event.get("worker") in self.worker_health:
+                    self.worker_health[event["worker"]] = "failed"
                 for other in records.values():
+                    if other["cancel_pending"]:
+                        other["cancel_unconfirmed"] = True
+                        other["cancel_pending"] = set()
                     if other["status"] not in ("finished", "cancelled", "failed"):
                         other["status"] = "failed"
                         other["error"] = event.get("error", "worker failed")
                         other["unsafe"] = True
+                        other["unsafe_worker"] = True
                 outstanding.clear()
                 held.clear()
                 reserve_sent.clear()
@@ -823,6 +834,7 @@ class PDCoordinator:
                 first_logits_allclose=record.get("first_logits_allclose"),
                 state_bytes=record["state_bytes"], error=record.get("error"),
                 release_ack=record.get("release_ack", False),
+                cancel_unconfirmed=record.get("cancel_unconfirmed", False),
                 p_prefill_start_ms=((record["p_prefill_start_ns"] - start) / 1e6
                                     if record["p_prefill_start_ns"] else None),
                 p_prefill_end_ms=((record["p_prefill_end_ns"] - start) / 1e6
@@ -869,6 +881,8 @@ class PDCoordinator:
             expected_terminals=expected,
             unexpected_failures=unexpected_failed,
             worker_fault=worker_fault,
+            worker_health=dict(self.worker_health),
+            cancel_unconfirmed=[name for name, row in rows.items() if row.get("cancel_unconfirmed")],
             finished_count=sum(row["status"] == "finished" for row in rows.values()),
             cancelled_count=sum(row["status"] == "cancelled" for row in rows.values()),
             failed_count=sum(row["status"] == "failed" for row in rows.values()),

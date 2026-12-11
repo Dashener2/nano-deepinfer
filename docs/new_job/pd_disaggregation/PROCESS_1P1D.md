@@ -29,21 +29,21 @@
 
 环境：Qwen3.5-0.8B、FP32、P/D 两个独立 PID、主机中转。报告：[pd-process-npu.json](results/2026-12-10/pd-process-npu.json)。
 
-- P PID `3868`，D PID `3869`；启动/加载约 **6148.0 ms**，与稳定服务时间分开。
+- P PID `6173`，D PID `6174`；启动/加载约 **6987.5 ms**，与稳定服务时间分开。
 - A/B/C 全部 finished，输出与独立本地参考一致；D 首步 logits 最大差 `0 / 1.717e-05 / 0`。
-- D 最大 batch=2；P(B) 与 D(A) 主机函数区间最大重叠约 **97.7 ms**。
-- `service_elapsed_ms=1864.0 ms` 不含参考；`reference_ms=3435.0 ms` 单独记录。
+- D 最大 batch=2；P(B) 与 D(A) 主机函数区间最大重叠约 **63.7 ms**。
+- `service_elapsed_ms=2238.8 ms` 不含参考；`reference_ms=3634.3 ms` 单独记录。
 - 三个请求 `release_ack=True`，P/D 前缀、线性状态和槽位清空。
 - 进程版 transfer/import 明显高于线程版（例如 A transfer 171 ms、import 92 ms），说明 IPC/拷贝成本真实存在，不宣称进程版更快。
 
 取消：[pd-process-cancel-npu.json](results/2026-12-10/pd-process-cancel-npu.json)。B 在 900 ms 取消，A/C 成功完成，资源清空；P/D 仍是不同 PID。
 
-容量/背压：[pd-process-capacity-npu.json](results/2026-12-10/pd-process-capacity-npu.json)。4 个 200-token 请求、输出 32、容量 512、在途 4；`reserve_rejections=2`，最终四个请求全部完成、输出匹配参考，D batch=2，资源清空。该报告补上了独立进程的 reject→恢复路径。
+容量/背压：[pd-process-capacity-npu.json](results/2026-12-10/pd-process-capacity-npu.json)。4 个 200-token 请求、输出 32、容量 512、在途 4；`reserve_rejections=6`，最终四个请求全部完成、输出匹配参考，D batch=2，资源清空。该报告补上了独立进程的 reject→恢复路径。
 
 ## 未运行/边界
 
 - PD-027 的启动未 ready、P/D 各阶段崩溃、部分导入后子进程退出、父进程崩溃/孤儿资源测试尚未实现。
-- 进程版 D 容量压力已形成确定性 reject（2 次），但只验证“拒绝后重试完成”，没有测量背压对入口延迟的细节。
+- 进程版 D 容量压力已形成确定性 reject（6 次），但只验证“拒绝后重试完成”，没有测量背压对入口延迟的细节。
 - 未做多 P/D、RDMA、跨机网络、张量并行；设备时间线仍是主机 Worker 区间，不是同步 NPU 事件时间线。
 - 进程版只验证正常与取消；不能据此宣称故障可恢复或性能提升。
 

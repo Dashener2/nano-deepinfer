@@ -494,6 +494,9 @@ class PdUnsafeWorkerTests(unittest.TestCase):
         self.assertTrue(coordinator._can_reserve(record))
         record["unsafe_worker"] = True
         self.assertFalse(coordinator._can_reserve(record))
+        record["unsafe_worker"] = False
+        coordinator.worker_health["decode"] = "failed"
+        self.assertFalse(coordinator._can_reserve(record))
 
     def test_unsafe_decode_rejects_later_reserve(self):
         import queue
