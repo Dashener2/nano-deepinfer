@@ -40,7 +40,8 @@ def workload(tokenizer):
 
 def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budget=32,
         max_inflight=2, max_inflight_bytes=64 * 1024 * 1024, output=None,
-        cancel_after=None, capacity_stress=False):
+        cancel_after=None, capacity_stress=False, corrupt_state=False,
+        fault_worker=None, fault_after_ms=800):
     from transformers import AutoTokenizer
     from .models.qwen3_5 import Qwen3_5Config
 
@@ -100,15 +101,30 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
                 model_directory, p_device, torch.float32, capacity)
         return local_reference(reference_model["runner"].model, prompt, max_new, eos, capacity)
 
+    state_filter = None
+    if corrupt_state:
+        def state_filter(packet):
+            return {"meta": packet["meta"], "payload": packet["payload"][:-4]}
     coordinator = PDCoordinator(
         None, None, model_id, capacity=capacity, capture_logits=True,
         max_inflight=max_inflight, max_inflight_bytes=max_inflight_bytes, budget=budget,
         prefill_worker=p_proxy, decode_worker=d_proxy, events=events,
-        model_config=config, reference_fn=reference, clean_fn=clean)
+        model_config=config, reference_fn=reference, clean_fn=clean, state_filter=state_filter)
     coordinator.start()
+    fault_stop = __import__("threading").Event()
+    fault = [None]
+    if fault_worker:
+        def inject():
+            if fault_stop.wait(fault_after_ms / 1000):
+                return
+            target = p_proc if fault_worker == "prefill" else d_proc
+            fault[0] = f"terminated {fault_worker} pid {target.pid}"
+            target.terminate()
+        __import__("threading").Thread(target=inject, daemon=True).start()
     try:
         report = coordinator.run(work, cancel_after=cancel_after, timeout_seconds=300)
     finally:
+        fault_stop.set()
         stopped.set()
         watcher.join(timeout=2)
     report.update(
@@ -118,6 +134,7 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
         startup_ms=startup_ms,
         workers=workers, worker_status=status_rows,
         p_pid=p_proc.pid, d_pid=d_proc.pid,
+        fault_injection=fault[0], corrupt_state=corrupt_state,
         scope="independent P/D processes on two logical Ascend devices; host-staged "
               "versioned state protocol; no RDMA or multi P/D claim",
         workload=work,
@@ -153,12 +170,16 @@ def main():
     parser.add_argument("--cancel", help="request name to cancel")
     parser.add_argument("--cancel-after-ms", type=int, default=900)
     parser.add_argument("--capacity-stress", action="store_true")
+    parser.add_argument("--corrupt-state", action="store_true")
+    parser.add_argument("--fault-worker", choices=("prefill", "decode"))
+    parser.add_argument("--fault-after-ms", type=int, default=800)
     parser.add_argument("--output", type=Path, default=Path("outputs/pd-process.json"))
     args = parser.parse_args()
     cancel_after = {args.cancel: args.cancel_after_ms} if args.cancel else None
     report = run(args.model, args.p_device, args.d_device, args.capacity, args.budget,
                  args.max_inflight, args.max_inflight_bytes, args.output, cancel_after,
-                 args.capacity_stress)
+                 args.capacity_stress, args.corrupt_state, args.fault_worker,
+                 args.fault_after_ms)
     for name, row in report["requests"].items():
         print(f"{name}: {row['status']} tokens={row['output_tokens']} "
               f"match={row.get('output_match')} logits={row.get('first_logits_max_abs')} "

@@ -419,7 +419,7 @@ class PDCoordinator:
                  capture_logits=False, max_inflight=2, max_inflight_bytes=64 * 1024 * 1024,
                  budget=32, prefill_release_gate=None, prefill_release_entered=None,
                  prefill_worker=None, decode_worker=None, events=None,
-                 model_config=None, reference_fn=None, clean_fn=None):
+                 model_config=None, reference_fn=None, clean_fn=None, state_filter=None):
         self.p_runner, self.d_runner = prefill_runner, decode_runner
         self.model_id, self.capacity = model_id, capacity
         self.events = events or queue.Queue()
@@ -431,6 +431,7 @@ class PDCoordinator:
         self.model_config = model_config or (prefill_runner.model.config if prefill_runner else None)
         self.reference_fn = reference_fn
         self.clean_fn = clean_fn
+        self.state_filter = state_filter
         self.max_inflight = max_inflight
         self.max_inflight_bytes = max_inflight_bytes
 
@@ -610,7 +611,9 @@ class PDCoordinator:
                               p_prefill_end_ns=event["prefill_end_ns"],
                               p_prefill_ms=event["p_prefill_ms"],
                               p_first_token_ns=event["first_token_ns"],
-                              first_token=event["first_token"], state=event["state"],
+                              first_token=event["first_token"],
+                              state=(self.state_filter(event["state"])
+                                     if self.state_filter is not None else event["state"]),
                               state_bytes=event["nbytes"], accounted_bytes=event["nbytes"],
                               prefilled_ns=event.get("prefilled_ns", event["prefill_end_ns"]),
                               export_ms=event.get("export_ms"))
