@@ -1,0 +1,720 @@
+{
+  "protocol_version": 1,
+  "capacity": 512,
+  "max_inflight": 2,
+  "max_inflight_bytes": 67108864,
+  "start_ns": 4333145238254930,
+  "end_ns": 4333152647497912,
+  "service_elapsed_ms": 1407.617824,
+  "elapsed_ms": 7409.242982,
+  "reference_ms": 0.00322,
+  "requests": {
+    "A": {
+      "prompt_len": 96,
+      "max_new_tokens": 12,
+      "arrival_ms": 0.0,
+      "status": "failed",
+      "finish": null,
+      "first_token": 357,
+      "output": [],
+      "p_prefill_ms": 730.223381,
+      "export_ms": 7.500614,
+      "import_ms": null,
+      "transfer_ms": null,
+      "p_first_token_ms": 730.870487,
+      "d_first_decode_ms": null,
+      "first_delivery_ms": null,
+      "e2e_ms": null,
+      "itl_ms": [],
+      "output_tokens": 0,
+      "d_steps": 0,
+      "d_batch_sizes": [],
+      "reference": null,
+      "output_match": null,
+      "first_logits_max_abs": null,
+      "first_logits_allclose": null,
+      "state_bytes": 22560768,
+      "error": "decode exited with code -15",
+      "release_ack": false,
+      "cancel_unconfirmed": false,
+      "missing_cancel_acks": [],
+      "delivered_tokens": 0,
+      "p_prefill_start_ms": 0.647106,
+      "p_prefill_end_ms": 730.870487
+    },
+    "B": {
+      "prompt_len": 64,
+      "max_new_tokens": 10,
+      "arrival_ms": 0.0,
+      "status": "failed",
+      "finish": null,
+      "first_token": null,
+      "output": [],
+      "p_prefill_ms": null,
+      "export_ms": null,
+      "import_ms": null,
+      "transfer_ms": null,
+      "p_first_token_ms": null,
+      "d_first_decode_ms": null,
+      "first_delivery_ms": null,
+      "e2e_ms": null,
+      "itl_ms": [],
+      "output_tokens": 0,
+      "d_steps": 0,
+      "d_batch_sizes": [],
+      "reference": null,
+      "output_match": null,
+      "first_logits_max_abs": null,
+      "first_logits_allclose": null,
+      "state_bytes": 0,
+      "error": "decode exited with code -15",
+      "release_ack": false,
+      "cancel_unconfirmed": false,
+      "missing_cancel_acks": [],
+      "delivered_tokens": 0,
+      "p_prefill_start_ms": null,
+      "p_prefill_end_ms": null
+    },
+    "C": {
+      "prompt_len": 32,
+      "max_new_tokens": 8,
+      "arrival_ms": 300.0,
+      "status": "failed",
+      "finish": null,
+      "first_token": null,
+      "output": [],
+      "p_prefill_ms": null,
+      "export_ms": null,
+      "import_ms": null,
+      "transfer_ms": null,
+      "p_first_token_ms": null,
+      "d_first_decode_ms": null,
+      "first_delivery_ms": null,
+      "e2e_ms": null,
+      "itl_ms": [],
+      "output_tokens": 0,
+      "d_steps": 0,
+      "d_batch_sizes": [],
+      "reference": null,
+      "output_match": null,
+      "first_logits_max_abs": null,
+      "first_logits_allclose": null,
+      "state_bytes": 0,
+      "error": "decode exited with code -15",
+      "release_ack": false,
+      "cancel_unconfirmed": false,
+      "missing_cancel_acks": [],
+      "delivered_tokens": 0,
+      "p_prefill_start_ms": null,
+      "p_prefill_end_ms": null
+    }
+  },
+  "overlaps": [],
+  "overlap_scope": "host-side worker function intervals; not a synchronized NPU device timeline",
+  "peak_state_bytes": 44335104,
+  "max_d_batch": 0,
+  "backpressure_trace": [
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    },
+    {
+      "request": "C",
+      "reason": "inflight"
+    }
+  ],
+  "reserve_rejections": 0,
+  "backpressure_events": 64,
+  "clean_prefill": true,
+  "clean_decode": false,
+  "workers_stopped": true,
+  "outputs_match_reference": null,
+  "numerical_logits_checked": null,
+  "numerical_rows_compared": 0,
+  "expected_terminals": {
+    "A": "finished",
+    "B": "finished",
+    "C": "finished"
+  },
+  "unexpected_failures": [
+    "A",
+    "B",
+    "C"
+  ],
+  "worker_fault": true,
+  "worker_health": {
+    "prefill": "ready",
+    "decode": "failed"
+  },
+  "cancel_unconfirmed": [],
+  "finished_count": 0,
+  "cancelled_count": 0,
+  "failed_count": 3,
+  "passed": false,
+  "outstanding": [],
+  "faults": {
+    "decode": {
+      "error": "decode exited with code -15",
+      "origin_ns": 4333146226957693,
+      "detected_ns": 4333146645825143,
+      "request_id": "A",
+      "duplicate_notifications": 0
+    }
+  },
+  "parent_stopped_accepting": true,
+  "worker_exit_requested": {
+    "prefill": true,
+    "decode": false
+  },
+  "worker_exit_observed": {
+    "prefill": true,
+    "decode": true
+  },
+  "escalation": {
+    "prefill": null,
+    "decode": null
+  },
+  "resource_confidence": {
+    "prefill": "confirmed",
+    "decode": "unknown"
+  },
+  "p_alive_final": false,
+  "p_exitcode": 0,
+  "d_alive_final": false,
+  "d_exitcode": -15,
+  "orphan_risk": false,
+  "session_end_ns": 4333152650880809,
+  "model": "model",
+  "p_device": "npu:0",
+  "d_device": "npu:1",
+  "dtype": "float32",
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "model_id": "d08dbde99f429726",
+  "budget": 32,
+  "startup_ms": 8013.079362,
+  "workers": {
+    "prefill": {
+      "event": "ready",
+      "worker": "prefill",
+      "pid": 27067,
+      "device": "npu:0",
+      "model_id": "d08dbde99f429726",
+      "protocol": 1
+    },
+    "decode": {
+      "event": "ready",
+      "worker": "decode",
+      "pid": 27068,
+      "device": "npu:1",
+      "model_id": "d08dbde99f429726",
+      "protocol": 1
+    }
+  },
+  "worker_status": {
+    "prefill": {
+      "worker": "prefill",
+      "clean": true,
+      "pid": 27067
+    }
+  },
+  "p_pid": 27067,
+  "d_pid": 27068,
+  "fault_injection": {
+    "stage": "after_import_before_ack",
+    "request_id": "A",
+    "handoff_id": "A",
+    "origin_ns": 4333146226957693,
+    "owners": {
+      "source": "prefill",
+      "staging": "parent",
+      "target": "decode"
+    }
+  },
+  "corrupt_state": false,
+  "fault_stage": "after_import_before_ack",
+  "scope": "independent P/D processes on two logical Ascend devices; host-staged versioned state protocol; no RDMA or multi P/D claim",
+  "workload": [
+    {
+      "name": "A",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13
+      ],
+      "max_new_tokens": 12,
+      "eos_token_id": null,
+      "arrival_ms": 0
+    },
+    {
+      "name": "B",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279
+      ],
+      "max_new_tokens": 10,
+      "eos_token_id": null,
+      "arrival_ms": 0
+    },
+    {
+      "name": "C",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320
+      ],
+      "max_new_tokens": 8,
+      "eos_token_id": null,
+      "arrival_ms": 300
+    }
+  ],
+  "source_sha256": {
+    "minideepinfer/verify_pd_process.py": "36c829e05bab96e58327fe4a9a3b95a02523348b2971f87b7bdb542aae035652",
+    "minideepinfer/pd_process.py": "61c7884a1746e1be9146c49dfdfba7e0ef9f9f98030151a531068b1204406972",
+    "minideepinfer/pd_codec.py": "fddacd609dd871bf1f69d17332309d300e7a0bd69fb8bdb3173d9f89ff95a5d1",
+    "minideepinfer/pd_runtime.py": "1be8ce0f24caaab15fc3b821b549a4355797a0adb1539c7cc0fbfdec75aaa77a",
+    "minideepinfer/pd_state.py": "75ada6d57efc11f83301eeafeaadb56e02e443ce6ec25d9e86b72a35ce766653",
+    "minideepinfer/model_runner.py": "b4301af59381e8eecf9e69872fc171bc27116b747b1f6a0bf07d178f047bf3e0",
+    "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
+    "minideepinfer/engine.py": "53d9b3d045983136ff433f71ca55be14c0dd718a2cfa80ec92f62927c51d015a",
+    "minideepinfer/kv_cache.py": "69e684c4716882a5760bf560ff4383634d6d00da3833694184f42f16c1e342d5",
+    "minideepinfer/hybrid_cache.py": "a82a85743b9e8a880a93dd30370f2375b1e73797063adb76d28a93c8c8d6ee70",
+    "minideepinfer/tensor_cache.py": "110035c67e8e39427c250cffd2485f1db0c5b89098486b9451e666592738abd5",
+    "minideepinfer/models/qwen3_5.py": "91d0bcfce1782387d4ce0563a48e91817f0a74b6929e7cc86cfb5b02b01c9ae8"
+  },
+  "torch_npu": "2.10.0",
+  "checkpoint_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "fault_control_ok": true
+}

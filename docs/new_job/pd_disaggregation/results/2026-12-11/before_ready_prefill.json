@@ -1,0 +1,38 @@
+{
+  "passed": false,
+  "error": "prefill exited before ready handshake: 71",
+  "fault_stage": "before_ready_prefill",
+  "requests": {},
+  "p_pid": 21514,
+  "d_pid": 21515,
+  "start_ns": 4332921388349138,
+  "detected_ns": 4332929960806881,
+  "startup_ms": 8572.457743,
+  "clean_prefill": false,
+  "clean_decode": false,
+  "parent_stopped_accepting": true,
+  "worker_exit_requested": {
+    "prefill": false,
+    "decode": true
+  },
+  "worker_exit_observed": {
+    "prefill": true,
+    "decode": true
+  },
+  "escalation": {
+    "prefill": null,
+    "decode": "terminate"
+  },
+  "resource_confidence": {
+    "prefill": "unknown",
+    "decode": "unknown"
+  },
+  "p_alive_final": false,
+  "p_exitcode": 71,
+  "d_alive_final": false,
+  "d_exitcode": -15,
+  "orphan_risk": false,
+  "session_end_ns": 4332933063404641,
+  "origin_ns": 4332927653742203,
+  "fault_control_ok": true
+}

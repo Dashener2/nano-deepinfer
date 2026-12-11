@@ -3,12 +3,27 @@
 import json
 import os
 import queue
+import signal
+import sys
 import time
 
 from .model_runner import ModelRunner
 from .pd_codec import decode_state, encode_state
 from .pd_runtime import DecodeWorker, PrefillWorker
 from .pd_state import model_identity
+
+
+def worker_entry(target, parent_pid, stage, role, fault_clock, args):
+    if sys.platform.startswith('linux'):
+        import ctypes
+        if ctypes.CDLL(None).prctl(1, signal.SIGKILL, 0, 0, 0) != 0:
+            raise RuntimeError('cannot arm parent death signal')
+        if os.getppid() != parent_pid:
+            return
+    if stage == 'before_ready_' + role:
+        fault_clock.value = time.perf_counter_ns()
+        raise SystemExit(71)
+    target(*args)
 
 
 def prefill_process_main(model_directory, device, capacity, budget, inbox, events, ready, status):
@@ -20,6 +35,8 @@ def prefill_process_main(model_directory, device, capacity, budget, inbox, event
         ready.put(dict(event="ready", worker="prefill", pid=os.getpid(), device=device,
                        model_id=worker.model_id, protocol=1))
         worker.run()
+        # STOP ends consumption by the coordinator, including obsolete exports.
+        events.cancel_join_thread()
         clean = (worker.pool.free_count == capacity and not runner._prefixes
                  and not runner.cache.linear_states and not worker.unsafe)
         status.put(dict(worker="prefill", clean=clean, pid=os.getpid()))
@@ -40,6 +57,7 @@ def decode_process_main(model_directory, device, capacity, inbox, events, ready,
         ready.put(dict(event="ready", worker="decode", pid=os.getpid(), device=device,
                        model_id=worker.model_id, protocol=1))
         worker.run()
+        events.cancel_join_thread()
         clean = (worker.pool.free_count == capacity and not runner._prefixes
                  and not runner.cache.linear_states and not worker.unsafe)
         status.put(dict(worker="decode", clean=clean, pid=os.getpid()))
@@ -54,15 +72,25 @@ def decode_process_main(model_directory, device, capacity, inbox, events, ready,
 class ProcessProxy:
     def __init__(self, inbox, process):
         self.inbox, self.process = inbox, process
+        self.exit_requested = False
+        self.escalation = None
 
     def start(self):
         return None
 
     def stop(self):
-        self.inbox.put(dict(cmd="stop"))
+        if not self.exit_requested and self.is_alive():
+            self.inbox.put(dict(cmd="stop"))
+            self.exit_requested = True
 
     def join(self, timeout=10):
         self.process.join(timeout)
+        for method in ('terminate', 'kill'):
+            if not self.is_alive():
+                break
+            self.escalation = method
+            getattr(self.process, method)()
+            self.process.join(2)
 
     def is_alive(self):
         return self.process.is_alive()
@@ -86,11 +114,14 @@ class ProcessProxy:
         self.inbox.put(dict(cmd="import", request_id=request_id, state=state))
 
 
-def get_ready(ready, timeout=60):
+def get_ready(ready, timeout=60, processes=None):
     expected = {"prefill", "decode"}
     rows = {}
     deadline = time.time() + timeout
     while expected - set(rows) and time.time() < deadline:
+        for role, proc in (processes or {}).items():
+            if proc.exitcode is not None:
+                raise RuntimeError(f'{role} exited before ready handshake: {proc.exitcode}')
         try:
             event = ready.get(timeout=min(1, max(0.01, deadline - time.time())))
         except queue.Empty:

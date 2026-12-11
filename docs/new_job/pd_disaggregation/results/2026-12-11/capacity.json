@@ -1,0 +1,3210 @@
+{
+  "protocol_version": 1,
+  "capacity": 512,
+  "max_inflight": 4,
+  "max_inflight_bytes": 67108864,
+  "start_ns": 4333287275985598,
+  "end_ns": 4333308611092657,
+  "service_elapsed_ms": 5415.193202,
+  "elapsed_ms": 21335.107059,
+  "reference_ms": 10841.789856,
+  "requests": {
+    "L0": {
+      "prompt_len": 200,
+      "max_new_tokens": 32,
+      "arrival_ms": 0.0,
+      "status": "finished",
+      "finish": "length",
+      "first_token": 1622,
+      "output": [
+        1622,
+        13,
+        220,
+        357,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220
+      ],
+      "p_prefill_ms": 1124.596039,
+      "export_ms": 13.425983,
+      "import_ms": 168.061976,
+      "transfer_ms": 256.124597,
+      "p_first_token_ms": 1125.276036,
+      "d_first_decode_ms": 1611.393175,
+      "first_delivery_ms": 1395.059146,
+      "e2e_ms": 3120.306016,
+      "itl_ms": [
+        216.705534,
+        55.936912,
+        44.111114,
+        50.342376,
+        33.896101,
+        33.655581,
+        40.120782,
+        44.583113,
+        37.257617,
+        49.076464,
+        52.967753,
+        28.114686,
+        43.00508,
+        102.812357,
+        51.567026,
+        53.728193,
+        46.570893,
+        45.126705,
+        57.253075,
+        56.213914,
+        53.552685,
+        56.038376,
+        47.914758,
+        49.380107,
+        50.872427,
+        60.346371,
+        73.486092,
+        41.513188,
+        45.580684,
+        48.457679,
+        55.059227
+      ],
+      "output_tokens": 32,
+      "d_steps": 31,
+      "d_batch_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "reference": [
+        1622,
+        13,
+        220,
+        357,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220
+      ],
+      "output_match": true,
+      "first_logits_max_abs": 0.0,
+      "first_logits_allclose": true,
+      "state_bytes": 25116672,
+      "error": null,
+      "release_ack": true,
+      "cancel_unconfirmed": false,
+      "missing_cancel_acks": [],
+      "delivered_tokens": 32,
+      "p_prefill_start_ms": 0.679997,
+      "p_prefill_end_ms": 1125.276036
+    },
+    "L1": {
+      "prompt_len": 200,
+      "max_new_tokens": 32,
+      "arrival_ms": 20.0,
+      "status": "finished",
+      "finish": "length",
+      "first_token": 1622,
+      "output": [
+        1622,
+        13,
+        220,
+        357,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220
+      ],
+      "p_prefill_ms": 832.400043,
+      "export_ms": 9.89597,
+      "import_ms": 8.327737,
+      "transfer_ms": 160.73267,
+      "p_first_token_ms": 2000.946379,
+      "d_first_decode_ms": 2228.320734,
+      "first_delivery_ms": 2151.750356,
+      "e2e_ms": 3822.440149,
+      "itl_ms": [
+        57.933273,
+        49.682309,
+        53.699512,
+        46.571633,
+        45.208508,
+        57.236245,
+        56.173332,
+        53.451901,
+        56.111789,
+        47.935109,
+        49.354336,
+        50.963161,
+        60.278177,
+        73.473382,
+        41.80745,
+        45.320883,
+        48.45472,
+        55.109178,
+        40.457087,
+        117.926969,
+        50.862336,
+        47.056553,
+        56.106319,
+        48.2169,
+        46.443028,
+        58.076089,
+        53.697192,
+        52.17884,
+        58.392011,
+        50.264853,
+        42.246718
+      ],
+      "output_tokens": 32,
+      "d_steps": 31,
+      "d_batch_sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "reference": [
+        1622,
+        13,
+        220,
+        357,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220
+      ],
+      "output_match": true,
+      "first_logits_max_abs": 1.1205673217773438e-05,
+      "first_logits_allclose": true,
+      "state_bytes": 25116672,
+      "error": null,
+      "release_ack": true,
+      "cancel_unconfirmed": false,
+      "missing_cancel_acks": [],
+      "delivered_tokens": 32,
+      "p_prefill_start_ms": 1168.546336,
+      "p_prefill_end_ms": 2000.946379
+    },
+    "L2": {
+      "prompt_len": 200,
+      "max_new_tokens": 32,
+      "arrival_ms": 40.0,
+      "status": "finished",
+      "finish": "length",
+      "first_token": 1622,
+      "output": [
+        1622,
+        13,
+        220,
+        357,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220
+      ],
+      "p_prefill_ms": 814.705937,
+      "export_ms": 12.945744,
+      "import_ms": 18.243678,
+      "transfer_ms": 346.772303,
+      "p_first_token_ms": 2868.707111,
+      "d_first_decode_ms": 3279.431921,
+      "first_delivery_ms": 3188.601665,
+      "e2e_ms": 4834.212585,
+      "itl_ms": [
+        52.15319,
+        49.138577,
+        47.044522,
+        56.159441,
+        48.171638,
+        46.433918,
+        58.10058,
+        53.686291,
+        52.172,
+        58.392781,
+        50.548364,
+        41.983108,
+        33.418122,
+        120.231202,
+        49.879277,
+        54.352628,
+        44.75595,
+        50.642478,
+        53.052925,
+        56.073018,
+        58.375411,
+        50.463501,
+        44.743449,
+        47.858905,
+        60.196835,
+        45.426117,
+        53.049335,
+        55.405541,
+        44.177606,
+        48.19917,
+        61.32504
+      ],
+      "output_tokens": 32,
+      "d_steps": 31,
+      "d_batch_sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "reference": [
+        1622,
+        13,
+        220,
+        357,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220
+      ],
+      "output_match": true,
+      "first_logits_max_abs": 1.0251998901367188e-05,
+      "first_logits_allclose": true,
+      "state_bytes": 25116672,
+      "error": null,
+      "release_ack": true,
+      "cancel_unconfirmed": false,
+      "missing_cancel_acks": [],
+      "delivered_tokens": 32,
+      "p_prefill_start_ms": 2054.001174,
+      "p_prefill_end_ms": 2868.707111
+    },
+    "L3": {
+      "prompt_len": 200,
+      "max_new_tokens": 32,
+      "arrival_ms": 60.0,
+      "status": "finished",
+      "finish": "length",
+      "first_token": 1622,
+      "output": [
+        1622,
+        13,
+        220,
+        357,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220
+      ],
+      "p_prefill_ms": 786.33348,
+      "export_ms": 10.157681,
+      "import_ms": 7.435291,
+      "transfer_ms": 213.729133,
+      "p_first_token_ms": 3716.517307,
+      "d_first_decode_ms": 3996.924797,
+      "first_delivery_ms": 3880.570608,
+      "e2e_ms": 5355.123199,
+      "itl_ms": [
+        57.270006,
+        48.407727,
+        54.319567,
+        44.786371,
+        50.67842,
+        53.020434,
+        55.989704,
+        58.452904,
+        50.508683,
+        44.700337,
+        47.834445,
+        60.220255,
+        45.340864,
+        53.066256,
+        55.451402,
+        44.191667,
+        48.184409,
+        61.354621,
+        36.174753,
+        47.834884,
+        44.98918,
+        51.308555,
+        33.294216,
+        33.572678,
+        45.716639,
+        51.758163,
+        37.039018,
+        48.443489,
+        39.799819,
+        33.509185,
+        37.33394
+      ],
+      "output_tokens": 32,
+      "d_steps": 31,
+      "d_batch_sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reference": [
+        1622,
+        13,
+        220,
+        357,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220
+      ],
+      "output_match": true,
+      "first_logits_max_abs": 1.1205673217773438e-05,
+      "first_logits_allclose": true,
+      "state_bytes": 25116672,
+      "error": null,
+      "release_ack": true,
+      "cancel_unconfirmed": false,
+      "missing_cancel_acks": [],
+      "delivered_tokens": 32,
+      "p_prefill_start_ms": 2930.183827,
+      "p_prefill_end_ms": 3716.517307
+    }
+  },
+  "overlaps": [
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 216.280426
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 59.247046
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 59.058778
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 56.779026
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 56.530786
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 56.392361
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 56.276645
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 55.975673
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 55.731433
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 55.12817
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 55.038576
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 55.010694
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 54.970153
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 54.947512
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 54.901
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 54.831137
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 54.688892
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L0",
+      "overlap_ms": 54.66185
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 52.660179
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 52.621298
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 52.476322
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 52.463741
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 52.114238
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 51.569466
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 51.048215
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 50.870207
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 50.742562
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 49.94631
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 49.829085
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 49.749472
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 49.658298
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 49.485002
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 49.263972
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 49.151938
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 49.089495
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 48.332745
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 48.319324
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 48.162038
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L0",
+      "overlap_ms": 48.098375
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 47.801403
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 47.079304
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 46.888536
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 46.729519
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 46.561653
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 45.909407
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 45.73679
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 45.472378
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 45.418537
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L0",
+      "overlap_ms": 45.26624
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 45.23734
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 45.222699
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 44.570023
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 43.922676
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 43.624304
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 43.424336
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 42.943236
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 42.700876
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 41.110363
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L0",
+      "overlap_ms": 40.891834
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 39.719507
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 38.958925
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 36.144322
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 32.836788
+    },
+    {
+      "p_request": "L1",
+      "d_request": "L0",
+      "overlap_ms": 32.520055
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 27.727431
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L1",
+      "overlap_ms": 23.774091
+    },
+    {
+      "p_request": "L3",
+      "d_request": "L2",
+      "overlap_ms": 23.774091
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L0",
+      "overlap_ms": 10.932122
+    },
+    {
+      "p_request": "L2",
+      "d_request": "L1",
+      "overlap_ms": 10.932122
+    }
+  ],
+  "overlap_scope": "host-side worker function intervals; not a synchronized NPU device timeline",
+  "peak_state_bytes": 50233344,
+  "max_d_batch": 2,
+  "backpressure_trace": [
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L2",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    },
+    {
+      "request": "L3",
+      "reason": "staging_bytes"
+    }
+  ],
+  "reserve_rejections": 4,
+  "backpressure_events": 312,
+  "clean_prefill": true,
+  "clean_decode": true,
+  "workers_stopped": true,
+  "outputs_match_reference": true,
+  "numerical_logits_checked": true,
+  "numerical_rows_compared": 4,
+  "expected_terminals": {
+    "L0": "finished",
+    "L1": "finished",
+    "L2": "finished",
+    "L3": "finished"
+  },
+  "unexpected_failures": [],
+  "worker_fault": false,
+  "worker_health": {
+    "prefill": "ready",
+    "decode": "ready"
+  },
+  "cancel_unconfirmed": [],
+  "finished_count": 4,
+  "cancelled_count": 0,
+  "failed_count": 0,
+  "passed": true,
+  "outstanding": [],
+  "faults": {},
+  "parent_stopped_accepting": true,
+  "worker_exit_requested": {
+    "prefill": true,
+    "decode": true
+  },
+  "worker_exit_observed": {
+    "prefill": true,
+    "decode": true
+  },
+  "escalation": {
+    "prefill": null,
+    "decode": null
+  },
+  "resource_confidence": {
+    "prefill": "confirmed",
+    "decode": "confirmed"
+  },
+  "p_alive_final": false,
+  "p_exitcode": 0,
+  "d_alive_final": false,
+  "d_exitcode": 0,
+  "orphan_risk": false,
+  "session_end_ns": 4333308614054437,
+  "model": "model",
+  "p_device": "npu:0",
+  "d_device": "npu:1",
+  "dtype": "float32",
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "model_id": "d08dbde99f429726",
+  "budget": 32,
+  "startup_ms": 7614.082247,
+  "workers": {
+    "decode": {
+      "event": "ready",
+      "worker": "decode",
+      "pid": 30637,
+      "device": "npu:1",
+      "model_id": "d08dbde99f429726",
+      "protocol": 1
+    },
+    "prefill": {
+      "event": "ready",
+      "worker": "prefill",
+      "pid": 30636,
+      "device": "npu:0",
+      "model_id": "d08dbde99f429726",
+      "protocol": 1
+    }
+  },
+  "worker_status": {
+    "decode": {
+      "worker": "decode",
+      "clean": true,
+      "pid": 30637
+    },
+    "prefill": {
+      "worker": "prefill",
+      "clean": true,
+      "pid": 30636
+    }
+  },
+  "p_pid": 30636,
+  "d_pid": 30637,
+  "fault_injection": null,
+  "corrupt_state": false,
+  "fault_stage": null,
+  "scope": "independent P/D processes on two logical Ascend devices; host-staged versioned state protocol; no RDMA or multi P/D claim",
+  "workload": [
+    {
+      "name": "L0",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727
+      ],
+      "max_new_tokens": 32,
+      "eos_token_id": null,
+      "arrival_ms": 0
+    },
+    {
+      "name": "L1",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727
+      ],
+      "max_new_tokens": 32,
+      "eos_token_id": null,
+      "arrival_ms": 20
+    },
+    {
+      "name": "L2",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727
+      ],
+      "max_new_tokens": 32,
+      "eos_token_id": null,
+      "arrival_ms": 40
+    },
+    {
+      "name": "L3",
+      "prompt_ids": [
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727,
+        1622,
+        13,
+        220,
+        32,
+        829,
+        7320,
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829,
+        7320,
+        11525,
+        8211,
+        279,
+        1727
+      ],
+      "max_new_tokens": 32,
+      "eos_token_id": null,
+      "arrival_ms": 60
+    }
+  ],
+  "source_sha256": {
+    "minideepinfer/verify_pd_process.py": "36c829e05bab96e58327fe4a9a3b95a02523348b2971f87b7bdb542aae035652",
+    "minideepinfer/pd_process.py": "61c7884a1746e1be9146c49dfdfba7e0ef9f9f98030151a531068b1204406972",
+    "minideepinfer/pd_codec.py": "fddacd609dd871bf1f69d17332309d300e7a0bd69fb8bdb3173d9f89ff95a5d1",
+    "minideepinfer/pd_runtime.py": "1be8ce0f24caaab15fc3b821b549a4355797a0adb1539c7cc0fbfdec75aaa77a",
+    "minideepinfer/pd_state.py": "75ada6d57efc11f83301eeafeaadb56e02e443ce6ec25d9e86b72a35ce766653",
+    "minideepinfer/model_runner.py": "b4301af59381e8eecf9e69872fc171bc27116b747b1f6a0bf07d178f047bf3e0",
+    "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
+    "minideepinfer/engine.py": "53d9b3d045983136ff433f71ca55be14c0dd718a2cfa80ec92f62927c51d015a",
+    "minideepinfer/kv_cache.py": "69e684c4716882a5760bf560ff4383634d6d00da3833694184f42f16c1e342d5",
+    "minideepinfer/hybrid_cache.py": "a82a85743b9e8a880a93dd30370f2375b1e73797063adb76d28a93c8c8d6ee70",
+    "minideepinfer/tensor_cache.py": "110035c67e8e39427c250cffd2485f1db0c5b89098486b9451e666592738abd5",
+    "minideepinfer/models/qwen3_5.py": "91d0bcfce1782387d4ce0563a48e91817f0a74b6929e7cc86cfb5b02b01c9ae8"
+  },
+  "torch_npu": "2.10.0",
+  "checkpoint_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+}

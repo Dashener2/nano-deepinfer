@@ -424,6 +424,7 @@ class PDCoordinator:
         self.p_runner, self.d_runner = prefill_runner, decode_runner
         self.model_id, self.capacity = model_id, capacity
         self.events = events or queue.Queue()
+        self.exit_events = queue.SimpleQueue()
         self.prefill = prefill_worker or PrefillWorker(
             prefill_runner, model_id, self.events, capacity, budget,
             prefill_release_gate, prefill_release_entered)
@@ -489,7 +490,7 @@ class PDCoordinator:
             return True
         return False
 
-    def run(self, workload, cancel_after=None, timeout_seconds=300):
+    def run(self, workload, cancel_after=None, timeout_seconds=300, stage_hook=None):
         cancel_after = dict(cancel_after or {})
         self._cancel_after = set(cancel_after)
         start = perf_counter_ns()
@@ -522,7 +523,37 @@ class PDCoordinator:
         done = set()
         finished = False
         worker_fault = False
+        faults = {}
+        def fail_worker(event):
+            role = event.get('worker')
+            if role in faults:
+                faults[role]['duplicate_notifications'] += 1
+                return
+            faults[role] = dict(error=event.get('error'), origin_ns=event.get('origin_ns'),
+                                detected_ns=perf_counter_ns(), request_id=event.get('request_id'),
+                                duplicate_notifications=0)
+            if role in self.worker_health:
+                self.worker_health[role] = 'failed'
+            for row in records.values():
+                if row['cancel_pending']:
+                    row['missing_acks'] = sorted(row['cancel_pending'] - row['cancel_acks'])
+                    row['cancel_unconfirmed'] = bool(row['missing_acks'])
+                    row['cancel_pending'].clear()
+                if row['status'] not in ('finished', 'cancelled', 'failed'):
+                    row.update(status='failed', unsafe=True, unsafe_worker=True,
+                               error=event.get('error', 'worker failed'))
+                row.update(state=None, accounted_bytes=0)
+            outstanding.clear()
+            held.clear()
+            reserve_sent.clear()
+            pending.clear()
+
+        if stage_hook:
+            stage_hook('before_cancel', None)
         while not finished:
+            while not self.exit_events.empty():
+                fail_worker(self.exit_events.get())
+                worker_fault = True
             now = perf_counter_ns()
             if (now - start) / 1e9 > timeout_seconds:
                 for record in records.values():
@@ -538,6 +569,10 @@ class PDCoordinator:
                         pending.remove(record)
                     record["cancel_requested"] = True
                     self._begin_cancel(record)
+                    if stage_hook:
+                        stage_hook('cancel_sent', name)
+            if not self.exit_events.empty():
+                continue
             # Submit due arrivals only while below the in-flight/byte caps.
             from .pd_state import estimate_state_bytes
             for record in list(pending):
@@ -594,23 +629,9 @@ class PDCoordinator:
                 continue
             kind = event.get("event")
             name = event.get("request_id")
-            if kind == "worker_failed":
+            if kind == "worker_failed" or (kind == 'failed' and event.get('unsafe')):
                 worker_fault = True
-                if event.get("worker") in self.worker_health:
-                    self.worker_health[event["worker"]] = "failed"
-                for other in records.values():
-                    if other["cancel_pending"]:
-                        other["cancel_unconfirmed"] = True
-                        other["cancel_pending"] = set()
-                    if other["status"] not in ("finished", "cancelled", "failed"):
-                        other["status"] = "failed"
-                        other["error"] = event.get("error", "worker failed")
-                        other["unsafe"] = True
-                        other["unsafe_worker"] = True
-                outstanding.clear()
-                held.clear()
-                reserve_sent.clear()
-                pending.clear()
+                fail_worker(event)
                 continue
             record = records.get(name)
             if record is None:
@@ -629,6 +650,8 @@ class PDCoordinator:
                               prefilled_ns=event.get("prefilled_ns", event["prefill_end_ns"]),
                               export_ms=event.get("export_ms"))
                 held[name] = record
+                if stage_hook:
+                    stage_hook('after_prefill_export', name)
                 peak_bytes = max(peak_bytes, sum(row["state_bytes"] for row in held.values()),
                                  sum(rows["accounted_bytes"] for rows in records.values()
                                      if rows["name"] in outstanding))
@@ -642,6 +665,8 @@ class PDCoordinator:
                         record["first_token"] = event.get("first_token")
                     record["output"] = [record["first_token"]] + list(outputs)
                 record["status"] = "finished"
+                if stage_hook:
+                    stage_hook('after_finished', name)
                 record["finish"] = event.get("finish")
                 record["finished_ns"] = event.get("finish_ns", perf_counter_ns())
                 if event.get("source") == "prefill":
@@ -673,6 +698,8 @@ class PDCoordinator:
                 record["status"] = "transferring"
                 self.decode.import_state(name, held[name]["state"])
             elif kind == "imported":
+                if stage_hook and stage_hook('after_import_before_ack', name):
+                    continue
                 record["status"] = "decoding"
                 record["imported_ns"] = event["imported_ns"]
                 record["import_ms"] = event.get("import_ms")
@@ -716,32 +743,16 @@ class PDCoordinator:
                         record["status"] = "failed"
                         record["error"] = event.get("error")
                         record["unsafe"] = bool(event.get("unsafe"))
-                        if record["unsafe"]:
-                            worker_fault = True
-                            record["unsafe_worker"] = True
-                            if event.get("worker") in self.worker_health:
-                                self.worker_health[event["worker"]] = "failed"
-                            for other in records.values():
-                                if other["cancel_pending"]:
-                                    other["cancel_unconfirmed"] = True
-                                    other["cancel_pending"] = set()
-                                if other["status"] not in ("finished", "cancelled", "failed"):
-                                    other["status"] = "failed"
-                                    other["error"] = f"worker unsafe: {event.get('error')}"
-                                    other["unsafe"] = True
-                                    other["unsafe_worker"] = True
-                            outstanding.clear()
-                            held.clear()
-                            reserve_sent.clear()
-                            pending.clear()
-                            record_done = True
-                        else:
-                            if not record["cancel_pending"]:
-                                self._begin_cancel(record)
-                            record_done = False
+                        if not record["cancel_pending"]:
+                            self._begin_cancel(record)
+                        record_done = False
                 else:
                     if record["status"] in ("cancelling", "failed"):
+                        if stage_hook and stage_hook('before_' + str(source) + '_cancel_ack', name):
+                            continue
                         record_done = self._ack_cancel(record, source)
+                        if stage_hook:
+                            stage_hook(str(source) + '_cancel_ack', name)
                     elif record["status"] in ("prefilling", "waiting_for_D", "transferring", "decoding"):
                         # A worker confirmed a cancellation initiated outside the coordinator.
                         record["status"] = "cancelled"
@@ -811,9 +822,10 @@ class PDCoordinator:
                        and getattr(self.decode, "pool").free_count == self.capacity
                        and not self.d_runner._prefixes and not self.d_runner.cache.linear_states)
         end = perf_counter_ns()
-        return self._report(records, start, service_end, end, outstanding, clean_p, clean_d,
+        report = self._report(records, start, service_end, end, outstanding, clean_p, clean_d,
                             peak_bytes, max_batch, reserve_rejections, backpressure,
-                            workers_stopped, reference_ms, backpressure_trace, worker_fault)
+                             workers_stopped, reference_ms, backpressure_trace, worker_fault)
+        return dict(report, faults=faults)
 
     def _report(self, records, start, service_end, end, outstanding, clean_p, clean_d,
                 peak_bytes, max_batch, reserve_rejections, backpressure,
@@ -852,6 +864,8 @@ class PDCoordinator:
                 state_bytes=record["state_bytes"], error=record.get("error"),
                 release_ack=record.get("release_ack", False),
                 cancel_unconfirmed=record.get("cancel_unconfirmed", False),
+                missing_cancel_acks=record.get('missing_acks', []),
+                delivered_tokens=len(commits),
                 p_prefill_start_ms=((record["p_prefill_start_ns"] - start) / 1e6
                                     if record["p_prefill_start_ns"] else None),
                 p_prefill_end_ms=((record["p_prefill_end_ns"] - start) / 1e6
@@ -876,7 +890,7 @@ class PDCoordinator:
                              if row["status"] == "failed"]
         expected_ok = all(row["status"] == expected[name] for name, row in rows.items())
         termination_ok = not outstanding and expected_ok and not unexpected_failed
-        passed = (termination_ok and clean_p and clean_d
+        passed = (not worker_fault and termination_ok and clean_p and clean_d
                   and outputs_match is not False and numerical_checked is not False
                   and workers_stopped)
         return dict(

@@ -2,7 +2,7 @@
 
 [返回 PD](README.md) · [线程版收尾](HARDENING.md) · [工作目录](../README.md)
 
-本页记录线程版冻结后的独立进程迁移。当前完成 **正常多请求和取消 smoke**；进程故障矩阵、进程容量拒绝和进程级性能结论仍按未运行处理。
+独立进程 1P1D 已在双 NPU 验证正常多请求、取消、容量拒绝后恢复，以及六类进程故障和取消确认的五种事件顺序。退出证据和设备资源置信度见[第十一轮反馈](../../GPT_suggestions/02_pd_disaggregation/2026-12-11_feedback_03.md)。
 
 ## 协议（PD-025）
 
@@ -40,7 +40,7 @@
 
 容量/背压：[pd-process-capacity-npu.json](results/2026-12-10/pd-process-capacity-npu.json)。4 个 200-token 请求、输出 32、容量 512、在途 4；`reserve_rejections=4`，最终四个请求全部完成、输出匹配参考，D batch=2，资源清空。该报告补上了独立进程的 reject→恢复路径。
 
-## 故障注入（部分）
+## 首轮故障注入记录
 
 已加入 `--corrupt-state`、`--fault-worker`/`--fault-after-ms` 和 watchdog，实机得到 3 个有界失败报告：
 
@@ -50,14 +50,13 @@
 | D 空闲/准 decode 时被 terminate | [pd-process-kill-d-npu.json](results/2026-12-10/pd-process-kill-d-npu.json) | decode health=failed，worker_fault=True，父端有界退出 |
 | P prefill 时被 terminate | [pd-process-kill-p-npu.json](results/2026-12-10/pd-process-kill-p-npu.json) | prefill health=failed，请求 failed，clean_prefill=False |
 
-这三项证明了“故障会升级到 Worker 级并停止服务”，但六项矩阵中 **ready 前退出、D import 后/release ACK 前退出、父端异常退出** 仍未运行；不能把三项 smoke 写成完整故障验收。
+后续验证按阶段注入 ready 前退出、ready 后空闲 D 退出、状态帧损坏、P 导出后退出、D 导入后且 P release 前退出，以及父进程异常退出。父异常场景由独立的 Linux subreaper 等待两个被收养的 Worker 并取得退出码。[原始报告](results/2026-12-11/)
 
 ## 未运行/边界
 
-- PD-027/035 的六项故障矩阵目前只跑通 damaged frame、D terminate、P terminate 三项；ready 前退出、D import 后/release ACK 前退出、父进程异常退出仍 `not_run`。
-- 进程版 D 容量压力已形成确定性 reject（6 次），但只验证“拒绝后重试完成”，没有测量背压对入口延迟的细节。
+- 容量压力复测触发 4 次拒绝，四个请求最终完成。
 - 未做多 P/D、RDMA、跨机网络、张量并行；设备时间线仍是主机 Worker 区间，不是同步 NPU 事件时间线。
-- 进程版只验证正常与取消；不能据此宣称故障可恢复或性能提升。
+- 故障后会话终止。强制退出侧的设备缓存回收情况记为 `unknown`，下次使用前需检查设备。
 
 ## 命令
 
@@ -84,8 +83,4 @@ python -m unittest tests.test_pd_codec tests.test_pd_runtime tests.test_pd -v
 
 **问：如何证明是两个进程？** 报告记录不同 PID、ready 中的 device/model_id 和各自退出状态；不是“两个 Worker 在同一个进程”。
 
-**问：能宣称多进程 PD 已完成吗？** 不能完整宣称：正常/取消 smoke 完成，但 PD-027 故障矩阵、进程容量拒绝和进程级性能矩阵未运行。
-
-## 下一步
-
-先补 PD-027：启动失败、P/D 各阶段崩溃、部分导入退出、父崩溃/孤儿资源；再补进程容量压力与可比较性能。之后才考虑 1P2D/2P1D/2P2D。
+**如何复测进程退出？** 在双 NPU 容器内运行 `PD_MODEL=/model OMP_NUM_THREADS=1 python3 -B -m unittest tests.test_pd_process_matrix`。设置 `PD_REPORT_DIR` 可保留各场景的原始 JSON，请使用新的结果目录。
