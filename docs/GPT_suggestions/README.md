@@ -34,6 +34,7 @@
 | 2026-12-11 / PD 分离第八轮 | [PD-029～032](02_pd_disaggregation/2026-12-11_08.md) | [第七轮反馈](02_pd_disaggregation/2026-12-10_feedback_04.md) | 修复取消后重试与 unsafe Worker 接活，补子进程运行期故障、容量拒绝和最终进程验收 |
 | 2026-12-11 / PD 分离第九轮 | [PD-033～036](02_pd_disaggregation/2026-12-11_09.md) | [第八轮反馈](02_pd_disaggregation/2026-12-11_feedback_01.md) | 统一 Worker 健康状态，保证故障与取消共同收敛，完成六项进程故障矩阵并统一阶段文档 |
 | 2026-12-11 / PD 分离第十轮 | [PD-037～040](02_pd_disaggregation/2026-12-11_10.md) | [第九轮反馈](02_pd_disaggregation/2026-12-11_feedback_02.md) | 把 unsafe failed 升级为 Worker 故障，完成取消加故障收敛、corrupt-state 修复和六项故障矩阵 |
+| 2026-12-11 / PD 分离第十一轮 | [PD-041～044](02_pd_disaggregation/2026-12-11_11.md) | [第九轮反馈](02_pd_disaggregation/2026-12-11_feedback_02.md) | 去除 os._exit 掩盖，证明进程与资源收敛，补齐取消加故障组合和剩余三项故障矩阵 |
 
 同一模块优先阅读最新建议，并结合原建议和反馈理解背景。后续轮次不覆盖历史记录；是否完成以实现和验证反馈为准。
 
