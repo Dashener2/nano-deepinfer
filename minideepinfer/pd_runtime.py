@@ -630,6 +630,31 @@ class PDCoordinator:
             kind = event.get("event")
             name = event.get("request_id")
             if kind == "worker_failed" or (kind == 'failed' and event.get('unsafe')):
+                worker_name = event.get('worker', '')
+                if (worker_name.startswith('decode-') and hasattr(self.decode, 'mark_failed')
+                        and event.get('failover')):
+                    self.worker_health[worker_name] = 'failed'
+                    affected = self.decode.mark_failed(worker_name, event.get('error', 'worker failed'))
+                    rerouted = False
+                    for affected_name in affected:
+                        affected_record = records.get(affected_name)
+                        if (affected_record is not None and affected_name in held
+                                and affected_record['status'] in ('waiting_for_D', 'transferring')):
+                            affected_record['release_pending'] = False
+                            affected_record['awaiting_release'] = False
+                            affected_record['release_ack'] = False
+                            self.decode.failover(
+                                affected_name, len(affected_record['prompt_ids']),
+                                affected_record['max_new_tokens'], affected_record['eos_token_id'],
+                                handoff_id=affected_name)
+                            affected_record['status'] = 'waiting_for_D'
+                            reserve_sent.discard(affected_name)
+                            rerouted = True
+                        elif affected_record is not None:
+                            affected_record['status'] = 'failed'
+                            affected_record['error'] = event.get('error', 'worker failed')
+                    if rerouted:
+                        continue
                 worker_fault = True
                 fail_worker(event)
                 continue
@@ -679,6 +704,9 @@ class PDCoordinator:
                 record["d_batch_sizes"] = record.get("d_batch_sizes", [])
                 if record.get("release_pending"):
                     record["awaiting_release"] = True
+                    # A decode failover can race the first P release message.
+                    # Re-send it when the replacement D reaches its terminal event.
+                    self.prefill.release(name)
                 else:
                     done.add(name)
                     outstanding.discard(name)
@@ -696,6 +724,8 @@ class PDCoordinator:
                 if name not in held:
                     continue
                 record["status"] = "transferring"
+                if stage_hook and stage_hook('after_reserve_before_import', name):
+                    continue
                 self.decode.import_state(name, held[name]["state"])
             elif kind == "imported":
                 if stage_hook and stage_hook('after_import_before_ack', name):

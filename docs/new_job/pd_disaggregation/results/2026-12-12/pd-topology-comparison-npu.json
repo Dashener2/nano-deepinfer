@@ -1,0 +1,167 @@
+{
+  "scope": "Qwen3.5-0.8B FP32 greedy, host-staged, fixed logical devices, no synchronized NPU timeline",
+  "rows": [
+    {
+      "topology": "1p2d",
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2"
+      ],
+      "passed": true,
+      "startup_ms": 6108.656013,
+      "service_elapsed_ms": 1622.420425,
+      "reference_ms": 3620.140384,
+      "max_d_batch": 2,
+      "peak_state_bytes": 65323008,
+      "outputs_match": true,
+      "clean_prefill": true,
+      "clean_decode": true,
+      "workers_stopped": true
+    },
+    {
+      "topology": "2p1d",
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2"
+      ],
+      "passed": true,
+      "startup_ms": 6168.187512,
+      "service_elapsed_ms": 1564.356819,
+      "reference_ms": 4085.387776,
+      "max_d_batch": 3,
+      "peak_state_bytes": 65323008,
+      "outputs_match": true,
+      "clean_prefill": true,
+      "clean_decode": true,
+      "workers_stopped": true
+    },
+    {
+      "topology": "2p2d",
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3"
+      ],
+      "passed": true,
+      "startup_ms": 6439.660134,
+      "service_elapsed_ms": 1393.307104,
+      "reference_ms": 3673.984934,
+      "max_d_batch": 2,
+      "peak_state_bytes": 65323008,
+      "outputs_match": true,
+      "clean_prefill": true,
+      "clean_decode": true,
+      "workers_stopped": true
+    },
+    {
+      "topology": "1p3d",
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3"
+      ],
+      "passed": true,
+      "startup_ms": 6307.575761,
+      "service_elapsed_ms": 1615.853989,
+      "reference_ms": 3798.359663,
+      "max_d_batch": 1,
+      "peak_state_bytes": 65323008,
+      "outputs_match": true,
+      "clean_prefill": true,
+      "clean_decode": true,
+      "workers_stopped": true
+    },
+    {
+      "topology": "3p1d",
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3"
+      ],
+      "passed": true,
+      "startup_ms": 6611.391286,
+      "service_elapsed_ms": 1750.932092,
+      "reference_ms": 3917.520327,
+      "max_d_batch": 3,
+      "peak_state_bytes": 65323008,
+      "outputs_match": true,
+      "clean_prefill": true,
+      "clean_decode": true,
+      "workers_stopped": true
+    },
+    {
+      "topology": "4colocated:npu:0",
+      "devices": [
+        "npu:0"
+      ],
+      "passed": true,
+      "startup_ms": 3821.496934,
+      "service_elapsed_ms": 1096.159359,
+      "reference_ms": null,
+      "max_d_batch": null,
+      "peak_state_bytes": 22560768,
+      "outputs_match": true,
+      "clean_prefill": true,
+      "clean_decode": true,
+      "workers_stopped": true
+    },
+    {
+      "topology": "4colocated:npu:1",
+      "devices": [
+        "npu:1"
+      ],
+      "passed": true,
+      "startup_ms": 3762.973031,
+      "service_elapsed_ms": 1110.533616,
+      "reference_ms": null,
+      "max_d_batch": null,
+      "peak_state_bytes": 22560768,
+      "outputs_match": true,
+      "clean_prefill": true,
+      "clean_decode": true,
+      "workers_stopped": true
+    },
+    {
+      "topology": "4colocated:npu:2",
+      "devices": [
+        "npu:2"
+      ],
+      "passed": true,
+      "startup_ms": 3837.470987,
+      "service_elapsed_ms": 1114.688456,
+      "reference_ms": null,
+      "max_d_batch": null,
+      "peak_state_bytes": 22560768,
+      "outputs_match": true,
+      "clean_prefill": true,
+      "clean_decode": true,
+      "workers_stopped": true
+    },
+    {
+      "topology": "4colocated:npu:3",
+      "devices": [
+        "npu:3"
+      ],
+      "passed": true,
+      "startup_ms": 3761.536603,
+      "service_elapsed_ms": 1068.358232,
+      "reference_ms": null,
+      "max_d_batch": null,
+      "peak_state_bytes": 22560768,
+      "outputs_match": true,
+      "clean_prefill": true,
+      "clean_decode": true,
+      "workers_stopped": true
+    }
+  ],
+  "notes": [
+    "1P2D uses npu:0 P and npu:1,npu:2 D",
+    "2P1D/2P2D/1P3D use the four-device npu-eval container",
+    "4colocated is four independent same-device P/D baselines"
+  ]
+}
