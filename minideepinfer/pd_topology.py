@@ -50,6 +50,11 @@ class TopologyController:
                                prefill=p.name, decode=d, slots=slots))
         return dict(self.assignments[request_id])
 
+    def update_capacity(self, name, free_slots):
+        if self.decode is None:
+            raise KeyError(f'no decode worker {name} in colocated topology')
+        self.decode.update_capacity(name, free_slots)
+
     def fail_worker(self, name, error='worker failed'):
         affected = []
         if name in self.prefill:

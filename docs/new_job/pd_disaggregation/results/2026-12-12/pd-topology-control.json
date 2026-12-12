@@ -1,0 +1,370 @@
+{
+  "protocol_version": 1,
+  "available_devices": 2,
+  "generated_ns": 4405822120427835,
+  "topologies": {
+    "1p2d": {
+      "topology": "1p2d",
+      "required_devices": 3,
+      "available_devices": 2,
+      "device_preflight": "blocked",
+      "end_to_end": "not_run",
+      "control_plane_passed": true,
+      "capacity_filter": {
+        "prefill": "prefill-0",
+        "decode": "decode-0",
+        "slots": 2
+      },
+      "failover": {
+        "status": "passed",
+        "affected": [
+          "capacity-probe",
+          "failover-probe"
+        ],
+        "failed_worker": "decode-0",
+        "replacement_worker": "decode-1"
+      },
+      "snapshot": {
+        "topology": "1p2d",
+        "prefill": {
+          "prefill-0": {
+            "health": "ready",
+            "inflight": 2
+          }
+        },
+        "decode": {
+          "decode-0": {
+            "capacity": 8,
+            "free_slots": 0,
+            "health": "failed",
+            "reservations": {}
+          },
+          "decode-1": {
+            "capacity": 8,
+            "free_slots": 5,
+            "health": "ready",
+            "reservations": {
+              "failover-probe": 3
+            }
+          }
+        },
+        "assignments": {
+          "capacity-probe": {
+            "prefill": "prefill-0",
+            "decode": "decode-0",
+            "slots": 2
+          },
+          "failover-probe": {
+            "prefill": "prefill-0",
+            "decode": "decode-1",
+            "slots": 3
+          }
+        }
+      },
+      "trace": [
+        {
+          "event": "submitted",
+          "request_id": "capacity-probe",
+          "prefill": "prefill-0",
+          "decode": "decode-0",
+          "slots": 2
+        },
+        {
+          "event": "submitted",
+          "request_id": "failover-probe",
+          "prefill": "prefill-0",
+          "decode": "decode-0",
+          "slots": 3
+        },
+        {
+          "event": "failover",
+          "request_id": "failover-probe",
+          "from_worker": "decode-0",
+          "to_worker": "decode-1"
+        }
+      ]
+    },
+    "2p1d": {
+      "topology": "2p1d",
+      "required_devices": 3,
+      "available_devices": 2,
+      "device_preflight": "blocked",
+      "end_to_end": "not_run",
+      "control_plane_passed": true,
+      "capacity_filter": {
+        "prefill": "prefill-0",
+        "decode": "decode-0",
+        "slots": 2
+      },
+      "failover": {
+        "status": "not_applicable"
+      },
+      "snapshot": {
+        "topology": "2p1d",
+        "prefill": {
+          "prefill-0": {
+            "health": "ready",
+            "inflight": 1
+          },
+          "prefill-1": {
+            "health": "ready",
+            "inflight": 0
+          }
+        },
+        "decode": {
+          "decode-0": {
+            "capacity": 8,
+            "free_slots": 0,
+            "health": "ready",
+            "reservations": {
+              "capacity-probe": 2
+            }
+          }
+        },
+        "assignments": {
+          "capacity-probe": {
+            "prefill": "prefill-0",
+            "decode": "decode-0",
+            "slots": 2
+          }
+        }
+      },
+      "trace": [
+        {
+          "event": "submitted",
+          "request_id": "capacity-probe",
+          "prefill": "prefill-0",
+          "decode": "decode-0",
+          "slots": 2
+        }
+      ]
+    },
+    "2p2d": {
+      "topology": "2p2d",
+      "required_devices": 4,
+      "available_devices": 2,
+      "device_preflight": "blocked",
+      "end_to_end": "not_run",
+      "control_plane_passed": true,
+      "capacity_filter": {
+        "prefill": "prefill-0",
+        "decode": "decode-0",
+        "slots": 2
+      },
+      "failover": {
+        "status": "passed",
+        "affected": [
+          "capacity-probe",
+          "failover-probe"
+        ],
+        "failed_worker": "decode-0",
+        "replacement_worker": "decode-1"
+      },
+      "snapshot": {
+        "topology": "2p2d",
+        "prefill": {
+          "prefill-0": {
+            "health": "ready",
+            "inflight": 1
+          },
+          "prefill-1": {
+            "health": "ready",
+            "inflight": 1
+          }
+        },
+        "decode": {
+          "decode-0": {
+            "capacity": 8,
+            "free_slots": 0,
+            "health": "failed",
+            "reservations": {}
+          },
+          "decode-1": {
+            "capacity": 8,
+            "free_slots": 5,
+            "health": "ready",
+            "reservations": {
+              "failover-probe": 3
+            }
+          }
+        },
+        "assignments": {
+          "capacity-probe": {
+            "prefill": "prefill-0",
+            "decode": "decode-0",
+            "slots": 2
+          },
+          "failover-probe": {
+            "prefill": "prefill-1",
+            "decode": "decode-1",
+            "slots": 3
+          }
+        }
+      },
+      "trace": [
+        {
+          "event": "submitted",
+          "request_id": "capacity-probe",
+          "prefill": "prefill-0",
+          "decode": "decode-0",
+          "slots": 2
+        },
+        {
+          "event": "submitted",
+          "request_id": "failover-probe",
+          "prefill": "prefill-1",
+          "decode": "decode-0",
+          "slots": 3
+        },
+        {
+          "event": "failover",
+          "request_id": "failover-probe",
+          "from_worker": "decode-0",
+          "to_worker": "decode-1"
+        }
+      ]
+    },
+    "1p3d": {
+      "topology": "1p3d",
+      "required_devices": 4,
+      "available_devices": 2,
+      "device_preflight": "blocked",
+      "end_to_end": "not_run",
+      "control_plane_passed": true,
+      "capacity_filter": {
+        "prefill": "prefill-0",
+        "decode": "decode-0",
+        "slots": 2
+      },
+      "failover": {
+        "status": "passed",
+        "affected": [
+          "capacity-probe",
+          "failover-probe"
+        ],
+        "failed_worker": "decode-0",
+        "replacement_worker": "decode-1"
+      },
+      "snapshot": {
+        "topology": "1p3d",
+        "prefill": {
+          "prefill-0": {
+            "health": "ready",
+            "inflight": 2
+          }
+        },
+        "decode": {
+          "decode-0": {
+            "capacity": 8,
+            "free_slots": 0,
+            "health": "failed",
+            "reservations": {}
+          },
+          "decode-1": {
+            "capacity": 8,
+            "free_slots": 5,
+            "health": "ready",
+            "reservations": {
+              "failover-probe": 3
+            }
+          },
+          "decode-2": {
+            "capacity": 8,
+            "free_slots": 8,
+            "health": "ready",
+            "reservations": {}
+          }
+        },
+        "assignments": {
+          "capacity-probe": {
+            "prefill": "prefill-0",
+            "decode": "decode-0",
+            "slots": 2
+          },
+          "failover-probe": {
+            "prefill": "prefill-0",
+            "decode": "decode-1",
+            "slots": 3
+          }
+        }
+      },
+      "trace": [
+        {
+          "event": "submitted",
+          "request_id": "capacity-probe",
+          "prefill": "prefill-0",
+          "decode": "decode-0",
+          "slots": 2
+        },
+        {
+          "event": "submitted",
+          "request_id": "failover-probe",
+          "prefill": "prefill-0",
+          "decode": "decode-0",
+          "slots": 3
+        },
+        {
+          "event": "failover",
+          "request_id": "failover-probe",
+          "from_worker": "decode-0",
+          "to_worker": "decode-1"
+        }
+      ]
+    },
+    "4colocated": {
+      "topology": "4colocated",
+      "required_devices": 4,
+      "available_devices": 2,
+      "device_preflight": "blocked",
+      "end_to_end": "not_run",
+      "control_plane_passed": true,
+      "capacity_filter": {
+        "prefill": "prefill-0",
+        "decode": "prefill-0",
+        "slots": 2
+      },
+      "failover": {
+        "status": "not_applicable"
+      },
+      "snapshot": {
+        "topology": "4colocated",
+        "prefill": {
+          "prefill-0": {
+            "health": "ready",
+            "inflight": 1
+          },
+          "prefill-1": {
+            "health": "ready",
+            "inflight": 0
+          },
+          "prefill-2": {
+            "health": "ready",
+            "inflight": 0
+          },
+          "prefill-3": {
+            "health": "ready",
+            "inflight": 0
+          }
+        },
+        "decode": {},
+        "assignments": {
+          "capacity-probe": {
+            "prefill": "prefill-0",
+            "decode": "prefill-0",
+            "slots": 2
+          }
+        }
+      },
+      "trace": [
+        {
+          "event": "submitted",
+          "request_id": "capacity-probe",
+          "prefill": "prefill-0",
+          "decode": "prefill-0",
+          "slots": 2
+        }
+      ]
+    }
+  },
+  "elapsed_ms": 0.199778
+}

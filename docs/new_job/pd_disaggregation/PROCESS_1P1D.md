@@ -68,7 +68,7 @@
 - 重复故障通知幂等，释放后容量恢复。
 - 2P1D 的多 P 发送方选择、2P2D 的 P/D 组合、1P3D 的多 D 容量过滤和 4 共置的四个发送目标。
 
-这些测试尚未把多 Worker 拓扑接入独立进程 coordinator，因此不能写成“1P2D/2P1D/2P2D 已完成”。下一阶段接入多个 `ProcessProxy`，保留 host-staged、无 RDMA 和 `resource_confidence=unknown` 的报告字段。
+这些测试尚未把多 Worker 拓扑接入独立进程 coordinator，因此不能写成“1P2D/2P1D/2P2D 已完成”。`verify_pd_topology` 在当前 2 设备环境中将五种拓扑的端到端状态明确记录为 `not_run`，但控制面均通过。下一阶段接入多个 `ProcessProxy`，保留 host-staged、无 RDMA 和 `resource_confidence=unknown` 的报告字段。
 
 ## 命令
 
