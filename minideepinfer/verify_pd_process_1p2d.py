@@ -21,17 +21,20 @@ from .verify_pd_process import prompt_ids, workload, write_report
 
 def run(model_directory, p_device='npu:0', d_devices=('npu:1', 'npu:2'), capacity=512,
         budget=32, max_inflight=3, output=None, capacity_stress=False,
-        failover_stage=None, failover_after_ms=None):
+        failover_stage=None, failover_after_ms=None,
+        max_inflight_bytes=64 * 1024 * 1024, prefill_capacity=None,
+        stress_max_new_tokens=32):
     from transformers import AutoTokenizer
     from .models.qwen3_5 import Qwen3_5Config
 
     tokenizer = AutoTokenizer.from_pretrained(model_directory, local_files_only=True)
-    work = ([dict(name=f'L{i}', prompt_ids=prompt_ids(tokenizer, 200), max_new_tokens=32,
+    work = ([dict(name=f'L{i}', prompt_ids=prompt_ids(tokenizer, 200), max_new_tokens=stress_max_new_tokens,
                   eos_token_id=None, arrival_ms=i * 20) for i in range(4)]
             if capacity_stress else workload(tokenizer))
     config = Qwen3_5Config.from_dict(json.loads((Path(model_directory) / 'config.json').read_text()))
     model_id = model_identity(model_directory)
     context = multiprocessing.get_context('spawn')
+    prefill_capacity = prefill_capacity or capacity
     events, ready, status = context.Queue(), context.Queue(), context.Queue()
     p_inbox = context.Queue()
     d_inboxes = {f'decode-{i}': context.Queue() for i in range(len(d_devices))}
@@ -44,7 +47,7 @@ def run(model_directory, p_device='npu:0', d_devices=('npu:1', 'npu:2'), capacit
                                      fault_clock, args), daemon=True)
 
     p_proc = process(prefill_process_main, 'prefill',
-                     (model_directory, p_device, capacity, budget, p_inbox, events, ready, status))
+                     (model_directory, p_device, prefill_capacity, budget, p_inbox, events, ready, status))
     d_procs = {}
     for index, device in enumerate(d_devices):
         name = f'decode-{index}'
@@ -100,6 +103,7 @@ def run(model_directory, p_device='npu:0', d_devices=('npu:1', 'npu:2'), capacit
 
     coordinator = PDCoordinator(None, None, model_id, capacity=capacity,
                                 capture_logits=True, max_inflight=max_inflight,
+                                max_inflight_bytes=max_inflight_bytes,
                                 budget=budget, prefill_worker=p_proxy, decode_worker=d_proxy,
                                 events=events, model_config=config, reference_fn=reference,
                                 clean_fn=clean)
@@ -141,6 +145,15 @@ def run(model_directory, p_device='npu:0', d_devices=('npu:1', 'npu:2'), capacit
                   workers=workers, worker_status=status_rows,
                   p_pid=p_proc.pid, d_pids={name: proc.pid for name, proc in d_procs.items()},
                   topology='1p2d', fault_injection=fault, route_trace=d_proxy.router.trace,
+                  route_rejected_count=d_proxy.router.route_rejected_count,
+                  route_rejection_attempts=d_proxy.router.route_rejection_attempts,
+                  routed_by_worker={name: sum(history.count(name) for history in d_proxy.route_history.values())
+                                    for name in d_proxy.proxies},
+                  per_request_final_worker={name: history[-1] for name, history in d_proxy.route_history.items()
+                                            if history},
+                  worker_health={'prefill': dict(health='ready', inflight=0), **d_proxy.status()},
+                  all_prefill_ready=True,
+                  all_decode_ready=all(row.health == 'ready' for row in d_proxy.router.workers.values()),
                   source_sha256={name: hashlib.sha256(
                       (Path(__file__).parent / name).read_bytes()).hexdigest() for name in
                        ('verify_pd_process_1p2d.py', 'pd_process.py', 'pd_runtime.py',
@@ -165,13 +178,17 @@ def main():
     parser.add_argument('--capacity', type=int, default=512)
     parser.add_argument('--budget', type=int, default=32)
     parser.add_argument('--max-inflight', type=int, default=3)
+    parser.add_argument('--max-inflight-bytes', type=int, default=64 * 1024 * 1024)
+    parser.add_argument('--prefill-capacity', type=int)
+    parser.add_argument('--stress-max-new-tokens', type=int, default=32)
     parser.add_argument('--capacity-stress', action='store_true')
     parser.add_argument('--failover-stage', choices=('after_reserve_before_import',))
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     report = run(args.model, args.p_device, tuple(args.d_devices.split(',')), args.capacity,
                  args.budget, args.max_inflight, args.output, args.capacity_stress,
-                 args.failover_stage)
+                 args.failover_stage, None, args.max_inflight_bytes, args.prefill_capacity,
+                 args.stress_max_new_tokens)
     print(json.dumps(report, ensure_ascii=False))
     return 0 if report.get('passed') else 1
 

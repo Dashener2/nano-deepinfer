@@ -36,6 +36,9 @@ class PDDecodeRouter:
                 raise ValueError("decode capacity must be positive")
             self.workers[name] = DecodeTarget(name, capacity, capacity)
         self.trace = []
+        self.route_rejected_count = 0
+        self.route_rejection_attempts = 0
+        self._rejection_keys = set()
 
     def update_capacity(self, name, free_slots):
         target = self._target(name)
@@ -53,8 +56,15 @@ class PDDecodeRouter:
                       and target.free_slots >= slots
                       and request_id not in target.reservations]
         if not candidates:
-            self.trace.append(dict(event="route_rejected", request_id=request_id,
-                                   slots=slots, reason="no_healthy_capacity"))
+            self.route_rejection_attempts += 1
+            key = (request_id, slots, tuple((name, target.health, target.free_slots)
+                                             for name, target in sorted(self.workers.items())))
+            if key not in self._rejection_keys:
+                self._rejection_keys.add(key)
+                self.route_rejected_count += 1
+                self.trace.append(dict(event="route_rejected", request_id=request_id,
+                                       slots=slots, reason="no_healthy_capacity",
+                                       count=self.route_rejected_count))
             raise DecodeRouteError("no healthy decode worker has enough capacity")
         target = min(candidates, key=lambda item: (item.used_slots, item.name))
         self.reserve(target.name, request_id, slots)

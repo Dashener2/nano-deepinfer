@@ -136,6 +136,9 @@ def run(model_directory, topology, devices, capacity=512, budget=32, max_infligh
                   d_pids={name: processes[name].pid for name in d_names},
                   prefill_routes=p_proxy.assignments, decode_routes=d_proxy.assignments,
                   decode_route_trace=d_proxy.router.trace,
+                  worker_health={**p_proxy.status(), **d_proxy.status()},
+                  all_prefill_ready=all(row['health'] == 'ready' for row in p_proxy.health.values()),
+                  all_decode_ready=all(row.health == 'ready' for row in d_proxy.router.workers.values()),
                   source_sha256={name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
                                  for name in ('verify_pd_process_topology.py', 'pd_process.py',
                                               'pd_runtime.py', 'pd_router.py', 'pd_state.py')})

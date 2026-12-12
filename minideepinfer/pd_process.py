@@ -129,6 +129,7 @@ class RoutedDecodeProxy:
         self.proxies = dict(proxies)
         self.router = PDDecodeRouter(capacities)
         self.assignments = {}
+        self.route_history = {}
         self.event_sink = event_sink
         self.event_queues = event_queues or {}
         if set(self.event_queues) - set(self.proxies):
@@ -171,6 +172,7 @@ class RoutedDecodeProxy:
                                      reason=str(error)))
             return
         self.assignments[request_id] = worker
+        self.route_history.setdefault(request_id, []).append(worker)
         self.proxies[worker].reserve(request_id, prompt_len, max_new_tokens,
                                      eos_token_id, handoff_id=handoff_id)
 
@@ -199,6 +201,7 @@ class RoutedDecodeProxy:
         required = ((prompt_len + max_new_tokens - 1) if prompt_len is not None else 1)
         new_worker = self.router.failover(request_id, required, failed_worker=old_worker)
         self.assignments[request_id] = new_worker
+        self.route_history.setdefault(request_id, []).append(new_worker)
         if prompt_len is not None:
             self.proxies[new_worker].reserve(request_id, prompt_len, max_new_tokens,
                                              eos_token_id, handoff_id=handoff_id)
@@ -221,6 +224,9 @@ class RoutedDecodeProxy:
                 continue
             if event.get('event') in ('failed', 'worker_failed'):
                 event = dict(event, worker=worker)
+            if event.get('event') in ('finished', 'cancelled'):
+                self.router.release(event.get('request_id'), worker)
+                self.assignments.pop(event.get('request_id'), None)
             self.event_sink.put(event)
 
 
@@ -232,6 +238,7 @@ class RoutedPrefillProxy:
             raise ValueError('at least one prefill proxy is required')
         self.proxies = dict(proxies)
         self.assignments = {}
+        self.route_history = {}
         self.inflight = {name: 0 for name in self.proxies}
         self.health = {name: 'ready' for name in self.proxies}
         self.event_sink = event_sink
@@ -269,6 +276,7 @@ class RoutedPrefillProxy:
             raise RuntimeError('no healthy prefill worker')
         worker = min(candidates, key=lambda name: (self.inflight[name], name))
         self.assignments[request_id] = worker
+        self.route_history.setdefault(request_id, []).append(worker)
         self.inflight[worker] += 1
         self.proxies[worker].submit(request_id, prompt_ids, max_new_tokens, eos_token_id)
 

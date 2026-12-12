@@ -36,7 +36,7 @@
 | 2026-12-11 / PD 分离第十轮 | [PD-037～040](02_pd_disaggregation/2026-12-11_10.md) | [第九轮反馈](02_pd_disaggregation/2026-12-11_feedback_02.md) | 把 unsafe failed 升级为 Worker 故障，完成取消加故障收敛、corrupt-state 修复和六项故障矩阵 |
 | 2026-12-11 / PD 分离第十一轮 | [PD-041～044](02_pd_disaggregation/2026-12-11_11.md) | [第九轮反馈](02_pd_disaggregation/2026-12-11_feedback_02.md) | 去除 os._exit 掩盖，证明进程与资源收敛，补齐取消加故障组合和剩余三项故障矩阵 |
 | 2026-12-12 / PD 分离第十二轮 | [PD-045～047](02_pd_disaggregation/2026-12-11_12.md) | [第十二轮反馈](02_pd_disaggregation/2026-12-12_feedback_01.md) | 完成跨会话恢复门槛，开始 1P2D 路由、容量过滤和失败切换控制面 |
-| 2026-12-12 / PD 分离第十三轮 | [PD-048～051](02_pd_disaggregation/2026-12-12_02.md) | [多拓扑反馈](02_pd_disaggregation/2026-12-12_feedback_01.md) | 修复 1P2D failover 重试风暴，补齐真实双 D 容量拒绝、Worker 健康状态与拓扑结论 |
+| 2026-12-12 / PD 分离第十三轮 | [PD-048～051](02_pd_disaggregation/2026-12-12_02.md) | [第十三轮反馈](02_pd_disaggregation/2026-12-12_feedback_02.md) | 修复 1P2D failover 重试风暴，补齐真实双 D 容量拒绝、Worker 健康状态与拓扑结论 |
 
 同一模块优先阅读最新建议，并结合原建议和反馈理解背景。后续轮次不覆盖历史记录；是否完成以实现和验证反馈为准。
 

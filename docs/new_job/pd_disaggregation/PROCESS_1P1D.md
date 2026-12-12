@@ -74,6 +74,8 @@
 
 多 D 实机入口现已通过 2P1D、2P2D、1P3D 和 3P1D。统一字段与 4 共置基线见[pd-topology-comparison-npu.json](results/2026-12-12/pd-topology-comparison-npu.json)。所有请求输出匹配参考，所有参与进程 clean 并退出。4 共置使用四个独立的同设备 P/D 基线，时延不能直接解释为多进程 PD 吞吐提升。
 
+第十三轮补充了真实 1P2D 容量与 failover 报告。容量报告记录 `decode-0/decode-1` 各自路由、1 次唯一 `route_rejected`、释放后的后续路由和所有请求完成。failover 报告记录 D0 终止后 A 切到 D1，`fault_control_ok=True`，故障 D 的总体 cleanup 仍保持 false/unknown。
+
 ## 命令
 
 ```bash

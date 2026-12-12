@@ -469,7 +469,8 @@ class PDCoordinator:
     def _can_reserve(self, record):
         return (record["status"] == "waiting_for_D" and not record["cancel_requested"]
                 and not record["cancel_pending"] and self.worker_health["decode"] == "ready"
-                and not record.get("unsafe_worker", False))
+                and not record.get("unsafe_worker", False)
+                and perf_counter_ns() >= record.get("reserve_retry_after_ns", 0))
 
     def _begin_cancel(self, record):
         record["cancel_pending"] = {"prefill", "decode"}
@@ -513,7 +514,8 @@ class PDCoordinator:
                 estimate_bytes=0, d_batch_sizes=[], cancel_requested=False,
                 cancel_pending=set(), cancel_acks=set(), unsafe=False,
                 release_pending=False, release_ack=False, awaiting_release=False,
-                cancel_unconfirmed=False,
+                 cancel_unconfirmed=False,
+                 reserve_retry_after_ns=0, route_rejections=0,
             )
         pending = list(records.values())
         outstanding, held, reserve_sent = set(), {}, set()
@@ -648,7 +650,9 @@ class PDCoordinator:
                                 affected_record['max_new_tokens'], affected_record['eos_token_id'],
                                 handoff_id=affected_name)
                             affected_record['status'] = 'waiting_for_D'
-                            reserve_sent.discard(affected_name)
+                            # The adapter already sent reserve to the replacement.
+                            # Keep the request marked in-flight until its reserved event.
+                            reserve_sent.add(affected_name)
                             rerouted = True
                         elif affected_record is not None:
                             affected_record['status'] = 'failed'
@@ -720,6 +724,8 @@ class PDCoordinator:
                     reserve_rejections += 1
                     reserve_sent.discard(name)
                     record["status"] = "waiting_for_D"
+                    record["route_rejections"] += 1
+                    record["reserve_retry_after_ns"] = perf_counter_ns() + 5_000_000
                     continue
                 if name not in held:
                     continue
@@ -894,7 +900,8 @@ class PDCoordinator:
                 state_bytes=record["state_bytes"], error=record.get("error"),
                 release_ack=record.get("release_ack", False),
                 cancel_unconfirmed=record.get("cancel_unconfirmed", False),
-                missing_cancel_acks=record.get('missing_acks', []),
+                 missing_cancel_acks=record.get('missing_acks', []),
+                 route_rejections=record.get('route_rejections', 0),
                 delivered_tokens=len(commits),
                 p_prefill_start_ms=((record["p_prefill_start_ns"] - start) / 1e6
                                     if record["p_prefill_start_ns"] else None),
