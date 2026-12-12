@@ -11,6 +11,7 @@ from .model_runner import ModelRunner
 from .pd_codec import decode_state, encode_state
 from .pd_runtime import DecodeWorker, PrefillWorker
 from .pd_state import model_identity
+from .pd_router import PDDecodeRouter
 
 
 def worker_entry(target, parent_pid, stage, role, fault_clock, args):
@@ -112,6 +113,73 @@ class ProcessProxy:
 
     def import_state(self, request_id, state):
         self.inbox.put(dict(cmd="import", request_id=request_id, state=state))
+
+
+class RoutedDecodeProxy:
+    """ProcessProxy-compatible adapter for multiple decode processes."""
+
+    def __init__(self, proxies, capacities):
+        if set(proxies) != set(capacities) or not proxies:
+            raise ValueError('decode proxies and capacities must have the same non-empty names')
+        self.proxies = dict(proxies)
+        self.router = PDDecodeRouter(capacities)
+        self.assignments = {}
+
+    def start(self):
+        for proxy in self.proxies.values():
+            proxy.start()
+
+    def stop(self):
+        for proxy in self.proxies.values():
+            proxy.stop()
+
+    def join(self, timeout=10):
+        for proxy in self.proxies.values():
+            proxy.join(timeout)
+
+    def is_alive(self):
+        return any(proxy.is_alive() for proxy in self.proxies.values())
+
+    def reserve(self, request_id, prompt_len, max_new_tokens, eos_token_id, handoff_id=None):
+        slots = prompt_len + max_new_tokens - 1
+        worker = self.router.choose(request_id, slots)
+        self.assignments[request_id] = worker
+        self.proxies[worker].reserve(request_id, prompt_len, max_new_tokens,
+                                     eos_token_id, handoff_id=handoff_id)
+
+    def import_state(self, request_id, state):
+        self._proxy_for(request_id).import_state(request_id, state)
+
+    def release(self, request_id):
+        proxy = self._proxy_for(request_id)
+        proxy.release(request_id)
+        self.router.release(request_id, self.assignments.pop(request_id))
+
+    def cancel(self, request_id):
+        worker = self.assignments.get(request_id)
+        if worker is None:
+            for proxy in self.proxies.values():
+                proxy.cancel(request_id)
+            return
+        self.proxies[worker].cancel(request_id)
+
+    def mark_failed(self, worker, error):
+        return self.router.mark_failed(worker, error)
+
+    def failover(self, request_id):
+        old_worker = self.assignments[request_id]
+        new_worker = self.router.failover(request_id, failed_worker=old_worker)
+        self.assignments[request_id] = new_worker
+        return new_worker
+
+    def status(self):
+        return self.router.status()
+
+    def _proxy_for(self, request_id):
+        try:
+            return self.proxies[self.assignments[request_id]]
+        except KeyError as error:
+            raise KeyError(f'no decode worker assigned to {request_id}') from error
 
 
 def get_ready(ready, timeout=60, processes=None):

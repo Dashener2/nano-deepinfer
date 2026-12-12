@@ -70,6 +70,8 @@
 
 这些测试尚未把多 Worker 拓扑接入独立进程 coordinator，因此不能写成“1P2D/2P1D/2P2D 已完成”。`verify_pd_topology` 在当前 2 设备环境中将五种拓扑的端到端状态明确记录为 `not_run`，但控制面均通过。下一阶段接入多个 `ProcessProxy`，保留 host-staged、无 RDMA 和 `resource_confidence=unknown` 的报告字段。
 
+`RoutedDecodeProxy` 已把多个真实 `ProcessProxy` 的生命周期和请求绑定到容量路由器。当前用 fake proxy 验证了 reserve/import/release/cancel 的同一目标选择和失败切换。coordinator 的 reserved/failed 事件适配以及多 D 实机入口仍待完成。
+
 ## 命令
 
 ```bash
