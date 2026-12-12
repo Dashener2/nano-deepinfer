@@ -50,7 +50,8 @@ def decode_state(packet):
         raise ValueError("invalid PD packet envelope")
     meta = json.loads(packet["meta"].decode("utf-8"))
     payload = packet["payload"]
-    if meta.get("wire_format") != ('pdq2' if meta.get('protocol_version') == 2 else 'pdq1'):
+    version = meta.get('protocol_version')
+    if version not in (1, 2) or meta.get('wire_format') != f'pdq{version}':
         raise ValueError("unsupported PD wire format")
     if len(payload) != meta.get("payload_bytes"):
         raise ValueError("PD payload length mismatch")
@@ -58,6 +59,7 @@ def decode_state(packet):
         raise ValueError("PD payload checksum mismatch")
     kv, linear, scales = {}, {}, {}
     seen = set()
+    offset = 0
     for descriptor in meta.get("tensors", []):
         key = (descriptor["category"], descriptor["layer"], descriptor["kind"])
         if key in seen:
@@ -65,27 +67,32 @@ def decode_state(packet):
         seen.add(key)
         shape = tuple(descriptor["shape"])
         size = descriptor["size"]
-        if descriptor["offset"] + size > len(payload):
+        if descriptor['offset'] != offset or size <= 0 or offset + size > len(payload):
             raise ValueError("PD tensor descriptor exceeds payload")
         integer = meta['wire_format'] == 'pdq2' and descriptor['category'] == 'kv'
         if descriptor['dtype'] != ('int8' if integer else 'float32'):
             raise ValueError('PD descriptor dtype mismatch')
         expected = 1 if integer else 4
         for dimension in shape:
+            if type(dimension) is not int or dimension < 1:
+                raise ValueError('invalid PD tensor shape')
             expected *= dimension
         if size != expected:
             raise ValueError("PD tensor size does not match shape")
         raw = payload[descriptor["offset"]:descriptor["offset"] + size]
+        offset += size
         tensor = torch.frombuffer(bytearray(raw), dtype=torch.int8 if integer else torch.float32).reshape(shape).clone()
-        if descriptor['category'] in ('kv', 'scales') and descriptor['kind'] in ('k', 'v'):
+        if (descriptor['category'] == 'kv' or (version == 2 and descriptor['category'] == 'scales')) and descriptor['kind'] in ('k', 'v'):
             group = kv if descriptor['category'] == 'kv' else scales
             pair = group.setdefault(descriptor["layer"], [None, None])
             pair[0 if descriptor["kind"] == "k" else 1] = tensor
-        elif descriptor["category"] == "linear":
+        elif descriptor['category'] == 'linear' and descriptor['kind'] in ('history', 'recurrent'):
             pair = linear.setdefault(descriptor["layer"], [None, None])
             pair[0 if descriptor["kind"] == "history" else 1] = tensor
         else:
             raise ValueError("unknown PD tensor category")
+    if offset != len(payload) or len(seen) != meta.get('tensor_count'):
+        raise ValueError('incomplete PD payload or descriptor count')
     if any(item[0] is None or item[1] is None for item in kv.values()):
         raise ValueError("incomplete PD KV tensor set")
     if any(item[0] is None or item[1] is None for item in linear.values()):
