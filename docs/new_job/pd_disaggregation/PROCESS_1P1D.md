@@ -60,14 +60,15 @@
 
 ## 1P2D 控制面起步
 
-`pd_router.py` 已加入两个 D 目标的容量感知路由器。当前控制面验证覆盖：
+`pd_router.py` 和 `pd_topology.py` 已加入容量感知路由器与固定拓扑模型。当前控制面验证覆盖 1P2D、2P1D、2P2D、1P3D 和 4 共置：
 
 - 选择有足够 free slots 的健康 D，按已用容量选择目标；
 - 容量不足的 D 被过滤，不会收到 reserve；
 - D 失败后隔离该目标，受影响请求可切换到另一健康 D；
 - 重复故障通知幂等，释放后容量恢复。
+- 2P1D 的多 P 发送方选择、2P2D 的 P/D 组合、1P3D 的多 D 容量过滤和 4 共置的四个发送目标。
 
-这些测试尚未把两个 D 进程接入独立进程 coordinator，因此不能写成“1P2D 已完成”。下一阶段接入两个 `ProcessProxy`，保留 host-staged、无 RDMA 和 `resource_confidence=unknown` 的报告字段。
+这些测试尚未把多 Worker 拓扑接入独立进程 coordinator，因此不能写成“1P2D/2P1D/2P2D 已完成”。下一阶段接入多个 `ProcessProxy`，保留 host-staged、无 RDMA 和 `resource_confidence=unknown` 的报告字段。
 
 ## 命令
 
