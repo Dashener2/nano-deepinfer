@@ -19,6 +19,8 @@ def _tensors(state):
         history, recurrent = state["linear"][layer]
         rows.append(("linear", layer, "history", history))
         rows.append(("linear", layer, "recurrent", recurrent))
+    for layer, (ks, vs) in sorted(state.get('scales', {}).items()):
+        rows.extend([('scales', layer, 'k', ks), ('scales', layer, 'v', vs)])
     return rows
 
 
@@ -27,17 +29,18 @@ def encode_state(state):
     rows = _tensors(state)
     descriptors, chunks = [], []
     for category, layer, kind, tensor in rows:
-        if tensor.dtype != torch.float32:
-            raise ValueError("PD wire format supports FP32 tensors only")
+        expected = torch.int8 if state.get('protocol_version') == 2 and category == 'kv' else torch.float32
+        if tensor.dtype != expected:
+            raise ValueError('unexpected PD tensor dtype')
         tensor = tensor.detach().to("cpu").contiguous()
         chunk = tensor.numpy().tobytes()
         descriptors.append(dict(category=category, layer=layer, kind=kind,
-                                shape=list(tensor.shape), dtype="float32",
+                                shape=list(tensor.shape), dtype=str(expected).split('.')[-1],
                                 offset=sum(len(item) for item in chunks), size=len(chunk)))
         chunks.append(chunk)
     payload = b"".join(chunks)
-    meta = {key: value for key, value in state.items() if key not in ("kv", "linear")}
-    meta.update(wire_format="pdq1", tensor_count=len(rows), payload_bytes=len(payload),
+    meta = {key: value for key, value in state.items() if key not in ("kv", "linear", "scales")}
+    meta.update(wire_format='pdq2' if state.get('protocol_version') == 2 else 'pdq1', tensor_count=len(rows), payload_bytes=len(payload),
                 payload_sha256=hashlib.sha256(payload).hexdigest(), tensors=descriptors)
     return dict(meta=json.dumps(meta, sort_keys=True).encode("utf-8"), payload=payload)
 
@@ -47,13 +50,13 @@ def decode_state(packet):
         raise ValueError("invalid PD packet envelope")
     meta = json.loads(packet["meta"].decode("utf-8"))
     payload = packet["payload"]
-    if meta.get("wire_format") != "pdq1":
+    if meta.get("wire_format") != ('pdq2' if meta.get('protocol_version') == 2 else 'pdq1'):
         raise ValueError("unsupported PD wire format")
     if len(payload) != meta.get("payload_bytes"):
         raise ValueError("PD payload length mismatch")
     if hashlib.sha256(payload).hexdigest() != meta.get("payload_sha256"):
         raise ValueError("PD payload checksum mismatch")
-    kv, linear = {}, {}
+    kv, linear, scales = {}, {}, {}
     seen = set()
     for descriptor in meta.get("tensors", []):
         key = (descriptor["category"], descriptor["layer"], descriptor["kind"])
@@ -64,15 +67,19 @@ def decode_state(packet):
         size = descriptor["size"]
         if descriptor["offset"] + size > len(payload):
             raise ValueError("PD tensor descriptor exceeds payload")
-        expected = 4
+        integer = meta['wire_format'] == 'pdq2' and descriptor['category'] == 'kv'
+        if descriptor['dtype'] != ('int8' if integer else 'float32'):
+            raise ValueError('PD descriptor dtype mismatch')
+        expected = 1 if integer else 4
         for dimension in shape:
             expected *= dimension
         if size != expected:
             raise ValueError("PD tensor size does not match shape")
         raw = payload[descriptor["offset"]:descriptor["offset"] + size]
-        tensor = torch.frombuffer(bytearray(raw), dtype=torch.float32).reshape(shape).clone()
-        if descriptor["category"] == "kv":
-            pair = kv.setdefault(descriptor["layer"], [None, None])
+        tensor = torch.frombuffer(bytearray(raw), dtype=torch.int8 if integer else torch.float32).reshape(shape).clone()
+        if descriptor['category'] in ('kv', 'scales') and descriptor['kind'] in ('k', 'v'):
+            group = kv if descriptor['category'] == 'kv' else scales
+            pair = group.setdefault(descriptor["layer"], [None, None])
             pair[0 if descriptor["kind"] == "k" else 1] = tensor
         elif descriptor["category"] == "linear":
             pair = linear.setdefault(descriptor["layer"], [None, None])
@@ -87,5 +94,9 @@ def decode_state(packet):
              if key not in ("wire_format", "tensor_count", "payload_bytes", "payload_sha256", "tensors")}
     state["tensors"] = meta["tensor_count"]
     state["kv"] = {layer: tuple(pair) for layer, pair in kv.items()}
+    if meta['wire_format'] == 'pdq2':
+        if set(scales) != set(kv) or any(None is t for pair in scales.values() for t in pair):
+            raise ValueError('missing PD scales')
+        state['scales'] = {layer: tuple(pair) for layer, pair in scales.items()}
     state["linear"] = {layer: tuple(pair) for layer, pair in linear.items()}
     return state

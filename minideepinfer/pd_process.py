@@ -29,9 +29,9 @@ def worker_entry(target, parent_pid, stage, role, fault_clock, args):
 
 
 def prefill_process_main(model_directory, device, capacity, budget, inbox, events, ready, status,
-                         worker_name='prefill'):
+                         worker_name='prefill', kv_format=None):
     try:
-        runner = ModelRunner.from_pretrained(model_directory, device, __import__("torch").float32, capacity)
+        runner = ModelRunner.from_pretrained(model_directory, device, __import__('torch').float32, capacity, kv_format=kv_format)
         worker = PrefillWorker(runner, model_identity(model_directory), events, capacity, budget,
                                encode_state_fn=encode_state)
         worker.inbox = inbox
@@ -52,9 +52,9 @@ def prefill_process_main(model_directory, device, capacity, budget, inbox, event
 
 
 def decode_process_main(model_directory, device, capacity, inbox, events, ready, status,
-                        worker_name='decode'):
+                        worker_name='decode', kv_format=None):
     try:
-        runner = ModelRunner.from_pretrained(model_directory, device, __import__("torch").float32, capacity)
+        runner = ModelRunner.from_pretrained(model_directory, device, __import__('torch').float32, capacity, kv_format=kv_format)
         worker = DecodeWorker(runner, model_identity(model_directory), events, capacity,
                               capture_logits=True, decode_state_fn=decode_state)
         worker.inbox = inbox

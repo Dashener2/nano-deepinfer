@@ -77,7 +77,7 @@ def shutdown(proxies, channels, status_rows):
 def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budget=32,
         max_inflight=2, max_inflight_bytes=64 * 1024 * 1024, output=None,
         cancel_after=None, capacity_stress=False, corrupt_state=False,
-        fault_worker=None, fault_after_ms=800, fault_stage=None, supervisor=None):
+        fault_worker=None, fault_after_ms=800, fault_stage=None, supervisor=None, kv_format='fp32'):
     from transformers import AutoTokenizer
     from .models.qwen3_5 import Qwen3_5Config
 
@@ -98,9 +98,9 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
         return context.Process(target=worker_entry, args=(target, os.getpid(), fault_stage,
                                role, fault_clock, args), daemon=True)
     p_proc = process(prefill_process_main, 'prefill', (model_directory, p_device, capacity,
-                     budget, p_inbox, events, ready, status))
+                     budget, p_inbox, events, ready, status, 'prefill', kv_format))
     d_proc = process(decode_process_main, 'decode', (model_directory, d_device, capacity,
-                     d_inbox, events, ready, status))
+                     d_inbox, events, ready, status, 'decode', kv_format))
     p_proxy, d_proxy = ProcessProxy(p_inbox, p_proc), ProcessProxy(d_inbox, d_proc)
     channels = (events, ready, status, p_inbox, d_inbox)
     started = time.perf_counter_ns()
@@ -152,7 +152,7 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
         if "runner" not in reference_model:
             reference_model["runner"] = ModelRunner.from_pretrained(
                 model_directory, p_device, torch.float32, capacity)
-        return local_reference(reference_model["runner"].model, prompt, max_new, eos, capacity)
+        return local_reference(reference_model['runner'].model, prompt, max_new, eos, capacity, budget, kv_format)
 
     state_filter = None
     if corrupt_state:
@@ -225,7 +225,7 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
         model=Path(model_directory).name, p_device=p_device, d_device=d_device,
         session_id=session_id,
         dtype="float32", python=platform.python_version(), torch=torch.__version__,
-        protocol_version=1, model_id=model_id, capacity=capacity, budget=budget,
+        protocol_version=1 if kv_format == 'fp32' else 2, kv_format=kv_format, model_id=model_id, capacity=capacity, budget=budget,
         startup_ms=startup_ms,
         workers=workers, worker_status=status_rows,
         p_pid=p_proc.pid, d_pid=d_proc.pid,
@@ -314,6 +314,7 @@ def main():
     parser.add_argument("--corrupt-state", action="store_true")
     parser.add_argument("--fault-worker", choices=("prefill", "decode"))
     parser.add_argument("--fault-after-ms", type=int, default=800)
+    parser.add_argument('--kv-format', choices=('fp32', 'int8_head', 'int8_group'), default='fp32')
     parser.add_argument('--fault-stage', choices=('before_ready_prefill', 'before_ready_decode',
                         'after_import_before_ack', 'cancel_sent', 'prefill_cancel_ack', 'after_finished',
                         'parent_death_after_import', 'before_cancel', 'duplicate_fault', 'after_prefill_export'))
@@ -330,7 +331,7 @@ def main():
     report = run(args.model, args.p_device, args.d_device, args.capacity, args.budget,
                  args.max_inflight, args.max_inflight_bytes, args.output, cancel_after,
                  args.capacity_stress, args.corrupt_state, args.fault_worker,
-                 args.fault_after_ms, args.fault_stage)
+                 args.fault_after_ms, args.fault_stage, kv_format=args.kv_format)
     for name, row in report["requests"].items():
         print(f"{name}: {row['status']} tokens={row['output_tokens']} "
               f"match={row.get('output_match')} logits={row.get('first_logits_max_abs')} "

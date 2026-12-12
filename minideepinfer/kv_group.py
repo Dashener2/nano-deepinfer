@@ -18,6 +18,7 @@ class GroupQuantizedCache(HybridCache):
         if type(group_size) is not int or group_size < 1 or config.head_dim % group_size:
             raise ValueError("group_size must divide head_dim")
         self.capacity = capacity
+        self.quantized = True
         self.dtype = dtype
         self.group_size = group_size
         self.groups = config.head_dim // group_size

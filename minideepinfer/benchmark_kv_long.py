@@ -28,18 +28,7 @@ def prompt_ids(tokenizer, count):
 
 def new_runner(model, capacity, mode, group_size):
     from .model_runner import ModelRunner
-    from .kv_group import GroupQuantizedCache
-    import torch
-
-    if mode == "int8_head":
-        return ModelRunner(model, capacity, quantize_kv=True)
-    runner = ModelRunner(model, capacity)
-    if mode == "int8_group":
-        dtype = next(model.parameters()).dtype
-        runner.cache = GroupQuantizedCache(model.config, capacity, runner.device, dtype, group_size)
-    elif mode != "fp32":
-        raise ValueError("unknown cache mode")
-    return runner
+    return ModelRunner(model, capacity, kv_format=mode, group_size=group_size)
 
 
 def fixed_check(model, prompt, capacity, mode, group_size):
@@ -102,9 +91,12 @@ def run(model_directory, device="npu:0", contexts=(128, 512, 2048), repeats=2,
         for mode in MODES:
             check = checks[mode]
             delta = (check["logits"] - baseline_logits).abs()
-            tokens = generation[mode][0]["tokens"]
-            first = next((i for i, (a, b) in enumerate(zip(tokens, generation["fp32"][0]["tokens"]))
-                          if a != b), None)
+            for trial, reference in zip(generation[mode], generation['fp32']):
+                actual, expected = trial['tokens'], reference['tokens']
+                trial['tokens_match'] = actual == expected
+                trial['first_divergence'] = next((i for i, pair in enumerate(zip(actual, expected))
+                                                  if pair[0] != pair[1]),
+                                                 None if actual == expected else min(len(actual), len(expected)))
             modes[mode] = dict(
                 full_bytes=check["full_bytes"], linear_bytes=check["linear_bytes"],
                 total_bytes=check["total_bytes"],
@@ -112,7 +104,9 @@ def run(model_directory, device="npu:0", contexts=(128, 512, 2048), repeats=2,
                 total_reduction=checks["fp32"]["total_bytes"] / check["total_bytes"],
                 logits_max_abs=float(delta.max()), logits_mean_abs=float(delta.mean()),
                 top1_agreement=float((check["logits"].argmax() == baseline_logits.argmax()).item()),
-                tokens_match=tokens == generation["fp32"][0]["tokens"], first_divergence=first,
+                tokens_match=all(t['tokens_match'] for t in generation[mode]),
+                first_divergence=min((t['first_divergence'] for t in generation[mode]
+                                      if not t['tokens_match']), default=None),
                 elapsed_ms=median(row["elapsed_ms"] for row in generation[mode]),
                 finish=all(row["finish"] == "length" for row in generation[mode]),
             )
@@ -138,6 +132,7 @@ def run(model_directory, device="npu:0", contexts=(128, 512, 2048), repeats=2,
         (Path(model_directory) / "config.json").read_bytes()).hexdigest()
     report["passed"] = all(row["modes"][mode]["finish"] for row in rows for mode in MODES)
     report["outputs_exact"] = all(row["modes"][mode]["tokens_match"] for row in rows for mode in MODES)
+    report.update(execution_passed=report['passed'], numerical_passed=None, quality_passed=None)
     if output is not None:
         output = Path(output)
         output.parent.mkdir(parents=True, exist_ok=True)

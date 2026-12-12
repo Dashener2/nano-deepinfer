@@ -40,8 +40,9 @@ def estimate_state_bytes(config, prompt_len):
 def export_state(runner, request_id, slots, *, model_id, prompt_len, max_new_tokens,
                  eos_token_id, first_token, handoff_id=None):
     """Copy one computed prefix to host tensors; source slots are not transferred."""
-    if getattr(runner.cache, "quantized", False):
-        raise ValueError("the first PD protocol supports FP32 cache only")
+    quantized = runner.cache.quantized
+    if runner.cache.dtype != torch.float32:
+        raise ValueError('PD requires FP32 compute state')
     index = list(slots[:prompt_len])
     full = {}
     source_index = torch.tensor(index, device=runner.cache.keys.device)
@@ -53,10 +54,19 @@ def export_state(runner, request_id, slots, *, model_id, prompt_len, max_new_tok
         if owner == request_id:
             linear[layer] = (_cpu(history), _cpu(recurrent))
     tensors = [t for pair in full.values() for t in pair]
+    extra = {}
+    if quantized:
+        scales = {layer: tuple(_cpu(t[storage].index_select(0, source_index))
+                               for t in (runner.cache.key_scales, runner.cache.value_scales))
+                  for layer, storage in runner.cache.full_layers.items()}
+        extra.update(scales=scales, group_size=getattr(runner.cache, 'group_size', None))
+        tensors.extend(t for pair in scales.values() for t in pair)
     tensors += [t for pair in linear.values() for t in pair]
     nbytes = sum(t.numel() * t.element_size() for t in tensors)
     return dict(
-        protocol_version=PROTOCOL_VERSION, format=STATE_FORMAT, model_id=model_id,
+        protocol_version=2 if quantized else PROTOCOL_VERSION,
+        format=('int8_group' if hasattr(runner.cache, 'group_size') else 'int8_head') if quantized else STATE_FORMAT,
+        model_id=model_id, **extra,
         request_id=request_id, handoff_id=handoff_id or request_id,
         prompt_len=prompt_len, cached_len=prompt_len, position=prompt_len,
         max_new_tokens=max_new_tokens, eos_token_id=eos_token_id,
@@ -66,9 +76,10 @@ def export_state(runner, request_id, slots, *, model_id, prompt_len, max_new_tok
 
 
 def validate_state(state, *, model_id, prompt_len=None):
-    if state.get("protocol_version") != PROTOCOL_VERSION:
+    quantized = state.get('format') in ('int8_group', 'int8_head')
+    if state.get("protocol_version") != (2 if quantized else PROTOCOL_VERSION):
         raise ValueError("unsupported PD protocol version")
-    if state.get("format") != STATE_FORMAT:
+    if not quantized and state.get("format") != STATE_FORMAT:
         raise ValueError("unsupported PD state format")
     if state.get("model_id") != model_id:
         raise ValueError("PD state model identity does not match the receiver")
@@ -79,6 +90,12 @@ def validate_state(state, *, model_id, prompt_len=None):
     if not state.get("kv") and not state.get("linear"):
         raise ValueError("PD state contains no model state")
     tensors = [tensor for pair in state.get("kv", {}).values() for tensor in pair]
+    if quantized:
+        if any(t.dtype != torch.int8 for t in tensors) or set(state.get('scales', {})) != set(state['kv']):
+            raise ValueError('invalid INT8 payload or missing scales')
+        tensors = [t for pair in state['scales'].values() for t in pair]
+        if any(not torch.isfinite(t).all() or (t <= 0).any() for t in tensors):
+            raise ValueError('invalid quantization scale')
     tensors += [tensor for pair in state.get("linear", {}).values() for tensor in pair]
     if any(tensor.dtype != torch.float32 for tensor in tensors):
         raise ValueError("PD state is not FP32")
@@ -98,8 +115,10 @@ def import_state(runner, state, request_id, slots, *, model_id, prompt_len, hand
         raise ValueError("PD state output budget does not match the reservation")
     if eos_token_id is not None and state.get("eos_token_id") != eos_token_id:
         raise ValueError("PD state EOS does not match the reservation")
-    if getattr(runner.cache, "quantized", False) or runner.cache.dtype != torch.float32:
-        raise ValueError("the first PD protocol supports FP32 cache only")
+    cache = runner.cache
+    fmt = ('int8_group' if hasattr(cache, 'group_size') else 'int8_head') if cache.quantized else 'fp32'
+    if cache.dtype != torch.float32 or state['format'] != fmt or state.get('group_size') != getattr(cache, 'group_size', None):
+        raise ValueError('incompatible PD storage format or group size')
     expected_kv = set(runner.cache.full_layers)
     layer_types = getattr(runner.model.config, "layer_types", ())
     expected_linear = {index for index, kind in enumerate(layer_types) if kind == "linear_attention"}
@@ -112,6 +131,10 @@ def import_state(runner, state, request_id, slots, *, model_id, prompt_len, hand
             raise ValueError("PD state KV shape does not match the reserved prompt")
         if keys.shape[1:] != (runner.cache.keys.shape[2], runner.cache.keys.shape[3]):
             raise ValueError("PD state KV head layout does not match")
+        if cache.quantized:
+            expected = (prompt_len, *cache.key_scales.shape[2:])
+            if len(state['scales'][layer]) != 2 or any(t.shape != expected for t in state['scales'][layer]):
+                raise ValueError('PD scale shape mismatch')
     config = runner.model.config
     channels = (2 * config.linear_num_key_heads * config.linear_key_head_dim
                 + config.linear_num_value_heads * config.linear_value_head_dim)
@@ -134,6 +157,9 @@ def import_state(runner, state, request_id, slots, *, model_id, prompt_len, hand
             storage = runner.cache.full_layers[layer]
             runner.cache.keys[storage].index_copy_(0, index, keys.to(runner.device))
             runner.cache.values[storage].index_copy_(0, index, values.to(runner.device))
+            if cache.quantized:
+                for target, tensor in zip((cache.key_scales, cache.value_scales), state['scales'][layer]):
+                    target[storage].index_copy_(0, index, tensor.to(runner.device))
         for layer, (history, recurrent) in state["linear"].items():
             runner.cache.linear_states[(request_id, layer)] = (
                 history.to(runner.device).clone(), recurrent.to(runner.device).clone())

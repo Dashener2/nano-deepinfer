@@ -47,18 +47,30 @@ class PrefixState:
 
 
 class ModelRunner:
-    def __init__(self, model, cache_capacity=512, *, quantize_kv=False):
+    def __init__(self, model, cache_capacity=512, *, quantize_kv=False, kv_format=None, group_size=32):
         self.model = model.eval()
         weight = next(model.parameters())
         self.device = weight.device
         cache_type = HybridCache if hasattr(model.config, "layer_types") else TensorKVCache
-        self.cache = cache_type(model.config, cache_capacity, self.device, weight.dtype, quantize=quantize_kv)
+        if type(quantize_kv) is not bool:
+            raise ValueError('quantize_kv must be a boolean')
+        if kv_format is None:
+            kv_format = 'int8_head' if quantize_kv else 'native'
+        if quantize_kv and kv_format != 'int8_head':
+            raise ValueError('conflicting KV formats')
+        if kv_format == 'int8_group' and cache_type is HybridCache:
+            from .kv_group import GroupQuantizedCache
+            self.cache = GroupQuantizedCache(model.config, cache_capacity, self.device, weight.dtype, group_size)
+        elif kv_format in ('native', 'int8_head') or (kv_format == 'fp32' and weight.dtype == torch.float32):
+            self.cache = cache_type(model.config, cache_capacity, self.device, weight.dtype, quantize=kv_format == 'int8_head')
+        else:
+            raise ValueError('unsupported KV format for this model and dtype')
         self._request_id = None
         self._cached_slots = ()
         self._prefixes: dict[str, PrefixState] = {}
 
     @classmethod
-    def from_pretrained(cls, directory, device="npu:0", dtype=torch.bfloat16, cache_capacity=512, *, quantize_kv=False):
+    def from_pretrained(cls, directory, device="npu:0", dtype=torch.bfloat16, cache_capacity=512, *, quantize_kv=False, kv_format=None, group_size=32):
         target = select_device(device)
         data = json.loads((Path(directory) / "config.json").read_text(encoding="utf-8"))
         model_type = data.get("model_type", "qwen2")
@@ -68,7 +80,7 @@ class ModelRunner:
         else:
             implementation = Qwen2ForCausalLM
         model = implementation.from_pretrained(directory, dtype=dtype).to(target)
-        return cls(model, cache_capacity, quantize_kv=quantize_kv)
+        return cls(model, cache_capacity, quantize_kv=quantize_kv, kv_format=kv_format, group_size=group_size)
 
     def prepare_input(self, step: Step) -> ModelInput:
         prefix = self._cached_slots if step.request_id == self._request_id else None

@@ -81,6 +81,10 @@ bash scripts/run-local-npu.sh -m minideepinfer.benchmark_kv_long \
 
 ## 正确性边界
 
+2026-12-12 在 Qwen3.5-0.8B 的中文、英文、代码和档案检索四个 prompt 上，每个 prompt 检查了 8 个固定 FP32 前缀位置。head INT8 和 group32 的 top-1 都匹配 31/32，自由生成都在检索样本的第一个 token 出现分歧。两种模式的最大 logits 绝对误差分别为 0.6721 和 0.2193，最大 KL 分别为 0.00189 和 0.00054 nats。任务答案质量尚待评测。[逐位置结果](results/2026-12-12/quality-handoff.json)
+
+量化 PD 帧携带 INT8 K/V、FP32 K/V scale、逻辑层号和 group size，线性状态保留 FP32。双 NPU 独立进程 1P1D 已分别以 `--kv-format int8_head` 和 `--kv-format int8_group` 验证三个请求的同格式接续、release ACK 与清理。[head 报告](results/2026-12-12/process-int8_head.json) · [group32 报告](results/2026-12-12/process-int8_group.json)
+
 - 长上下文扫描仍是单一 prompt 和贪心输出；每个 context 只测一个固定语料，top-1/输出一致不等于任务质量或采样质量。
 - 固定 logits 最大差 0.1503，是 FP32 logits 尺度下的偏差；没有做概率分布、困惑度或任务指标。
 - 输出完全一致可能对贪心较宽容；采样、长上下文、BF16 和更大模型需要重新测。

@@ -1,0 +1,105 @@
+"""FP32-prefix comparisons and same-format two-device KV continuation."""
+
+import argparse
+import json
+from pathlib import Path
+
+import torch
+from transformers import AutoTokenizer
+
+from .benchmark_kv_long import generate
+from .engine import Step
+from .model_runner import ModelRunner
+from .pd_codec import encode_state, decode_state
+from .pd_state import export_state, import_state, model_identity
+
+
+PROMPTS = {
+    'chinese': '请用两句话解释为什么冬天的白昼比夏天短。',
+    'english': 'A train travels 90 kilometres in 45 minutes. Its average speed in kilometres per hour is',
+    'code': 'def count_even(values):\n    """Return the number of even integers."""\n    return',
+    'retrieval': '\n'.join(f'Archive entry {i} has reference {i * 71 + 37}.' for i in range(96))
+                 + '\nWhat reference is listed for archive entry 57?',
+}
+
+
+def forward(runner, tokens, slots, start):
+    end = start + len(tokens)
+    step = Step('q', 'decode' if start else 'prefill', tuple(tokens), tuple(range(start, end)),
+                slots[start:end], slots[:end])
+    return runner.forward_batch((step,))[0][-1].float().cpu()
+
+
+def run(model, p_device, d_device, steps=8):
+    if steps < 2 or p_device == d_device:
+        raise ValueError('use two devices and at least two positions')
+    tokenizer = AutoTokenizer.from_pretrained(model, local_files_only=True)
+    p_model, d_model = [ModelRunner.from_pretrained(model, device, torch.float32, 1).model
+                        for device in (p_device, d_device)]
+    identity = model_identity(model)
+    report = dict(model_id=identity, devices=[p_device, d_device], compute_dtype='float32',
+                  generation='greedy', positions_per_prompt=steps, prompt_count=len(PROMPTS),
+                  thresholds=dict(max_abs=1.0, max_kl_nats=0.02, handoff_atol=1e-4, handoff_rtol=2e-4),
+                  quality_passed=None, cases=[])
+    for category, text in PROMPTS.items():
+        prompt = tuple(tokenizer.encode(text, add_special_tokens=False))
+        n = len(prompt)
+        cap = n + steps
+        slots = tuple(range(cap))
+        other = slots[::-1]
+        ref = ModelRunner(p_model, cap)
+        reference = []
+        for i in range(steps):
+            tokens = (reference[-1].argmax().item(),) if i else prompt
+            reference.append(forward(ref, tokens, slots, n+i-1 if i else 0))
+        ref.release('q')
+        greedy = [row.argmax().item() for row in reference]
+        for fmt in ('int8_head', 'int8_group'):
+            p, d = [ModelRunner(m, cap, kv_format=fmt) for m in (p_model, d_model)]
+            positions = []
+            handoff = []
+            for i, baseline in enumerate(reference):
+                tokens = (greedy[i-1],) if i else prompt
+                logits = forward(p, tokens, slots, n+i-1 if i else 0)
+                if i == 0:
+                    state = export_state(p, 'q', slots, model_id=identity, prompt_len=n,
+                                         max_new_tokens=steps, eos_token_id=None, first_token=greedy[0])
+                    packet = encode_state(state)
+                    import_state(d, decode_state(packet), 'q', other, model_id=identity, prompt_len=n)
+                else:
+                    received = forward(d, tokens, other, n+i-1)
+                    handoff.append(dict(max_abs=float((received-logits).abs().max()),
+                                        close=torch.allclose(received, logits, atol=1e-4, rtol=2e-4),
+                                        same_token=received.argmax().item() == logits.argmax().item()))
+                logp, logq = [x.double().log_softmax(0) for x in (baseline, logits)]
+                delta = (baseline-logits).abs()
+                positions.append(dict(max_abs=float(delta.max()), mean_abs=float(delta.mean()),
+                                      kl_nats=float((logp.exp()*(logp-logq)).sum()),
+                                      same_top1=greedy[i] == logits.argmax().item()))
+            for runner in (p, d):
+                runner.release('q')
+            free = generate(p_model, prompt, steps, cap, fmt, 32)
+            report['cases'].append(dict(category=category, prompt=text, prompt_tokens=n, format=fmt,
+                                        positions=positions, handoff=handoff, payload_bytes=len(packet['payload']),
+                                        reference_tokens=greedy, free_tokens=free['tokens'], finish=free['finish'],
+                                        first_divergence=next((i for i,(a,b) in enumerate(zip(greedy,free['tokens']))
+                                                               if a != b), None)))
+    cases = report['cases']
+    report['execution_passed'] = all(c['finish']=='length' and len(c['free_tokens'])==steps for c in cases)
+    report['numerical_passed'] = all(x['max_abs'] <= 1 and x['kl_nats'] <= .02 for c in cases for x in c['positions'])
+    report['handoff_passed'] = all(x['close'] and x['same_token'] for c in cases for x in c['handoff'])
+    return report
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model', required=True)
+    parser.add_argument('--p-device', default='npu:0')
+    parser.add_argument('--d-device', default='npu:1')
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    result = run(args.model, args.p_device, args.d_device)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+    print({k:v for k,v in result.items() if k.endswith('_passed')})
+    raise SystemExit(int(not all(result[k] for k in ('execution_passed','numerical_passed','handoff_passed'))))

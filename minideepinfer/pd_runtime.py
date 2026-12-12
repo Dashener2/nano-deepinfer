@@ -29,9 +29,9 @@ def prefill_request(runner, request, slots, budget=32):
     return request, first, logits
 
 
-def local_reference(model, prompt, max_new_tokens, eos_token_id, capacity, budget=32):
+def local_reference(model, prompt, max_new_tokens, eos_token_id, capacity, budget=32, kv_format=None):
     """Full-prefix local path: output tokens plus first decode logits."""
-    runner = ModelRunner(model, capacity)
+    runner = ModelRunner(model, capacity, kv_format=kv_format)
     pool = SlotPool(capacity)
     slots = pool.reserve("reference", len(prompt) + max_new_tokens - 1)
     request = Request("reference", prompt, max_new_tokens, eos_token_id)
