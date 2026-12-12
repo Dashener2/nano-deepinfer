@@ -2,7 +2,7 @@
 
 [返回 PD](README.md) · [线程版收尾](HARDENING.md) · [工作目录](../README.md)
 
-独立进程 1P1D 已在双 NPU 验证正常多请求、取消、容量拒绝后恢复，以及六类进程故障和取消确认的五种事件顺序。退出证据和设备资源置信度见[第十一轮反馈](../../GPT_suggestions/02_pd_disaggregation/2026-12-11_feedback_03.md)。
+独立进程 1P1D 已在双 NPU 验证正常多请求、取消、容量拒绝后恢复，以及六类进程故障和取消确认的五种事件顺序。跨会话恢复检查见[第十二轮反馈](../../GPT_suggestions/02_pd_disaggregation/2026-12-12_feedback_01.md)。
 
 ## 协议（PD-025）
 
@@ -57,6 +57,17 @@
 - 容量压力复测触发 4 次拒绝，四个请求最终完成。
 - 未做多 P/D、RDMA、跨机网络、张量并行；设备时间线仍是主机 Worker 区间，不是同步 NPU 事件时间线。
 - 故障后会话终止。强制退出侧的设备缓存回收情况记为 `unknown`，下次使用前需检查设备。
+
+## 1P2D 控制面起步
+
+`pd_router.py` 已加入两个 D 目标的容量感知路由器。当前控制面验证覆盖：
+
+- 选择有足够 free slots 的健康 D，按已用容量选择目标；
+- 容量不足的 D 被过滤，不会收到 reserve；
+- D 失败后隔离该目标，受影响请求可切换到另一健康 D；
+- 重复故障通知幂等，释放后容量恢复。
+
+这些测试尚未把两个 D 进程接入独立进程 coordinator，因此不能写成“1P2D 已完成”。下一阶段接入两个 `ProcessProxy`，保留 host-staged、无 RDMA 和 `resource_confidence=unknown` 的报告字段。
 
 ## 命令
 

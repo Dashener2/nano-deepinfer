@@ -9,6 +9,7 @@ import threading
 from pathlib import Path
 import platform
 import time
+import uuid
 
 import torch
 
@@ -80,6 +81,7 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
     from transformers import AutoTokenizer
     from .models.qwen3_5 import Qwen3_5Config
 
+    session_id = uuid.uuid4().hex
     tokenizer = AutoTokenizer.from_pretrained(model_directory, local_files_only=True)
     if capacity_stress:
         work = [dict(name=f"L{i}", prompt_ids=prompt_ids(tokenizer, 200), max_new_tokens=32,
@@ -114,7 +116,7 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
             raise RuntimeError("worker model identity does not match the parent checkpoint")
     except Exception as error:
         detected = time.perf_counter_ns()
-        report = dict(passed=False, error=str(error), fault_stage=fault_stage, requests={},
+        report = dict(session_id=session_id, passed=False, error=str(error), fault_stage=fault_stage, requests={},
                       p_pid=p_proc.pid, d_pid=d_proc.pid, start_ns=started, detected_ns=detected,
                       startup_ms=(detected-started)/1e6, clean_prefill=False, clean_decode=False)
         report.update(shutdown((p_proxy, d_proxy), channels, {}), origin_ns=fault_clock.value or None)
@@ -180,6 +182,7 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
         if supervisor and stage == 'after_import_before_ack':
             supervisor.send(dict(p_pid=p_proc.pid, d_pid=d_proc.pid, request_id=name,
                                  handoff_id=name, delivered_tokens=0, startup_ms=startup_ms,
+                                 session_id=session_id,
                                  owners=dict(source='prefill', staging='parent', target='decode')))
             if not supervisor.poll(15):
                 raise TimeoutError('supervisor missed parent death barrier')
@@ -220,6 +223,7 @@ def run(model_directory, p_device="npu:0", d_device="npu:1", capacity=512, budge
     report.update(exit_report)
     report.update(
         model=Path(model_directory).name, p_device=p_device, d_device=d_device,
+        session_id=session_id,
         dtype="float32", python=platform.python_version(), torch=torch.__version__,
         protocol_version=1, model_id=model_id, capacity=capacity, budget=budget,
         startup_ms=startup_ms,

@@ -1,0 +1,30 @@
+{
+  "p_pid": 35790,
+  "d_pid": 35791,
+  "request_id": "A",
+  "handoff_id": "A",
+  "delivered_tokens": 0,
+  "startup_ms": 6144.734526,
+  "session_id": "023d21ab2d114c0ba2645fb7d006dfb6",
+  "owners": {
+    "source": "prefill",
+    "staging": "parent",
+    "target": "decode"
+  },
+  "fault_stage": "parent_death_after_import",
+  "origin_ns": 4404662683052295,
+  "detected_ns": 4404662801449863,
+  "parent_exitcode": -9,
+  "resource_confidence": {
+    "prefill": "unknown",
+    "decode": "unknown"
+  },
+  "passed": false,
+  "p_alive_final": false,
+  "p_exitcode": -9,
+  "d_alive_final": false,
+  "d_exitcode": -9,
+  "orphan_risk": false,
+  "session_end_ns": 4404662922377264,
+  "fault_control_ok": true
+}

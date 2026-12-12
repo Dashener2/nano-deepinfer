@@ -1,0 +1,37 @@
+{
+  "recovery_id": "023d21ab2d114c0ba2645fb7d006dfb6-4b155b003621459d8fd7ec58055e9cdf",
+  "prior_session_id": "023d21ab2d114c0ba2645fb7d006dfb6",
+  "prior_fault_stage": "parent_death_after_import",
+  "prior_resource_confidence": {
+    "prefill": "unknown",
+    "decode": "unknown"
+  },
+  "prior_p_pid": 35790,
+  "prior_d_pid": 35791,
+  "prior_p_alive_final": false,
+  "prior_d_alive_final": false,
+  "prior_exitcodes": [
+    -9,
+    -9
+  ],
+  "new_session_id": "4b155b003621459d8fd7ec58055e9cdf",
+  "new_p_pid": 36481,
+  "new_d_pid": 36482,
+  "new_pids_distinct": true,
+  "device_preflight": {
+    "prefill_ready": true,
+    "decode_ready": true,
+    "devices": [
+      "npu:0",
+      "npu:1"
+    ]
+  },
+  "new_request_passed": true,
+  "new_cleanup": true,
+  "prior_fault_control_ok": true,
+  "prior_processes_gone": true,
+  "elapsed_ms": 47396.04975,
+  "prior_returncode": 1,
+  "new_returncode": 0,
+  "passed": true
+}
