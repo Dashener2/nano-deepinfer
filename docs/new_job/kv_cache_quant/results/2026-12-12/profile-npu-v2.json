@@ -1,0 +1,106 @@
+{
+  "model": "model",
+  "device": "npu:0",
+  "contexts": [
+    128
+  ],
+  "group_size": 32,
+  "modes": [
+    "fp32",
+    "int8_head",
+    "int8_group"
+  ],
+  "rows": [
+    {
+      "context": 128,
+      "capacity": 136,
+      "modes": {
+        "fp32": {
+          "cache_bytes": 3342336,
+          "cache_stats": {
+            "write_calls": 6,
+            "read_calls": 6,
+            "write_ms": 2.620336,
+            "read_ms": 2.826285,
+            "quantize_ms": 0.0,
+            "dequantize_ms": 0.0
+          },
+          "device_before": {
+            "available": true,
+            "allocated": 3013924864,
+            "reserved": 3277848576,
+            "max_allocated": 3013924864,
+            "max_reserved": 3277848576
+          },
+          "device_after": {
+            "available": true,
+            "allocated": 3052995584,
+            "reserved": 3430940672,
+            "max_allocated": 3182112256,
+            "max_reserved": 3430940672
+          },
+          "prefill_ms": 559.773543,
+          "linear_state_bytes": 20201472
+        },
+        "int8_head": {
+          "cache_bytes": 848640,
+          "cache_stats": {
+            "write_calls": 6,
+            "read_calls": 6,
+            "write_ms": 30.069397000000002,
+            "read_ms": 1.7961809999999998,
+            "quantize_ms": 30.053406000000003,
+            "dequantize_ms": 1.785001
+          },
+          "device_before": {
+            "available": true,
+            "allocated": 3010583552,
+            "reserved": 3430940672,
+            "max_allocated": 3182112256,
+            "max_reserved": 3430940672
+          },
+          "device_after": {
+            "available": true,
+            "allocated": 3049652224,
+            "reserved": 3430940672,
+            "max_allocated": 3182112256,
+            "max_reserved": 3430940672
+          },
+          "prefill_ms": 342.89548,
+          "linear_state_bytes": 20201472
+        },
+        "int8_group": {
+          "cache_bytes": 940032,
+          "cache_stats": {
+            "write_calls": 6,
+            "read_calls": 6,
+            "write_ms": 2.247669,
+            "read_ms": 1.453839,
+            "quantize_ms": 1.52984,
+            "dequantize_ms": 1.4420490000000001
+          },
+          "device_before": {
+            "available": true,
+            "allocated": 3010675712,
+            "reserved": 3430940672,
+            "max_allocated": 3182112256,
+            "max_reserved": 3430940672
+          },
+          "device_after": {
+            "available": true,
+            "allocated": 3049744384,
+            "reserved": 3430940672,
+            "max_allocated": 3182112256,
+            "max_reserved": 3430940672
+          },
+          "prefill_ms": 316.068055,
+          "linear_state_bytes": 20201472
+        }
+      }
+    }
+  ],
+  "scope": "storage and eager cache timing; allocated/reserved are framework statistics",
+  "execution_passed": true,
+  "numerical_passed": null,
+  "quality_passed": null
+}

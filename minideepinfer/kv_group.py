@@ -44,9 +44,11 @@ class GroupQuantizedCache(HybridCache):
     def write(self, layer, slots, keys, values):
         from time import perf_counter_ns
         started = perf_counter_ns()
+        quant_started = perf_counter_ns()
         storage = self.full_layers[layer]
         qk, ks = self._quantize(keys)
         qv, vs = self._quantize(values)
+        self.stats['quantize_ms'] += (perf_counter_ns() - quant_started) / 1e6
         self.keys[storage].index_copy_(0, slots, qk)
         self.values[storage].index_copy_(0, slots, qv)
         self.key_scales[storage].index_copy_(0, slots, ks)
@@ -58,6 +60,7 @@ class GroupQuantizedCache(HybridCache):
         from time import perf_counter_ns
         started = perf_counter_ns()
         storage = self.full_layers[layer]
+        dequant_started = perf_counter_ns()
         keys = self.keys[storage].index_select(0, slots).to(self.dtype)
         values = self.values[storage].index_select(0, slots).to(self.dtype)
         key_scale = self.key_scales[storage].index_select(0, slots)
@@ -65,6 +68,7 @@ class GroupQuantizedCache(HybridCache):
         shape = (keys.shape[0], keys.shape[1], self.groups, self.group_size)
         keys = (keys.reshape(shape) * key_scale.unsqueeze(-1)).reshape(keys.shape).to(self.dtype)
         values = (values.reshape(shape) * value_scale.unsqueeze(-1)).reshape(values.shape).to(self.dtype)
+        self.stats['dequantize_ms'] += (perf_counter_ns() - dequant_started) / 1e6
         self.stats['read_calls'] += 1
         self.stats['read_ms'] += (perf_counter_ns() - started) / 1e6
         return keys, values

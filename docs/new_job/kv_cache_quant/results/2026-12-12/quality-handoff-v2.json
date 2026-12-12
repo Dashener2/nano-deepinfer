@@ -1,0 +1,978 @@
+{
+  "model_id": "d08dbde99f429726",
+  "devices": [
+    "npu:0",
+    "npu:1"
+  ],
+  "compute_dtype": "float32",
+  "generation": "greedy",
+  "positions_per_prompt": 8,
+  "prompt_count": 4,
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "source_sha256": {
+    "verify_kv_quality.py": "1810a28a7c1b95712fc4e02b19152db0dcec3337bee99641c15d90afc1986fbf",
+    "model_runner.py": "9008e83f345877e597b83c443237c8f2052372e8d7274bb297ef20a2e8902804",
+    "tensor_cache.py": "45fbf511bd21c9ead0e07fdab74ddf9efc10fc7c132c8c828df6ac29b10fc28c",
+    "kv_group.py": "d7acf3fbcf7f5897b5d12b2366d9d0e7a8a5960a8e47f9e656acbe13fd2d307d",
+    "pd_state.py": "6739f567e0c35df5643c22b62a62d07b450eafa02c0fde57ac46d2ae8b38f900",
+    "pd_codec.py": "faba9f7a48efb21bcea6f35a315ab7e5c2f212d1b65a9b70de9e187c70f32271"
+  },
+  "thresholds": {
+    "max_abs": 1.0,
+    "max_kl_nats": 0.02,
+    "handoff_atol": 0.0001,
+    "handoff_rtol": 0.0002
+  },
+  "seeds": [
+    2026
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "status": "not_run"
+  },
+  "task_quality": {
+    "status": "measured",
+    "metrics": {
+      "retrieval_reference_present": false,
+      "retrieval_expected_text": "4084",
+      "retrieval_samples": 2
+    }
+  },
+  "quality_passed": null,
+  "cases": [
+    {
+      "category": "chinese",
+      "prompt": "请用两句话解释为什么冬天的白昼比夏天短。",
+      "prompt_tokens": 12,
+      "format": "int8_head",
+      "positions": [
+        {
+          "max_abs": 0.4148702621459961,
+          "mean_abs": 0.06233735755085945,
+          "kl_nats": 0.00021749479779638997,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.38430124521255493,
+          "mean_abs": 0.057630546391010284,
+          "kl_nats": 0.0007135960813082038,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.6720693111419678,
+          "mean_abs": 0.08807910978794098,
+          "kl_nats": 0.00016295999682452815,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.5897722244262695,
+          "mean_abs": 0.0917111411690712,
+          "kl_nats": 1.4918329930966867e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2819395065307617,
+          "mean_abs": 0.053998079150915146,
+          "kl_nats": 1.4273223092419162e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.28264427185058594,
+          "mean_abs": 0.04364469647407532,
+          "kl_nats": 0.0005686548104513571,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.22726678848266602,
+          "mean_abs": 0.03969673812389374,
+          "kl_nats": 0.0003432546628319742,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.25431323051452637,
+          "mean_abs": 0.041347701102495193,
+          "kl_nats": 7.04098209092202e-07,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20276352,
+      "reference_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        109005,
+        96254,
+        103285
+      ],
+      "free_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        109005,
+        96254,
+        103285
+      ],
+      "finish": "length",
+      "first_divergence": null
+    },
+    {
+      "category": "chinese",
+      "prompt": "请用两句话解释为什么冬天的白昼比夏天短。",
+      "prompt_tokens": 12,
+      "format": "int8_group",
+      "positions": [
+        {
+          "max_abs": 0.1525346338748932,
+          "mean_abs": 0.024238120764493942,
+          "kl_nats": 0.00015434398299337283,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17360234260559082,
+          "mean_abs": 0.02539454959332943,
+          "kl_nats": 5.161551555893317e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17581844329833984,
+          "mean_abs": 0.028852473944425583,
+          "kl_nats": 7.428156095915325e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2192673683166504,
+          "mean_abs": 0.034440454095602036,
+          "kl_nats": 3.3040408887490716e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17393255233764648,
+          "mean_abs": 0.023610809817910194,
+          "kl_nats": 9.210326981485137e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.16541552543640137,
+          "mean_abs": 0.023045148700475693,
+          "kl_nats": 0.00012348853791148672,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.15704452991485596,
+          "mean_abs": 0.03262517973780632,
+          "kl_nats": 0.00021757867966846426,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.15082454681396484,
+          "mean_abs": 0.02423291839659214,
+          "kl_nats": 4.6280863048179806e-07,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20284416,
+      "reference_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        109005,
+        96254,
+        103285
+      ],
+      "free_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        109005,
+        96254,
+        103285
+      ],
+      "finish": "length",
+      "first_divergence": null
+    },
+    {
+      "category": "english",
+      "prompt": "A train travels 90 kilometres in 45 minutes. Its average speed in kilometres per hour is",
+      "prompt_tokens": 21,
+      "format": "int8_head",
+      "positions": [
+        {
+          "max_abs": 0.16468191146850586,
+          "mean_abs": 0.029174471274018288,
+          "kl_nats": 0.00047014788237635706,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.4618239402770996,
+          "mean_abs": 0.05528250336647034,
+          "kl_nats": 0.0010932662808400186,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.21460580825805664,
+          "mean_abs": 0.03674377501010895,
+          "kl_nats": 7.122356722643911e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.22060632705688477,
+          "mean_abs": 0.03434121981263161,
+          "kl_nats": 4.902398895490744e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.15487194061279297,
+          "mean_abs": 0.023387067019939423,
+          "kl_nats": 7.667417159183156e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.18812036514282227,
+          "mean_abs": 0.026927001774311066,
+          "kl_nats": 0.00026426770356102313,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.289121150970459,
+          "mean_abs": 0.03531581535935402,
+          "kl_nats": 0.00027924967364597025,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2974510192871094,
+          "mean_abs": 0.04242608696222305,
+          "kl_nats": 2.6416243677347153e-05,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20332512,
+      "reference_tokens": [
+        198,
+        32,
+        8,
+        220,
+        16,
+        15,
+        198,
+        33
+      ],
+      "free_tokens": [
+        198,
+        32,
+        8,
+        220,
+        16,
+        15,
+        198,
+        33
+      ],
+      "finish": "length",
+      "first_divergence": null
+    },
+    {
+      "category": "english",
+      "prompt": "A train travels 90 kilometres in 45 minutes. Its average speed in kilometres per hour is",
+      "prompt_tokens": 21,
+      "format": "int8_group",
+      "positions": [
+        {
+          "max_abs": 0.08398771286010742,
+          "mean_abs": 0.01371632982045412,
+          "kl_nats": 8.282087440692073e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13279438018798828,
+          "mean_abs": 0.02278286963701248,
+          "kl_nats": 0.00021315437190050433,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10641038417816162,
+          "mean_abs": 0.01660114713013172,
+          "kl_nats": 1.183620538090091e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1125030517578125,
+          "mean_abs": 0.016032828018069267,
+          "kl_nats": 6.55063263625867e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09078362584114075,
+          "mean_abs": 0.013858403079211712,
+          "kl_nats": 3.462890852366741e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09762448072433472,
+          "mean_abs": 0.015401254408061504,
+          "kl_nats": 6.039129561847775e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10600453615188599,
+          "mean_abs": 0.016982337459921837,
+          "kl_nats": 0.00013449998604092312,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13808003067970276,
+          "mean_abs": 0.02147819474339485,
+          "kl_nats": 1.1634595544905807e-05,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20346624,
+      "reference_tokens": [
+        198,
+        32,
+        8,
+        220,
+        16,
+        15,
+        198,
+        33
+      ],
+      "free_tokens": [
+        198,
+        32,
+        8,
+        220,
+        16,
+        15,
+        198,
+        33
+      ],
+      "finish": "length",
+      "first_divergence": null
+    },
+    {
+      "category": "code",
+      "prompt": "def count_even(values):\n    \"\"\"Return the number of even integers.\"\"\"\n    return",
+      "prompt_tokens": 18,
+      "format": "int8_head",
+      "positions": [
+        {
+          "max_abs": 0.2365565299987793,
+          "mean_abs": 0.03389642760157585,
+          "kl_nats": 3.930213020149711e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.21281909942626953,
+          "mean_abs": 0.03909531608223915,
+          "kl_nats": 0.00035352783622382474,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.21561813354492188,
+          "mean_abs": 0.0333511121571064,
+          "kl_nats": 7.096761014524565e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.19300031661987305,
+          "mean_abs": 0.031209181994199753,
+          "kl_nats": 4.135891744060103e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.18755364418029785,
+          "mean_abs": 0.03113582730293274,
+          "kl_nats": 0.00018201841337464955,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.242280974984169,
+          "mean_abs": 0.03736310079693794,
+          "kl_nats": 2.2787515725359577e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2579836845397949,
+          "mean_abs": 0.04015273600816727,
+          "kl_nats": 1.6500297883921544e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.24337948858737946,
+          "mean_abs": 0.03611148148775101,
+          "kl_nats": 3.2929881567757673e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20313792,
+      "reference_tokens": [
+        2542,
+        7,
+        16,
+        364,
+        830,
+        303,
+        2663,
+        413
+      ],
+      "free_tokens": [
+        2542,
+        7,
+        16,
+        364,
+        830,
+        303,
+        2663,
+        413
+      ],
+      "finish": "length",
+      "first_divergence": null
+    },
+    {
+      "category": "code",
+      "prompt": "def count_even(values):\n    \"\"\"Return the number of even integers.\"\"\"\n    return",
+      "prompt_tokens": 18,
+      "format": "int8_group",
+      "positions": [
+        {
+          "max_abs": 0.12329387664794922,
+          "mean_abs": 0.0165634173899889,
+          "kl_nats": 1.1146555104925477e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09730827808380127,
+          "mean_abs": 0.015510170720517635,
+          "kl_nats": 5.89478232405345e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10874509811401367,
+          "mean_abs": 0.015361479483544827,
+          "kl_nats": 1.583854474498914e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11318700015544891,
+          "mean_abs": 0.018137885257601738,
+          "kl_nats": 3.0354614166930083e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09833168983459473,
+          "mean_abs": 0.01607309840619564,
+          "kl_nats": 5.718284573110919e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.12609577178955078,
+          "mean_abs": 0.01754383184015751,
+          "kl_nats": 1.0796110841984825e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13859796524047852,
+          "mean_abs": 0.02189388871192932,
+          "kl_nats": 1.3385270029557804e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11203670501708984,
+          "mean_abs": 0.017069684341549873,
+          "kl_nats": 6.674523619441718e-07,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20325888,
+      "reference_tokens": [
+        2542,
+        7,
+        16,
+        364,
+        830,
+        303,
+        2663,
+        413
+      ],
+      "free_tokens": [
+        2542,
+        7,
+        16,
+        364,
+        830,
+        303,
+        2663,
+        413
+      ],
+      "finish": "length",
+      "first_divergence": null
+    },
+    {
+      "category": "retrieval",
+      "prompt": "Archive entry 0 has reference 37.\nArchive entry 1 has reference 108.\nArchive entry 2 has reference 179.\nArchive entry 3 has reference 250.\nArchive entry 4 has reference 321.\nArchive entry 5 has reference 392.\nArchive entry 6 has reference 463.\nArchive entry 7 has reference 534.\nArchive entry 8 has reference 605.\nArchive entry 9 has reference 676.\nArchive entry 10 has reference 747.\nArchive entry 11 has reference 818.\nArchive entry 12 has reference 889.\nArchive entry 13 has reference 960.\nArchive entry 14 has reference 1031.\nArchive entry 15 has reference 1102.\nArchive entry 16 has reference 1173.\nArchive entry 17 has reference 1244.\nArchive entry 18 has reference 1315.\nArchive entry 19 has reference 1386.\nArchive entry 20 has reference 1457.\nArchive entry 21 has reference 1528.\nArchive entry 22 has reference 1599.\nArchive entry 23 has reference 1670.\nArchive entry 24 has reference 1741.\nArchive entry 25 has reference 1812.\nArchive entry 26 has reference 1883.\nArchive entry 27 has reference 1954.\nArchive entry 28 has reference 2025.\nArchive entry 29 has reference 2096.\nArchive entry 30 has reference 2167.\nArchive entry 31 has reference 2238.\nArchive entry 32 has reference 2309.\nArchive entry 33 has reference 2380.\nArchive entry 34 has reference 2451.\nArchive entry 35 has reference 2522.\nArchive entry 36 has reference 2593.\nArchive entry 37 has reference 2664.\nArchive entry 38 has reference 2735.\nArchive entry 39 has reference 2806.\nArchive entry 40 has reference 2877.\nArchive entry 41 has reference 2948.\nArchive entry 42 has reference 3019.\nArchive entry 43 has reference 3090.\nArchive entry 44 has reference 3161.\nArchive entry 45 has reference 3232.\nArchive entry 46 has reference 3303.\nArchive entry 47 has reference 3374.\nArchive entry 48 has reference 3445.\nArchive entry 49 has reference 3516.\nArchive entry 50 has reference 3587.\nArchive entry 51 has reference 3658.\nArchive entry 52 has reference 3729.\nArchive entry 53 has reference 3800.\nArchive entry 54 has reference 3871.\nArchive entry 55 has reference 3942.\nArchive entry 56 has reference 4013.\nArchive entry 57 has reference 4084.\nArchive entry 58 has reference 4155.\nArchive entry 59 has reference 4226.\nArchive entry 60 has reference 4297.\nArchive entry 61 has reference 4368.\nArchive entry 62 has reference 4439.\nArchive entry 63 has reference 4510.\nArchive entry 64 has reference 4581.\nArchive entry 65 has reference 4652.\nArchive entry 66 has reference 4723.\nArchive entry 67 has reference 4794.\nArchive entry 68 has reference 4865.\nArchive entry 69 has reference 4936.\nArchive entry 70 has reference 5007.\nArchive entry 71 has reference 5078.\nArchive entry 72 has reference 5149.\nArchive entry 73 has reference 5220.\nArchive entry 74 has reference 5291.\nArchive entry 75 has reference 5362.\nArchive entry 76 has reference 5433.\nArchive entry 77 has reference 5504.\nArchive entry 78 has reference 5575.\nArchive entry 79 has reference 5646.\nArchive entry 80 has reference 5717.\nArchive entry 81 has reference 5788.\nArchive entry 82 has reference 5859.\nArchive entry 83 has reference 5930.\nArchive entry 84 has reference 6001.\nArchive entry 85 has reference 6072.\nArchive entry 86 has reference 6143.\nArchive entry 87 has reference 6214.\nArchive entry 88 has reference 6285.\nArchive entry 89 has reference 6356.\nArchive entry 90 has reference 6427.\nArchive entry 91 has reference 6498.\nArchive entry 92 has reference 6569.\nArchive entry 93 has reference 6640.\nArchive entry 94 has reference 6711.\nArchive entry 95 has reference 6782.\nWhat reference is listed for archive entry 57?",
+      "prompt_tokens": 1330,
+      "format": "int8_head",
+      "positions": [
+        {
+          "max_abs": 0.24171710014343262,
+          "mean_abs": 0.0364442840218544,
+          "kl_nats": 0.0002779166500801733,
+          "same_top1": false
+        },
+        {
+          "max_abs": 0.3189218044281006,
+          "mean_abs": 0.05376014858484268,
+          "kl_nats": 0.0018863471001841934,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2430257797241211,
+          "mean_abs": 0.03951433673501015,
+          "kl_nats": 1.543501223247338e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.21876469254493713,
+          "mean_abs": 0.031902000308036804,
+          "kl_nats": 3.1109760396349e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.12153244018554688,
+          "mean_abs": 0.020725995302200317,
+          "kl_nats": 6.966845165461014e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.14709138870239258,
+          "mean_abs": 0.022616922855377197,
+          "kl_nats": 1.4610169603416324e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1653585433959961,
+          "mean_abs": 0.027193330228328705,
+          "kl_nats": 1.955154331364908e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1646072268486023,
+          "mean_abs": 0.026095189154148102,
+          "kl_nats": 1.5979077883608014e-05,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 28500672,
+      "reference_tokens": [
+        198,
+        41089,
+        4202,
+        220,
+        20,
+        22,
+        682,
+        5604
+      ],
+      "free_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        27775,
+        383,
+        279
+      ],
+      "finish": "length",
+      "first_divergence": 0
+    },
+    {
+      "category": "retrieval",
+      "prompt": "Archive entry 0 has reference 37.\nArchive entry 1 has reference 108.\nArchive entry 2 has reference 179.\nArchive entry 3 has reference 250.\nArchive entry 4 has reference 321.\nArchive entry 5 has reference 392.\nArchive entry 6 has reference 463.\nArchive entry 7 has reference 534.\nArchive entry 8 has reference 605.\nArchive entry 9 has reference 676.\nArchive entry 10 has reference 747.\nArchive entry 11 has reference 818.\nArchive entry 12 has reference 889.\nArchive entry 13 has reference 960.\nArchive entry 14 has reference 1031.\nArchive entry 15 has reference 1102.\nArchive entry 16 has reference 1173.\nArchive entry 17 has reference 1244.\nArchive entry 18 has reference 1315.\nArchive entry 19 has reference 1386.\nArchive entry 20 has reference 1457.\nArchive entry 21 has reference 1528.\nArchive entry 22 has reference 1599.\nArchive entry 23 has reference 1670.\nArchive entry 24 has reference 1741.\nArchive entry 25 has reference 1812.\nArchive entry 26 has reference 1883.\nArchive entry 27 has reference 1954.\nArchive entry 28 has reference 2025.\nArchive entry 29 has reference 2096.\nArchive entry 30 has reference 2167.\nArchive entry 31 has reference 2238.\nArchive entry 32 has reference 2309.\nArchive entry 33 has reference 2380.\nArchive entry 34 has reference 2451.\nArchive entry 35 has reference 2522.\nArchive entry 36 has reference 2593.\nArchive entry 37 has reference 2664.\nArchive entry 38 has reference 2735.\nArchive entry 39 has reference 2806.\nArchive entry 40 has reference 2877.\nArchive entry 41 has reference 2948.\nArchive entry 42 has reference 3019.\nArchive entry 43 has reference 3090.\nArchive entry 44 has reference 3161.\nArchive entry 45 has reference 3232.\nArchive entry 46 has reference 3303.\nArchive entry 47 has reference 3374.\nArchive entry 48 has reference 3445.\nArchive entry 49 has reference 3516.\nArchive entry 50 has reference 3587.\nArchive entry 51 has reference 3658.\nArchive entry 52 has reference 3729.\nArchive entry 53 has reference 3800.\nArchive entry 54 has reference 3871.\nArchive entry 55 has reference 3942.\nArchive entry 56 has reference 4013.\nArchive entry 57 has reference 4084.\nArchive entry 58 has reference 4155.\nArchive entry 59 has reference 4226.\nArchive entry 60 has reference 4297.\nArchive entry 61 has reference 4368.\nArchive entry 62 has reference 4439.\nArchive entry 63 has reference 4510.\nArchive entry 64 has reference 4581.\nArchive entry 65 has reference 4652.\nArchive entry 66 has reference 4723.\nArchive entry 67 has reference 4794.\nArchive entry 68 has reference 4865.\nArchive entry 69 has reference 4936.\nArchive entry 70 has reference 5007.\nArchive entry 71 has reference 5078.\nArchive entry 72 has reference 5149.\nArchive entry 73 has reference 5220.\nArchive entry 74 has reference 5291.\nArchive entry 75 has reference 5362.\nArchive entry 76 has reference 5433.\nArchive entry 77 has reference 5504.\nArchive entry 78 has reference 5575.\nArchive entry 79 has reference 5646.\nArchive entry 80 has reference 5717.\nArchive entry 81 has reference 5788.\nArchive entry 82 has reference 5859.\nArchive entry 83 has reference 5930.\nArchive entry 84 has reference 6001.\nArchive entry 85 has reference 6072.\nArchive entry 86 has reference 6143.\nArchive entry 87 has reference 6214.\nArchive entry 88 has reference 6285.\nArchive entry 89 has reference 6356.\nArchive entry 90 has reference 6427.\nArchive entry 91 has reference 6498.\nArchive entry 92 has reference 6569.\nArchive entry 93 has reference 6640.\nArchive entry 94 has reference 6711.\nArchive entry 95 has reference 6782.\nWhat reference is listed for archive entry 57?",
+      "prompt_tokens": 1330,
+      "format": "int8_group",
+      "positions": [
+        {
+          "max_abs": 0.12018625438213348,
+          "mean_abs": 0.02009275183081627,
+          "kl_nats": 0.00012194659337217556,
+          "same_top1": false
+        },
+        {
+          "max_abs": 0.16763734817504883,
+          "mean_abs": 0.025211559608578682,
+          "kl_nats": 0.0005371130613891635,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11469292640686035,
+          "mean_abs": 0.023571990430355072,
+          "kl_nats": 2.5173975220304703e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.0978776216506958,
+          "mean_abs": 0.015664195641875267,
+          "kl_nats": 2.5205362445506727e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11900663375854492,
+          "mean_abs": 0.013874904252588749,
+          "kl_nats": 1.0078039484975789e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10249996185302734,
+          "mean_abs": 0.01445416547358036,
+          "kl_nats": 7.680808526093456e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11690998077392578,
+          "mean_abs": 0.017259886488318443,
+          "kl_nats": 8.026868685299211e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09419631958007812,
+          "mean_abs": 0.013363055884838104,
+          "kl_nats": 3.1963060464894355e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 29394432,
+      "reference_tokens": [
+        198,
+        41089,
+        4202,
+        220,
+        20,
+        22,
+        682,
+        5604
+      ],
+      "free_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        27775,
+        383,
+        279
+      ],
+      "finish": "length",
+      "first_divergence": 0
+    }
+  ],
+  "execution_passed": true,
+  "numerical_passed": true,
+  "handoff_passed": true
+}

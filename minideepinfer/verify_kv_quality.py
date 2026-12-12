@@ -6,6 +6,8 @@ from pathlib import Path
 
 import torch
 from transformers import AutoTokenizer
+import hashlib
+import platform
 
 from .benchmark_kv_long import generate
 from .engine import Step
@@ -39,8 +41,12 @@ def run(model, p_device, d_device, steps=8):
     identity = model_identity(model)
     report = dict(model_id=identity, devices=[p_device, d_device], compute_dtype='float32',
                   generation='greedy', positions_per_prompt=steps, prompt_count=len(PROMPTS),
+                  python=platform.python_version(), torch=torch.__version__,
+                  source_sha256={name: hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
+                                 for name in ('verify_kv_quality.py','model_runner.py','tensor_cache.py','kv_group.py','pd_state.py','pd_codec.py')},
                   thresholds=dict(max_abs=1.0, max_kl_nats=0.02, handoff_atol=1e-4, handoff_rtol=2e-4),
-                  quality_passed=None, cases=[])
+                  seeds=[2026], sampling=dict(temperature=1.0, top_k=0, top_p=1.0, status='not_run'),
+                  task_quality=dict(status='not_run', metrics={}), quality_passed=None, cases=[])
     for category, text in PROMPTS.items():
         prompt = tuple(tokenizer.encode(text, add_special_tokens=False))
         n = len(prompt)
@@ -85,6 +91,11 @@ def run(model, p_device, d_device, steps=8):
                                         first_divergence=next((i for i,(a,b) in enumerate(zip(greedy,free['tokens']))
                                                                if a != b), None)))
     cases = report['cases']
+    retrieval = [c for c in cases if c['category'] == 'retrieval']
+    expected = tuple(tokenizer.encode('4084', add_special_tokens=False))
+    retrieval_match = any(all(token in c['free_tokens'] for token in expected) for c in retrieval)
+    report['task_quality'] = dict(status='measured', metrics={'retrieval_reference_present': retrieval_match,
+                         'retrieval_expected_text': '4084', 'retrieval_samples': len(retrieval)})
     report['execution_passed'] = all(c['finish']=='length' and len(c['free_tokens'])==steps for c in cases)
     report['numerical_passed'] = all(x['max_abs'] <= 1 and x['kl_nats'] <= .02 for c in cases for x in c['positions'])
     report['handoff_passed'] = all(x['close'] and x['same_token'] for c in cases for x in c['handoff'])

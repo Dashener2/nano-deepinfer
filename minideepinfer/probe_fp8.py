@@ -11,21 +11,24 @@ def run(device='npu:0'):
     formats = {}
     for name in ('float8_e4m3fn', 'float8_e5m2'):
         dtype = getattr(torch, name, None)
-        row = dict(dtype=name, available=dtype is not None, storage=False,
-                   to_fp32=False, device_conversion=False, native_attention=False)
+        row = dict(dtype=name, available=dtype is not None, cpu_storage=False,
+                   cpu_roundtrip_fp32=False, npu_copy=False, npu_fp32_conversion=False,
+                   npu_attention_called=False, npu_attention_passed=False)
         if dtype is not None:
             try:
                 value = torch.tensor([1.0, -2.0, 0.25], dtype=dtype)
-                row['storage'] = True
-                row['to_fp32'] = torch.allclose(value.float(), torch.tensor([1., -2., .25]), atol=.2)
+                row['cpu_storage'] = True
+                row['cpu_roundtrip_fp32'] = torch.allclose(value.float(), torch.tensor([1., -2., .25]), atol=.2)
                 if device.startswith('npu'):
                     target = value.to(device)
-                    row['device_conversion'] = bool(torch.isfinite(target.float()).all().item())
+                    row['npu_copy'] = True
+                    row['npu_fp32_conversion'] = bool(torch.isfinite(target.float()).all().item())
             except Exception as error:
                 row['error'] = str(error)
         formats[name] = row
     return dict(device=device, torch=torch.__version__, formats=formats,
-                native_attention=False, conclusion='storage/conversion probe only')
+                native_attention='not_called', not_supported_reason='npu copy or attention path was not available in this probe',
+                conclusion='storage/conversion probe only')
 
 
 if __name__ == '__main__':
