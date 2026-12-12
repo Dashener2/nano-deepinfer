@@ -1,0 +1,26 @@
+{
+  "device": "npu:0",
+  "torch": "2.10.0+cpu",
+  "formats": {
+    "float8_e4m3fn": {
+      "dtype": "float8_e4m3fn",
+      "available": true,
+      "storage": true,
+      "to_fp32": true,
+      "device_conversion": false,
+      "native_attention": false,
+      "error": "copy_d2d_baseformat_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:89 NPU function error: call aclnnInplaceCopy failed, error code is 561103\n[ERROR] 2026-12-12-11:51:00 (PID:40179, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n"
+    },
+    "float8_e5m2": {
+      "dtype": "float8_e5m2",
+      "available": true,
+      "storage": true,
+      "to_fp32": true,
+      "device_conversion": false,
+      "native_attention": false,
+      "error": "copy_d2d_baseformat_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:89 NPU function error: call aclnnInplaceCopy failed, error code is 561103\n[ERROR] 2026-12-12-11:51:00 (PID:40179, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n"
+    }
+  },
+  "native_attention": false,
+  "conclusion": "storage/conversion probe only"
+}

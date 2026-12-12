@@ -32,6 +32,8 @@ class GroupQuantizedCache(HybridCache):
         self.key_scales = torch.empty(scale_shape, device=device, dtype=torch.float32)
         self.value_scales = torch.empty_like(self.key_scales)
         self.linear_states = {}
+        self.stats = dict(write_calls=0, read_calls=0, write_ms=0.0, read_ms=0.0,
+                          quantize_ms=0.0, dequantize_ms=0.0)
 
     def _quantize(self, tensor):
         grouped = tensor.detach().reshape(tensor.shape[0], tensor.shape[1], self.groups, self.group_size)
@@ -40,6 +42,8 @@ class GroupQuantizedCache(HybridCache):
         return quant.reshape(tensor.shape), scale.squeeze(-1).float()
 
     def write(self, layer, slots, keys, values):
+        from time import perf_counter_ns
+        started = perf_counter_ns()
         storage = self.full_layers[layer]
         qk, ks = self._quantize(keys)
         qv, vs = self._quantize(values)
@@ -47,8 +51,12 @@ class GroupQuantizedCache(HybridCache):
         self.values[storage].index_copy_(0, slots, qv)
         self.key_scales[storage].index_copy_(0, slots, ks)
         self.value_scales[storage].index_copy_(0, slots, vs)
+        self.stats['write_calls'] += 1
+        self.stats['write_ms'] += (perf_counter_ns() - started) / 1e6
 
     def read(self, layer, slots):
+        from time import perf_counter_ns
+        started = perf_counter_ns()
         storage = self.full_layers[layer]
         keys = self.keys[storage].index_select(0, slots).to(self.dtype)
         values = self.values[storage].index_select(0, slots).to(self.dtype)
@@ -57,6 +65,8 @@ class GroupQuantizedCache(HybridCache):
         shape = (keys.shape[0], keys.shape[1], self.groups, self.group_size)
         keys = (keys.reshape(shape) * key_scale.unsqueeze(-1)).reshape(keys.shape).to(self.dtype)
         values = (values.reshape(shape) * value_scale.unsqueeze(-1)).reshape(values.shape).to(self.dtype)
+        self.stats['read_calls'] += 1
+        self.stats['read_ms'] += (perf_counter_ns() - started) / 1e6
         return keys, values
 
     def release(self, request_id):
@@ -66,3 +76,6 @@ class GroupQuantizedCache(HybridCache):
     def memory_bytes(self):
         tensors = [self.keys, self.values, self.key_scales, self.value_scales]
         return sum(tensor.numel() * tensor.element_size() for tensor in tensors)
+
+    def stats_snapshot(self):
+        return dict(self.stats)

@@ -81,6 +81,10 @@ bash scripts/run-local-npu.sh -m minideepinfer.benchmark_kv_long \
 
 ## 正确性边界
 
+2026-12-12 的 KV-003 profile 记录了 FP32、per-head INT8 和 group32 INT8 的 K/V cache bytes、linear state bytes、写入/读取累计时间、量化/反量化时间，以及 Ascend framework 的 allocated/reserved/max memory。结果是缓存分配和 eager cache 路径剖析，不是整卡峰值显存或融合 kernel benchmark。[profile 报告](results/2026-12-12/profile-npu.json)
+
+KV-004 的 FP8 探测显示 `torch.float8_e4m3fn` 和 `torch.float8_e5m2` 可在 CPU storage 并转换回 FP32，但当前 torch_npu/CANN 的 NPU device conversion 失败，native FP8 attention 未实现。FP8 保留为后续平台支持项，不能把 CPU storage probe 写成硬件 FP8 执行。[FP8 probe](results/2026-12-12/fp8-probe-npu.json)
+
 2026-12-12 在 Qwen3.5-0.8B 的中文、英文、代码和档案检索四个 prompt 上，每个 prompt 检查了 8 个固定 FP32 前缀位置。head INT8 和 group32 的 top-1 都匹配 31/32，自由生成都在检索样本的第一个 token 出现分歧。两种模式的最大 logits 绝对误差分别为 0.6721 和 0.2193，最大 KL 分别为 0.00189 和 0.00054 nats。任务答案质量尚待评测。[逐位置结果](results/2026-12-12/quality-handoff.json)
 
 量化 PD 帧携带 INT8 K/V、FP32 K/V scale、逻辑层号和 group size，线性状态保留 FP32。双 NPU 独立进程 1P1D 已分别以 `--kv-format int8_head` 和 `--kv-format int8_group` 验证三个请求的同格式接续、release ACK 与清理。[head 报告](results/2026-12-12/process-int8_head.json) · [group32 报告](results/2026-12-12/process-int8_group.json)
