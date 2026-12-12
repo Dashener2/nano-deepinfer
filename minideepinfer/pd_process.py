@@ -5,6 +5,7 @@ import os
 import queue
 import signal
 import sys
+import threading
 import time
 
 from .model_runner import ModelRunner
@@ -71,8 +72,10 @@ def decode_process_main(model_directory, device, capacity, inbox, events, ready,
 
 
 class ProcessProxy:
-    def __init__(self, inbox, process):
+    def __init__(self, inbox, process, events=None, worker_name=None):
         self.inbox, self.process = inbox, process
+        self.events = events
+        self.worker_name = worker_name
         self.exit_requested = False
         self.escalation = None
 
@@ -118,31 +121,53 @@ class ProcessProxy:
 class RoutedDecodeProxy:
     """ProcessProxy-compatible adapter for multiple decode processes."""
 
-    def __init__(self, proxies, capacities):
+    def __init__(self, proxies, capacities, event_sink=None, event_queues=None):
         if set(proxies) != set(capacities) or not proxies:
             raise ValueError('decode proxies and capacities must have the same non-empty names')
         self.proxies = dict(proxies)
         self.router = PDDecodeRouter(capacities)
         self.assignments = {}
+        self.event_sink = event_sink
+        self.event_queues = event_queues or {}
+        if set(self.event_queues) - set(self.proxies):
+            raise ValueError('event queues must use known decode worker names')
+        self.event_stop = threading.Event()
+        self.event_threads = []
 
     def start(self):
         for proxy in self.proxies.values():
             proxy.start()
+        if self.event_sink is not None:
+            for name, channel in self.event_queues.items():
+                thread = threading.Thread(target=self._forward_events,
+                                          args=(name, channel), daemon=True)
+                thread.start()
+                self.event_threads.append(thread)
 
     def stop(self):
         for proxy in self.proxies.values():
             proxy.stop()
+        self.event_stop.set()
 
     def join(self, timeout=10):
         for proxy in self.proxies.values():
             proxy.join(timeout)
+        for thread in self.event_threads:
+            thread.join(timeout)
 
     def is_alive(self):
         return any(proxy.is_alive() for proxy in self.proxies.values())
 
     def reserve(self, request_id, prompt_len, max_new_tokens, eos_token_id, handoff_id=None):
         slots = prompt_len + max_new_tokens - 1
-        worker = self.router.choose(request_id, slots)
+        try:
+            worker = self.router.choose(request_id, slots)
+        except Exception as error:
+            if self.event_sink is None:
+                raise
+            self.event_sink.put(dict(event='reserved', request_id=request_id, ok=False,
+                                     reason=str(error)))
+            return
         self.assignments[request_id] = worker
         self.proxies[worker].reserve(request_id, prompt_len, max_new_tokens,
                                      eos_token_id, handoff_id=handoff_id)
@@ -180,6 +205,16 @@ class RoutedDecodeProxy:
             return self.proxies[self.assignments[request_id]]
         except KeyError as error:
             raise KeyError(f'no decode worker assigned to {request_id}') from error
+
+    def _forward_events(self, worker, channel):
+        while not self.event_stop.is_set():
+            try:
+                event = channel.get(timeout=0.05)
+            except Exception:
+                continue
+            if event.get('event') in ('failed', 'worker_failed'):
+                event = dict(event, worker=worker)
+            self.event_sink.put(event)
 
 
 def get_ready(ready, timeout=60, processes=None):

@@ -1,4 +1,5 @@
 import unittest
+import queue
 
 from minideepinfer.pd_process import RoutedDecodeProxy
 
@@ -59,3 +60,17 @@ class RoutedDecodeProxyTests(unittest.TestCase):
         new = proxy.failover('A')
         self.assertNotEqual(old, new)
         self.assertEqual(proxy.assignments['A'], new)
+
+    def test_no_capacity_becomes_reserved_rejection_and_events_are_tagged(self):
+        events = queue.Queue()
+        child_events = queue.Queue()
+        proxy = RoutedDecodeProxy({'d0': FakeProxy()}, {'d0': 2},
+                                   event_sink=events, event_queues={'d0': child_events})
+        proxy.reserve('A', 2, 2, None)
+        rejection = events.get_nowait()
+        self.assertFalse(rejection['ok'])
+        proxy.start()
+        child_events.put(dict(event='failed', request_id='A', error='boom'))
+        self.assertEqual(events.get(timeout=1)['worker'], 'd0')
+        proxy.stop()
+        proxy.join()
