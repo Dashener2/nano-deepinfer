@@ -12,23 +12,39 @@ def run(device='npu:0'):
     for name in ('float8_e4m3fn', 'float8_e5m2'):
         dtype = getattr(torch, name, None)
         row = dict(dtype=name, available=dtype is not None, cpu_storage=False,
-                   cpu_roundtrip_fp32=False, npu_copy=False, npu_fp32_conversion=False,
+                   cpu_roundtrip_fp32=False, npu_copy_attempted=False, npu_copy_passed=False,
+                   npu_fp32_conversion_attempted=False, npu_fp32_conversion_passed=False,
                    npu_attention_called=False, npu_attention_passed=False)
         if dtype is not None:
+            value = None
             try:
                 value = torch.tensor([1.0, -2.0, 0.25], dtype=dtype)
                 row['cpu_storage'] = True
                 row['cpu_roundtrip_fp32'] = torch.allclose(value.float(), torch.tensor([1., -2., .25]), atol=.2)
-                if device.startswith('npu'):
-                    target = value.to(device)
-                    row['npu_copy'] = True
-                    row['npu_fp32_conversion'] = bool(torch.isfinite(target.float()).all().item())
             except Exception as error:
-                row['error'] = str(error)
+                row['cpu_error'] = str(error)
+            if device.startswith('npu') and value is not None:
+                row['npu_copy_attempted'] = True
+                try:
+                    target = value.to(device)
+                    torch.npu.synchronize(device)
+                    row['npu_copy_passed'] = True
+                except Exception as error:
+                    row['copy_error'] = str(error)
+                    target = None
+                if target is not None:
+                    row['npu_fp32_conversion_attempted'] = True
+                    try:
+                        converted = target.float()
+                        torch.npu.synchronize(device)
+                        row['npu_fp32_conversion_passed'] = bool(torch.isfinite(converted).all().item())
+                    except Exception as error:
+                        row['conversion_error'] = str(error)
         formats[name] = row
     return dict(device=device, torch=torch.__version__, formats=formats,
-                native_attention='not_called', not_supported_reason='npu copy or attention path was not available in this probe',
-                conclusion='storage/conversion probe only')
+                npu_attention_called=False, npu_attention_passed=False,
+                native_attention='not_called',
+                conclusion='CPU storage/roundtrip probe; NPU copy/conversion and native FP8 attention were not established')
 
 
 if __name__ == '__main__':

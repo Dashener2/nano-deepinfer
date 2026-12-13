@@ -22,7 +22,10 @@ PROMPTS = {
     'code': 'def count_even(values):\n    """Return the number of even integers."""\n    return',
     'retrieval': '\n'.join(f'Archive entry {i} has reference {i * 71 + 37}.' for i in range(96))
                  + '\nWhat reference is listed for archive entry 57?',
+    'retrieval2': '\n'.join(f'Record {i}: code {i * 37 + 11}.' for i in range(96))
+                  + '\nWhat code is recorded for record 42?',
 }
+EXPECTED = {'retrieval': '4084', 'retrieval2': '1565'}
 
 
 def forward(runner, tokens, slots, start):
@@ -85,20 +88,33 @@ def run(model, p_device, d_device, steps=8):
             for runner in (p, d):
                 runner.release('q')
             free = generate(p_model, prompt, steps, cap, fmt, 32)
+            text_out = tokenizer.decode(free['tokens'])
+            expected_text = EXPECTED.get(category)
+            answer_present = expected_text is not None and expected_text in text_out
             report['cases'].append(dict(category=category, prompt=text, prompt_tokens=n, format=fmt,
                                         positions=positions, handoff=handoff, payload_bytes=len(packet['payload']),
                                         reference_tokens=greedy, free_tokens=free['tokens'], finish=free['finish'],
+                                        generated_text=text_out, expected_answer=expected_text,
+                                        answer_present=answer_present,
                                         first_divergence=next((i for i,(a,b) in enumerate(zip(greedy,free['tokens']))
                                                                if a != b), None)))
     cases = report['cases']
-    retrieval = [c for c in cases if c['category'] == 'retrieval']
-    expected = tuple(tokenizer.encode('4084', add_special_tokens=False))
-    retrieval_match = any(all(token in c['free_tokens'] for token in expected) for c in retrieval)
-    report['task_quality'] = dict(status='measured', metrics={'retrieval_reference_present': retrieval_match,
-                         'retrieval_expected_text': '4084', 'retrieval_samples': len(retrieval)})
+    evaluated = [c for c in cases if c['expected_answer'] is not None]
+    failures = [dict(category=c['category'], format=c['format'], expected=c['expected_answer'],
+                     generated_text=c['generated_text']) for c in evaluated if not c['answer_present']]
+    quality_status = 'failed' if failures else 'passed'
+    report['task_quality'] = dict(status=quality_status, evaluated_samples=len(evaluated),
+                                  failures=failures,
+                                  failure_codes=sorted({c['category'] for c in failures}),
+                                  metrics={'answer_present_rate': (len(evaluated)-len(failures))/max(1,len(evaluated))})
+    report['quality_status'] = quality_status
     report['execution_passed'] = all(c['finish']=='length' and len(c['free_tokens'])==steps for c in cases)
-    report['numerical_passed'] = all(x['max_abs'] <= 1 and x['kl_nats'] <= .02 for c in cases for x in c['positions'])
-    report['handoff_passed'] = all(x['close'] and x['same_token'] for c in cases for x in c['handoff'])
+    report['logit_guardrail_passed'] = all(x['max_abs'] <= 1 and x['kl_nats'] <= .02 for c in cases for x in c['positions'])
+    report['handoff_equivalence_passed'] = all(x['close'] and x['same_token'] for c in cases for x in c['handoff'])
+    report['task_quality_passed'] = quality_status == 'passed'
+    report['numerical_passed'] = report['logit_guardrail_passed']
+    report['handoff_passed'] = report['handoff_equivalence_passed']
+    report['quality_passed'] = report['task_quality_passed']
     return report
 
 

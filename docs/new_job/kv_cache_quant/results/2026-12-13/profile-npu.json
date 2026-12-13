@@ -1,0 +1,1372 @@
+{
+  "model": "model",
+  "device": "npu:0",
+  "contexts": [
+    128,
+    512,
+    2048
+  ],
+  "group_size": 32,
+  "modes": [
+    "fp32",
+    "int8_head",
+    "int8_group"
+  ],
+  "repeats": 3,
+  "rows": {
+    "fp32": [
+      {
+        "context": 128,
+        "capacity": 136,
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_bytes": 3342336,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 2.788612,
+              "read_ms": 3.2267800000000006,
+              "quantize_ms": 0.0,
+              "dequantize_ms": 0.0
+            },
+            "prefill_ms": 569.545852,
+            "read_sync_ms": 0.295492,
+            "write_sync_ms": 0.618405,
+            "device_before": {
+              "available": true,
+              "allocated": 3009733632,
+              "reserved": 3277848576,
+              "max_allocated": 3060262912,
+              "max_reserved": 3332374528
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3013924864,
+              "reserved": 3277848576,
+              "max_allocated": 3060262912,
+              "max_reserved": 3332374528
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3052995584,
+              "reserved": 3430940672,
+              "max_allocated": 3182112256,
+              "max_reserved": 3430940672
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3182112256,
+              "max_reserved": 3430940672
+            }
+          },
+          {
+            "cache_bytes": 3342336,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 0.6957199999999999,
+              "read_ms": 0.650606,
+              "quantize_ms": 0.0,
+              "dequantize_ms": 0.0
+            },
+            "prefill_ms": 313.432313,
+            "read_sync_ms": 0.267861,
+            "write_sync_ms": 0.589864,
+            "device_before": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3182112256,
+              "max_reserved": 3430940672
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3014451712,
+              "reserved": 3279945728,
+              "max_allocated": 3182112256,
+              "max_reserved": 3430940672
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3053522432,
+              "reserved": 3430940672,
+              "max_allocated": 3182639104,
+              "max_reserved": 3430940672
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3182639104,
+              "max_reserved": 3430940672
+            }
+          },
+          {
+            "cache_bytes": 3342336,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 0.7110170000000001,
+              "read_ms": 0.641595,
+              "quantize_ms": 0.0,
+              "dequantize_ms": 0.0
+            },
+            "prefill_ms": 322.311372,
+            "read_sync_ms": 0.283562,
+            "write_sync_ms": 0.590434,
+            "device_before": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3182639104,
+              "max_reserved": 3430940672
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3014451712,
+              "reserved": 3279945728,
+              "max_allocated": 3182639104,
+              "max_reserved": 3430940672
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3053522432,
+              "reserved": 3430940672,
+              "max_allocated": 3182639104,
+              "max_reserved": 3430940672
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3182639104,
+              "max_reserved": 3430940672
+            }
+          }
+        ],
+        "median": {
+          "prefill_ms": 322.311372,
+          "read_sync_ms": 0.283562,
+          "write_sync_ms": 0.590434,
+          "cache_bytes": 3342336,
+          "linear_bytes": 20201472
+        },
+        "maxima": {
+          "prefill_ms": 569.545852,
+          "read_sync_ms": 0.295492,
+          "write_sync_ms": 0.618405
+        }
+      },
+      {
+        "context": 512,
+        "capacity": 520,
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_bytes": 12779520,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 0.730788,
+              "read_ms": 1.5781740000000004,
+              "quantize_ms": 0.0,
+              "dequantize_ms": 0.0
+            },
+            "prefill_ms": 1318.20229,
+            "read_sync_ms": 0.294792,
+            "write_sync_ms": 0.922477,
+            "device_before": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3182639104,
+              "max_reserved": 3430940672
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3023041024,
+              "reserved": 3300917248,
+              "max_allocated": 3182639104,
+              "max_reserved": 3430940672
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3062099456,
+              "reserved": 3909091328,
+              "max_allocated": 3576645632,
+              "max_reserved": 3909091328
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3576645632,
+              "max_reserved": 3909091328
+            }
+          },
+          {
+            "cache_bytes": 12779520,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 0.734291,
+              "read_ms": 0.677338,
+              "quantize_ms": 0.0,
+              "dequantize_ms": 0.0
+            },
+            "prefill_ms": 1228.674193,
+            "read_sync_ms": 0.276651,
+            "write_sync_ms": 0.97948,
+            "device_before": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3576645632,
+              "max_reserved": 3909091328
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3026712064,
+              "reserved": 3300917248,
+              "max_allocated": 3576645632,
+              "max_reserved": 3909091328
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3065770496,
+              "reserved": 3909091328,
+              "max_allocated": 3580316672,
+              "max_reserved": 3909091328
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3580316672,
+              "max_reserved": 3909091328
+            }
+          },
+          {
+            "cache_bytes": 12779520,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 0.856185,
+              "read_ms": 0.6849689999999999,
+              "quantize_ms": 0.0,
+              "dequantize_ms": 0.0
+            },
+            "prefill_ms": 1241.730591,
+            "read_sync_ms": 0.276371,
+            "write_sync_ms": 0.952799,
+            "device_before": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3580316672,
+              "max_reserved": 3909091328
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3026712064,
+              "reserved": 3300917248,
+              "max_allocated": 3580316672,
+              "max_reserved": 3909091328
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3065770496,
+              "reserved": 3909091328,
+              "max_allocated": 3580316672,
+              "max_reserved": 3909091328
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3580316672,
+              "max_reserved": 3909091328
+            }
+          }
+        ],
+        "median": {
+          "prefill_ms": 1241.730591,
+          "read_sync_ms": 0.276651,
+          "write_sync_ms": 0.952799,
+          "cache_bytes": 12779520,
+          "linear_bytes": 20201472
+        },
+        "maxima": {
+          "prefill_ms": 1318.20229,
+          "read_sync_ms": 0.294792,
+          "write_sync_ms": 0.97948
+        }
+      },
+      {
+        "context": 2048,
+        "capacity": 2056,
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_bytes": 50528256,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 0.7727800000000001,
+              "read_ms": 1.919245,
+              "quantize_ms": 0.0,
+              "dequantize_ms": 0.0
+            },
+            "prefill_ms": 6179.508684,
+            "read_sync_ms": 0.730039,
+            "write_sync_ms": 2.155237,
+            "device_before": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3580316672,
+              "max_reserved": 3909091328
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3064460800,
+              "reserved": 3334471680,
+              "max_allocated": 3580316672,
+              "max_reserved": 3909091328
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3103374336,
+              "reserved": 6004146176,
+              "max_allocated": 5181463552,
+              "max_reserved": 6004146176
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3317694464,
+              "max_allocated": 5181463552,
+              "max_reserved": 6004146176
+            }
+          },
+          {
+            "cache_bytes": 50528256,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 0.7699509999999999,
+              "read_ms": 1.850792,
+              "quantize_ms": 0.0,
+              "dequantize_ms": 0.0
+            },
+            "prefill_ms": 5972.905228,
+            "read_sync_ms": 0.676757,
+            "write_sync_ms": 1.993701,
+            "device_before": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3317694464,
+              "max_allocated": 5181463552,
+              "max_reserved": 6004146176
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3068669440,
+              "reserved": 3372220416,
+              "max_allocated": 5181463552,
+              "max_reserved": 6004146176
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3107583488,
+              "reserved": 6020923392,
+              "max_allocated": 5185672704,
+              "max_reserved": 6020923392
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5185672704,
+              "max_reserved": 6020923392
+            }
+          },
+          {
+            "cache_bytes": 50528256,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 0.763012,
+              "read_ms": 1.7673900000000002,
+              "quantize_ms": 0.0,
+              "dequantize_ms": 0.0
+            },
+            "prefill_ms": 6013.539113,
+            "read_sync_ms": 0.617285,
+            "write_sync_ms": 2.046673,
+            "device_before": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5185672704,
+              "max_reserved": 6020923392
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3068669440,
+              "reserved": 3353346048,
+              "max_allocated": 5185672704,
+              "max_reserved": 6020923392
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3107583488,
+              "reserved": 6023020544,
+              "max_allocated": 5185672704,
+              "max_reserved": 6023020544
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5185672704,
+              "max_reserved": 6023020544
+            }
+          }
+        ],
+        "median": {
+          "prefill_ms": 6013.539113,
+          "read_sync_ms": 0.676757,
+          "write_sync_ms": 2.046673,
+          "cache_bytes": 50528256,
+          "linear_bytes": 20201472
+        },
+        "maxima": {
+          "prefill_ms": 6179.508684,
+          "read_sync_ms": 0.730039,
+          "write_sync_ms": 2.155237
+        }
+      }
+    ],
+    "int8_head": [
+      {
+        "context": 128,
+        "capacity": 136,
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_bytes": 848640,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 35.018845000000006,
+              "read_ms": 5.836136000000001,
+              "quantize_ms": 34.983695000000004,
+              "dequantize_ms": 5.804046
+            },
+            "prefill_ms": 619.310082,
+            "read_sync_ms": 0.964059,
+            "write_sync_ms": 3.20021,
+            "device_before": {
+              "available": true,
+              "allocated": 3009733632,
+              "reserved": 3277848576,
+              "max_allocated": 3060262912,
+              "max_reserved": 3332374528
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3010583552,
+              "reserved": 3277848576,
+              "max_allocated": 3060262912,
+              "max_reserved": 3332374528
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3049652224,
+              "reserved": 3430940672,
+              "max_allocated": 3178768896,
+              "max_reserved": 3430940672
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3282042880,
+              "max_allocated": 3178768896,
+              "max_reserved": 3430940672
+            }
+          },
+          {
+            "cache_bytes": 848640,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.055864,
+              "read_ms": 2.635359,
+              "quantize_ms": 4.028074,
+              "dequantize_ms": 2.6123179999999997
+            },
+            "prefill_ms": 329.816301,
+            "read_sync_ms": 0.918737,
+            "write_sync_ms": 3.060894,
+            "device_before": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3282042880,
+              "max_allocated": 3178768896,
+              "max_reserved": 3430940672
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3011110400,
+              "reserved": 3282042880,
+              "max_allocated": 3178768896,
+              "max_reserved": 3430940672
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3050179072,
+              "reserved": 3430940672,
+              "max_allocated": 3179295744,
+              "max_reserved": 3430940672
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3282042880,
+              "max_allocated": 3179295744,
+              "max_reserved": 3430940672
+            }
+          },
+          {
+            "cache_bytes": 848640,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.030985,
+              "read_ms": 2.614996,
+              "quantize_ms": 4.003225,
+              "dequantize_ms": 2.5921060000000002
+            },
+            "prefill_ms": 327.919365,
+            "read_sync_ms": 0.926488,
+            "write_sync_ms": 3.027372,
+            "device_before": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3282042880,
+              "max_allocated": 3179295744,
+              "max_reserved": 3430940672
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3011110400,
+              "reserved": 3282042880,
+              "max_allocated": 3179295744,
+              "max_reserved": 3430940672
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3050179072,
+              "reserved": 3430940672,
+              "max_allocated": 3179295744,
+              "max_reserved": 3430940672
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3179295744,
+              "max_reserved": 3430940672
+            }
+          }
+        ],
+        "median": {
+          "prefill_ms": 329.816301,
+          "read_sync_ms": 0.926488,
+          "write_sync_ms": 3.060894,
+          "cache_bytes": 848640,
+          "linear_bytes": 20201472
+        },
+        "maxima": {
+          "prefill_ms": 619.310082,
+          "read_sync_ms": 0.964059,
+          "write_sync_ms": 3.20021
+        }
+      },
+      {
+        "context": 512,
+        "capacity": 520,
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_bytes": 3244800,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.351037,
+              "read_ms": 3.6618450000000005,
+              "quantize_ms": 4.322487000000001,
+              "dequantize_ms": 3.6322550000000007
+            },
+            "prefill_ms": 1321.160624,
+            "read_sync_ms": 0.915677,
+            "write_sync_ms": 3.746231,
+            "device_before": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3179295744,
+              "max_reserved": 3430940672
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3014501888,
+              "reserved": 3279945728,
+              "max_allocated": 3179295744,
+              "max_reserved": 3430940672
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3053562368,
+              "reserved": 3894411264,
+              "max_allocated": 3568108544,
+              "max_reserved": 3894411264
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3568108544,
+              "max_reserved": 3894411264
+            }
+          },
+          {
+            "cache_bytes": 3244800,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.1460870000000005,
+              "read_ms": 2.612566,
+              "quantize_ms": 4.118315,
+              "dequantize_ms": 2.588505
+            },
+            "prefill_ms": 1252.007947,
+            "read_sync_ms": 0.896517,
+            "write_sync_ms": 3.697609,
+            "device_before": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3568108544,
+              "max_reserved": 3894411264
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3018172928,
+              "reserved": 3279945728,
+              "max_allocated": 3568108544,
+              "max_reserved": 3894411264
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3057233408,
+              "reserved": 3894411264,
+              "max_allocated": 3571779584,
+              "max_reserved": 3894411264
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3571779584,
+              "max_reserved": 3894411264
+            }
+          },
+          {
+            "cache_bytes": 3244800,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.180731,
+              "read_ms": 2.6109370000000003,
+              "quantize_ms": 4.152469,
+              "dequantize_ms": 2.587336
+            },
+            "prefill_ms": 1250.219744,
+            "read_sync_ms": 0.905897,
+            "write_sync_ms": 3.771212,
+            "device_before": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3571779584,
+              "max_reserved": 3894411264
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3018172928,
+              "reserved": 3279945728,
+              "max_allocated": 3571779584,
+              "max_reserved": 3894411264
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3057233408,
+              "reserved": 3894411264,
+              "max_allocated": 3571779584,
+              "max_reserved": 3894411264
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3277848576,
+              "max_allocated": 3571779584,
+              "max_reserved": 3894411264
+            }
+          }
+        ],
+        "median": {
+          "prefill_ms": 1252.007947,
+          "read_sync_ms": 0.905897,
+          "write_sync_ms": 3.746231,
+          "cache_bytes": 3244800,
+          "linear_bytes": 20201472
+        },
+        "maxima": {
+          "prefill_ms": 1321.160624,
+          "read_sync_ms": 0.915677,
+          "write_sync_ms": 3.771212
+        }
+      },
+      {
+        "context": 2048,
+        "capacity": 2056,
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_bytes": 12829440,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 7.767665000000001,
+              "read_ms": 5.896990000000001,
+              "quantize_ms": 7.729082999999999,
+              "dequantize_ms": 5.8609290000000005
+            },
+            "prefill_ms": 6171.796995,
+            "read_sync_ms": 1.999581,
+            "write_sync_ms": 8.916191,
+            "device_before": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3277848576,
+              "max_allocated": 3571779584,
+              "max_reserved": 3894411264
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3026762240,
+              "reserved": 3298820096,
+              "max_allocated": 3571779584,
+              "max_reserved": 3894411264
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3065823744,
+              "reserved": 5970591744,
+              "max_allocated": 5143912960,
+              "max_reserved": 5970591744
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5143912960,
+              "max_reserved": 5970591744
+            }
+          },
+          {
+            "cache_bytes": 12829440,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 7.863028999999999,
+              "read_ms": 6.067799000000001,
+              "quantize_ms": 7.824309,
+              "dequantize_ms": 6.0303580000000006
+            },
+            "prefill_ms": 6011.157056,
+            "read_sync_ms": 2.041843,
+            "write_sync_ms": 8.739873,
+            "device_before": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5143912960,
+              "max_reserved": 5970591744
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3030970880,
+              "reserved": 3319791616,
+              "max_allocated": 5143912960,
+              "max_reserved": 5970591744
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3070030848,
+              "reserved": 5989466112,
+              "max_allocated": 5148120064,
+              "max_reserved": 5989466112
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5148120064,
+              "max_reserved": 5989466112
+            }
+          },
+          {
+            "cache_bytes": 12829440,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 7.935218,
+              "read_ms": 6.0587159999999995,
+              "quantize_ms": 7.897677,
+              "dequantize_ms": 6.022734
+            },
+            "prefill_ms": 6052.257349,
+            "read_sync_ms": 2.032832,
+            "write_sync_ms": 8.919941,
+            "device_before": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5148120064,
+              "max_reserved": 5989466112
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3030970880,
+              "reserved": 3319791616,
+              "max_allocated": 5148120064,
+              "max_reserved": 5989466112
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3070030848,
+              "reserved": 5989466112,
+              "max_allocated": 5148120064,
+              "max_reserved": 5989466112
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5148120064,
+              "max_reserved": 5989466112
+            }
+          }
+        ],
+        "median": {
+          "prefill_ms": 6052.257349,
+          "read_sync_ms": 2.032832,
+          "write_sync_ms": 8.916191,
+          "cache_bytes": 12829440,
+          "linear_bytes": 20201472
+        },
+        "maxima": {
+          "prefill_ms": 6171.796995,
+          "read_sync_ms": 2.041843,
+          "write_sync_ms": 8.919941
+        }
+      }
+    ],
+    "int8_group": [
+      {
+        "context": 128,
+        "capacity": 136,
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_bytes": 940032,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 32.938061000000005,
+              "read_ms": 6.538076,
+              "quantize_ms": 13.477613,
+              "dequantize_ms": 6.504634
+            },
+            "prefill_ms": 648.433321,
+            "read_sync_ms": 1.225499,
+            "write_sync_ms": 3.657858,
+            "device_before": {
+              "available": true,
+              "allocated": 3009733632,
+              "reserved": 3277848576,
+              "max_allocated": 3060262912,
+              "max_reserved": 3332374528
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3010675712,
+              "reserved": 3277848576,
+              "max_allocated": 3060262912,
+              "max_reserved": 3332374528
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3049744384,
+              "reserved": 3430940672,
+              "max_allocated": 3178861056,
+              "max_reserved": 3430940672
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3284140032,
+              "max_allocated": 3178861056,
+              "max_reserved": 3430940672
+            }
+          },
+          {
+            "cache_bytes": 940032,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.395129000000001,
+              "read_ms": 3.1487819999999993,
+              "quantize_ms": 2.9663,
+              "dequantize_ms": 3.1240300000000003
+            },
+            "prefill_ms": 338.705851,
+            "read_sync_ms": 1.145446,
+            "write_sync_ms": 3.585535,
+            "device_before": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3284140032,
+              "max_allocated": 3178861056,
+              "max_reserved": 3430940672
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3011202560,
+              "reserved": 3284140032,
+              "max_allocated": 3178861056,
+              "max_reserved": 3430940672
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3050271232,
+              "reserved": 3430940672,
+              "max_allocated": 3179387904,
+              "max_reserved": 3430940672
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3282042880,
+              "max_allocated": 3179387904,
+              "max_reserved": 3430940672
+            }
+          },
+          {
+            "cache_bytes": 940032,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.382978,
+              "read_ms": 3.1264509999999994,
+              "quantize_ms": 2.978703,
+              "dequantize_ms": 3.1026180000000005
+            },
+            "prefill_ms": 339.394969,
+            "read_sync_ms": 1.115855,
+            "write_sync_ms": 3.586995,
+            "device_before": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3282042880,
+              "max_allocated": 3179387904,
+              "max_reserved": 3430940672
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3011202560,
+              "reserved": 3282042880,
+              "max_allocated": 3179387904,
+              "max_reserved": 3430940672
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3050271232,
+              "reserved": 3430940672,
+              "max_allocated": 3179387904,
+              "max_reserved": 3430940672
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3179387904,
+              "max_reserved": 3430940672
+            }
+          }
+        ],
+        "median": {
+          "prefill_ms": 339.394969,
+          "read_sync_ms": 1.145446,
+          "write_sync_ms": 3.586995,
+          "cache_bytes": 940032,
+          "linear_bytes": 20201472
+        },
+        "maxima": {
+          "prefill_ms": 648.433321,
+          "read_sync_ms": 1.225499,
+          "write_sync_ms": 3.657858
+        }
+      },
+      {
+        "context": 512,
+        "capacity": 520,
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_bytes": 3594240,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.579804,
+              "read_ms": 4.143699000000001,
+              "quantize_ms": 3.1602790000000005,
+              "dequantize_ms": 4.114089
+            },
+            "prefill_ms": 1378.761475,
+            "read_sync_ms": 1.136126,
+            "write_sync_ms": 4.002362,
+            "device_before": {
+              "available": true,
+              "allocated": 3010260480,
+              "reserved": 3279945728,
+              "max_allocated": 3179387904,
+              "max_reserved": 3430940672
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3014852096,
+              "reserved": 3279945728,
+              "max_allocated": 3179387904,
+              "max_reserved": 3430940672
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3053912576,
+              "reserved": 3896508416,
+              "max_allocated": 3568458752,
+              "max_reserved": 3896508416
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3277848576,
+              "max_allocated": 3568458752,
+              "max_reserved": 3896508416
+            }
+          },
+          {
+            "cache_bytes": 3594240,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.368447000000001,
+              "read_ms": 3.140348,
+              "quantize_ms": 2.957502,
+              "dequantize_ms": 3.1151979999999995
+            },
+            "prefill_ms": 1281.50219,
+            "read_sync_ms": 1.125055,
+            "write_sync_ms": 4.052744,
+            "device_before": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3277848576,
+              "max_allocated": 3568458752,
+              "max_reserved": 3896508416
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3018523136,
+              "reserved": 3277848576,
+              "max_allocated": 3568458752,
+              "max_reserved": 3896508416
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3057583616,
+              "reserved": 3894411264,
+              "max_allocated": 3572129792,
+              "max_reserved": 3896508416
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3572129792,
+              "max_reserved": 3896508416
+            }
+          },
+          {
+            "cache_bytes": 3594240,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 4.651268,
+              "read_ms": 3.227699,
+              "quantize_ms": 3.1506480000000003,
+              "dequantize_ms": 3.2020789999999995
+            },
+            "prefill_ms": 1297.05445,
+            "read_sync_ms": 1.145647,
+            "write_sync_ms": 4.075185,
+            "device_before": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3572129792,
+              "max_reserved": 3896508416
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3018523136,
+              "reserved": 3279945728,
+              "max_allocated": 3572129792,
+              "max_reserved": 3896508416
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3057583616,
+              "reserved": 3894411264,
+              "max_allocated": 3572129792,
+              "max_reserved": 3896508416
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3572129792,
+              "max_reserved": 3896508416
+            }
+          }
+        ],
+        "median": {
+          "prefill_ms": 1297.05445,
+          "read_sync_ms": 1.136126,
+          "write_sync_ms": 4.052744,
+          "cache_bytes": 3594240,
+          "linear_bytes": 20201472
+        },
+        "maxima": {
+          "prefill_ms": 1378.761475,
+          "read_sync_ms": 1.145647,
+          "write_sync_ms": 4.075185
+        }
+      },
+      {
+        "context": 2048,
+        "capacity": 2056,
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_bytes": 14211072,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 8.688820000000002,
+              "read_ms": 6.820097,
+              "quantize_ms": 7.201851999999999,
+              "dequantize_ms": 6.779883000000001
+            },
+            "prefill_ms": 6381.937636,
+            "read_sync_ms": 2.385846,
+            "write_sync_ms": 9.229414,
+            "device_before": {
+              "available": true,
+              "allocated": 3013931520,
+              "reserved": 3279945728,
+              "max_allocated": 3572129792,
+              "max_reserved": 3896508416
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3028144640,
+              "reserved": 3300917248,
+              "max_allocated": 3572129792,
+              "max_reserved": 3896508416
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3067206144,
+              "reserved": 5972688896,
+              "max_allocated": 5145295360,
+              "max_reserved": 5972688896
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5145295360,
+              "max_reserved": 5972688896
+            }
+          },
+          {
+            "cache_bytes": 14211072,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 8.623753,
+              "read_ms": 6.635530999999999,
+              "quantize_ms": 7.147970999999998,
+              "dequantize_ms": 6.598526
+            },
+            "prefill_ms": 6242.818308,
+            "read_sync_ms": 2.285982,
+            "write_sync_ms": 9.086298,
+            "device_before": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5145295360,
+              "max_reserved": 5972688896
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3032353280,
+              "reserved": 3319791616,
+              "max_allocated": 5145295360,
+              "max_reserved": 5972688896
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3071413248,
+              "reserved": 5991563264,
+              "max_allocated": 5149502464,
+              "max_reserved": 5991563264
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5149502464,
+              "max_reserved": 5991563264
+            }
+          },
+          {
+            "cache_bytes": 14211072,
+            "linear_bytes": 20201472,
+            "cache_stats": {
+              "write_calls": 12,
+              "read_calls": 18,
+              "write_ms": 8.467834,
+              "read_ms": 6.6503380000000005,
+              "quantize_ms": 7.031543999999999,
+              "dequantize_ms": 6.610607000000001
+            },
+            "prefill_ms": 6197.727194,
+            "read_sync_ms": 2.318183,
+            "write_sync_ms": 9.079997,
+            "device_before": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5149502464,
+              "max_reserved": 5991563264
+            },
+            "device_after_alloc": {
+              "available": true,
+              "allocated": 3032353280,
+              "reserved": 3319791616,
+              "max_allocated": 5149502464,
+              "max_reserved": 5991563264
+            },
+            "device_after_prefill": {
+              "available": true,
+              "allocated": 3071413248,
+              "reserved": 5991563264,
+              "max_allocated": 5149502464,
+              "max_reserved": 5991563264
+            },
+            "device_after_release": {
+              "available": true,
+              "allocated": 3018140160,
+              "reserved": 3298820096,
+              "max_allocated": 5149502464,
+              "max_reserved": 5991563264
+            }
+          }
+        ],
+        "median": {
+          "prefill_ms": 6242.818308,
+          "read_sync_ms": 2.318183,
+          "write_sync_ms": 9.086298,
+          "cache_bytes": 14211072,
+          "linear_bytes": 20201472
+        },
+        "maxima": {
+          "prefill_ms": 6381.937636,
+          "read_sync_ms": 2.385846,
+          "write_sync_ms": 9.229414
+        }
+      }
+    ]
+  },
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "command": "/workspace/deepinfer/mini-deepinfer/minideepinfer/benchmark_kv_profile.py --model /model --device npu:0 --contexts 128,512,2048 --repeats 3 --output docs/new_job/kv_cache_quant/results/2026-12-13/profile-npu.json",
+  "timing_scope": "read_sync/write_sync are device-synchronized; cache_stats remain eager launch timings",
+  "execution_passed": true,
+  "numerical_passed": null,
+  "quality_passed": null,
+  "source_sha256": {
+    "benchmark_kv_profile.py": "67a05c888a9e243a7510207399619ac968392687a5a1cfb7377a315a7a89f143",
+    "benchmark_kv_long.py": "37486a150218eb778c8a5bd9dfdcebd6cba94e2878bc3445eab4103a45860ca7",
+    "tensor_cache.py": "45fbf511bd21c9ead0e07fdab74ddf9efc10fc7c132c8c828df6ac29b10fc28c",
+    "kv_group.py": "d7acf3fbcf7f5897b5d12b2366d9d0e7a8a5960a8e47f9e656acbe13fd2d307d",
+    "model_runner.py": "9008e83f345877e597b83c443237c8f2052372e8d7274bb297ef20a2e8902804"
+  },
+  "torch_npu": "2.10.0",
+  "cann": "9.0.0"
+}
