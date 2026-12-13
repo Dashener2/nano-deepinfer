@@ -38,6 +38,7 @@
 | 2026-12-12 / PD 分离第十二轮 | [PD-045～047](02_pd_disaggregation/2026-12-11_12.md) | [第十二轮反馈](02_pd_disaggregation/2026-12-12_feedback_01.md) | 完成跨会话恢复门槛，开始 1P2D 路由、容量过滤和失败切换控制面 |
 | 2026-12-12 / PD 分离第十三轮 | [PD-048～051](02_pd_disaggregation/2026-12-12_02.md) | [第十三轮反馈](02_pd_disaggregation/2026-12-12_feedback_02.md) | 修复 1P2D failover 重试风暴，补齐真实双 D 容量拒绝、Worker 健康状态与拓扑结论 |
 | 2026-12-12 / KV Cache 第二轮 | [KV-005～008](03_kv_cache_quantization/2026-12-12_02.md) | [首轮实现反馈](03_kv_cache_quantization/2026-12-12_feedback_01.md) | 区分数值 guardrail 与任务质量，修正 profiling 内存/异步计时和 FP8 探测边界 |
+| 2026-12-13 / KV Cache 第三轮 | [KV-009～012](03_kv_cache_quantization/2026-12-13_03.md) | [量化反馈](03_kv_cache_quantization/2026-12-12_feedback_01.md) | 明确检索质量失败，修正 profile 基线和异步计时，修正 FP8 copy/conversion 字段 |
 
 同一模块优先阅读最新建议，并结合原建议和反馈理解背景。后续轮次不覆盖历史记录；是否完成以实现和验证反馈为准。
 
