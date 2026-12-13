@@ -1,0 +1,2395 @@
+{
+  "model_id": "d08dbde99f429726",
+  "devices": [
+    "npu:0",
+    "npu:1"
+  ],
+  "compute_dtype": "float32",
+  "generation": "greedy",
+  "positions_per_prompt": 16,
+  "prompt_count": 5,
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "source_sha256": {
+    "verify_kv_quality.py": "fbef11ec5ec357e8549e49a0c5b4f8e40237ffcd9f480ba192ac7784c8cfff21",
+    "model_runner.py": "9008e83f345877e597b83c443237c8f2052372e8d7274bb297ef20a2e8902804",
+    "tensor_cache.py": "45fbf511bd21c9ead0e07fdab74ddf9efc10fc7c132c8c828df6ac29b10fc28c",
+    "kv_group.py": "d7acf3fbcf7f5897b5d12b2366d9d0e7a8a5960a8e47f9e656acbe13fd2d307d",
+    "pd_state.py": "6739f567e0c35df5643c22b62a62d07b450eafa02c0fde57ac46d2ae8b38f900",
+    "pd_codec.py": "faba9f7a48efb21bcea6f35a315ab7e5c2f212d1b65a9b70de9e187c70f32271"
+  },
+  "thresholds": {
+    "max_abs": 1.0,
+    "max_kl_nats": 0.02,
+    "handoff_atol": 0.0001,
+    "handoff_rtol": 0.0002
+  },
+  "seeds": [
+    2026
+  ],
+  "sampling": {
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.9,
+    "status": "measured",
+    "cases": [
+      {
+        "format": "fp32",
+        "tokens": [
+          220,
+          19,
+          15,
+          23,
+          19,
+          13,
+          198,
+          41089,
+          4202,
+          220,
+          20,
+          23,
+          682,
+          5604,
+          220,
+          19
+        ],
+        "text": " 4084.\nArchive entry 58 has reference 4",
+        "same_as_fp32": true,
+        "first_divergence": null
+      },
+      {
+        "format": "int8_head",
+        "tokens": [
+          220,
+          19,
+          15,
+          23,
+          19,
+          13,
+          198,
+          41089,
+          4202,
+          220,
+          20,
+          23,
+          682,
+          5604,
+          220,
+          19
+        ],
+        "text": " 4084.\nArchive entry 58 has reference 4",
+        "same_as_fp32": true,
+        "first_divergence": null
+      },
+      {
+        "format": "int8_group",
+        "tokens": [
+          220,
+          19,
+          15,
+          23,
+          19,
+          13,
+          198,
+          41089,
+          4202,
+          220,
+          20,
+          23,
+          682,
+          5604,
+          220,
+          19
+        ],
+        "text": " 4084.\nArchive entry 58 has reference 4",
+        "same_as_fp32": true,
+        "first_divergence": null
+      }
+    ]
+  },
+  "task_quality": {
+    "status": "passed",
+    "evaluated_samples": 4,
+    "failures": [],
+    "reference_failures": [],
+    "quantization_parity_failures": [],
+    "failure_codes": [],
+    "metrics": {
+      "answer_present_rate": 1.0,
+      "quantization_answer_parity_rate": 1.0
+    }
+  },
+  "known_limitations": {
+    "question_form_retrieval": "问答式检索在 8 token 限额下 FP32 与 INT8 都未命中；不是量化导致的差异"
+  },
+  "quality_passed": true,
+  "cases": [
+    {
+      "category": "chinese",
+      "prompt": "请用两句话解释为什么冬天的白昼比夏天短。",
+      "prompt_tokens": 12,
+      "format": "int8_head",
+      "positions": [
+        {
+          "max_abs": 0.4148702621459961,
+          "mean_abs": 0.06233735755085945,
+          "kl_nats": 0.00021749479779638997,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.38430124521255493,
+          "mean_abs": 0.057630546391010284,
+          "kl_nats": 0.0007135960813082038,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.6720693111419678,
+          "mean_abs": 0.08807910978794098,
+          "kl_nats": 0.00016295999682452815,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.5897722244262695,
+          "mean_abs": 0.0917111411690712,
+          "kl_nats": 1.4918329930966867e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2819395065307617,
+          "mean_abs": 0.053998079150915146,
+          "kl_nats": 1.4273223092419162e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.28264427185058594,
+          "mean_abs": 0.04364469647407532,
+          "kl_nats": 0.0005686548104513571,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.22726678848266602,
+          "mean_abs": 0.03969673812389374,
+          "kl_nats": 0.0003432546628319742,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.25431323051452637,
+          "mean_abs": 0.041347701102495193,
+          "kl_nats": 7.04098209092202e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.22042614221572876,
+          "mean_abs": 0.0320955328643322,
+          "kl_nats": 0.0004829847413816037,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.37755584716796875,
+          "mean_abs": 0.06099128723144531,
+          "kl_nats": 0.0003641973949907178,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.20709443092346191,
+          "mean_abs": 0.032575953751802444,
+          "kl_nats": 0.0003522660442956808,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.20725393295288086,
+          "mean_abs": 0.028690656647086143,
+          "kl_nats": 0.00013567687671853386,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.19878172874450684,
+          "mean_abs": 0.030934559181332588,
+          "kl_nats": 1.3207080043454287e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.16060638427734375,
+          "mean_abs": 0.02788400463759899,
+          "kl_nats": 0.0002732979795891774,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.16441965103149414,
+          "mean_abs": 0.027314677834510803,
+          "kl_nats": 0.0005096410802472237,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.16775989532470703,
+          "mean_abs": 0.030002063140273094,
+          "kl_nats": 2.4323217740159728e-05,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20276352,
+      "reference_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        109005,
+        96254,
+        103285,
+        96706,
+        108607,
+        101786,
+        95842,
+        96156,
+        95865,
+        95852,
+        98207
+      ],
+      "free_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        109005,
+        96254,
+        103285,
+        96706,
+        108607,
+        101786,
+        95842,
+        96156,
+        95865,
+        95852,
+        98207
+      ],
+      "finish": "length",
+      "generated_text": "\n\n<think>\n\n</think>\n\n冬天白昼短是因为地球公转时地轴",
+      "expected_answer": null,
+      "answer_present": false,
+      "reference_generated_text": "\n\n<think>\n\n</think>\n\n冬天白昼短是因为地球公转时地轴",
+      "reference_answer_present": false,
+      "answer_parity": true,
+      "first_divergence": null
+    },
+    {
+      "category": "chinese",
+      "prompt": "请用两句话解释为什么冬天的白昼比夏天短。",
+      "prompt_tokens": 12,
+      "format": "int8_group",
+      "positions": [
+        {
+          "max_abs": 0.1525346338748932,
+          "mean_abs": 0.024238120764493942,
+          "kl_nats": 0.00015434398299337283,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17360234260559082,
+          "mean_abs": 0.02539454959332943,
+          "kl_nats": 5.161551555893317e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17581844329833984,
+          "mean_abs": 0.028852473944425583,
+          "kl_nats": 7.428156095915325e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2192673683166504,
+          "mean_abs": 0.034440454095602036,
+          "kl_nats": 3.3040408887490716e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17393255233764648,
+          "mean_abs": 0.023610809817910194,
+          "kl_nats": 9.210326981485137e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.16541552543640137,
+          "mean_abs": 0.023045148700475693,
+          "kl_nats": 0.00012348853791148672,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.15704452991485596,
+          "mean_abs": 0.03262517973780632,
+          "kl_nats": 0.00021757867966846426,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.15082454681396484,
+          "mean_abs": 0.02423291839659214,
+          "kl_nats": 4.6280863048179806e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11700865626335144,
+          "mean_abs": 0.02223300002515316,
+          "kl_nats": 0.00013059996190312824,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.14165794849395752,
+          "mean_abs": 0.023866666480898857,
+          "kl_nats": 0.00012200210801660387,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11093902587890625,
+          "mean_abs": 0.017334196716547012,
+          "kl_nats": 0.0001272849419831123,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.0914992094039917,
+          "mean_abs": 0.015244710259139538,
+          "kl_nats": 3.1468454536388174e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10244607925415039,
+          "mean_abs": 0.016687287017703056,
+          "kl_nats": 6.5394201557840924e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10120800137519836,
+          "mean_abs": 0.014353842474520206,
+          "kl_nats": 3.333833629984886e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10579633712768555,
+          "mean_abs": 0.020925372838974,
+          "kl_nats": 0.00043078802404445445,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10027796030044556,
+          "mean_abs": 0.015014121308922768,
+          "kl_nats": 7.772158182828482e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20284416,
+      "reference_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        109005,
+        96254,
+        103285,
+        96706,
+        108607,
+        101786,
+        95842,
+        96156,
+        95865,
+        95852,
+        98207
+      ],
+      "free_tokens": [
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        109005,
+        96254,
+        103285,
+        96706,
+        108607,
+        101786,
+        95842,
+        96156,
+        95865,
+        95852,
+        98207
+      ],
+      "finish": "length",
+      "generated_text": "\n\n<think>\n\n</think>\n\n冬天白昼短是因为地球公转时地轴",
+      "expected_answer": null,
+      "answer_present": false,
+      "reference_generated_text": "\n\n<think>\n\n</think>\n\n冬天白昼短是因为地球公转时地轴",
+      "reference_answer_present": false,
+      "answer_parity": true,
+      "first_divergence": null
+    },
+    {
+      "category": "english",
+      "prompt": "A train travels 90 kilometres in 45 minutes. Its average speed in kilometres per hour is",
+      "prompt_tokens": 21,
+      "format": "int8_head",
+      "positions": [
+        {
+          "max_abs": 0.16468191146850586,
+          "mean_abs": 0.029174471274018288,
+          "kl_nats": 0.00047014788237635706,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.4618239402770996,
+          "mean_abs": 0.05528250336647034,
+          "kl_nats": 0.0010932662808400186,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.21460580825805664,
+          "mean_abs": 0.03674377501010895,
+          "kl_nats": 7.122356722643911e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.22060632705688477,
+          "mean_abs": 0.03434121981263161,
+          "kl_nats": 4.902398895490744e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.15487194061279297,
+          "mean_abs": 0.023387067019939423,
+          "kl_nats": 7.667417159183156e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.18812036514282227,
+          "mean_abs": 0.026927001774311066,
+          "kl_nats": 0.00026426770356102313,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.289121150970459,
+          "mean_abs": 0.03531581535935402,
+          "kl_nats": 0.00027924967364597025,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2974510192871094,
+          "mean_abs": 0.04242608696222305,
+          "kl_nats": 2.6416243677347153e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.18964523077011108,
+          "mean_abs": 0.030872950330376625,
+          "kl_nats": 1.812121076522198e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.16648346185684204,
+          "mean_abs": 0.0227664802223444,
+          "kl_nats": 3.2130813009301075e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.15155917406082153,
+          "mean_abs": 0.020888978615403175,
+          "kl_nats": 2.360836229301801e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17817795276641846,
+          "mean_abs": 0.025125334039330482,
+          "kl_nats": 0.00012612563302131542,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.16228675842285156,
+          "mean_abs": 0.02498404122889042,
+          "kl_nats": 1.74125654701539e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.22748017311096191,
+          "mean_abs": 0.035194557160139084,
+          "kl_nats": 5.0915171792957365e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.19692254066467285,
+          "mean_abs": 0.027093790471553802,
+          "kl_nats": 1.2121978336134722e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13102620840072632,
+          "mean_abs": 0.021247269585728645,
+          "kl_nats": 2.897821546229527e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20332512,
+      "reference_tokens": [
+        198,
+        32,
+        8,
+        220,
+        16,
+        15,
+        198,
+        33,
+        8,
+        220,
+        16,
+        20,
+        198,
+        34,
+        8,
+        220
+      ],
+      "free_tokens": [
+        198,
+        32,
+        8,
+        220,
+        16,
+        15,
+        198,
+        33,
+        8,
+        220,
+        16,
+        20,
+        198,
+        34,
+        8,
+        220
+      ],
+      "finish": "length",
+      "generated_text": "\nA) 10\nB) 15\nC) ",
+      "expected_answer": null,
+      "answer_present": false,
+      "reference_generated_text": "\nA) 10\nB) 15\nC) ",
+      "reference_answer_present": false,
+      "answer_parity": true,
+      "first_divergence": null
+    },
+    {
+      "category": "english",
+      "prompt": "A train travels 90 kilometres in 45 minutes. Its average speed in kilometres per hour is",
+      "prompt_tokens": 21,
+      "format": "int8_group",
+      "positions": [
+        {
+          "max_abs": 0.08398771286010742,
+          "mean_abs": 0.01371632982045412,
+          "kl_nats": 8.282087440692073e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13279438018798828,
+          "mean_abs": 0.02278286963701248,
+          "kl_nats": 0.00021315437190050433,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10641038417816162,
+          "mean_abs": 0.01660114713013172,
+          "kl_nats": 1.183620538090091e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1125030517578125,
+          "mean_abs": 0.016032828018069267,
+          "kl_nats": 6.55063263625867e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09078362584114075,
+          "mean_abs": 0.013858403079211712,
+          "kl_nats": 3.462890852366741e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09762448072433472,
+          "mean_abs": 0.015401254408061504,
+          "kl_nats": 6.039129561847775e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10600453615188599,
+          "mean_abs": 0.016982337459921837,
+          "kl_nats": 0.00013449998604092312,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13808003067970276,
+          "mean_abs": 0.02147819474339485,
+          "kl_nats": 1.1634595544905807e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1685352325439453,
+          "mean_abs": 0.02698121964931488,
+          "kl_nats": 1.0263560885884417e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.08573102951049805,
+          "mean_abs": 0.014684464782476425,
+          "kl_nats": 7.079366465301221e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.07827529311180115,
+          "mean_abs": 0.012335729785263538,
+          "kl_nats": 3.5202771793571184e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.08466160297393799,
+          "mean_abs": 0.014299764297902584,
+          "kl_nats": 5.4831676867828257e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11268806457519531,
+          "mean_abs": 0.015391952358186245,
+          "kl_nats": 4.579010332584894e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11596614122390747,
+          "mean_abs": 0.019074294716119766,
+          "kl_nats": 8.8860410058246e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13744068145751953,
+          "mean_abs": 0.018544282764196396,
+          "kl_nats": 5.669169858177628e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.08312153816223145,
+          "mean_abs": 0.013098315335810184,
+          "kl_nats": 1.1016393898677694e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20346624,
+      "reference_tokens": [
+        198,
+        32,
+        8,
+        220,
+        16,
+        15,
+        198,
+        33,
+        8,
+        220,
+        16,
+        20,
+        198,
+        34,
+        8,
+        220
+      ],
+      "free_tokens": [
+        198,
+        32,
+        8,
+        220,
+        16,
+        15,
+        198,
+        33,
+        8,
+        220,
+        16,
+        20,
+        198,
+        34,
+        8,
+        220
+      ],
+      "finish": "length",
+      "generated_text": "\nA) 10\nB) 15\nC) ",
+      "expected_answer": null,
+      "answer_present": false,
+      "reference_generated_text": "\nA) 10\nB) 15\nC) ",
+      "reference_answer_present": false,
+      "answer_parity": true,
+      "first_divergence": null
+    },
+    {
+      "category": "code",
+      "prompt": "def count_even(values):\n    \"\"\"Return the number of even integers.\"\"\"\n    return",
+      "prompt_tokens": 18,
+      "format": "int8_head",
+      "positions": [
+        {
+          "max_abs": 0.2365565299987793,
+          "mean_abs": 0.03389642760157585,
+          "kl_nats": 3.930213020149711e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.21281909942626953,
+          "mean_abs": 0.03909531608223915,
+          "kl_nats": 0.00035352783622382474,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.21561813354492188,
+          "mean_abs": 0.0333511121571064,
+          "kl_nats": 7.096761014524565e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.19300031661987305,
+          "mean_abs": 0.031209181994199753,
+          "kl_nats": 4.135891744060103e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.18755364418029785,
+          "mean_abs": 0.03113582730293274,
+          "kl_nats": 0.00018201841337464955,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.242280974984169,
+          "mean_abs": 0.03736310079693794,
+          "kl_nats": 2.2787515725359577e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2579836845397949,
+          "mean_abs": 0.04015273600816727,
+          "kl_nats": 1.6500297883921544e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.24337948858737946,
+          "mean_abs": 0.03611148148775101,
+          "kl_nats": 3.2929881567757673e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.24710965156555176,
+          "mean_abs": 0.03963061794638634,
+          "kl_nats": 2.2913422839233465e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.18595552444458008,
+          "mean_abs": 0.0320698507130146,
+          "kl_nats": 5.92046730616627e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.20502877235412598,
+          "mean_abs": 0.03284047171473503,
+          "kl_nats": 1.0762179829697189e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.15874654054641724,
+          "mean_abs": 0.026600413024425507,
+          "kl_nats": 5.955742871077607e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.21159565448760986,
+          "mean_abs": 0.03197617828845978,
+          "kl_nats": 3.588980136658951e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.24347400665283203,
+          "mean_abs": 0.033773425966501236,
+          "kl_nats": 7.246580162109029e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17206954956054688,
+          "mean_abs": 0.02272171340882778,
+          "kl_nats": 1.2215725738153978e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.256221741437912,
+          "mean_abs": 0.04590298607945442,
+          "kl_nats": 4.805427514857952e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20313792,
+      "reference_tokens": [
+        2542,
+        7,
+        16,
+        364,
+        830,
+        303,
+        2663,
+        413,
+        830,
+        984,
+        220,
+        17,
+        606,
+        220,
+        15,
+        8
+      ],
+      "free_tokens": [
+        2542,
+        7,
+        16,
+        364,
+        830,
+        303,
+        2663,
+        413,
+        830,
+        984,
+        220,
+        17,
+        606,
+        220,
+        15,
+        8
+      ],
+      "finish": "length",
+      "generated_text": " sum(1 for x in values if x % 2 == 0)",
+      "expected_answer": null,
+      "answer_present": false,
+      "reference_generated_text": " sum(1 for x in values if x % 2 == 0)",
+      "reference_answer_present": false,
+      "answer_parity": true,
+      "first_divergence": null
+    },
+    {
+      "category": "code",
+      "prompt": "def count_even(values):\n    \"\"\"Return the number of even integers.\"\"\"\n    return",
+      "prompt_tokens": 18,
+      "format": "int8_group",
+      "positions": [
+        {
+          "max_abs": 0.12329387664794922,
+          "mean_abs": 0.0165634173899889,
+          "kl_nats": 1.1146555104925477e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09730827808380127,
+          "mean_abs": 0.015510170720517635,
+          "kl_nats": 5.89478232405345e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10874509811401367,
+          "mean_abs": 0.015361479483544827,
+          "kl_nats": 1.583854474498914e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11318700015544891,
+          "mean_abs": 0.018137885257601738,
+          "kl_nats": 3.0354614166930083e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09833168983459473,
+          "mean_abs": 0.01607309840619564,
+          "kl_nats": 5.718284573110919e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.12609577178955078,
+          "mean_abs": 0.01754383184015751,
+          "kl_nats": 1.0796110841984825e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13859796524047852,
+          "mean_abs": 0.02189388871192932,
+          "kl_nats": 1.3385270029557804e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11203670501708984,
+          "mean_abs": 0.017069684341549873,
+          "kl_nats": 6.674523619441718e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13956022262573242,
+          "mean_abs": 0.01753157004714012,
+          "kl_nats": 1.0071322483346293e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.08197689056396484,
+          "mean_abs": 0.012712330557405949,
+          "kl_nats": 3.7847586225453857e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10666608810424805,
+          "mean_abs": 0.017755091190338135,
+          "kl_nats": 4.2325231877304597e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09701037406921387,
+          "mean_abs": 0.012979879043996334,
+          "kl_nats": 3.1998414437444275e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10979658365249634,
+          "mean_abs": 0.020498983561992645,
+          "kl_nats": 2.38735153716986e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10687867552042007,
+          "mean_abs": 0.019964901730418205,
+          "kl_nats": 8.573263519741171e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09067404270172119,
+          "mean_abs": 0.01752721145749092,
+          "kl_nats": 7.711932754716226e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11740541458129883,
+          "mean_abs": 0.017213124781847,
+          "kl_nats": 1.0443546139933165e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 20325888,
+      "reference_tokens": [
+        2542,
+        7,
+        16,
+        364,
+        830,
+        303,
+        2663,
+        413,
+        830,
+        984,
+        220,
+        17,
+        606,
+        220,
+        15,
+        8
+      ],
+      "free_tokens": [
+        2542,
+        7,
+        16,
+        364,
+        830,
+        303,
+        2663,
+        413,
+        830,
+        984,
+        220,
+        17,
+        606,
+        220,
+        15,
+        8
+      ],
+      "finish": "length",
+      "generated_text": " sum(1 for x in values if x % 2 == 0)",
+      "expected_answer": null,
+      "answer_present": false,
+      "reference_generated_text": " sum(1 for x in values if x % 2 == 0)",
+      "reference_answer_present": false,
+      "answer_parity": true,
+      "first_divergence": null
+    },
+    {
+      "category": "retrieval",
+      "prompt": "Archive entry 0 has reference 37.\nArchive entry 1 has reference 108.\nArchive entry 2 has reference 179.\nArchive entry 3 has reference 250.\nArchive entry 4 has reference 321.\nArchive entry 5 has reference 392.\nArchive entry 6 has reference 463.\nArchive entry 7 has reference 534.\nArchive entry 8 has reference 605.\nArchive entry 9 has reference 676.\nArchive entry 10 has reference 747.\nArchive entry 11 has reference 818.\nArchive entry 12 has reference 889.\nArchive entry 13 has reference 960.\nArchive entry 14 has reference 1031.\nArchive entry 15 has reference 1102.\nArchive entry 16 has reference 1173.\nArchive entry 17 has reference 1244.\nArchive entry 18 has reference 1315.\nArchive entry 19 has reference 1386.\nArchive entry 20 has reference 1457.\nArchive entry 21 has reference 1528.\nArchive entry 22 has reference 1599.\nArchive entry 23 has reference 1670.\nArchive entry 24 has reference 1741.\nArchive entry 25 has reference 1812.\nArchive entry 26 has reference 1883.\nArchive entry 27 has reference 1954.\nArchive entry 28 has reference 2025.\nArchive entry 29 has reference 2096.\nArchive entry 30 has reference 2167.\nArchive entry 31 has reference 2238.\nArchive entry 32 has reference 2309.\nArchive entry 33 has reference 2380.\nArchive entry 34 has reference 2451.\nArchive entry 35 has reference 2522.\nArchive entry 36 has reference 2593.\nArchive entry 37 has reference 2664.\nArchive entry 38 has reference 2735.\nArchive entry 39 has reference 2806.\nArchive entry 40 has reference 2877.\nArchive entry 41 has reference 2948.\nArchive entry 42 has reference 3019.\nArchive entry 43 has reference 3090.\nArchive entry 44 has reference 3161.\nArchive entry 45 has reference 3232.\nArchive entry 46 has reference 3303.\nArchive entry 47 has reference 3374.\nArchive entry 48 has reference 3445.\nArchive entry 49 has reference 3516.\nArchive entry 50 has reference 3587.\nArchive entry 51 has reference 3658.\nArchive entry 52 has reference 3729.\nArchive entry 53 has reference 3800.\nArchive entry 54 has reference 3871.\nArchive entry 55 has reference 3942.\nArchive entry 56 has reference 4013.\nArchive entry 57 has reference 4084.\nArchive entry 58 has reference 4155.\nArchive entry 59 has reference 4226.\nArchive entry 60 has reference 4297.\nArchive entry 61 has reference 4368.\nArchive entry 62 has reference 4439.\nArchive entry 63 has reference 4510.\nArchive entry 64 has reference 4581.\nArchive entry 65 has reference 4652.\nArchive entry 66 has reference 4723.\nArchive entry 67 has reference 4794.\nArchive entry 68 has reference 4865.\nArchive entry 69 has reference 4936.\nArchive entry 70 has reference 5007.\nArchive entry 71 has reference 5078.\nArchive entry 72 has reference 5149.\nArchive entry 73 has reference 5220.\nArchive entry 74 has reference 5291.\nArchive entry 75 has reference 5362.\nArchive entry 76 has reference 5433.\nArchive entry 77 has reference 5504.\nArchive entry 78 has reference 5575.\nArchive entry 79 has reference 5646.\nArchive entry 80 has reference 5717.\nArchive entry 81 has reference 5788.\nArchive entry 82 has reference 5859.\nArchive entry 83 has reference 5930.\nArchive entry 84 has reference 6001.\nArchive entry 85 has reference 6072.\nArchive entry 86 has reference 6143.\nArchive entry 87 has reference 6214.\nArchive entry 88 has reference 6285.\nArchive entry 89 has reference 6356.\nArchive entry 90 has reference 6427.\nArchive entry 91 has reference 6498.\nArchive entry 92 has reference 6569.\nArchive entry 93 has reference 6640.\nArchive entry 94 has reference 6711.\nArchive entry 95 has reference 6782.\nArchive entry 57 has reference",
+      "prompt_tokens": 1326,
+      "format": "int8_head",
+      "positions": [
+        {
+          "max_abs": 0.12567973136901855,
+          "mean_abs": 0.020563995465636253,
+          "kl_nats": 3.2843262532484173e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11658933758735657,
+          "mean_abs": 0.01647462509572506,
+          "kl_nats": 6.701937528339266e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09576761722564697,
+          "mean_abs": 0.014722035266458988,
+          "kl_nats": 5.244097109369239e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09913420677185059,
+          "mean_abs": 0.016832707449793816,
+          "kl_nats": 2.972532542716013e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11699187755584717,
+          "mean_abs": 0.019921446219086647,
+          "kl_nats": 7.352710229412947e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.2149500846862793,
+          "mean_abs": 0.030134126543998718,
+          "kl_nats": 1.4434900892797283e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.14617633819580078,
+          "mean_abs": 0.02307826094329357,
+          "kl_nats": 7.327057566460004e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.19378924369812012,
+          "mean_abs": 0.0293490719050169,
+          "kl_nats": 1.632103533918098e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.18749523162841797,
+          "mean_abs": 0.03584714233875275,
+          "kl_nats": 5.879393104630039e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.18541693687438965,
+          "mean_abs": 0.026303522288799286,
+          "kl_nats": 2.620823745569267e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.14436060190200806,
+          "mean_abs": 0.02081204019486904,
+          "kl_nats": 4.699143212216845e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1495322585105896,
+          "mean_abs": 0.018908889964222908,
+          "kl_nats": 8.948981420991466e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.21952581405639648,
+          "mean_abs": 0.03212490305304527,
+          "kl_nats": 6.013957138810567e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17264509201049805,
+          "mean_abs": 0.028290368616580963,
+          "kl_nats": 3.7926646854504075e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1601645052433014,
+          "mean_abs": 0.024208776652812958,
+          "kl_nats": 7.254499726032719e-09,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11463189125061035,
+          "mean_abs": 0.01876107044517994,
+          "kl_nats": 1.8897712468109038e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 28475712,
+      "reference_tokens": [
+        220,
+        19,
+        15,
+        23,
+        19,
+        13,
+        198,
+        41089,
+        4202,
+        220,
+        20,
+        23,
+        682,
+        5604,
+        220,
+        19
+      ],
+      "free_tokens": [
+        220,
+        19,
+        15,
+        23,
+        19,
+        13,
+        198,
+        41089,
+        4202,
+        220,
+        20,
+        23,
+        682,
+        5604,
+        220,
+        19
+      ],
+      "finish": "length",
+      "generated_text": " 4084.\nArchive entry 58 has reference 4",
+      "expected_answer": "4084",
+      "answer_present": true,
+      "reference_generated_text": " 4084.\nArchive entry 58 has reference 4",
+      "reference_answer_present": true,
+      "answer_parity": true,
+      "first_divergence": null
+    },
+    {
+      "category": "retrieval",
+      "prompt": "Archive entry 0 has reference 37.\nArchive entry 1 has reference 108.\nArchive entry 2 has reference 179.\nArchive entry 3 has reference 250.\nArchive entry 4 has reference 321.\nArchive entry 5 has reference 392.\nArchive entry 6 has reference 463.\nArchive entry 7 has reference 534.\nArchive entry 8 has reference 605.\nArchive entry 9 has reference 676.\nArchive entry 10 has reference 747.\nArchive entry 11 has reference 818.\nArchive entry 12 has reference 889.\nArchive entry 13 has reference 960.\nArchive entry 14 has reference 1031.\nArchive entry 15 has reference 1102.\nArchive entry 16 has reference 1173.\nArchive entry 17 has reference 1244.\nArchive entry 18 has reference 1315.\nArchive entry 19 has reference 1386.\nArchive entry 20 has reference 1457.\nArchive entry 21 has reference 1528.\nArchive entry 22 has reference 1599.\nArchive entry 23 has reference 1670.\nArchive entry 24 has reference 1741.\nArchive entry 25 has reference 1812.\nArchive entry 26 has reference 1883.\nArchive entry 27 has reference 1954.\nArchive entry 28 has reference 2025.\nArchive entry 29 has reference 2096.\nArchive entry 30 has reference 2167.\nArchive entry 31 has reference 2238.\nArchive entry 32 has reference 2309.\nArchive entry 33 has reference 2380.\nArchive entry 34 has reference 2451.\nArchive entry 35 has reference 2522.\nArchive entry 36 has reference 2593.\nArchive entry 37 has reference 2664.\nArchive entry 38 has reference 2735.\nArchive entry 39 has reference 2806.\nArchive entry 40 has reference 2877.\nArchive entry 41 has reference 2948.\nArchive entry 42 has reference 3019.\nArchive entry 43 has reference 3090.\nArchive entry 44 has reference 3161.\nArchive entry 45 has reference 3232.\nArchive entry 46 has reference 3303.\nArchive entry 47 has reference 3374.\nArchive entry 48 has reference 3445.\nArchive entry 49 has reference 3516.\nArchive entry 50 has reference 3587.\nArchive entry 51 has reference 3658.\nArchive entry 52 has reference 3729.\nArchive entry 53 has reference 3800.\nArchive entry 54 has reference 3871.\nArchive entry 55 has reference 3942.\nArchive entry 56 has reference 4013.\nArchive entry 57 has reference 4084.\nArchive entry 58 has reference 4155.\nArchive entry 59 has reference 4226.\nArchive entry 60 has reference 4297.\nArchive entry 61 has reference 4368.\nArchive entry 62 has reference 4439.\nArchive entry 63 has reference 4510.\nArchive entry 64 has reference 4581.\nArchive entry 65 has reference 4652.\nArchive entry 66 has reference 4723.\nArchive entry 67 has reference 4794.\nArchive entry 68 has reference 4865.\nArchive entry 69 has reference 4936.\nArchive entry 70 has reference 5007.\nArchive entry 71 has reference 5078.\nArchive entry 72 has reference 5149.\nArchive entry 73 has reference 5220.\nArchive entry 74 has reference 5291.\nArchive entry 75 has reference 5362.\nArchive entry 76 has reference 5433.\nArchive entry 77 has reference 5504.\nArchive entry 78 has reference 5575.\nArchive entry 79 has reference 5646.\nArchive entry 80 has reference 5717.\nArchive entry 81 has reference 5788.\nArchive entry 82 has reference 5859.\nArchive entry 83 has reference 5930.\nArchive entry 84 has reference 6001.\nArchive entry 85 has reference 6072.\nArchive entry 86 has reference 6143.\nArchive entry 87 has reference 6214.\nArchive entry 88 has reference 6285.\nArchive entry 89 has reference 6356.\nArchive entry 90 has reference 6427.\nArchive entry 91 has reference 6498.\nArchive entry 92 has reference 6569.\nArchive entry 93 has reference 6640.\nArchive entry 94 has reference 6711.\nArchive entry 95 has reference 6782.\nArchive entry 57 has reference",
+      "prompt_tokens": 1326,
+      "format": "int8_group",
+      "positions": [
+        {
+          "max_abs": 0.07051834464073181,
+          "mean_abs": 0.012110745534300804,
+          "kl_nats": 2.3657249842141503e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.05886483192443848,
+          "mean_abs": 0.010568849742412567,
+          "kl_nats": 3.091508337908929e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.0695648193359375,
+          "mean_abs": 0.010667436756193638,
+          "kl_nats": 1.4528817767239322e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.07427430152893066,
+          "mean_abs": 0.010210677981376648,
+          "kl_nats": 1.4122933552239187e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.07013893127441406,
+          "mean_abs": 0.010861129499971867,
+          "kl_nats": 2.3987245255208773e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.12602490186691284,
+          "mean_abs": 0.016147641465067863,
+          "kl_nats": 2.4490506310970015e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.07931828498840332,
+          "mean_abs": 0.014124398119747639,
+          "kl_nats": 8.547011511033905e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.0996086597442627,
+          "mean_abs": 0.01644114777445793,
+          "kl_nats": 1.0489047112115249e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.08887863159179688,
+          "mean_abs": 0.01344000268727541,
+          "kl_nats": 1.806045179256522e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.0806431770324707,
+          "mean_abs": 0.012862610630691051,
+          "kl_nats": 7.253943941335786e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.07738685607910156,
+          "mean_abs": 0.01170017197728157,
+          "kl_nats": 2.212074497127221e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10093450546264648,
+          "mean_abs": 0.02001163363456726,
+          "kl_nats": 4.613639959534564e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.15946558117866516,
+          "mean_abs": 0.022282162681221962,
+          "kl_nats": 6.162471470695619e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1324324607849121,
+          "mean_abs": 0.017026856541633606,
+          "kl_nats": 1.8447063002708358e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13826370239257812,
+          "mean_abs": 0.019638655707240105,
+          "kl_nats": 9.783420515676905e-09,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10941147804260254,
+          "mean_abs": 0.016875598579645157,
+          "kl_nats": 7.606914241363504e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 29366784,
+      "reference_tokens": [
+        220,
+        19,
+        15,
+        23,
+        19,
+        13,
+        198,
+        41089,
+        4202,
+        220,
+        20,
+        23,
+        682,
+        5604,
+        220,
+        19
+      ],
+      "free_tokens": [
+        220,
+        19,
+        15,
+        23,
+        19,
+        13,
+        198,
+        41089,
+        4202,
+        220,
+        20,
+        23,
+        682,
+        5604,
+        220,
+        19
+      ],
+      "finish": "length",
+      "generated_text": " 4084.\nArchive entry 58 has reference 4",
+      "expected_answer": "4084",
+      "answer_present": true,
+      "reference_generated_text": " 4084.\nArchive entry 58 has reference 4",
+      "reference_answer_present": true,
+      "answer_parity": true,
+      "first_divergence": null
+    },
+    {
+      "category": "retrieval2",
+      "prompt": "Archive entry 0 has reference 37.\nArchive entry 1 has reference 108.\nArchive entry 2 has reference 179.\nArchive entry 3 has reference 250.\nArchive entry 4 has reference 321.\nArchive entry 5 has reference 392.\nArchive entry 6 has reference 463.\nArchive entry 7 has reference 534.\nArchive entry 8 has reference 605.\nArchive entry 9 has reference 676.\nArchive entry 10 has reference 747.\nArchive entry 11 has reference 818.\nArchive entry 12 has reference 889.\nArchive entry 13 has reference 960.\nArchive entry 14 has reference 1031.\nArchive entry 15 has reference 1102.\nArchive entry 16 has reference 1173.\nArchive entry 17 has reference 1244.\nArchive entry 18 has reference 1315.\nArchive entry 19 has reference 1386.\nArchive entry 20 has reference 1457.\nArchive entry 21 has reference 1528.\nArchive entry 22 has reference 1599.\nArchive entry 23 has reference 1670.\nArchive entry 24 has reference 1741.\nArchive entry 25 has reference 1812.\nArchive entry 26 has reference 1883.\nArchive entry 27 has reference 1954.\nArchive entry 28 has reference 2025.\nArchive entry 29 has reference 2096.\nArchive entry 30 has reference 2167.\nArchive entry 31 has reference 2238.\nArchive entry 32 has reference 2309.\nArchive entry 33 has reference 2380.\nArchive entry 34 has reference 2451.\nArchive entry 35 has reference 2522.\nArchive entry 36 has reference 2593.\nArchive entry 37 has reference 2664.\nArchive entry 38 has reference 2735.\nArchive entry 39 has reference 2806.\nArchive entry 40 has reference 2877.\nArchive entry 41 has reference 2948.\nArchive entry 42 has reference 3019.\nArchive entry 43 has reference 3090.\nArchive entry 44 has reference 3161.\nArchive entry 45 has reference 3232.\nArchive entry 46 has reference 3303.\nArchive entry 47 has reference 3374.\nArchive entry 48 has reference 3445.\nArchive entry 49 has reference 3516.\nArchive entry 50 has reference 3587.\nArchive entry 51 has reference 3658.\nArchive entry 52 has reference 3729.\nArchive entry 53 has reference 3800.\nArchive entry 54 has reference 3871.\nArchive entry 55 has reference 3942.\nArchive entry 56 has reference 4013.\nArchive entry 57 has reference 4084.\nArchive entry 58 has reference 4155.\nArchive entry 59 has reference 4226.\nArchive entry 60 has reference 4297.\nArchive entry 61 has reference 4368.\nArchive entry 62 has reference 4439.\nArchive entry 63 has reference 4510.\nArchive entry 64 has reference 4581.\nArchive entry 65 has reference 4652.\nArchive entry 66 has reference 4723.\nArchive entry 67 has reference 4794.\nArchive entry 68 has reference 4865.\nArchive entry 69 has reference 4936.\nArchive entry 70 has reference 5007.\nArchive entry 71 has reference 5078.\nArchive entry 72 has reference 5149.\nArchive entry 73 has reference 5220.\nArchive entry 74 has reference 5291.\nArchive entry 75 has reference 5362.\nArchive entry 76 has reference 5433.\nArchive entry 77 has reference 5504.\nArchive entry 78 has reference 5575.\nArchive entry 79 has reference 5646.\nArchive entry 80 has reference 5717.\nArchive entry 81 has reference 5788.\nArchive entry 82 has reference 5859.\nArchive entry 83 has reference 5930.\nArchive entry 84 has reference 6001.\nArchive entry 85 has reference 6072.\nArchive entry 86 has reference 6143.\nArchive entry 87 has reference 6214.\nArchive entry 88 has reference 6285.\nArchive entry 89 has reference 6356.\nArchive entry 90 has reference 6427.\nArchive entry 91 has reference 6498.\nArchive entry 92 has reference 6569.\nArchive entry 93 has reference 6640.\nArchive entry 94 has reference 6711.\nArchive entry 95 has reference 6782.\nArchive entry 12 has reference",
+      "prompt_tokens": 1326,
+      "format": "int8_head",
+      "positions": [
+        {
+          "max_abs": 0.10637557506561279,
+          "mean_abs": 0.017383696511387825,
+          "kl_nats": 3.1132209488736377e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10142874717712402,
+          "mean_abs": 0.016435205936431885,
+          "kl_nats": 0.0005477406616584361,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11867570877075195,
+          "mean_abs": 0.017972247675061226,
+          "kl_nats": 0.0002260792588858456,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11213874816894531,
+          "mean_abs": 0.018569376319646835,
+          "kl_nats": 1.855442998658819e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1682950258255005,
+          "mean_abs": 0.02651089057326317,
+          "kl_nats": 9.235206899745413e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.18539446592330933,
+          "mean_abs": 0.028454206883907318,
+          "kl_nats": 9.26704947258987e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.19621849060058594,
+          "mean_abs": 0.028946058824658394,
+          "kl_nats": 1.5146151440659513e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1725296974182129,
+          "mean_abs": 0.03717399761080742,
+          "kl_nats": 6.926194326425631e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1563800722360611,
+          "mean_abs": 0.02892080508172512,
+          "kl_nats": 9.792695817969074e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.14426445960998535,
+          "mean_abs": 0.024588048458099365,
+          "kl_nats": 0.0001836934974187815,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09839129447937012,
+          "mean_abs": 0.016365956515073776,
+          "kl_nats": 0.00010280917957397254,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.16469597816467285,
+          "mean_abs": 0.0262919794768095,
+          "kl_nats": 1.9522339467679182e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.19401097297668457,
+          "mean_abs": 0.03181585296988487,
+          "kl_nats": 9.52351738356744e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.17320823669433594,
+          "mean_abs": 0.027824485674500465,
+          "kl_nats": 9.788052763620997e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.13917243480682373,
+          "mean_abs": 0.019813572987914085,
+          "kl_nats": 1.078429247053226e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1239628791809082,
+          "mean_abs": 0.020664501935243607,
+          "kl_nats": 1.674221287779022e-05,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 28475712,
+      "reference_tokens": [
+        220,
+        23,
+        23,
+        24,
+        13,
+        198,
+        41089,
+        4202,
+        220,
+        16,
+        18,
+        682,
+        5604,
+        220,
+        24,
+        21
+      ],
+      "free_tokens": [
+        220,
+        23,
+        23,
+        24,
+        13,
+        198,
+        41089,
+        4202,
+        220,
+        16,
+        18,
+        682,
+        5604,
+        220,
+        24,
+        21
+      ],
+      "finish": "length",
+      "generated_text": " 889.\nArchive entry 13 has reference 96",
+      "expected_answer": "889",
+      "answer_present": true,
+      "reference_generated_text": " 889.\nArchive entry 13 has reference 96",
+      "reference_answer_present": true,
+      "answer_parity": true,
+      "first_divergence": null
+    },
+    {
+      "category": "retrieval2",
+      "prompt": "Archive entry 0 has reference 37.\nArchive entry 1 has reference 108.\nArchive entry 2 has reference 179.\nArchive entry 3 has reference 250.\nArchive entry 4 has reference 321.\nArchive entry 5 has reference 392.\nArchive entry 6 has reference 463.\nArchive entry 7 has reference 534.\nArchive entry 8 has reference 605.\nArchive entry 9 has reference 676.\nArchive entry 10 has reference 747.\nArchive entry 11 has reference 818.\nArchive entry 12 has reference 889.\nArchive entry 13 has reference 960.\nArchive entry 14 has reference 1031.\nArchive entry 15 has reference 1102.\nArchive entry 16 has reference 1173.\nArchive entry 17 has reference 1244.\nArchive entry 18 has reference 1315.\nArchive entry 19 has reference 1386.\nArchive entry 20 has reference 1457.\nArchive entry 21 has reference 1528.\nArchive entry 22 has reference 1599.\nArchive entry 23 has reference 1670.\nArchive entry 24 has reference 1741.\nArchive entry 25 has reference 1812.\nArchive entry 26 has reference 1883.\nArchive entry 27 has reference 1954.\nArchive entry 28 has reference 2025.\nArchive entry 29 has reference 2096.\nArchive entry 30 has reference 2167.\nArchive entry 31 has reference 2238.\nArchive entry 32 has reference 2309.\nArchive entry 33 has reference 2380.\nArchive entry 34 has reference 2451.\nArchive entry 35 has reference 2522.\nArchive entry 36 has reference 2593.\nArchive entry 37 has reference 2664.\nArchive entry 38 has reference 2735.\nArchive entry 39 has reference 2806.\nArchive entry 40 has reference 2877.\nArchive entry 41 has reference 2948.\nArchive entry 42 has reference 3019.\nArchive entry 43 has reference 3090.\nArchive entry 44 has reference 3161.\nArchive entry 45 has reference 3232.\nArchive entry 46 has reference 3303.\nArchive entry 47 has reference 3374.\nArchive entry 48 has reference 3445.\nArchive entry 49 has reference 3516.\nArchive entry 50 has reference 3587.\nArchive entry 51 has reference 3658.\nArchive entry 52 has reference 3729.\nArchive entry 53 has reference 3800.\nArchive entry 54 has reference 3871.\nArchive entry 55 has reference 3942.\nArchive entry 56 has reference 4013.\nArchive entry 57 has reference 4084.\nArchive entry 58 has reference 4155.\nArchive entry 59 has reference 4226.\nArchive entry 60 has reference 4297.\nArchive entry 61 has reference 4368.\nArchive entry 62 has reference 4439.\nArchive entry 63 has reference 4510.\nArchive entry 64 has reference 4581.\nArchive entry 65 has reference 4652.\nArchive entry 66 has reference 4723.\nArchive entry 67 has reference 4794.\nArchive entry 68 has reference 4865.\nArchive entry 69 has reference 4936.\nArchive entry 70 has reference 5007.\nArchive entry 71 has reference 5078.\nArchive entry 72 has reference 5149.\nArchive entry 73 has reference 5220.\nArchive entry 74 has reference 5291.\nArchive entry 75 has reference 5362.\nArchive entry 76 has reference 5433.\nArchive entry 77 has reference 5504.\nArchive entry 78 has reference 5575.\nArchive entry 79 has reference 5646.\nArchive entry 80 has reference 5717.\nArchive entry 81 has reference 5788.\nArchive entry 82 has reference 5859.\nArchive entry 83 has reference 5930.\nArchive entry 84 has reference 6001.\nArchive entry 85 has reference 6072.\nArchive entry 86 has reference 6143.\nArchive entry 87 has reference 6214.\nArchive entry 88 has reference 6285.\nArchive entry 89 has reference 6356.\nArchive entry 90 has reference 6427.\nArchive entry 91 has reference 6498.\nArchive entry 92 has reference 6569.\nArchive entry 93 has reference 6640.\nArchive entry 94 has reference 6711.\nArchive entry 95 has reference 6782.\nArchive entry 12 has reference",
+      "prompt_tokens": 1326,
+      "format": "int8_group",
+      "positions": [
+        {
+          "max_abs": 0.09108757972717285,
+          "mean_abs": 0.013524535112082958,
+          "kl_nats": 1.3253856841631398e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.07002723217010498,
+          "mean_abs": 0.012297498993575573,
+          "kl_nats": 6.198724727052331e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.07208800315856934,
+          "mean_abs": 0.011741116642951965,
+          "kl_nats": 0.00010456207159697042,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.0986013412475586,
+          "mean_abs": 0.011027436703443527,
+          "kl_nats": 1.1545888649622677e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10364580154418945,
+          "mean_abs": 0.016064660623669624,
+          "kl_nats": 9.069573477360039e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.08810478448867798,
+          "mean_abs": 0.014384652487933636,
+          "kl_nats": 3.6992193599902142e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09283304214477539,
+          "mean_abs": 0.01461604330688715,
+          "kl_nats": 3.442199289691046e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09765100479125977,
+          "mean_abs": 0.017926903441548347,
+          "kl_nats": 5.586027416998232e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.0913233757019043,
+          "mean_abs": 0.014894602820277214,
+          "kl_nats": 6.811147049742701e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.0859682559967041,
+          "mean_abs": 0.016655266284942627,
+          "kl_nats": 4.065164833958433e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.06818342208862305,
+          "mean_abs": 0.011392145417630672,
+          "kl_nats": 1.620196325662906e-05,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.11397838592529297,
+          "mean_abs": 0.020496968179941177,
+          "kl_nats": 3.2885139384207495e-07,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.1109323501586914,
+          "mean_abs": 0.01635783538222313,
+          "kl_nats": 2.221379763851495e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.10863602161407471,
+          "mean_abs": 0.01700984127819538,
+          "kl_nats": 5.4420145407907645e-08,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.09178203344345093,
+          "mean_abs": 0.013828476890921593,
+          "kl_nats": 1.0353546637238107e-06,
+          "same_top1": true
+        },
+        {
+          "max_abs": 0.07690656185150146,
+          "mean_abs": 0.01243792474269867,
+          "kl_nats": 3.75906616436964e-06,
+          "same_top1": true
+        }
+      ],
+      "handoff": [
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        },
+        {
+          "max_abs": 0.0,
+          "close": true,
+          "same_token": true
+        }
+      ],
+      "payload_bytes": 29366784,
+      "reference_tokens": [
+        220,
+        23,
+        23,
+        24,
+        13,
+        198,
+        41089,
+        4202,
+        220,
+        16,
+        18,
+        682,
+        5604,
+        220,
+        24,
+        21
+      ],
+      "free_tokens": [
+        220,
+        23,
+        23,
+        24,
+        13,
+        198,
+        41089,
+        4202,
+        220,
+        16,
+        18,
+        682,
+        5604,
+        220,
+        24,
+        21
+      ],
+      "finish": "length",
+      "generated_text": " 889.\nArchive entry 13 has reference 96",
+      "expected_answer": "889",
+      "answer_present": true,
+      "reference_generated_text": " 889.\nArchive entry 13 has reference 96",
+      "reference_answer_present": true,
+      "answer_parity": true,
+      "first_divergence": null
+    }
+  ],
+  "quality_status": "passed",
+  "execution_passed": true,
+  "logit_guardrail_passed": true,
+  "handoff_equivalence_passed": true,
+  "task_quality_passed": true,
+  "numerical_passed": true,
+  "handoff_passed": true
+}

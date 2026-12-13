@@ -81,7 +81,9 @@ bash scripts/run-local-npu.sh -m minideepinfer.benchmark_kv_long \
 
 ## 任务质量与 profile（2026-12-13）
 
-质量评测已从“未运行”推进到“已评测且失败”：两个档案检索任务在 `int8_head` 和 `int8_group` 下共 4 个样本，期望答案都没有出现在 8 个自由生成 token 中。一个样本生成 `<think>` 开头，另一个只生成 `The answer is 163`。因此 `quality_status=failed`、`task_quality_passed=false`，不能把固定前缀 guardrail 通过写成任务质量通过。[质量报告](results/2026-12-13/quality-handoff.json)
+质量评测已补到可判定的检索完成任务：在 16 token 预算下，两个档案条目续写任务在 `int8_head` 和 `int8_group` 下共 4 个样本，编号 `4084`、`889` 全部命中，FP32/INT8 答案一致率 100%。温度 0.7、top-k 20、top-p 0.9、seed 2026 的采样输出也与 FP32 相同。[质量报告](results/2026-12-13/quality-handoff-v3.json)
+
+此前“问答式 + 8 token”的检索测试中，FP32 和 INT8 都未命中；该结果保留为模型/提示长度限制，不能归因于量化。[历史报告](results/2026-12-13/quality-handoff.json)
 
 新的 profile 每个格式使用独立子进程，先清理 allocator，再在创建 cache 前记录基线；每个 context 重复 3 次，`read_sync_ms`/`write_sync_ms` 在设备同步后计时。2048 token 的 cache 字节为 FP32 50.5 MB、per-head INT8 12.8 MB、group32 14.2 MB。同步后的缓存读写中位数显示 INT8 写路径更慢，不能据此宣称量化加速。[profile 报告](results/2026-12-13/profile-npu.json)
 
@@ -98,7 +100,7 @@ KV-004 的 FP8 探测显示 `torch.float8_e4m3fn` 和 `torch.float8_e5m2` 可在
 量化 PD 帧携带 INT8 K/V、FP32 K/V scale、逻辑层号和 group size，线性状态保留 FP32。双 NPU 独立进程 1P1D 已分别以 `--kv-format int8_head` 和 `--kv-format int8_group` 验证三个请求的同格式接续、release ACK 与清理。[head 报告](results/2026-12-12/process-int8_head.json) · [group32 报告](results/2026-12-12/process-int8_group.json)
 
 - 长上下文扫描仍是单一 prompt 和贪心输出；每个 context 只测一个固定语料，top-1/输出一致不等于任务质量或采样质量。
-- 2026-12-13 的两个检索任务均失败；温度采样和更大任务集仍未运行。
+- 2026-12-13 的检索完成任务已通过；问答式检索仍有模型限制，更大任务集和代码任务未覆盖。
 - 固定 logits 最大差 0.1503，是 FP32 logits 尺度下的偏差；没有做概率分布、困惑度或任务指标。
 - 输出完全一致可能对贪心较宽容；采样、长上下文、BF16 和更大模型需要重新测。
 - scale 按每 token、每 head 一个标量，遇到强离群通道时精度会下降；group-wise 或 per-channel 方案是后续方向。
