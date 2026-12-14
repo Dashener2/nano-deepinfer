@@ -35,18 +35,32 @@ def calibration(seed, devices, extra_replicas):
 
 def run(model_devices=('npu:0', 'npu:1'), extra_replicas=2, output=None):
     calibration_report, placement = calibration(2026, len(model_devices), extra_replicas)
-    base = run_case(2026, model_devices, block_placement(8, len(model_devices)),
-                    hotspot=True, input_seed=4040)
+    base_placement = block_placement(8, len(model_devices))
+    round_robin = {expert: (expert % len(model_devices),) for expert in range(8)}
+    base = run_case(2026, model_devices, base_placement, hotspot=True, input_seed=4040)
+    round_robin_row = run_case(2026, model_devices, round_robin, hotspot=True, input_seed=4040)
     planned = run_case(2026, model_devices, placement, hotspot=True, input_seed=4040)
+    uniform_base = run_case(2026, model_devices, base_placement, hotspot=False, input_seed=5050)
+    uniform_planned = run_case(2026, model_devices, placement, hotspot=False, input_seed=5050)
+    rows = dict(base=base, round_robin=round_robin_row, calibrated_static_eplb=planned,
+                uniform_base=uniform_base, uniform_calibrated_eplb=uniform_planned)
+    execution_rows = list(rows.values())
     report = dict(topology='2-device static EPLB toy EP', devices=list(model_devices),
                   dtype='float32', transport='host-staged CPU queues', calibration=calibration_report,
-                  evaluation=dict(base=base, planned=planned,
+                  evaluation=dict(**rows,
                                   held_out_input_seed=4040,
                                   base_output_allclose=base['output_allclose'],
                                   planned_output_allclose=planned['output_allclose']),
+                  layouts={name: dict(rank_calls=row['rank_calls'], remote_calls=row['remote_calls'],
+                                      estimated_remote_transport_bytes=row['estimated_remote_transport_bytes'],
+                                      host_orchestrated_elapsed_ms=row['host_orchestrated_elapsed_ms'],
+                                      output_allclose=row['output_allclose'])
+                           for name, row in rows.items()},
+                  performance_claim=False,
                   output_quality_passed=None,
-                  execution_passed=(base['output_allclose'] and planned['output_allclose']
-                                    and base['workers_stopped'] and planned['workers_stopped']),
+                  execution_passed=all(row['output_allclose'] and row['workers_stopped']
+                                       and all(code == 0 for code in row['worker_exitcodes'])
+                                       for row in execution_rows),
                   python=platform.python_version(), torch=torch.__version__,
                   source_sha256={name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
                                  for name in ('verify_moe_eplb.py', 'verify_moe_ep.py', 'moe_eplb.py')})
@@ -65,6 +79,6 @@ if __name__ == '__main__':
     result = run(tuple(args.devices.split(',')), args.extra_replicas, args.output)
     print(json.dumps({'execution_passed': result['execution_passed'],
                       'base': result['evaluation']['base']['rank_calls'],
-                      'planned': result['evaluation']['planned']['rank_calls'],
+                      'planned': result['evaluation']['calibrated_static_eplb']['rank_calls'],
                       'calibration': result['calibration']}, ensure_ascii=False))
     raise SystemExit(int(not result['execution_passed']))

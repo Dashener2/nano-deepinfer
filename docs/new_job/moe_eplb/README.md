@@ -52,6 +52,12 @@
 
 本轮只验证离线静态规划和真实专家副本执行。没有在线迁移、All-to-All 通信或端到端性能结论。
 
+### 第二轮验证（MOE-010～013）
+
+旧 CLI 的 `run_case()` 现在通过 `placed_forward()` 执行规划后的实际专家副本，并用故意扰动的副本确认错误映射会改变输出。`--mode scaled` 的报告现在明确为 `execution_check=not_run`、`output_check=not_run`、`all_outputs_close=null`，因为该模式只执行 planner。
+
+新增布局对照包含 contiguous base、round-robin、calibrated static EPLB，以及 uniform held-out route。所有真实双 NPU toy EP 场景输出和 Worker 生命周期检查通过。报告将 `dispatch_bytes` 更名为估算字段，host queue 时间标记为 `host_orchestrated_elapsed_ms`，并设置 `performance_claim=false`。[第二轮报告](results/2026-12-14/eplb-2device-v2.json) · [scaled planner 报告](results/2026-12-14/scaled-cpu-v2.json)
+
 ```bash
 python -m minideepinfer.moe_eplb --device cpu --seeds 2026,2027,2028 \
   --tokens 4096 --output outputs/moe-eplb.json

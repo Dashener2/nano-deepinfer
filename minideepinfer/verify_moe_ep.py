@@ -96,13 +96,14 @@ def run_case(seed, devices, placement, hotspot=False, input_seed=None):
     return dict(seed=seed, devices=list(devices), placement={str(k): list(v) for k, v in placement.items()},
                 hotspot=hotspot, tokens=tokens, experts=experts, top_k=top_k,
                 dispatch_count=len(assignments), remote_calls=sum(row['remote'] for row in assignments),
-                dispatch_bytes=sum(row['remote'] for row in assignments) * hidden * 4 * 2,
+                estimated_remote_transport_bytes=sum(row['remote'] for row in assignments) * hidden * 4 * 2,
                 rank_calls=[sum(row['target_device'] == rank for row in assignments)
                             for rank in range(len(devices))],
                 output_max_abs=float((actual - reference).abs().max().detach()),
                 output_allclose=bool(torch.allclose(actual, reference, atol=2e-4, rtol=2e-4)),
                 allclose_tolerance=dict(atol=2e-4, rtol=2e-4),
-                elapsed_ms=elapsed_ms, workers_stopped=all(not p.is_alive() for p in processes),
+                host_orchestrated_elapsed_ms=elapsed_ms, performance_claim=False,
+                workers_stopped=all(not p.is_alive() for p in processes),
                 worker_exitcodes=[p.exitcode for p in processes])
 
 

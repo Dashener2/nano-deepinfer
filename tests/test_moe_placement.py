@@ -1,11 +1,14 @@
+import importlib.util
 import unittest
 
-import torch
+AVAILABLE = importlib.util.find_spec('torch') is not None
+if AVAILABLE:
+    import torch
+    from minideepinfer.moe_eplb import (MoEBlock, block_placement, clone_expert_copies,
+                                         placed_forward)
 
-from minideepinfer.moe_eplb import (MoEBlock, block_placement, clone_expert_copies,
-                                    placed_forward)
 
-
+@unittest.skipUnless(AVAILABLE, 'requires torch')
 class MoEPlacementTests(unittest.TestCase):
     def test_placement_dispatch_matches_reference_and_wrong_replica_changes_output(self):
         torch.manual_seed(2040)

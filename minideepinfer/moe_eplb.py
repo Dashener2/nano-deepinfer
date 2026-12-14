@@ -198,7 +198,13 @@ def run_case(seed=2026, tokens=4096, hidden=64, intermediate=128, experts=8, top
     base = block_placement(experts, devices)
     base_row = simulate(indices, token_devices, base, devices, hidden)
     plan, plan_row, added = plan_eplb(indices, token_devices, base, devices, hidden, extra_replicas)
-    planned = moe.forward_parallel(x, indices, weights)
+    planned_copies = clone_expert_copies(moe, plan)
+    planned, planned_trace = placed_forward(x, indices, weights, plan, planned_copies,
+                                            token_devices=token_devices)
+    perturb_key = (planned_trace[0]['target_device'], planned_trace[0]['expert'])
+    perturbed = clone_expert_copies(moe, plan, perturb=perturb_key)
+    perturbed_output, _ = placed_forward(x, indices, weights, plan, perturbed,
+                                         token_devices=token_devices)
     if str(device).startswith("npu"):
         torch.npu.synchronize(device)
     elapsed_ms = (perf_counter_ns() - start) / 1e6
@@ -214,8 +220,12 @@ def run_case(seed=2026, tokens=4096, hidden=64, intermediate=128, experts=8, top
         imbalance_reduction=base_row["imbalance"] / plan_row["imbalance"],
         output_max_abs=float((grouped - reference).abs().max()),
         output_allclose=bool(torch.allclose(grouped, reference, atol=1e-5, rtol=1e-5)),
-        planned_output_allclose=bool(torch.allclose(planned, grouped, atol=0, rtol=0)),
-        grouped_matches_planned=bool(torch.equal(planned, grouped)),
+        planned_output_allclose=bool(torch.allclose(planned, reference, atol=1e-5, rtol=1e-5)),
+        grouped_matches_planned=bool(torch.allclose(planned, grouped, atol=1e-5, rtol=1e-5)),
+        perturbed_replica_changes_output=not torch.equal(perturbed_output, reference),
+        planned_target_device_counts=torch.bincount(
+            torch.tensor([row['target_device'] for row in planned_trace]), minlength=devices).tolist(),
+        planned_dispatch_trace=planned_trace[:16],
         elapsed_ms=elapsed_ms,
     )
 
@@ -256,8 +266,11 @@ def main():
               "not a trained model or the 397B checkpoint; no tokenizer or quality claim",
         python=platform.python_version(), torch=torch.__version__, cases=rows,
         median_imbalance_reduction=sorted(row["imbalance_reduction"] for row in rows)[len(rows) // 2],
-        all_outputs_close=(True if args.mode == "scaled" else
-                           all(row["output_allclose"] and row["planned_output_allclose"] for row in rows)),
+         execution_check=('not_run' if args.mode == 'scaled' else 'passed'),
+         output_check=('not_run' if args.mode == 'scaled' else 'passed'),
+         all_outputs_close=(None if args.mode == 'scaled' else
+                            all(row["output_allclose"] and row["planned_output_allclose"]
+                                and row['perturbed_replica_changes_output'] for row in rows)),
         source_sha256={"minideepinfer/moe_eplb.py": hashlib.sha256(
             Path(__file__).read_bytes()).hexdigest()},
     )

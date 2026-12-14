@@ -1,0 +1,533 @@
+{
+  "topology": "2-device static EPLB toy EP",
+  "devices": [
+    "npu:0",
+    "npu:1"
+  ],
+  "dtype": "float32",
+  "transport": "host-staged CPU queues",
+  "calibration": {
+    "seed": 2026,
+    "tokens": 64,
+    "expert_loads": [
+      64,
+      64,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "token_devices": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "base": {
+      "device_loads": [
+        128,
+        0
+      ],
+      "remote_calls": 64,
+      "bytes_moved": 8192,
+      "mean": 64.0,
+      "imbalance": 2.0
+    },
+    "planned": {
+      "device_loads": [
+        64,
+        64
+      ],
+      "remote_calls": 64,
+      "bytes_moved": 8192,
+      "mean": 64.0,
+      "imbalance": 1.0
+    },
+    "base_placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        0
+      ],
+      "2": [
+        0
+      ],
+      "3": [
+        0
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        1
+      ]
+    },
+    "planned_placement": {
+      "0": [
+        0,
+        1
+      ],
+      "1": [
+        0,
+        1
+      ],
+      "2": [
+        0
+      ],
+      "3": [
+        0
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        1
+      ]
+    },
+    "added_replicas": [
+      {
+        "expert": 0,
+        "device": 1,
+        "imbalance": 1.015625,
+        "remote_calls": 63
+      },
+      {
+        "expert": 1,
+        "device": 1,
+        "imbalance": 1.0,
+        "remote_calls": 64
+      }
+    ]
+  },
+  "evaluation": {
+    "base": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1"
+      ],
+      "placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "hotspot": true,
+      "tokens": 32,
+      "experts": 8,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 32,
+      "estimated_remote_transport_bytes": 4096,
+      "rank_calls": [
+        64,
+        0
+      ],
+      "output_max_abs": 9.390711784362793e-05,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "host_orchestrated_elapsed_ms": 5380.598643,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0
+      ]
+    },
+    "round_robin": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1"
+      ],
+      "placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          1
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          1
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          0
+        ],
+        "7": [
+          1
+        ]
+      },
+      "hotspot": true,
+      "tokens": 32,
+      "experts": 8,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 32,
+      "estimated_remote_transport_bytes": 4096,
+      "rank_calls": [
+        32,
+        32
+      ],
+      "output_max_abs": 9.390711784362793e-05,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "host_orchestrated_elapsed_ms": 5339.754899,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0
+      ]
+    },
+    "calibrated_static_eplb": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1"
+      ],
+      "placement": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          0,
+          1
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "hotspot": true,
+      "tokens": 32,
+      "experts": 8,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 32,
+      "estimated_remote_transport_bytes": 4096,
+      "rank_calls": [
+        32,
+        32
+      ],
+      "output_max_abs": 9.390711784362793e-05,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "host_orchestrated_elapsed_ms": 5322.749209,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0
+      ]
+    },
+    "uniform_base": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1"
+      ],
+      "placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "hotspot": false,
+      "tokens": 32,
+      "experts": 8,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 36,
+      "estimated_remote_transport_bytes": 4608,
+      "rank_calls": [
+        34,
+        30
+      ],
+      "output_max_abs": 0.00011035799980163574,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "host_orchestrated_elapsed_ms": 5619.903419,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0
+      ]
+    },
+    "uniform_calibrated_eplb": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1"
+      ],
+      "placement": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          0,
+          1
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "hotspot": false,
+      "tokens": 32,
+      "experts": 8,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 33,
+      "estimated_remote_transport_bytes": 4224,
+      "rank_calls": [
+        29,
+        35
+      ],
+      "output_max_abs": 0.00011035799980163574,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "host_orchestrated_elapsed_ms": 5297.744233,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0
+      ]
+    },
+    "held_out_input_seed": 4040,
+    "base_output_allclose": true,
+    "planned_output_allclose": true
+  },
+  "layouts": {
+    "base": {
+      "rank_calls": [
+        64,
+        0
+      ],
+      "remote_calls": 32,
+      "estimated_remote_transport_bytes": 4096,
+      "host_orchestrated_elapsed_ms": 5380.598643,
+      "output_allclose": true
+    },
+    "round_robin": {
+      "rank_calls": [
+        32,
+        32
+      ],
+      "remote_calls": 32,
+      "estimated_remote_transport_bytes": 4096,
+      "host_orchestrated_elapsed_ms": 5339.754899,
+      "output_allclose": true
+    },
+    "calibrated_static_eplb": {
+      "rank_calls": [
+        32,
+        32
+      ],
+      "remote_calls": 32,
+      "estimated_remote_transport_bytes": 4096,
+      "host_orchestrated_elapsed_ms": 5322.749209,
+      "output_allclose": true
+    },
+    "uniform_base": {
+      "rank_calls": [
+        34,
+        30
+      ],
+      "remote_calls": 36,
+      "estimated_remote_transport_bytes": 4608,
+      "host_orchestrated_elapsed_ms": 5619.903419,
+      "output_allclose": true
+    },
+    "uniform_calibrated_eplb": {
+      "rank_calls": [
+        29,
+        35
+      ],
+      "remote_calls": 33,
+      "estimated_remote_transport_bytes": 4224,
+      "host_orchestrated_elapsed_ms": 5297.744233,
+      "output_allclose": true
+    }
+  },
+  "performance_claim": false,
+  "output_quality_passed": null,
+  "execution_passed": true,
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "source_sha256": {
+    "verify_moe_eplb.py": "c5d01bce3be5f0229c88c2be47f3a2c0102837772d6ed48acff8ca5bc3ae2938",
+    "verify_moe_ep.py": "8562d49830f5a3eddf4906768d29c9335fb4464b32dc47b4fc5442bf82f772d8",
+    "moe_eplb.py": "7c92a84ac5de052683b3d4523c75e2a2043870a7cbbfd5666c709540cb6fee0a"
+  }
+}
