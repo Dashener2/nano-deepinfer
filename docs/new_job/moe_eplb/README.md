@@ -46,6 +46,12 @@
 
 该实验使用主机中转和独立 toy expert 权重，证明了 placement 真正影响副本选择、combine 保持 token 顺序，并不代表真实大模型 All-to-All 或端到端性能。
 
+### 静态 EPLB 双设备验证（MOE-007）
+
+用一批 64-token 热点路由做规划，再用独立 input seed `4040` 的另一批路由做真实 EP 评估。初始连续布局的 rank calls 为 `[64,0]`，静态复制两个热点专家后为 `[32,32]`；校准与 held-out 评估的输出均 allclose，两个场景的 Worker 都正常退出。[EPLB 报告](results/2026-12-14/eplb-2device.json)
+
+本轮只验证离线静态规划和真实专家副本执行。没有在线迁移、All-to-All 通信或端到端性能结论。
+
 ```bash
 python -m minideepinfer.moe_eplb --device cpu --seeds 2026,2027,2028 \
   --tokens 4096 --output outputs/moe-eplb.json

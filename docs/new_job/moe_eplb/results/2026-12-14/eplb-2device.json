@@ -1,0 +1,305 @@
+{
+  "topology": "2-device static EPLB toy EP",
+  "devices": [
+    "npu:0",
+    "npu:1"
+  ],
+  "dtype": "float32",
+  "transport": "host-staged CPU queues",
+  "calibration": {
+    "seed": 2026,
+    "tokens": 64,
+    "expert_loads": [
+      64,
+      64,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "token_devices": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "base": {
+      "device_loads": [
+        128,
+        0
+      ],
+      "remote_calls": 64,
+      "bytes_moved": 8192,
+      "mean": 64.0,
+      "imbalance": 2.0
+    },
+    "planned": {
+      "device_loads": [
+        64,
+        64
+      ],
+      "remote_calls": 64,
+      "bytes_moved": 8192,
+      "mean": 64.0,
+      "imbalance": 1.0
+    },
+    "base_placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        0
+      ],
+      "2": [
+        0
+      ],
+      "3": [
+        0
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        1
+      ]
+    },
+    "planned_placement": {
+      "0": [
+        0,
+        1
+      ],
+      "1": [
+        0,
+        1
+      ],
+      "2": [
+        0
+      ],
+      "3": [
+        0
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        1
+      ]
+    },
+    "added_replicas": [
+      {
+        "expert": 0,
+        "device": 1,
+        "imbalance": 1.015625,
+        "remote_calls": 63
+      },
+      {
+        "expert": 1,
+        "device": 1,
+        "imbalance": 1.0,
+        "remote_calls": 64
+      }
+    ]
+  },
+  "evaluation": {
+    "base": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1"
+      ],
+      "placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "hotspot": true,
+      "tokens": 32,
+      "experts": 8,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 32,
+      "dispatch_bytes": 4096,
+      "rank_calls": [
+        64,
+        0
+      ],
+      "output_max_abs": 9.390711784362793e-05,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "elapsed_ms": 13522.436273,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0
+      ]
+    },
+    "planned": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1"
+      ],
+      "placement": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          0,
+          1
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ]
+      },
+      "hotspot": true,
+      "tokens": 32,
+      "experts": 8,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 32,
+      "dispatch_bytes": 4096,
+      "rank_calls": [
+        32,
+        32
+      ],
+      "output_max_abs": 9.390711784362793e-05,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "elapsed_ms": 5403.401603,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0
+      ]
+    },
+    "held_out_input_seed": 4040,
+    "base_output_allclose": true,
+    "planned_output_allclose": true
+  },
+  "output_quality_passed": null,
+  "execution_passed": true,
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "source_sha256": {
+    "verify_moe_eplb.py": "09ecf11e18bae75cb122ef5e1eca284ea80305909cd01223ee0078c196161e13",
+    "verify_moe_ep.py": "6cc7f47fc728b7d6313e785f5555ef2231aeedb864a54d7eff361c7a35e197bf",
+    "moe_eplb.py": "b3fbd9b965031baa0164011d9fec7c2291cea2daf0403fc6b0a9a74d66a49dc2"
+  }
+}

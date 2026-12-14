@@ -45,7 +45,7 @@ def expert_worker(device, hidden, intermediate, experts, state_dicts, inbox, out
         bank.clear()
 
 
-def run_case(seed, devices, placement, hotspot=False):
+def run_case(seed, devices, placement, hotspot=False, input_seed=None):
     torch.manual_seed(seed)
     hidden, intermediate, experts, top_k, tokens = 16, 32, 8, 2, 32
     moe = MoEBlock(hidden, intermediate, experts, top_k, device='cpu', dtype=torch.float32).eval()
@@ -53,6 +53,7 @@ def run_case(seed, devices, placement, hotspot=False):
         moe.router.gate.bias.zero_()
         if hotspot:
             moe.router.gate.bias[:2] = 4.0
+    torch.manual_seed(seed if input_seed is None else input_seed)
     x = torch.randn(tokens, hidden)
     indices, weights = moe.route(x)
     source_devices = [index % len(devices) for index in range(tokens)]
