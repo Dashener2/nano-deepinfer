@@ -60,6 +60,12 @@
 
 新增 `StaticEPLBController` 作为安全切换协议：placement 带单调版本号；in-flight batch 固定读取旧版本；新布局先 prepare，所有旧 batch 结束后才 commit；迁移预算超限会拒绝，pending 变更可 abort。[版本化切换报告](results/2026-12-14/eplb-2device-v3.json)
 
+toy EP 已扩展到 4/8 个真实 NPU rank。4 rank 的 normal/rotated/empty-rank/replicated 四场景、8 rank 的四场景均输出 allclose、Worker exit code=0、cleanup 通过；4/8 rank 的静态 EPLB held-out 报告也通过。[4 rank EP](results/2026-12-14/ep-4device.json) · [8 rank EP](results/2026-12-14/ep-8device.json) · [4 rank EPLB](results/2026-12-14/eplb-4device.json) · [8 rank EPLB](results/2026-12-14/eplb-8device.json)
+
+进一步扩展到 4 rank/16 experts 和 8 rank/32 experts，报告包含 source→target dispatch matrix。高副本预算下，4 rank EPLB 将 rank calls 调整为 `[16,15,16,17]`，8 rank/32 experts 调整为 `[8,8,8,8,8,8,8,8]`；两者输出和 Worker 生命周期均通过。[4/16 EP](results/2026-12-14/ep-4device-16expert.json) · [8/32 EP](results/2026-12-14/ep-8device-32expert.json) · [4/16 EPLB](results/2026-12-14/eplb-4device-16expert-r6.json) · [8/32 EPLB](results/2026-12-14/eplb-8device-32expert-r14.json)
+
+512 expert planner 的 3 seed 扩展报告保留为 planner-only：负载约从 8.0 降到 1.002，但没有执行专家 MLP。[512 expert planner](results/2026-12-14/moe-scaled-v3.json)
+
 ```bash
 python -m minideepinfer.moe_eplb --device cpu --seeds 2026,2027,2028 \
   --tokens 4096 --output outputs/moe-eplb.json

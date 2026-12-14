@@ -45,9 +45,11 @@ def expert_worker(device, hidden, intermediate, experts, state_dicts, inbox, out
         bank.clear()
 
 
-def run_case(seed, devices, placement, hotspot=False, input_seed=None):
+def run_case(seed, devices, placement, hotspot=False, input_seed=None,
+             experts=None, top_k=2, hidden=16, intermediate=32):
     torch.manual_seed(seed)
-    hidden, intermediate, experts, top_k, tokens = 16, 32, 8, 2, 32
+    experts = experts or len(placement)
+    tokens = 32
     moe = MoEBlock(hidden, intermediate, experts, top_k, device='cpu', dtype=torch.float32).eval()
     with torch.no_grad():
         moe.router.gate.bias.zero_()
@@ -99,6 +101,10 @@ def run_case(seed, devices, placement, hotspot=False, input_seed=None):
                 estimated_remote_transport_bytes=sum(row['remote'] for row in assignments) * hidden * 4 * 2,
                 rank_calls=[sum(row['target_device'] == rank for row in assignments)
                             for rank in range(len(devices))],
+                dispatch_matrix=[[sum(row['source_device'] == source and row['target_device'] == target
+                                      for row in assignments)
+                                  for target in range(len(devices))]
+                                 for source in range(len(devices))],
                 output_max_abs=float((actual - reference).abs().max().detach()),
                 output_allclose=bool(torch.allclose(actual, reference, atol=2e-4, rtol=2e-4)),
                 allclose_tolerance=dict(atol=2e-4, rtol=2e-4),
@@ -110,21 +116,26 @@ def run_case(seed, devices, placement, hotspot=False, input_seed=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--devices', default='npu:0,npu:1')
+    parser.add_argument('--experts', type=int, default=8)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     devices = tuple(args.devices.split(','))
+    rank_count = len(devices)
+    if args.experts % rank_count:
+        parser.error('--experts must divide evenly across devices')
     placements = [
-        ('normal', block_placement(8, 2), False),
-        ('rotated', {expert: ((expert + 1) % 2,) for expert in range(8)}, False),
-        ('empty-rank', {expert: (0,) for expert in range(8)}, False),
-        ('replicated', {expert: ((expert % 2),) if expert >= 2 else (0, 1) for expert in range(8)}, True),
+        ('normal', block_placement(args.experts, rank_count), False),
+        ('rotated', {expert: ((expert + 1) % rank_count,) for expert in range(args.experts)}, False),
+        ('empty-rank', {expert: (0,) for expert in range(args.experts)}, False),
+        ('replicated', {expert: tuple(range(rank_count)) if expert < 2
+                        else (expert % rank_count,) for expert in range(args.experts)}, True),
     ]
     rows = []
     for name, placement, hotspot in placements:
-        row = run_case(2026, devices, placement, hotspot)
+        row = run_case(2026, devices, placement, hotspot, experts=args.experts)
         row['case'] = name
         rows.append(row)
-    report = dict(topology='2-device expert parallel toy MoE', devices=list(devices),
+    report = dict(topology=f'{len(devices)}-device expert parallel toy MoE', experts=args.experts, devices=list(devices),
                   dtype='float32', transport='host-staged CPU queues', tp=1,
                   python=platform.python_version(), torch=torch.__version__, cases=rows,
                   execution_passed=all(row['output_allclose'] and row['workers_stopped']

@@ -1,0 +1,485 @@
+{
+  "topology": "4-device expert parallel toy MoE",
+  "experts": 16,
+  "devices": [
+    "npu:0",
+    "npu:1",
+    "npu:2",
+    "npu:3"
+  ],
+  "dtype": "float32",
+  "transport": "host-staged CPU queues",
+  "tp": 1,
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "cases": [
+    {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3"
+      ],
+      "placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ],
+        "8": [
+          2
+        ],
+        "9": [
+          2
+        ],
+        "10": [
+          2
+        ],
+        "11": [
+          2
+        ],
+        "12": [
+          3
+        ],
+        "13": [
+          3
+        ],
+        "14": [
+          3
+        ],
+        "15": [
+          3
+        ]
+      },
+      "hotspot": false,
+      "tokens": 32,
+      "experts": 16,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 38,
+      "estimated_remote_transport_bytes": 4864,
+      "rank_calls": [
+        14,
+        20,
+        14,
+        16
+      ],
+      "dispatch_matrix": [
+        [
+          4,
+          5,
+          5,
+          2
+        ],
+        [
+          4,
+          8,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          5,
+          3
+        ],
+        [
+          2,
+          3,
+          2,
+          9
+        ]
+      ],
+      "output_max_abs": 0.00011807680130004883,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "host_orchestrated_elapsed_ms": 5568.108716,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "case": "normal"
+    },
+    {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3"
+      ],
+      "placement": {
+        "0": [
+          1
+        ],
+        "1": [
+          2
+        ],
+        "2": [
+          3
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          2
+        ],
+        "6": [
+          3
+        ],
+        "7": [
+          0
+        ],
+        "8": [
+          1
+        ],
+        "9": [
+          2
+        ],
+        "10": [
+          3
+        ],
+        "11": [
+          0
+        ],
+        "12": [
+          1
+        ],
+        "13": [
+          2
+        ],
+        "14": [
+          3
+        ],
+        "15": [
+          0
+        ]
+      },
+      "hotspot": false,
+      "tokens": 32,
+      "experts": 16,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 48,
+      "estimated_remote_transport_bytes": 6144,
+      "rank_calls": [
+        20,
+        15,
+        13,
+        16
+      ],
+      "dispatch_matrix": [
+        [
+          6,
+          3,
+          5,
+          2
+        ],
+        [
+          7,
+          2,
+          5,
+          2
+        ],
+        [
+          3,
+          5,
+          2,
+          6
+        ],
+        [
+          4,
+          5,
+          1,
+          6
+        ]
+      ],
+      "output_max_abs": 0.00011807680130004883,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "host_orchestrated_elapsed_ms": 5644.973647,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "case": "rotated"
+    },
+    {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3"
+      ],
+      "placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          0
+        ],
+        "6": [
+          0
+        ],
+        "7": [
+          0
+        ],
+        "8": [
+          0
+        ],
+        "9": [
+          0
+        ],
+        "10": [
+          0
+        ],
+        "11": [
+          0
+        ],
+        "12": [
+          0
+        ],
+        "13": [
+          0
+        ],
+        "14": [
+          0
+        ],
+        "15": [
+          0
+        ]
+      },
+      "hotspot": false,
+      "tokens": 32,
+      "experts": 16,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 48,
+      "estimated_remote_transport_bytes": 6144,
+      "rank_calls": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "dispatch_matrix": [
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ]
+      ],
+      "output_max_abs": 0.00011807680130004883,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "host_orchestrated_elapsed_ms": 5414.391235,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "case": "empty-rank"
+    },
+    {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3"
+      ],
+      "placement": {
+        "0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "1": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          3
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          2
+        ],
+        "7": [
+          3
+        ],
+        "8": [
+          0
+        ],
+        "9": [
+          1
+        ],
+        "10": [
+          2
+        ],
+        "11": [
+          3
+        ],
+        "12": [
+          0
+        ],
+        "13": [
+          1
+        ],
+        "14": [
+          2
+        ],
+        "15": [
+          3
+        ]
+      },
+      "hotspot": true,
+      "tokens": 32,
+      "experts": 16,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 40,
+      "estimated_remote_transport_bytes": 5120,
+      "rank_calls": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "dispatch_matrix": [
+        [
+          8,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          8
+        ],
+        [
+          8,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          8
+        ]
+      ],
+      "output_max_abs": 0.00011625885963439941,
+      "output_allclose": true,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "host_orchestrated_elapsed_ms": 5609.069249,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "case": "replicated"
+    }
+  ],
+  "execution_passed": true,
+  "quality_passed": null,
+  "source_sha256": {
+    "minideepinfer/verify_moe_ep.py": "088c436938996b15e72337831fc68255c2cdad996b0f86e73a26edda1a64cf11",
+    "minideepinfer/moe_eplb.py": "7c92a84ac5de052683b3d4523c75e2a2043870a7cbbfd5666c709540cb6fee0a"
+  }
+}
