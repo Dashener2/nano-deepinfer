@@ -31,6 +31,21 @@
 
 ## 实测结果
 
+### 双 NPU 小型专家并行（MOE-005/006）
+
+新增 [verify_moe_ep.py](../../../minideepinfer/verify_moe_ep.py)，使用 8 experts、top-k=2、hidden=16、FP32 toy MoE，在 `npu:0,npu:1` 上启动两个独立 Worker。token 通过主机队列 dispatch 到真实目标 rank 的专家副本，再按原 token/top-k 位置 combine。
+
+| 场景 | dispatch | remote calls | rank calls | max abs | 输出 |
+| --- | ---: | ---: | --- | ---: | --- |
+| normal contiguous | 64 | 24 | `[30,34]` | 1.28e-4 | allclose |
+| rotated placement | 64 | 30 | `[30,34]` | 1.28e-4 | allclose |
+| empty rank | 64 | 32 | `[64,0]` | 1.28e-4 | allclose |
+| hotspot + replicas | 64 | 32 | `[32,32]` | 1.15e-4 | allclose |
+
+四个场景的两个 Worker 都以退出码 0 结束。报告记录了 logical expert、target rank、源设备、remote 标记、dispatch bytes、设备映射和源码 hash。[实机报告](results/2026-12-14/ep-2device.json)
+
+该实验使用主机中转和独立 toy expert 权重，证明了 placement 真正影响副本选择、combine 保持 token 顺序，并不代表真实大模型 All-to-All 或端到端性能。
+
 ```bash
 python -m minideepinfer.moe_eplb --device cpu --seeds 2026,2027,2028 \
   --tokens 4096 --output outputs/moe-eplb.json

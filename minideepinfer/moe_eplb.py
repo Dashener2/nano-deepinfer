@@ -6,6 +6,7 @@ from time import perf_counter_ns
 import torch
 from torch import nn
 from torch.nn import functional as F
+from copy import deepcopy
 
 
 class Expert(nn.Module):
@@ -92,6 +93,59 @@ def simulate(indices, token_devices, placement, devices, hidden, dtype_bytes=2):
     bytes_moved = remote * hidden * dtype_bytes * 2
     return dict(device_loads=loads, remote_calls=remote, bytes_moved=bytes_moved,
                 mean=sum(loads) / devices, imbalance=max(loads) / (sum(loads) / devices))
+
+
+def dispatch_plan(indices, token_devices, placement, devices):
+    """Return one concrete replica assignment for every token/top-k call."""
+    loads = [0] * devices
+    assignments = []
+    for token in range(indices.shape[0]):
+        for position in range(indices.shape[1]):
+            expert = int(indices[token, position])
+            replicas = tuple(placement[expert])
+            if not replicas:
+                raise ValueError('every expert needs at least one replica')
+            target = min(replicas, key=lambda device: (loads[device], device != int(token_devices[token]), device))
+            loads[target] += 1
+            assignments.append(dict(token=token, position=position, expert=expert,
+                                    source_device=int(token_devices[token]), target_device=target,
+                                    remote=target != int(token_devices[token])))
+    return assignments
+
+
+def placed_forward(x, indices, weights, placement, expert_copies, token_devices=None):
+    """Execute through the selected expert replica and restore token order.
+
+    `expert_copies` is keyed by `(target_device, logical_expert)`. Keeping the
+    key explicit makes a wrong replica observable in the CPU oracle tests.
+    """
+    if token_devices is None:
+        token_devices = [0] * x.shape[0]
+    devices = max(max(placement[expert]) for expert in placement) + 1
+    assignments = dispatch_plan(indices, token_devices, placement, devices)
+    output = torch.zeros_like(x)
+    for assignment in assignments:
+        key = (assignment['target_device'], assignment['expert'])
+        if key not in expert_copies:
+            raise ValueError(f'missing expert replica {key}')
+        token = assignment['token']
+        position = assignment['position']
+        value = expert_copies[key](x[token:token + 1])[0]
+        output[token] += value * weights[token, position]
+    return output, assignments
+
+
+def clone_expert_copies(moe, placement, perturb=None):
+    """Build CPU replicas for execution-semantic tests."""
+    copies = {}
+    for expert, replicas in placement.items():
+        for device in replicas:
+            copy = deepcopy(moe.experts[expert]).eval()
+            if perturb is not None and (device, expert) == perturb:
+                with torch.no_grad():
+                    next(copy.parameters()).add_(1.0)
+            copies[(device, expert)] = copy
+    return copies
 
 
 def plan_eplb(indices, token_devices, placement, devices, hidden, extra_replicas,

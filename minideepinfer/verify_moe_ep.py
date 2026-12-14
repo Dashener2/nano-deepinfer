@@ -1,0 +1,140 @@
+"""Small real-device MoE expert-parallel smoke using host-staged dispatch."""
+
+import argparse
+import hashlib
+import json
+import multiprocessing
+from pathlib import Path
+import platform
+import time
+
+import torch
+
+from .moe_eplb import MoEBlock, block_placement, dispatch_plan
+
+
+def expert_worker(device, hidden, intermediate, experts, state_dicts, inbox, output):
+    from .moe_eplb import Expert
+    bank = {}
+    for expert, state in state_dicts.items():
+        module = Expert(hidden, intermediate, device=device, dtype=torch.float32).eval()
+        module.load_state_dict({key: value.to(device) for key, value in state.items()})
+        bank[int(expert)] = module
+    try:
+        while True:
+            command = inbox.get()
+            if command['cmd'] == 'stop':
+                break
+            if command['cmd'] != 'run':
+                raise ValueError(f"unknown worker command {command['cmd']}")
+            rows = command['rows']
+            grouped = {}
+            for index, row in enumerate(rows):
+                grouped.setdefault(row['expert'], []).append((index, row))
+            results = []
+            with torch.inference_mode():
+                for expert, group in grouped.items():
+                    values = torch.tensor([row['x'] for _, row in group], device=device,
+                                          dtype=torch.float32)
+                    outputs = bank[expert](values).cpu()
+                    for (index, row), value in zip(group, outputs):
+                        results.append(dict(index=index, token=row['token'],
+                                            position=row['position'], output=value.tolist()))
+            output.put(dict(event='result', results=results))
+    finally:
+        bank.clear()
+
+
+def run_case(seed, devices, placement, hotspot=False):
+    torch.manual_seed(seed)
+    hidden, intermediate, experts, top_k, tokens = 16, 32, 8, 2, 32
+    moe = MoEBlock(hidden, intermediate, experts, top_k, device='cpu', dtype=torch.float32).eval()
+    with torch.no_grad():
+        moe.router.gate.bias.zero_()
+        if hotspot:
+            moe.router.gate.bias[:2] = 4.0
+    x = torch.randn(tokens, hidden)
+    indices, weights = moe.route(x)
+    source_devices = [index % len(devices) for index in range(tokens)]
+    assignments = dispatch_plan(indices, source_devices, placement, len(devices))
+    states = {expert: {key: value.detach().cpu().clone()
+                       for key, value in moe.experts[expert].state_dict().items()}
+              for expert in placement for _ in [0]}
+    context = multiprocessing.get_context('spawn')
+    inboxes = [context.Queue() for _ in devices]
+    output = context.Queue()
+    processes = [context.Process(target=expert_worker,
+                                 args=(device, hidden, intermediate, experts,
+                                       {expert: states[expert] for expert, targets in placement.items()
+                                        if rank in targets}, inboxes[rank], output), daemon=True)
+                 for rank, device in enumerate(devices)]
+    for process in processes:
+        process.start()
+    grouped = {rank: [] for rank in range(len(devices))}
+    for row in assignments:
+        grouped[row['target_device']].append(dict(
+            token=row['token'], position=row['position'], expert=row['expert'],
+            x=x[row['token']].tolist()))
+    started = time.perf_counter_ns()
+    for rank, rows in grouped.items():
+        if rows:
+            inboxes[rank].put(dict(cmd='run', rows=rows))
+    results = []
+    for rank, rows in grouped.items():
+        if rows:
+            results.extend(output.get(timeout=60)['results'])
+    actual = torch.zeros_like(x)
+    for row in results:
+        actual[row['token']] += torch.tensor(row['output']) * weights[row['token'], row['position']]
+    reference = moe.reference_forward(x, indices, weights)
+    elapsed_ms = (time.perf_counter_ns() - started) / 1e6
+    for inbox in inboxes:
+        inbox.put(dict(cmd='stop'))
+    for process in processes:
+        process.join(10)
+    return dict(seed=seed, devices=list(devices), placement={str(k): list(v) for k, v in placement.items()},
+                hotspot=hotspot, tokens=tokens, experts=experts, top_k=top_k,
+                dispatch_count=len(assignments), remote_calls=sum(row['remote'] for row in assignments),
+                dispatch_bytes=sum(row['remote'] for row in assignments) * hidden * 4 * 2,
+                rank_calls=[sum(row['target_device'] == rank for row in assignments)
+                            for rank in range(len(devices))],
+                output_max_abs=float((actual - reference).abs().max().detach()),
+                output_allclose=bool(torch.allclose(actual, reference, atol=2e-4, rtol=2e-4)),
+                allclose_tolerance=dict(atol=2e-4, rtol=2e-4),
+                elapsed_ms=elapsed_ms, workers_stopped=all(not p.is_alive() for p in processes),
+                worker_exitcodes=[p.exitcode for p in processes])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--devices', default='npu:0,npu:1')
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    devices = tuple(args.devices.split(','))
+    placements = [
+        ('normal', block_placement(8, 2), False),
+        ('rotated', {expert: ((expert + 1) % 2,) for expert in range(8)}, False),
+        ('empty-rank', {expert: (0,) for expert in range(8)}, False),
+        ('replicated', {expert: ((expert % 2),) if expert >= 2 else (0, 1) for expert in range(8)}, True),
+    ]
+    rows = []
+    for name, placement, hotspot in placements:
+        row = run_case(2026, devices, placement, hotspot)
+        row['case'] = name
+        rows.append(row)
+    report = dict(topology='2-device expert parallel toy MoE', devices=list(devices),
+                  dtype='float32', transport='host-staged CPU queues', tp=1,
+                  python=platform.python_version(), torch=torch.__version__, cases=rows,
+                  execution_passed=all(row['output_allclose'] and row['workers_stopped']
+                                       and all(code == 0 for code in row['worker_exitcodes']) for row in rows),
+                  quality_passed=None, source_sha256={
+                      'minideepinfer/verify_moe_ep.py': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                      'minideepinfer/moe_eplb.py': hashlib.sha256((Path(__file__).parent/'moe_eplb.py').read_bytes()).hexdigest()})
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+    print(json.dumps({key: report[key] for key in ('topology', 'execution_passed', 'cases')}, ensure_ascii=False))
+    return 0 if report['execution_passed'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
