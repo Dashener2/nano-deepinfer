@@ -41,6 +41,8 @@ def expert_worker(device, hidden, intermediate, experts, state_dicts, inbox, out
                         results.append(dict(index=index, token=row['token'],
                                             position=row['position'], output=value.tolist()))
             output.put(dict(event='result', results=results))
+    except BaseException as error:
+        output.put(dict(event='worker_failed', error=f'{type(error).__name__}: {error}'))
     finally:
         bank.clear()
 
@@ -79,23 +81,39 @@ def run_case(seed, devices, placement, hotspot=False, input_seed=None,
             token=row['token'], position=row['position'], expert=row['expert'],
             x=x[row['token']].tolist()))
     started = time.perf_counter_ns()
-    for rank, rows in grouped.items():
-        if rows:
-            inboxes[rank].put(dict(cmd='run', rows=rows))
     results = []
-    for rank, rows in grouped.items():
-        if rows:
-            results.extend(output.get(timeout=60)['results'])
-    actual = torch.zeros_like(x)
-    for row in results:
-        actual[row['token']] += torch.tensor(row['output']) * weights[row['token'], row['position']]
+    failure = None
+    try:
+        for rank, rows in grouped.items():
+            if rows:
+                inboxes[rank].put(dict(cmd='run', rows=rows))
+        for rank, rows in grouped.items():
+            if rows:
+                message = output.get(timeout=60)
+                if message.get('event') != 'result':
+                    raise RuntimeError(message.get('error', 'expert worker failed'))
+                results.extend(message['results'])
+    except BaseException as error:
+        failure = f'{type(error).__name__}: {error}'
     host_end = time.perf_counter_ns()
-    reference = moe.reference_forward(x, indices, weights)
-    elapsed_ms = (time.perf_counter_ns() - started) / 1e6
+    if failure is None:
+        actual = torch.zeros_like(x)
+        for row in results:
+            actual[row['token']] += torch.tensor(row['output']) * weights[row['token'], row['position']]
+        reference = moe.reference_forward(x, indices, weights)
+        output_max_abs = float((actual - reference).abs().max().detach())
+        output_allclose = bool(torch.allclose(actual, reference, atol=2e-4, rtol=2e-4))
+    else:
+        output_max_abs = None
+        output_allclose = False
     for inbox in inboxes:
         inbox.put(dict(cmd='stop'))
     for process in processes:
         process.join(10)
+        if process.is_alive():
+            process.terminate()
+            process.join(5)
+    elapsed_ms = (time.perf_counter_ns() - started) / 1e6
     return dict(seed=seed, devices=list(devices), placement={str(k): list(v) for k, v in placement.items()},
                 hotspot=hotspot, tokens=tokens, experts=experts, top_k=top_k,
                 dispatch_count=len(assignments), remote_calls=sum(row['remote'] for row in assignments),
@@ -106,9 +124,8 @@ def run_case(seed, devices, placement, hotspot=False, input_seed=None,
                                       for row in assignments)
                                   for target in range(len(devices))]
                                  for source in range(len(devices))],
-                output_max_abs=float((actual - reference).abs().max().detach()),
-                output_allclose=bool(torch.allclose(actual, reference, atol=2e-4, rtol=2e-4)),
-                allclose_tolerance=dict(atol=2e-4, rtol=2e-4),
+                output_max_abs=output_max_abs, output_allclose=output_allclose,
+                worker_error=failure, allclose_tolerance=dict(atol=2e-4, rtol=2e-4),
                 host_orchestrated_elapsed_ms=(host_end - started) / 1e6,
                 diagnostic_elapsed_including_reference_ms=elapsed_ms, performance_claim=False,
                 workers_stopped=all(not p.is_alive() for p in processes),
