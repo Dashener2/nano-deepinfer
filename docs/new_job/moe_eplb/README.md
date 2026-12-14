@@ -58,6 +58,8 @@
 
 新增布局对照包含 contiguous base、round-robin、calibrated static EPLB，以及 uniform held-out route。所有真实双 NPU toy EP 场景输出和 Worker 生命周期检查通过。报告将 `dispatch_bytes` 更名为估算字段，host queue 时间标记为 `host_orchestrated_elapsed_ms`，并设置 `performance_claim=false`。[第二轮报告](results/2026-12-14/eplb-2device-v2.json) · [scaled planner 报告](results/2026-12-14/scaled-cpu-v2.json)
 
+新增 `StaticEPLBController` 作为安全切换协议：placement 带单调版本号；in-flight batch 固定读取旧版本；新布局先 prepare，所有旧 batch 结束后才 commit；迁移预算超限会拒绝，pending 变更可 abort。[版本化切换报告](results/2026-12-14/eplb-2device-v3.json)
+
 ```bash
 python -m minideepinfer.moe_eplb --device cpu --seeds 2026,2027,2028 \
   --tokens 4096 --output outputs/moe-eplb.json

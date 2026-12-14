@@ -10,6 +10,7 @@ import torch
 
 from .moe_eplb import MoEBlock, block_placement, plan_eplb, simulate
 from .verify_moe_ep import run_case
+from .eplb_control import StaticEPLBController
 
 
 def calibration(seed, devices, extra_replicas):
@@ -45,6 +46,12 @@ def run(model_devices=('npu:0', 'npu:1'), extra_replicas=2, output=None):
     rows = dict(base=base, round_robin=round_robin_row, calibrated_static_eplb=planned,
                 uniform_base=uniform_base, uniform_calibrated_eplb=uniform_planned)
     execution_rows = list(rows.values())
+    controller = StaticEPLBController(block_placement(8, len(model_devices)),
+                                      devices=tuple(range(len(model_devices))), expert_bytes=16*32*4*2)
+    controller.begin_batch('held-out-4040')
+    controller.prepare(placement)
+    old_version_during_batch = controller.resolve('held-out-4040').version
+    controller.end_batch('held-out-4040')
     report = dict(topology='2-device static EPLB toy EP', devices=list(model_devices),
                   dtype='float32', transport='host-staged CPU queues', calibration=calibration_report,
                   evaluation=dict(**rows,
@@ -56,7 +63,12 @@ def run(model_devices=('npu:0', 'npu:1'), extra_replicas=2, output=None):
                                       host_orchestrated_elapsed_ms=row['host_orchestrated_elapsed_ms'],
                                       output_allclose=row['output_allclose'])
                            for name, row in rows.items()},
+                  versioned_switch=dict(old_version_during_batch=old_version_during_batch,
+                                        committed_version=controller.current.version,
+                                        migration_bytes=controller.current.estimated_bytes,
+                                        trace=controller.trace),
                   performance_claim=False,
+                  placement_control=controller.snapshot(),
                   output_quality_passed=None,
                   execution_passed=all(row['output_allclose'] and row['workers_stopped']
                                        and all(code == 0 for code in row['worker_exitcodes'])

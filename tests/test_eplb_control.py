@@ -1,0 +1,42 @@
+import unittest
+import sys
+
+from minideepinfer.eplb_control import EPLBTransitionError, StaticEPLBController
+
+
+@unittest.skipUnless(sys.version_info >= (3, 10), 'project requires Python 3.10+')
+class EPLBControlTests(unittest.TestCase):
+    def setUp(self):
+        self.base = {0: (0,), 1: (0,), 2: (1,), 3: (1,)}
+
+    def test_commit_waits_for_inflight_batches_and_preserves_old_version(self):
+        ctl = StaticEPLBController(self.base, devices=(0, 1), expert_bytes=100)
+        old = ctl.begin_batch('b0')
+        pending = ctl.prepare({0: (0, 1), 1: (0,), 2: (1,), 3: (1,)})
+        self.assertEqual(old.version, 1)
+        self.assertEqual(pending.version, 2)
+        self.assertEqual(ctl.resolve('b0').version, 1)
+        self.assertEqual(ctl.current.version, 1)
+        ctl.end_batch('b0')
+        self.assertEqual(ctl.current.version, 2)
+        self.assertIsNone(ctl.pending)
+
+    def test_budget_reject_and_abort_do_not_change_active_placement(self):
+        ctl = StaticEPLBController(self.base, devices=(0, 1), expert_bytes=100)
+        with self.assertRaises(EPLBTransitionError):
+            ctl.prepare({0: (0, 1), 1: (0, 1), 2: (1,), 3: (1,)}, migration_budget_bytes=50)
+        self.assertEqual(ctl.current.version, 1)
+        ctl.begin_batch('b0')
+        ctl.prepare({0: (0, 1), 1: (0,), 2: (1,), 3: (1,)})
+        self.assertTrue(ctl.abort())
+        ctl.end_batch('b0')
+        self.assertEqual(ctl.current.version, 1)
+
+    def test_invalid_duplicate_batches_and_unknown_end_are_rejected(self):
+        ctl = StaticEPLBController(self.base, devices=(0, 1))
+        ctl.begin_batch('b0')
+        with self.assertRaises(EPLBTransitionError):
+            ctl.begin_batch('b0')
+        with self.assertRaises(EPLBTransitionError):
+            ctl.end_batch('missing')
+        ctl.end_batch('b0')
