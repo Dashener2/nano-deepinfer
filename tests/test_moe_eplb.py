@@ -25,6 +25,11 @@ class MoeEplbTests(unittest.TestCase):
                        experts=4, top_k=2, devices=2, extra_replicas=1, device="cpu")
         self.assertTrue(row["output_allclose"])
         self.assertTrue(row["planned_output_allclose"])
+        self.assertTrue(row['grouped_matches_planned'])
+        self.assertTrue(row['perturbed_replica_changes_output'])
+        self.assertEqual(sum(row['planned_target_device_counts']), row['tokens'] * row['top_k'])
+        for trace in row['planned_dispatch_trace']:
+            self.assertIn(trace['target_device'], row['eplb_placement'][str(trace['expert'])])
         self.assertGreaterEqual(row["eplb"]["imbalance"], 1.0)
         self.assertLess(row["eplb"]["imbalance"], row["base"]["imbalance"])
         self.assertGreater(row["imbalance_reduction"], 1.0)

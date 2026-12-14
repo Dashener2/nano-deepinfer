@@ -58,7 +58,7 @@
 
 新增布局对照包含 contiguous base、round-robin、calibrated static EPLB，以及 uniform held-out route。所有真实双 NPU toy EP 场景输出和 Worker 生命周期检查通过。报告将 `dispatch_bytes` 更名为估算字段，host queue 时间标记为 `host_orchestrated_elapsed_ms`，并设置 `performance_claim=false`。[第二轮报告](results/2026-12-14/eplb-2device-v2.json) · [scaled planner 报告](results/2026-12-14/scaled-cpu-v2.json)
 
-新增 `StaticEPLBController` 作为安全切换协议：placement 带单调版本号；in-flight batch 固定读取旧版本；新布局先 prepare，所有旧 batch 结束后才 commit；迁移预算超限会拒绝，pending 变更可 abort。[版本化切换报告](results/2026-12-14/eplb-2device-v3.json)
+新增 `StaticEPLBController` 作为安全切换协议：placement 带单调版本号；controller 记录 in-flight batch 的逻辑版本；新布局先 prepare，所有旧 batch 结束后才 commit；迁移预算超限会拒绝，pending 变更可 abort。[版本化切换报告](results/2026-12-14/eplb-2device-v3.json)
 
 这里的版本化切换目前是**单进程控制协议原型**；真实 EP Worker 尚未读取 controller 的 placement version。它证明 prepare/commit/abort 的状态语义，不证明在途 token 已由 Worker 实际 pin 到旧 placement。
 
@@ -67,6 +67,8 @@ toy EP 已扩展到 4/8 个真实 NPU rank。4 rank 的 normal/rotated/empty-ran
 进一步扩展到 4 rank/16 experts 和 8 rank/32 experts，报告包含 source→target dispatch matrix。高副本预算下，4 rank EPLB 将 rank calls 调整为 `[16,15,16,17]`，8 rank/32 experts 调整为 `[8,8,8,8,8,8,8,8]`；两者输出和 Worker 生命周期均通过。[4/16 EP](results/2026-12-14/ep-4device-16expert.json) · [8/32 EP](results/2026-12-14/ep-8device-32expert.json) · [4/16 EPLB](results/2026-12-14/eplb-4device-16expert-final.json) · [8/32 EPLB](results/2026-12-14/eplb-8device-32expert-final.json)
 
 均匀 held-out 路由是一个重要负结果：热点校准的 placement 不保证任意分布都更均衡。2 rank 中 calibrated rank calls 为 `[29,35]`，4 rank 为 `[9,15,16,24]`，8 rank 最大 rank calls 保持 14。静态 EPLB 必须按目标流量校准，不能外推为通用负载均衡。
+
+第四轮收官已统一执行状态和计时字段：toy CLI 失败会返回非零码，scaled planner 明确 `not_run/null`，真实 EP 的 `host_orchestrated_elapsed_ms` 不包含 CPU reference，后者另记为 `diagnostic_elapsed_including_reference_ms`。最终 4/16、8/32 报告使用当前源码重跑。[4/16 final](results/2026-12-14/eplb-4device-final-close.json) · [8/32 final](results/2026-12-14/eplb-8device-final-close.json)
 
 512 expert planner 的 3 seed 扩展报告保留为 planner-only：负载约从 8.0 降到 1.002，但没有执行专家 MLP。[512 expert planner](results/2026-12-14/moe-scaled-v3.json)
 

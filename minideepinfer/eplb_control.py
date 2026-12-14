@@ -51,11 +51,12 @@ class StaticEPLBController:
             self.trace.append(dict(event='prepare_rejected', reason='migration_budget',
                                    estimated_bytes=estimated, budget=migration_budget_bytes))
             raise EPLBTransitionError('placement migration exceeds budget')
-        self.pending = PlacementVersion(self.current.version + 1, normalized, estimated)
-        self.trace.append(dict(event='prepare', version=self.pending.version,
-                               estimated_bytes=estimated))
+        version = PlacementVersion(self.current.version + 1, normalized, estimated)
+        self.pending = version
+        self.trace.append(dict(event='prepare', version=version.version,
+                               estimated_bytes=version.estimated_bytes))
         self._commit_if_ready()
-        return self.pending
+        return version
 
     def abort(self):
         if self.pending is None:

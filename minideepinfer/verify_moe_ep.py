@@ -89,6 +89,7 @@ def run_case(seed, devices, placement, hotspot=False, input_seed=None,
     actual = torch.zeros_like(x)
     for row in results:
         actual[row['token']] += torch.tensor(row['output']) * weights[row['token'], row['position']]
+    host_end = time.perf_counter_ns()
     reference = moe.reference_forward(x, indices, weights)
     elapsed_ms = (time.perf_counter_ns() - started) / 1e6
     for inbox in inboxes:
@@ -108,7 +109,8 @@ def run_case(seed, devices, placement, hotspot=False, input_seed=None,
                 output_max_abs=float((actual - reference).abs().max().detach()),
                 output_allclose=bool(torch.allclose(actual, reference, atol=2e-4, rtol=2e-4)),
                 allclose_tolerance=dict(atol=2e-4, rtol=2e-4),
-                host_orchestrated_elapsed_ms=elapsed_ms, performance_claim=False,
+                host_orchestrated_elapsed_ms=(host_end - started) / 1e6,
+                diagnostic_elapsed_including_reference_ms=elapsed_ms, performance_claim=False,
                 workers_stopped=all(not p.is_alive() for p in processes),
                 worker_exitcodes=[p.exitcode for p in processes])
 

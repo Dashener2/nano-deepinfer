@@ -40,7 +40,7 @@
 | 2026-12-12 / KV Cache 第二轮 | [KV-005～008](03_kv_cache_quantization/2026-12-12_02.md) | [首轮实现反馈](03_kv_cache_quantization/2026-12-12_feedback_01.md) | 区分数值 guardrail 与任务质量，修正 profiling 内存/异步计时和 FP8 探测边界 |
 | 2026-12-13 / KV Cache 第三轮 | [KV-009～012](03_kv_cache_quantization/2026-12-13_03.md) | [第三轮反馈](03_kv_cache_quantization/2026-12-13_feedback_01.md) | 补齐检索任务质量与采样，重建 profile 基线，修正 FP8 copy/conversion 字段 |
 | 2026-12-14 / KV Cache 第四轮 | [KV-013～015](03_kv_cache_quantization/2026-12-14_04.md) | [第三轮反馈](03_kv_cache_quantization/2026-12-13_feedback_01.md) | 冻结 INT8 主线，统一质量验收口径，FP8 保留为兼容性探测 |
-| 2026-12-14 / MoE/EPLB 第一轮 | [MOE-005～009](04_moe_eplb/2026-12-14_01.md) | [第三轮反馈](04_moe_eplb/2026-12-14_feedback_03.md) | 从合成 planner 进入真实双设备小型 EP，再做静态 EPLB |
+| 2026-12-14 / MoE/EPLB 第一轮 | [MOE-005～009](04_moe_eplb/2026-12-14_01.md) | [第四轮反馈](04_moe_eplb/2026-12-14_feedback_04.md) | 从合成 planner 进入真实双设备小型 EP，再做静态 EPLB |
 | 2026-12-14 / MoE/EPLB 第二轮 | [MOE-010～013](04_moe_eplb/2026-12-14_02.md) | [静态 EPLB 反馈](04_moe_eplb/2026-12-14_feedback_02.md) | 修正 EPLB 未参与 CPU 执行和 scaled 虚假通过，统一测试与性能字段口径 |
 | 2026-12-14 / MoE/EPLB 第三轮 | [MOE-014～018](04_moe_eplb/2026-12-14_03.md) | [多 rank 与执行反馈](04_moe_eplb/2026-12-14_feedback_03.md) | 修正 toy 状态硬编码，锁住执行回归，明确控制协议边界并记录 uniform 负结果 |
 | 2026-12-14 / MoE/EPLB 第四轮 | [MOE-019～022](04_moe_eplb/2026-12-14_04.md) | [最终多 rank 反馈](04_moe_eplb/2026-12-14_feedback_03.md) | 补齐执行链回归断言、controller 返回语义、真实 EP 计时边界和逐项反馈闭环 |
