@@ -194,7 +194,6 @@ def run_case(seed=2026, tokens=4096, hidden=64, intermediate=128, experts=8, top
     start = perf_counter_ns()
     indices, weights = moe.route(x)
     grouped = moe.forward_parallel(x, indices, weights)
-    reference = moe.reference_forward(x, indices, weights)
     base = block_placement(experts, devices)
     base_row = simulate(indices, token_devices, base, devices, hidden)
     plan, plan_row, added = plan_eplb(indices, token_devices, base, devices, hidden, extra_replicas)
@@ -207,7 +206,10 @@ def run_case(seed=2026, tokens=4096, hidden=64, intermediate=128, experts=8, top
                                          token_devices=token_devices)
     if str(device).startswith("npu"):
         torch.npu.synchronize(device)
-    elapsed_ms = (perf_counter_ns() - start) / 1e6
+    host_end = perf_counter_ns()
+    reference = moe.reference_forward(x, indices, weights)
+    diagnostic_elapsed_ms = (perf_counter_ns() - start) / 1e6
+    host_orchestrated_elapsed_ms = (host_end - start) / 1e6
     expert_loads = torch.bincount(indices.flatten(), minlength=experts).tolist()
     return dict(
         seed=seed, tokens=tokens, hidden=hidden, experts=experts, top_k=top_k,
@@ -226,7 +228,8 @@ def run_case(seed=2026, tokens=4096, hidden=64, intermediate=128, experts=8, top
         planned_target_device_counts=torch.bincount(
             torch.tensor([row['target_device'] for row in planned_trace]), minlength=devices).tolist(),
         planned_dispatch_trace=planned_trace[:16],
-        elapsed_ms=elapsed_ms,
+        host_orchestrated_elapsed_ms=host_orchestrated_elapsed_ms,
+        diagnostic_elapsed_including_reference_ms=diagnostic_elapsed_ms,
     )
 
 
@@ -260,17 +263,19 @@ def main():
             rows.append(run_case(seed, args.tokens, args.hidden, args.intermediate,
                                  args.experts, args.top_k, args.devices,
                                  args.extra_replicas, args.device))
+    toy_checks_passed = args.mode == 'scaled' or all(
+        row['output_allclose'] and row['planned_output_allclose']
+        and row['grouped_matches_planned'] and row['perturbed_replica_changes_output']
+        for row in rows)
     report = dict(
         device=args.device, mode=args.mode,
         scope="synthetic MoE routing + expert-parallel load simulation; "
               "not a trained model or the 397B checkpoint; no tokenizer or quality claim",
         python=platform.python_version(), torch=torch.__version__, cases=rows,
         median_imbalance_reduction=sorted(row["imbalance_reduction"] for row in rows)[len(rows) // 2],
-         execution_check=('not_run' if args.mode == 'scaled' else 'passed'),
-         output_check=('not_run' if args.mode == 'scaled' else 'passed'),
-         all_outputs_close=(None if args.mode == 'scaled' else
-                            all(row["output_allclose"] and row["planned_output_allclose"]
-                                and row['perturbed_replica_changes_output'] for row in rows)),
+         execution_check=('not_run' if args.mode == 'scaled' else ('passed' if toy_checks_passed else 'failed')),
+         output_check=('not_run' if args.mode == 'scaled' else ('passed' if toy_checks_passed else 'failed')),
+         all_outputs_close=(None if args.mode == 'scaled' else toy_checks_passed),
         source_sha256={"minideepinfer/moe_eplb.py": hashlib.sha256(
             Path(__file__).read_bytes()).hexdigest()},
     )
@@ -286,7 +291,8 @@ def main():
               f"remote {row['base']['remote_calls']} -> {row['eplb']['remote_calls']}"
               f"{extra}")
     print(f"outputs close={report['all_outputs_close']}; "
-          f"median reduction={report['median_imbalance_reduction']:.2f}x")
+           f"median reduction={report['median_imbalance_reduction']:.2f}x")
+    return 0 if args.mode == 'scaled' or toy_checks_passed else 1
 
 
 
@@ -354,4 +360,4 @@ def run_scaled_case(seed=2026, tokens=4096, hidden=64, experts=512, top_k=10,
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

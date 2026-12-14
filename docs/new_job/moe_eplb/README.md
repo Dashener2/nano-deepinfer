@@ -60,9 +60,13 @@
 
 新增 `StaticEPLBController` 作为安全切换协议：placement 带单调版本号；in-flight batch 固定读取旧版本；新布局先 prepare，所有旧 batch 结束后才 commit；迁移预算超限会拒绝，pending 变更可 abort。[版本化切换报告](results/2026-12-14/eplb-2device-v3.json)
 
+这里的版本化切换目前是**单进程控制协议原型**；真实 EP Worker 尚未读取 controller 的 placement version。它证明 prepare/commit/abort 的状态语义，不证明在途 token 已由 Worker 实际 pin 到旧 placement。
+
 toy EP 已扩展到 4/8 个真实 NPU rank。4 rank 的 normal/rotated/empty-rank/replicated 四场景、8 rank 的四场景均输出 allclose、Worker exit code=0、cleanup 通过；4/8 rank 的静态 EPLB held-out 报告也通过。[4 rank EP](results/2026-12-14/ep-4device.json) · [8 rank EP](results/2026-12-14/ep-8device.json) · [4 rank EPLB](results/2026-12-14/eplb-4device.json) · [8 rank EPLB](results/2026-12-14/eplb-8device.json)
 
-进一步扩展到 4 rank/16 experts 和 8 rank/32 experts，报告包含 source→target dispatch matrix。高副本预算下，4 rank EPLB 将 rank calls 调整为 `[16,15,16,17]`，8 rank/32 experts 调整为 `[8,8,8,8,8,8,8,8]`；两者输出和 Worker 生命周期均通过。[4/16 EP](results/2026-12-14/ep-4device-16expert.json) · [8/32 EP](results/2026-12-14/ep-8device-32expert.json) · [4/16 EPLB](results/2026-12-14/eplb-4device-16expert-r6.json) · [8/32 EPLB](results/2026-12-14/eplb-8device-32expert-r14.json)
+进一步扩展到 4 rank/16 experts 和 8 rank/32 experts，报告包含 source→target dispatch matrix。高副本预算下，4 rank EPLB 将 rank calls 调整为 `[16,15,16,17]`，8 rank/32 experts 调整为 `[8,8,8,8,8,8,8,8]`；两者输出和 Worker 生命周期均通过。[4/16 EP](results/2026-12-14/ep-4device-16expert.json) · [8/32 EP](results/2026-12-14/ep-8device-32expert.json) · [4/16 EPLB](results/2026-12-14/eplb-4device-16expert-final.json) · [8/32 EPLB](results/2026-12-14/eplb-8device-32expert-final.json)
+
+均匀 held-out 路由是一个重要负结果：热点校准的 placement 不保证任意分布都更均衡。2 rank 中 calibrated rank calls 为 `[29,35]`，4 rank 为 `[9,15,16,24]`，8 rank 最大 rank calls 保持 14。静态 EPLB 必须按目标流量校准，不能外推为通用负载均衡。
 
 512 expert planner 的 3 seed 扩展报告保留为 planner-only：负载约从 8.0 降到 1.002，但没有执行专家 MLP。[512 expert planner](results/2026-12-14/moe-scaled-v3.json)
 

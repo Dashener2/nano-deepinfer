@@ -59,8 +59,11 @@ def run(model_devices=('npu:0', 'npu:1'), extra_replicas=2, output=None, experts
                                   base_output_allclose=base['output_allclose'],
                                   planned_output_allclose=planned['output_allclose']),
                   layouts={name: dict(rank_calls=row['rank_calls'], remote_calls=row['remote_calls'],
-                                      estimated_remote_transport_bytes=row['estimated_remote_transport_bytes'],
-                                      host_orchestrated_elapsed_ms=row['host_orchestrated_elapsed_ms'],
+                                       estimated_remote_transport_bytes=row['estimated_remote_transport_bytes'],
+                                       host_orchestrated_elapsed_ms=row['host_orchestrated_elapsed_ms'],
+                                       diagnostic_elapsed_including_reference_ms=row.get(
+                                           'diagnostic_elapsed_including_reference_ms',
+                                           row.get('host_orchestrated_elapsed_ms')),
                                       output_allclose=row['output_allclose'])
                            for name, row in rows.items()},
                   versioned_switch=dict(old_version_during_batch=old_version_during_batch,
@@ -75,7 +78,7 @@ def run(model_devices=('npu:0', 'npu:1'), extra_replicas=2, output=None, experts
                                        for row in execution_rows),
                   python=platform.python_version(), torch=torch.__version__,
                   source_sha256={name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
-                                 for name in ('verify_moe_eplb.py', 'verify_moe_ep.py', 'moe_eplb.py')})
+                                 for name in ('verify_moe_eplb.py', 'verify_moe_ep.py', 'moe_eplb.py', 'eplb_control.py')})
     if output:
         output = Path(output); output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
