@@ -44,6 +44,7 @@
 | 2026-12-14 / MoE/EPLB 第二轮 | [MOE-010～013](04_moe_eplb/2026-12-14_02.md) | [静态 EPLB 反馈](04_moe_eplb/2026-12-14_feedback_02.md) | 修正 EPLB 未参与 CPU 执行和 scaled 虚假通过，统一测试与性能字段口径 |
 | 2026-12-14 / MoE/EPLB 第三轮 | [MOE-014～018](04_moe_eplb/2026-12-14_03.md) | [多 rank 与执行反馈](04_moe_eplb/2026-12-14_feedback_03.md) | 修正 toy 状态硬编码，锁住执行回归，明确控制协议边界并记录 uniform 负结果 |
 | 2026-12-14 / MoE/EPLB 第四轮 | [MOE-019～022](04_moe_eplb/2026-12-14_04.md) | [最终多 rank 反馈](04_moe_eplb/2026-12-14_feedback_03.md) | 补齐执行链回归断言、controller 返回语义、真实 EP 计时边界和逐项反馈闭环 |
+| 2026-12-15 / MoE/EPLB 第五轮 | [MOE-023～027](04_moe_eplb/2026-12-15_05.md) | [第四轮反馈](04_moe_eplb/2026-12-14_feedback_04.md) / [审计复核](../problems/2026-12-15_iteration-03.md) | 修复 Worker 异常清理和映射完整性，核对报告版本，再做双 rank HCCL 与静态 EPLB 对照 |
 
 同一模块优先阅读最新建议，并结合原建议和反馈理解背景。后续轮次不覆盖历史记录；是否完成以实现和验证反馈为准。
 
