@@ -1,6 +1,8 @@
 """Versioned, batch-safe static EPLB placement switching."""
 
 from dataclasses import dataclass
+from types import MappingProxyType
+from collections.abc import Mapping
 
 
 class EPLBTransitionError(RuntimeError):
@@ -10,7 +12,7 @@ class EPLBTransitionError(RuntimeError):
 @dataclass(frozen=True)
 class PlacementVersion:
     version: int
-    placement: dict
+    placement: Mapping
     estimated_bytes: int
 
 
@@ -20,7 +22,9 @@ class StaticEPLBController:
     def __init__(self, placement, *, devices, expert_bytes=0):
         self.devices = tuple(devices)
         self.expert_bytes = expert_bytes
-        self.current = PlacementVersion(1, self._normalize(placement), self._bytes(placement))
+        initial = self._normalize(placement)
+        self.current = PlacementVersion(1, initial, self._bytes(initial))
+        self._experts = frozenset(initial)
         self.pending = None
         self.inflight = {}
         self.trace = []
@@ -46,6 +50,8 @@ class StaticEPLBController:
         if self.pending is not None:
             raise EPLBTransitionError('a placement transition is already pending')
         normalized = self._normalize(placement)
+        if normalized.keys() != self._experts:
+            raise EPLBTransitionError('logical expert set must not change')
         estimated = self._migration_bytes(self.current.placement, normalized)
         if migration_budget_bytes is not None and estimated > migration_budget_bytes:
             self.trace.append(dict(event='prepare_rejected', reason='migration_budget',
@@ -93,11 +99,15 @@ class StaticEPLBController:
             raise EPLBTransitionError('placement must not be empty')
         normalized = {}
         for expert, targets in placement.items():
+            if isinstance(expert, str) and expert.isdecimal():
+                expert = int(expert)
+            if type(expert) is not int or expert < 0 or expert in normalized:
+                raise EPLBTransitionError('invalid or duplicate expert id')
             targets = tuple(sorted(set(targets)))
             if not targets or any(target not in self.devices for target in targets):
                 raise EPLBTransitionError(f'invalid targets for expert {expert}')
             normalized[int(expert)] = targets
-        return normalized
+        return MappingProxyType(normalized)
 
     def _bytes(self, placement):
         return sum(len(set(targets)) for targets in placement.values()) * self.expert_bytes

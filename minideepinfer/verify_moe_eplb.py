@@ -1,15 +1,14 @@
 """Calibrate static EPLB on one route batch and verify it on another batch."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
-import platform
 
 import torch
 
 from .moe_eplb import MoEBlock, block_placement, plan_eplb, simulate
 from .verify_moe_ep import run_case
+from .moe_evidence import evidence
 from .eplb_control import StaticEPLBController
 
 
@@ -61,9 +60,7 @@ def run(model_devices=('npu:0', 'npu:1'), extra_replicas=2, output=None, experts
                   layouts={name: dict(rank_calls=row['rank_calls'], remote_calls=row['remote_calls'],
                                        estimated_remote_transport_bytes=row['estimated_remote_transport_bytes'],
                                        host_orchestrated_elapsed_ms=row['host_orchestrated_elapsed_ms'],
-                                       diagnostic_elapsed_including_reference_ms=row.get(
-                                           'diagnostic_elapsed_including_reference_ms',
-                                           row.get('host_orchestrated_elapsed_ms')),
+                                      diagnostic_elapsed_including_reference_ms=row['diagnostic_elapsed_including_reference_ms'],
                                       output_allclose=row['output_allclose'])
                            for name, row in rows.items()},
                   versioned_switch=dict(old_version_during_batch=old_version_during_batch,
@@ -73,12 +70,8 @@ def run(model_devices=('npu:0', 'npu:1'), extra_replicas=2, output=None, experts
                   performance_claim=False,
                   placement_control=controller.snapshot(),
                   output_quality_passed=None,
-                  execution_passed=all(row['output_allclose'] and row['workers_stopped']
-                                       and all(code == 0 for code in row['worker_exitcodes'])
-                                       for row in execution_rows),
-                  python=platform.python_version(), torch=torch.__version__,
-                  source_sha256={name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
-                                 for name in ('verify_moe_eplb.py', 'verify_moe_ep.py', 'moe_eplb.py', 'eplb_control.py')})
+                  execution_passed=all(row['execution_passed'] for row in execution_rows))
+    report.update(evidence(model_devices, 'verify_moe_eplb.py', 'verify_moe_ep.py', 'eplb_control.py'))
     if output:
         output = Path(output); output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
