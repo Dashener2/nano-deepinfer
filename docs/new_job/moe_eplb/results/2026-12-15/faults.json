@@ -1,0 +1,683 @@
+{
+  "load": {
+    "seed": 42,
+    "devices": [
+      "cpu",
+      "cpu"
+    ],
+    "placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ]
+    },
+    "hotspot": false,
+    "tokens": 32,
+    "experts": 2,
+    "top_k": 2,
+    "dispatch_count": 64,
+    "remote_calls": 32,
+    "estimated_remote_transport_bytes": 4096,
+    "rank_calls": [
+      32,
+      32
+    ],
+    "dispatch_matrix": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "output_max_abs": null,
+    "output_allclose": false,
+    "worker_error": "RuntimeError: {'event': 'worker_failed', 'rank': 0, 'pid': 76461, 'phase': 'load', 'batch': 0, 'error': 'ValueError: injected load failure'}",
+    "allclose_tolerance": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "replica_count": 0,
+    "weight_bytes": 0,
+    "input_seed": 42,
+    "weights_sha256": "cdf905cf4e2fe297923d5441ba963bad743c0874d18c7f317999d755c791a29e",
+    "workers": {},
+    "pids": [
+      76461,
+      76462
+    ],
+    "alive_final": [
+      false,
+      false
+    ],
+    "forced": [],
+    "cleanup_error": null,
+    "pipes_closed": true,
+    "normal_cleanup": false,
+    "execution_passed": false,
+    "host_orchestrated_elapsed_ms": null,
+    "diagnostic_elapsed_including_reference_ms": null,
+    "performance_claim": false,
+    "workers_stopped": true,
+    "worker_exitcodes": [
+      1,
+      0
+    ],
+    "elapsed_seconds": 1.5672304779291153
+  },
+  "partial_start": {
+    "seed": 42,
+    "devices": [
+      "cpu",
+      "cpu"
+    ],
+    "placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ]
+    },
+    "hotspot": false,
+    "tokens": 32,
+    "experts": 2,
+    "top_k": 2,
+    "dispatch_count": 64,
+    "remote_calls": 32,
+    "estimated_remote_transport_bytes": 4096,
+    "rank_calls": [
+      32,
+      32
+    ],
+    "dispatch_matrix": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "output_max_abs": null,
+    "output_allclose": false,
+    "worker_error": "RuntimeError: injected partial_start",
+    "allclose_tolerance": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "replica_count": 0,
+    "weight_bytes": 0,
+    "input_seed": 42,
+    "weights_sha256": "cdf905cf4e2fe297923d5441ba963bad743c0874d18c7f317999d755c791a29e",
+    "workers": {},
+    "pids": [
+      76463
+    ],
+    "alive_final": [
+      false
+    ],
+    "forced": [
+      [
+        76463,
+        "terminate"
+      ]
+    ],
+    "cleanup_error": null,
+    "pipes_closed": true,
+    "normal_cleanup": false,
+    "execution_passed": false,
+    "host_orchestrated_elapsed_ms": null,
+    "diagnostic_elapsed_including_reference_ms": null,
+    "performance_claim": false,
+    "workers_stopped": true,
+    "worker_exitcodes": [
+      -15
+    ],
+    "elapsed_seconds": 1.0165748242288828
+  },
+  "exit": {
+    "seed": 42,
+    "devices": [
+      "cpu",
+      "cpu"
+    ],
+    "placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ]
+    },
+    "hotspot": false,
+    "tokens": 32,
+    "experts": 2,
+    "top_k": 2,
+    "dispatch_count": 64,
+    "remote_calls": 32,
+    "estimated_remote_transport_bytes": 4096,
+    "rank_calls": [
+      32,
+      32
+    ],
+    "dispatch_matrix": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "output_max_abs": null,
+    "output_allclose": false,
+    "worker_error": "RuntimeError: rank 0 exited before result",
+    "allclose_tolerance": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "replica_count": 2,
+    "weight_bytes": 8192,
+    "input_seed": 42,
+    "weights_sha256": "cdf905cf4e2fe297923d5441ba963bad743c0874d18c7f317999d755c791a29e",
+    "workers": {
+      "0": {
+        "event": "ready",
+        "rank": 0,
+        "pid": 76464,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      },
+      "1": {
+        "event": "ready",
+        "rank": 1,
+        "pid": 76465,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      }
+    },
+    "pids": [
+      76464,
+      76465
+    ],
+    "alive_final": [
+      false,
+      false
+    ],
+    "forced": [],
+    "cleanup_error": null,
+    "pipes_closed": true,
+    "normal_cleanup": false,
+    "execution_passed": false,
+    "host_orchestrated_elapsed_ms": null,
+    "diagnostic_elapsed_including_reference_ms": null,
+    "performance_claim": false,
+    "workers_stopped": true,
+    "worker_exitcodes": [
+      0,
+      0
+    ],
+    "elapsed_seconds": 1.5749558759853244
+  },
+  "timeout": {
+    "seed": 42,
+    "devices": [
+      "cpu",
+      "cpu"
+    ],
+    "placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ]
+    },
+    "hotspot": false,
+    "tokens": 32,
+    "experts": 2,
+    "top_k": 2,
+    "dispatch_count": 64,
+    "remote_calls": 32,
+    "estimated_remote_transport_bytes": 4096,
+    "rank_calls": [
+      32,
+      32
+    ],
+    "dispatch_matrix": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "output_max_abs": null,
+    "output_allclose": false,
+    "worker_error": "TimeoutError: result missing ranks [0]",
+    "allclose_tolerance": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "replica_count": 2,
+    "weight_bytes": 8192,
+    "input_seed": 42,
+    "weights_sha256": "cdf905cf4e2fe297923d5441ba963bad743c0874d18c7f317999d755c791a29e",
+    "workers": {
+      "0": {
+        "event": "ready",
+        "rank": 0,
+        "pid": 76466,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      },
+      "1": {
+        "event": "ready",
+        "rank": 1,
+        "pid": 76467,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      }
+    },
+    "pids": [
+      76466,
+      76467
+    ],
+    "alive_final": [
+      false,
+      false
+    ],
+    "forced": [
+      [
+        76466,
+        "terminate"
+      ]
+    ],
+    "cleanup_error": null,
+    "pipes_closed": true,
+    "normal_cleanup": false,
+    "execution_passed": false,
+    "host_orchestrated_elapsed_ms": null,
+    "diagnostic_elapsed_including_reference_ms": null,
+    "performance_claim": false,
+    "workers_stopped": true,
+    "worker_exitcodes": [
+      -15,
+      0
+    ],
+    "elapsed_seconds": 2.54016325622797
+  },
+  "combine": {
+    "seed": 42,
+    "devices": [
+      "cpu",
+      "cpu"
+    ],
+    "placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ]
+    },
+    "hotspot": false,
+    "tokens": 32,
+    "experts": 2,
+    "top_k": 2,
+    "dispatch_count": 64,
+    "remote_calls": 32,
+    "estimated_remote_transport_bytes": 4096,
+    "rank_calls": [
+      32,
+      32
+    ],
+    "dispatch_matrix": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "output_max_abs": null,
+    "output_allclose": false,
+    "worker_error": "RuntimeError: injected combine",
+    "allclose_tolerance": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "replica_count": 2,
+    "weight_bytes": 8192,
+    "input_seed": 42,
+    "weights_sha256": "cdf905cf4e2fe297923d5441ba963bad743c0874d18c7f317999d755c791a29e",
+    "workers": {
+      "0": {
+        "event": "ready",
+        "rank": 0,
+        "pid": 76468,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      },
+      "1": {
+        "event": "ready",
+        "rank": 1,
+        "pid": 76469,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      }
+    },
+    "pids": [
+      76468,
+      76469
+    ],
+    "alive_final": [
+      false,
+      false
+    ],
+    "forced": [],
+    "cleanup_error": null,
+    "pipes_closed": true,
+    "normal_cleanup": false,
+    "execution_passed": false,
+    "host_orchestrated_elapsed_ms": 2.3504551500082016,
+    "diagnostic_elapsed_including_reference_ms": null,
+    "performance_claim": false,
+    "workers_stopped": true,
+    "worker_exitcodes": [
+      0,
+      0
+    ],
+    "elapsed_seconds": 1.5756660141050816
+  },
+  "reference": {
+    "seed": 42,
+    "devices": [
+      "cpu",
+      "cpu"
+    ],
+    "placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ]
+    },
+    "hotspot": false,
+    "tokens": 32,
+    "experts": 2,
+    "top_k": 2,
+    "dispatch_count": 64,
+    "remote_calls": 32,
+    "estimated_remote_transport_bytes": 4096,
+    "rank_calls": [
+      32,
+      32
+    ],
+    "dispatch_matrix": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "output_max_abs": null,
+    "output_allclose": false,
+    "worker_error": "RuntimeError: injected reference",
+    "allclose_tolerance": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "replica_count": 2,
+    "weight_bytes": 8192,
+    "input_seed": 42,
+    "weights_sha256": "cdf905cf4e2fe297923d5441ba963bad743c0874d18c7f317999d755c791a29e",
+    "workers": {
+      "0": {
+        "event": "ready",
+        "rank": 0,
+        "pid": 76470,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      },
+      "1": {
+        "event": "ready",
+        "rank": 1,
+        "pid": 76471,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      }
+    },
+    "pids": [
+      76470,
+      76471
+    ],
+    "alive_final": [
+      false,
+      false
+    ],
+    "forced": [],
+    "cleanup_error": null,
+    "pipes_closed": true,
+    "normal_cleanup": false,
+    "execution_passed": false,
+    "host_orchestrated_elapsed_ms": 2.227659337222576,
+    "diagnostic_elapsed_including_reference_ms": null,
+    "performance_claim": false,
+    "workers_stopped": true,
+    "worker_exitcodes": [
+      0,
+      0
+    ],
+    "elapsed_seconds": 1.5605635605752468
+  },
+  "duplicate": {
+    "seed": 42,
+    "devices": [
+      "cpu",
+      "cpu"
+    ],
+    "placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ]
+    },
+    "hotspot": false,
+    "tokens": 32,
+    "experts": 2,
+    "top_k": 2,
+    "dispatch_count": 64,
+    "remote_calls": 32,
+    "estimated_remote_transport_bytes": 4096,
+    "rank_calls": [
+      32,
+      32
+    ],
+    "dispatch_matrix": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "output_max_abs": null,
+    "output_allclose": false,
+    "worker_error": "ValueError: duplicate or mismatched result from rank 0",
+    "allclose_tolerance": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "replica_count": 2,
+    "weight_bytes": 8192,
+    "input_seed": 42,
+    "weights_sha256": "cdf905cf4e2fe297923d5441ba963bad743c0874d18c7f317999d755c791a29e",
+    "workers": {
+      "0": {
+        "event": "ready",
+        "rank": 0,
+        "pid": 76472,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      },
+      "1": {
+        "event": "ready",
+        "rank": 1,
+        "pid": 76473,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      }
+    },
+    "pids": [
+      76472,
+      76473
+    ],
+    "alive_final": [
+      false,
+      false
+    ],
+    "forced": [],
+    "cleanup_error": null,
+    "pipes_closed": true,
+    "normal_cleanup": false,
+    "execution_passed": false,
+    "host_orchestrated_elapsed_ms": null,
+    "diagnostic_elapsed_including_reference_ms": null,
+    "performance_claim": false,
+    "workers_stopped": true,
+    "worker_exitcodes": [
+      0,
+      0
+    ],
+    "elapsed_seconds": 1.5520792212337255
+  },
+  "wrong_batch": {
+    "seed": 42,
+    "devices": [
+      "cpu",
+      "cpu"
+    ],
+    "placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ]
+    },
+    "hotspot": false,
+    "tokens": 32,
+    "experts": 2,
+    "top_k": 2,
+    "dispatch_count": 64,
+    "remote_calls": 32,
+    "estimated_remote_transport_bytes": 4096,
+    "rank_calls": [
+      32,
+      32
+    ],
+    "dispatch_matrix": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "output_max_abs": null,
+    "output_allclose": false,
+    "worker_error": "ValueError: duplicate or mismatched result from rank 0",
+    "allclose_tolerance": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "replica_count": 2,
+    "weight_bytes": 8192,
+    "input_seed": 42,
+    "weights_sha256": "cdf905cf4e2fe297923d5441ba963bad743c0874d18c7f317999d755c791a29e",
+    "workers": {
+      "1": {
+        "event": "ready",
+        "rank": 1,
+        "pid": 76475,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      },
+      "0": {
+        "event": "ready",
+        "rank": 0,
+        "pid": 76474,
+        "phase": "load",
+        "batch": 0,
+        "replicas": 1,
+        "weight_bytes": 4096
+      }
+    },
+    "pids": [
+      76474,
+      76475
+    ],
+    "alive_final": [
+      false,
+      false
+    ],
+    "forced": [],
+    "cleanup_error": null,
+    "pipes_closed": true,
+    "normal_cleanup": false,
+    "execution_passed": false,
+    "host_orchestrated_elapsed_ms": null,
+    "diagnostic_elapsed_including_reference_ms": null,
+    "performance_claim": false,
+    "workers_stopped": true,
+    "worker_exitcodes": [
+      0,
+      0
+    ],
+    "elapsed_seconds": 1.736351814121008
+  }
+}

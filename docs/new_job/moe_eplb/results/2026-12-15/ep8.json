@@ -1,0 +1,2447 @@
+{
+  "topology": "8-device static EPLB toy EP",
+  "experts": 32,
+  "devices": [
+    "npu:0",
+    "npu:1",
+    "npu:2",
+    "npu:3",
+    "npu:4",
+    "npu:5",
+    "npu:6",
+    "npu:7"
+  ],
+  "dtype": "float32",
+  "transport": "host-staged CPU queues",
+  "calibration": {
+    "seed": 2026,
+    "tokens": 64,
+    "expert_loads": [
+      64,
+      64,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "token_devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "base": {
+      "device_loads": [
+        128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "remote_calls": 112,
+      "bytes_moved": 14336,
+      "mean": 16.0,
+      "imbalance": 8.0
+    },
+    "planned": {
+      "device_loads": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "remote_calls": 78,
+      "bytes_moved": 9984,
+      "mean": 16.0,
+      "imbalance": 1.0
+    },
+    "base_placement": {
+      "0": [
+        0
+      ],
+      "1": [
+        0
+      ],
+      "2": [
+        0
+      ],
+      "3": [
+        0
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        1
+      ],
+      "8": [
+        2
+      ],
+      "9": [
+        2
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        2
+      ],
+      "12": [
+        3
+      ],
+      "13": [
+        3
+      ],
+      "14": [
+        3
+      ],
+      "15": [
+        3
+      ],
+      "16": [
+        4
+      ],
+      "17": [
+        4
+      ],
+      "18": [
+        4
+      ],
+      "19": [
+        4
+      ],
+      "20": [
+        5
+      ],
+      "21": [
+        5
+      ],
+      "22": [
+        5
+      ],
+      "23": [
+        5
+      ],
+      "24": [
+        6
+      ],
+      "25": [
+        6
+      ],
+      "26": [
+        6
+      ],
+      "27": [
+        6
+      ],
+      "28": [
+        7
+      ],
+      "29": [
+        7
+      ],
+      "30": [
+        7
+      ],
+      "31": [
+        7
+      ]
+    },
+    "planned_placement": {
+      "0": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "1": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "2": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "3": [
+        0
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        1
+      ],
+      "8": [
+        2
+      ],
+      "9": [
+        2
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        2
+      ],
+      "12": [
+        3
+      ],
+      "13": [
+        3
+      ],
+      "14": [
+        3
+      ],
+      "15": [
+        3
+      ],
+      "16": [
+        4
+      ],
+      "17": [
+        4
+      ],
+      "18": [
+        4
+      ],
+      "19": [
+        4
+      ],
+      "20": [
+        5
+      ],
+      "21": [
+        5
+      ],
+      "22": [
+        5
+      ],
+      "23": [
+        5
+      ],
+      "24": [
+        6
+      ],
+      "25": [
+        6
+      ],
+      "26": [
+        6
+      ],
+      "27": [
+        6
+      ],
+      "28": [
+        7
+      ],
+      "29": [
+        7
+      ],
+      "30": [
+        7
+      ],
+      "31": [
+        7
+      ]
+    },
+    "added_replicas": [
+      {
+        "expert": 0,
+        "device": 1,
+        "imbalance": 4.0625,
+        "remote_calls": 111
+      },
+      {
+        "expert": 1,
+        "device": 7,
+        "imbalance": 2.6875,
+        "remote_calls": 105
+      },
+      {
+        "expert": 0,
+        "device": 2,
+        "imbalance": 2.0625,
+        "remote_calls": 96
+      },
+      {
+        "expert": 1,
+        "device": 5,
+        "imbalance": 1.625,
+        "remote_calls": 99
+      },
+      {
+        "expert": 0,
+        "device": 3,
+        "imbalance": 1.375,
+        "remote_calls": 92
+      },
+      {
+        "expert": 1,
+        "device": 4,
+        "imbalance": 1.1875,
+        "remote_calls": 90
+      },
+      {
+        "expert": 0,
+        "device": 6,
+        "imbalance": 1.0625,
+        "remote_calls": 64
+      },
+      {
+        "expert": 1,
+        "device": 3,
+        "imbalance": 1.0,
+        "remote_calls": 84
+      },
+      {
+        "expert": 0,
+        "device": 4,
+        "imbalance": 1.0,
+        "remote_calls": 78
+      },
+      {
+        "expert": 1,
+        "device": 6,
+        "imbalance": 1.0,
+        "remote_calls": 78
+      },
+      {
+        "expert": 2,
+        "device": 1,
+        "imbalance": 1.0,
+        "remote_calls": 78
+      },
+      {
+        "expert": 2,
+        "device": 2,
+        "imbalance": 1.0,
+        "remote_calls": 78
+      },
+      {
+        "expert": 2,
+        "device": 3,
+        "imbalance": 1.0,
+        "remote_calls": 78
+      },
+      {
+        "expert": 2,
+        "device": 4,
+        "imbalance": 1.0,
+        "remote_calls": 78
+      }
+    ]
+  },
+  "evaluation": {
+    "base": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3",
+        "npu:4",
+        "npu:5",
+        "npu:6",
+        "npu:7"
+      ],
+      "placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ],
+        "8": [
+          2
+        ],
+        "9": [
+          2
+        ],
+        "10": [
+          2
+        ],
+        "11": [
+          2
+        ],
+        "12": [
+          3
+        ],
+        "13": [
+          3
+        ],
+        "14": [
+          3
+        ],
+        "15": [
+          3
+        ],
+        "16": [
+          4
+        ],
+        "17": [
+          4
+        ],
+        "18": [
+          4
+        ],
+        "19": [
+          4
+        ],
+        "20": [
+          5
+        ],
+        "21": [
+          5
+        ],
+        "22": [
+          5
+        ],
+        "23": [
+          5
+        ],
+        "24": [
+          6
+        ],
+        "25": [
+          6
+        ],
+        "26": [
+          6
+        ],
+        "27": [
+          6
+        ],
+        "28": [
+          7
+        ],
+        "29": [
+          7
+        ],
+        "30": [
+          7
+        ],
+        "31": [
+          7
+        ]
+      },
+      "hotspot": true,
+      "tokens": 32,
+      "experts": 32,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 56,
+      "estimated_remote_transport_bytes": 7168,
+      "rank_calls": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dispatch_matrix": [
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "output_max_abs": 0.00010397285223007202,
+      "output_allclose": true,
+      "worker_error": null,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "replica_count": 32,
+      "weight_bytes": 131072,
+      "input_seed": 4040,
+      "weights_sha256": "edcc3d78679febfe55c79a4780c45327e6b5b37c98528fda39e995ab702b2ea4",
+      "workers": {
+        "0": {
+          "event": "ready",
+          "rank": 0,
+          "pid": 1210256,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "1": {
+          "event": "ready",
+          "rank": 1,
+          "pid": 1210257,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "7": {
+          "event": "ready",
+          "rank": 7,
+          "pid": 1210263,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "3": {
+          "event": "ready",
+          "rank": 3,
+          "pid": 1210259,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "4": {
+          "event": "ready",
+          "rank": 4,
+          "pid": 1210260,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "2": {
+          "event": "ready",
+          "rank": 2,
+          "pid": 1210258,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "6": {
+          "event": "ready",
+          "rank": 6,
+          "pid": 1210262,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "5": {
+          "event": "ready",
+          "rank": 5,
+          "pid": 1210261,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        }
+      },
+      "pids": [
+        1210256,
+        1210257,
+        1210258,
+        1210259,
+        1210260,
+        1210261,
+        1210262,
+        1210263
+      ],
+      "alive_final": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced": [],
+      "cleanup_error": null,
+      "pipes_closed": true,
+      "normal_cleanup": true,
+      "execution_passed": true,
+      "host_orchestrated_elapsed_ms": 157.92721323668957,
+      "diagnostic_elapsed_including_reference_ms": 173.65981452167034,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "round_robin": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3",
+        "npu:4",
+        "npu:5",
+        "npu:6",
+        "npu:7"
+      ],
+      "placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          1
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          3
+        ],
+        "4": [
+          4
+        ],
+        "5": [
+          5
+        ],
+        "6": [
+          6
+        ],
+        "7": [
+          7
+        ],
+        "8": [
+          0
+        ],
+        "9": [
+          1
+        ],
+        "10": [
+          2
+        ],
+        "11": [
+          3
+        ],
+        "12": [
+          4
+        ],
+        "13": [
+          5
+        ],
+        "14": [
+          6
+        ],
+        "15": [
+          7
+        ],
+        "16": [
+          0
+        ],
+        "17": [
+          1
+        ],
+        "18": [
+          2
+        ],
+        "19": [
+          3
+        ],
+        "20": [
+          4
+        ],
+        "21": [
+          5
+        ],
+        "22": [
+          6
+        ],
+        "23": [
+          7
+        ],
+        "24": [
+          0
+        ],
+        "25": [
+          1
+        ],
+        "26": [
+          2
+        ],
+        "27": [
+          3
+        ],
+        "28": [
+          4
+        ],
+        "29": [
+          5
+        ],
+        "30": [
+          6
+        ],
+        "31": [
+          7
+        ]
+      },
+      "hotspot": true,
+      "tokens": 32,
+      "experts": 32,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 56,
+      "estimated_remote_transport_bytes": 7168,
+      "rank_calls": [
+        32,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dispatch_matrix": [
+        [
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "output_max_abs": 0.00010397285223007202,
+      "output_allclose": true,
+      "worker_error": null,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "replica_count": 32,
+      "weight_bytes": 131072,
+      "input_seed": 4040,
+      "weights_sha256": "edcc3d78679febfe55c79a4780c45327e6b5b37c98528fda39e995ab702b2ea4",
+      "workers": {
+        "1": {
+          "event": "ready",
+          "rank": 1,
+          "pid": 1210432,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "6": {
+          "event": "ready",
+          "rank": 6,
+          "pid": 1210437,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "2": {
+          "event": "ready",
+          "rank": 2,
+          "pid": 1210433,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "4": {
+          "event": "ready",
+          "rank": 4,
+          "pid": 1210435,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "7": {
+          "event": "ready",
+          "rank": 7,
+          "pid": 1210438,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "3": {
+          "event": "ready",
+          "rank": 3,
+          "pid": 1210434,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "5": {
+          "event": "ready",
+          "rank": 5,
+          "pid": 1210436,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "0": {
+          "event": "ready",
+          "rank": 0,
+          "pid": 1210431,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        }
+      },
+      "pids": [
+        1210431,
+        1210432,
+        1210433,
+        1210434,
+        1210435,
+        1210436,
+        1210437,
+        1210438
+      ],
+      "alive_final": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced": [],
+      "cleanup_error": null,
+      "pipes_closed": true,
+      "normal_cleanup": true,
+      "execution_passed": true,
+      "host_orchestrated_elapsed_ms": 228.481225669384,
+      "diagnostic_elapsed_including_reference_ms": 243.30652132630348,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "calibrated_static_eplb": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3",
+        "npu:4",
+        "npu:5",
+        "npu:6",
+        "npu:7"
+      ],
+      "placement": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "1": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ],
+        "8": [
+          2
+        ],
+        "9": [
+          2
+        ],
+        "10": [
+          2
+        ],
+        "11": [
+          2
+        ],
+        "12": [
+          3
+        ],
+        "13": [
+          3
+        ],
+        "14": [
+          3
+        ],
+        "15": [
+          3
+        ],
+        "16": [
+          4
+        ],
+        "17": [
+          4
+        ],
+        "18": [
+          4
+        ],
+        "19": [
+          4
+        ],
+        "20": [
+          5
+        ],
+        "21": [
+          5
+        ],
+        "22": [
+          5
+        ],
+        "23": [
+          5
+        ],
+        "24": [
+          6
+        ],
+        "25": [
+          6
+        ],
+        "26": [
+          6
+        ],
+        "27": [
+          6
+        ],
+        "28": [
+          7
+        ],
+        "29": [
+          7
+        ],
+        "30": [
+          7
+        ],
+        "31": [
+          7
+        ]
+      },
+      "hotspot": true,
+      "tokens": 32,
+      "experts": 32,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 36,
+      "estimated_remote_transport_bytes": 4608,
+      "rank_calls": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "dispatch_matrix": [
+        [
+          4,
+          1,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          2,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "output_max_abs": 0.00010397285223007202,
+      "output_allclose": true,
+      "worker_error": null,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "replica_count": 46,
+      "weight_bytes": 188416,
+      "input_seed": 4040,
+      "weights_sha256": "edcc3d78679febfe55c79a4780c45327e6b5b37c98528fda39e995ab702b2ea4",
+      "workers": {
+        "0": {
+          "event": "ready",
+          "rank": 0,
+          "pid": 1210607,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "5": {
+          "event": "ready",
+          "rank": 5,
+          "pid": 1210612,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 5,
+          "weight_bytes": 20480
+        },
+        "4": {
+          "event": "ready",
+          "rank": 4,
+          "pid": 1210611,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 7,
+          "weight_bytes": 28672
+        },
+        "1": {
+          "event": "ready",
+          "rank": 1,
+          "pid": 1210608,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 6,
+          "weight_bytes": 24576
+        },
+        "2": {
+          "event": "ready",
+          "rank": 2,
+          "pid": 1210609,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 6,
+          "weight_bytes": 24576
+        },
+        "3": {
+          "event": "ready",
+          "rank": 3,
+          "pid": 1210610,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 7,
+          "weight_bytes": 28672
+        },
+        "6": {
+          "event": "ready",
+          "rank": 6,
+          "pid": 1210613,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 6,
+          "weight_bytes": 24576
+        },
+        "7": {
+          "event": "ready",
+          "rank": 7,
+          "pid": 1210614,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 5,
+          "weight_bytes": 20480
+        }
+      },
+      "pids": [
+        1210607,
+        1210608,
+        1210609,
+        1210610,
+        1210611,
+        1210612,
+        1210613,
+        1210614
+      ],
+      "alive_final": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced": [],
+      "cleanup_error": null,
+      "pipes_closed": true,
+      "normal_cleanup": true,
+      "execution_passed": true,
+      "host_orchestrated_elapsed_ms": 274.18288215994835,
+      "diagnostic_elapsed_including_reference_ms": 289.28005788475275,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "uniform_base": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3",
+        "npu:4",
+        "npu:5",
+        "npu:6",
+        "npu:7"
+      ],
+      "placement": {
+        "0": [
+          0
+        ],
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ],
+        "8": [
+          2
+        ],
+        "9": [
+          2
+        ],
+        "10": [
+          2
+        ],
+        "11": [
+          2
+        ],
+        "12": [
+          3
+        ],
+        "13": [
+          3
+        ],
+        "14": [
+          3
+        ],
+        "15": [
+          3
+        ],
+        "16": [
+          4
+        ],
+        "17": [
+          4
+        ],
+        "18": [
+          4
+        ],
+        "19": [
+          4
+        ],
+        "20": [
+          5
+        ],
+        "21": [
+          5
+        ],
+        "22": [
+          5
+        ],
+        "23": [
+          5
+        ],
+        "24": [
+          6
+        ],
+        "25": [
+          6
+        ],
+        "26": [
+          6
+        ],
+        "27": [
+          6
+        ],
+        "28": [
+          7
+        ],
+        "29": [
+          7
+        ],
+        "30": [
+          7
+        ],
+        "31": [
+          7
+        ]
+      },
+      "hotspot": false,
+      "tokens": 32,
+      "experts": 32,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 50,
+      "estimated_remote_transport_bytes": 6400,
+      "rank_calls": [
+        8,
+        12,
+        7,
+        4,
+        9,
+        7,
+        3,
+        14
+      ],
+      "dispatch_matrix": [
+        [
+          1,
+          2,
+          1,
+          0,
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          3,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          5
+        ]
+      ],
+      "output_max_abs": 0.00010329484939575195,
+      "output_allclose": true,
+      "worker_error": null,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "replica_count": 32,
+      "weight_bytes": 131072,
+      "input_seed": 5050,
+      "weights_sha256": "edcc3d78679febfe55c79a4780c45327e6b5b37c98528fda39e995ab702b2ea4",
+      "workers": {
+        "2": {
+          "event": "ready",
+          "rank": 2,
+          "pid": 1210833,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "0": {
+          "event": "ready",
+          "rank": 0,
+          "pid": 1210831,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "4": {
+          "event": "ready",
+          "rank": 4,
+          "pid": 1210835,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "1": {
+          "event": "ready",
+          "rank": 1,
+          "pid": 1210832,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "3": {
+          "event": "ready",
+          "rank": 3,
+          "pid": 1210834,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "6": {
+          "event": "ready",
+          "rank": 6,
+          "pid": 1210837,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "7": {
+          "event": "ready",
+          "rank": 7,
+          "pid": 1210838,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "5": {
+          "event": "ready",
+          "rank": 5,
+          "pid": 1210836,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        }
+      },
+      "pids": [
+        1210831,
+        1210832,
+        1210833,
+        1210834,
+        1210835,
+        1210836,
+        1210837,
+        1210838
+      ],
+      "alive_final": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced": [],
+      "cleanup_error": null,
+      "pipes_closed": true,
+      "normal_cleanup": true,
+      "execution_passed": true,
+      "host_orchestrated_elapsed_ms": 208.08835793286562,
+      "diagnostic_elapsed_including_reference_ms": 227.46129613369703,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "uniform_calibrated_eplb": {
+      "seed": 2026,
+      "devices": [
+        "npu:0",
+        "npu:1",
+        "npu:2",
+        "npu:3",
+        "npu:4",
+        "npu:5",
+        "npu:6",
+        "npu:7"
+      ],
+      "placement": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "1": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ],
+        "6": [
+          1
+        ],
+        "7": [
+          1
+        ],
+        "8": [
+          2
+        ],
+        "9": [
+          2
+        ],
+        "10": [
+          2
+        ],
+        "11": [
+          2
+        ],
+        "12": [
+          3
+        ],
+        "13": [
+          3
+        ],
+        "14": [
+          3
+        ],
+        "15": [
+          3
+        ],
+        "16": [
+          4
+        ],
+        "17": [
+          4
+        ],
+        "18": [
+          4
+        ],
+        "19": [
+          4
+        ],
+        "20": [
+          5
+        ],
+        "21": [
+          5
+        ],
+        "22": [
+          5
+        ],
+        "23": [
+          5
+        ],
+        "24": [
+          6
+        ],
+        "25": [
+          6
+        ],
+        "26": [
+          6
+        ],
+        "27": [
+          6
+        ],
+        "28": [
+          7
+        ],
+        "29": [
+          7
+        ],
+        "30": [
+          7
+        ],
+        "31": [
+          7
+        ]
+      },
+      "hotspot": false,
+      "tokens": 32,
+      "experts": 32,
+      "top_k": 2,
+      "dispatch_count": 64,
+      "remote_calls": 50,
+      "estimated_remote_transport_bytes": 6400,
+      "rank_calls": [
+        5,
+        12,
+        7,
+        5,
+        11,
+        7,
+        3,
+        14
+      ],
+      "dispatch_matrix": [
+        [
+          1,
+          2,
+          1,
+          0,
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          3,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          5
+        ]
+      ],
+      "output_max_abs": 0.00010329484939575195,
+      "output_allclose": true,
+      "worker_error": null,
+      "allclose_tolerance": {
+        "atol": 0.0002,
+        "rtol": 0.0002
+      },
+      "replica_count": 46,
+      "weight_bytes": 188416,
+      "input_seed": 5050,
+      "weights_sha256": "edcc3d78679febfe55c79a4780c45327e6b5b37c98528fda39e995ab702b2ea4",
+      "workers": {
+        "7": {
+          "event": "ready",
+          "rank": 7,
+          "pid": 1211069,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 5,
+          "weight_bytes": 20480
+        },
+        "2": {
+          "event": "ready",
+          "rank": 2,
+          "pid": 1211064,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 6,
+          "weight_bytes": 24576
+        },
+        "6": {
+          "event": "ready",
+          "rank": 6,
+          "pid": 1211068,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 6,
+          "weight_bytes": 24576
+        },
+        "5": {
+          "event": "ready",
+          "rank": 5,
+          "pid": 1211067,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 5,
+          "weight_bytes": 20480
+        },
+        "4": {
+          "event": "ready",
+          "rank": 4,
+          "pid": 1211066,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 7,
+          "weight_bytes": 28672
+        },
+        "1": {
+          "event": "ready",
+          "rank": 1,
+          "pid": 1211063,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 6,
+          "weight_bytes": 24576
+        },
+        "0": {
+          "event": "ready",
+          "rank": 0,
+          "pid": 1211062,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 4,
+          "weight_bytes": 16384
+        },
+        "3": {
+          "event": "ready",
+          "rank": 3,
+          "pid": 1211065,
+          "phase": "load",
+          "batch": 0,
+          "replicas": 7,
+          "weight_bytes": 28672
+        }
+      },
+      "pids": [
+        1211062,
+        1211063,
+        1211064,
+        1211065,
+        1211066,
+        1211067,
+        1211068,
+        1211069
+      ],
+      "alive_final": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "forced": [],
+      "cleanup_error": null,
+      "pipes_closed": true,
+      "normal_cleanup": true,
+      "execution_passed": true,
+      "host_orchestrated_elapsed_ms": 259.5969857648015,
+      "diagnostic_elapsed_including_reference_ms": 277.4302223697305,
+      "performance_claim": false,
+      "workers_stopped": true,
+      "worker_exitcodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "held_out_input_seed": 4040,
+    "base_output_allclose": true,
+    "planned_output_allclose": true
+  },
+  "layouts": {
+    "base": {
+      "rank_calls": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "remote_calls": 56,
+      "estimated_remote_transport_bytes": 7168,
+      "host_orchestrated_elapsed_ms": 157.92721323668957,
+      "diagnostic_elapsed_including_reference_ms": 173.65981452167034,
+      "output_allclose": true
+    },
+    "round_robin": {
+      "rank_calls": [
+        32,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "remote_calls": 56,
+      "estimated_remote_transport_bytes": 7168,
+      "host_orchestrated_elapsed_ms": 228.481225669384,
+      "diagnostic_elapsed_including_reference_ms": 243.30652132630348,
+      "output_allclose": true
+    },
+    "calibrated_static_eplb": {
+      "rank_calls": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "remote_calls": 36,
+      "estimated_remote_transport_bytes": 4608,
+      "host_orchestrated_elapsed_ms": 274.18288215994835,
+      "diagnostic_elapsed_including_reference_ms": 289.28005788475275,
+      "output_allclose": true
+    },
+    "uniform_base": {
+      "rank_calls": [
+        8,
+        12,
+        7,
+        4,
+        9,
+        7,
+        3,
+        14
+      ],
+      "remote_calls": 50,
+      "estimated_remote_transport_bytes": 6400,
+      "host_orchestrated_elapsed_ms": 208.08835793286562,
+      "diagnostic_elapsed_including_reference_ms": 227.46129613369703,
+      "output_allclose": true
+    },
+    "uniform_calibrated_eplb": {
+      "rank_calls": [
+        5,
+        12,
+        7,
+        5,
+        11,
+        7,
+        3,
+        14
+      ],
+      "remote_calls": 50,
+      "estimated_remote_transport_bytes": 6400,
+      "host_orchestrated_elapsed_ms": 259.5969857648015,
+      "diagnostic_elapsed_including_reference_ms": 277.4302223697305,
+      "output_allclose": true
+    }
+  },
+  "versioned_switch": {
+    "old_version_during_batch": 1,
+    "committed_version": 2,
+    "migration_bytes": 57344,
+    "trace": [
+      {
+        "event": "batch_begin",
+        "batch_id": "held-out-4040",
+        "placement_version": 1
+      },
+      {
+        "event": "prepare",
+        "version": 2,
+        "estimated_bytes": 57344
+      },
+      {
+        "event": "batch_end",
+        "batch_id": "held-out-4040",
+        "placement_version": 1
+      },
+      {
+        "event": "commit",
+        "from_version": 1,
+        "to_version": 2,
+        "migration_bytes": 57344
+      }
+    ]
+  },
+  "performance_claim": false,
+  "placement_control": {
+    "current_version": 2,
+    "current_placement": {
+      "0": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "1": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "2": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "3": [
+        0
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        1
+      ],
+      "8": [
+        2
+      ],
+      "9": [
+        2
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        2
+      ],
+      "12": [
+        3
+      ],
+      "13": [
+        3
+      ],
+      "14": [
+        3
+      ],
+      "15": [
+        3
+      ],
+      "16": [
+        4
+      ],
+      "17": [
+        4
+      ],
+      "18": [
+        4
+      ],
+      "19": [
+        4
+      ],
+      "20": [
+        5
+      ],
+      "21": [
+        5
+      ],
+      "22": [
+        5
+      ],
+      "23": [
+        5
+      ],
+      "24": [
+        6
+      ],
+      "25": [
+        6
+      ],
+      "26": [
+        6
+      ],
+      "27": [
+        6
+      ],
+      "28": [
+        7
+      ],
+      "29": [
+        7
+      ],
+      "30": [
+        7
+      ],
+      "31": [
+        7
+      ]
+    },
+    "pending_version": null,
+    "pending_migration_bytes": 0,
+    "inflight": {},
+    "trace": [
+      {
+        "event": "batch_begin",
+        "batch_id": "held-out-4040",
+        "placement_version": 1
+      },
+      {
+        "event": "prepare",
+        "version": 2,
+        "estimated_bytes": 57344
+      },
+      {
+        "event": "batch_end",
+        "batch_id": "held-out-4040",
+        "placement_version": 1
+      },
+      {
+        "event": "commit",
+        "from_version": 1,
+        "to_version": 2,
+        "migration_bytes": 57344
+      }
+    ]
+  },
+  "output_quality_passed": null,
+  "execution_passed": true,
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "minideepinfer.verify_moe_eplb",
+    "--devices",
+    "npu:0,npu:1,npu:2,npu:3,npu:4,npu:5,npu:6,npu:7",
+    "--experts",
+    "32",
+    "--extra-replicas",
+    "14",
+    "--output",
+    "/tmp/ep8-1215.json"
+  ],
+  "commit": "d0fa4470de4f45abf3556c8fa350bc6695c20b69",
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "processes": 8,
+  "source_sha256": {
+    "verify_moe_eplb.py": "1c4e38df09cf95817436c9e0d14439f03664bcb72808b71600e1c30fd5fbfaea",
+    "verify_moe_ep.py": "88da0d6a2fe5c6369e997b432def4b16167c0df80d396ed53d49201304aaadec",
+    "eplb_control.py": "24dbf5f0dd284d36f11557b0a931450089d51b5af0e438b0a3f2a39ef70c0b5a",
+    "moe_evidence.py": "3e524d4157e9403ed5183ca29e4a1e2c61b9e27e9b58a62de3f6faffa7cc087e",
+    "moe_eplb.py": "278217db74e03e8b43e3ad7e0b3156f86853e7718c856100bec3368306ff7498"
+  },
+  "physical_ids": {
+    "npu:0": 2,
+    "npu:1": 3,
+    "npu:2": 4,
+    "npu:3": 5,
+    "npu:4": 6,
+    "npu:5": 7,
+    "npu:6": 8,
+    "npu:7": 9
+  },
+  "torch_npu": "2.10.0",
+  "cann": "9.0.0"
+}

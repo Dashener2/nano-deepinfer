@@ -68,7 +68,7 @@ toy EP 已扩展到 4/8 个真实 NPU rank。4 rank 的 normal/rotated/empty-ran
 
 均匀 held-out 路由是一个重要负结果：热点校准的 placement 不保证任意分布都更均衡。2 rank 中 calibrated rank calls 为 `[29,35]`，4 rank 为 `[9,15,16,24]`，8 rank 最大 rank calls 保持 14。静态 EPLB 必须按目标流量校准，不能外推为通用负载均衡。
 
-第四轮收官已统一执行状态和计时字段：toy CLI 失败会返回非零码，scaled planner 明确 `not_run/null`，真实 EP 的 `host_orchestrated_elapsed_ms` 不包含 CPU reference，后者另记为 `diagnostic_elapsed_including_reference_ms`。最终 4/16、8/32 报告使用当前源码重跑。[4/16 final](results/2026-12-14/eplb-4device-audit-close.json) · [8/32 final](results/2026-12-14/eplb-8device-audit-close.json)
+12 月 14 日的 `audit-close` 文件对应 `67baee2`，仅保留为历史正常路径证据。`d0fa447` 的[4/16](results/2026-12-15/ep4.json)和[8/32](results/2026-12-15/ep8.json)均在所有 rank ready 后派发，收到全部结果即结束 host 计时；诊断时间另含 combine、CPU reference 和清理。源 rank 为 CPU 行号分配，估算字节不代表实际链路流量。见[故障复现](results/2026-12-15/faults.json)。
 
 512 expert planner 的 3 seed 扩展报告保留为 planner-only：负载约从 8.0 降到 1.002，但没有执行专家 MLP。[512 expert planner](results/2026-12-14/moe-scaled-v3.json)
 
