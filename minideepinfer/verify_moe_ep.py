@@ -128,7 +128,8 @@ def shutdown(processes, pipes, graceful):
 
 @torch.no_grad()
 def run_case(seed, devices, placement, hotspot=False, input_seed=None,
-             experts=None, top_k=2, hidden=16, intermediate=32, *, fault=None, timeout=60):
+             experts=None, top_k=2, hidden=16, intermediate=32, *, fault=None, timeout=60,
+             capture=None):
     torch.manual_seed(seed)
     experts = experts or len(placement)
     tokens = 32
@@ -194,6 +195,8 @@ def run_case(seed, devices, placement, hotspot=False, input_seed=None,
         reference = moe.reference_forward(x, indices, weights)
         output_max_abs = float((actual - reference).abs().max().detach())
         output_allclose = bool(torch.allclose(actual, reference, atol=2e-4, rtol=2e-4))
+        if capture is not None:
+            capture.copy_(actual)
         diagnostic = (time.monotonic()-started)*1000
     except Exception as error:
         failure = f'{type(error).__name__}: {error}'
