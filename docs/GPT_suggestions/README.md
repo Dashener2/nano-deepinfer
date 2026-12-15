@@ -4,6 +4,10 @@
 
 项目方向保持不变：**基于 mini-deepinfer 二次开发**，完善混合调度、PD 分离、KV 量化、MoE/EPLB。不要求重写现有引擎。
 
+## 跨模块评测
+
+[BENCH-001～005：公开数据评测任务书](05_public_benchmarks/2026-12-15_01.md)（2026-12-15）。先做 Azure 时间轨迹转换和单设备四策略对照，再开展 PD 配比、LongBench 量化质量和真实 MoE 路由回放。实施反馈追加到 `05_public_benchmarks/`。
+
 ## 首轮建议
 
 - 建议日期：2026-12-07（Asia/Shanghai）。
