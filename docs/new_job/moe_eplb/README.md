@@ -31,6 +31,12 @@
 
 ## 实测结果
 
+### 2026-12-15：双 rank HCCL
+
+`moe_collective` 探测变长及零收发，`moe_exchange` 在两张 NPU 上运行 `all_to_all_single` 派发、专家 MLP、反向交换与加权合并。五个正例与同边界主机中转结果逐值相同，错误映射负例被检出。对照与复现见[数值验证](../../GPT_suggestions/04_moe_eplb/2026-12-15_feedback_02.md)和[常驻进程消融](../../GPT_suggestions/04_moe_eplb/2026-12-15_feedback_03.md)。
+
+热点对照中，512 token、hidden 64、HCCL 的静态 EPLB 和轮转均将最忙 rank 降至 512 次调用，整层中位数分别为 1.384 和 1.246 ms。静态方案多用 128 KiB 权重，热点转移后最忙 rank 回到 1024 次。4/8 rank 数据仍是主机中转。
+
 ### 双 NPU 小型专家并行（MOE-005/006）
 
 新增 [verify_moe_ep.py](../../../minideepinfer/verify_moe_ep.py)，使用 8 experts、top-k=2、hidden=16、FP32 toy MoE，在 `npu:0,npu:1` 上启动两个独立 Worker。token 通过主机队列 dispatch 到真实目标 rank 的专家副本，再按原 token/top-k 位置 combine。
@@ -146,4 +152,4 @@ python -m unittest tests.test_moe_eplb -v
 
 ## 局限
 
-合成数据、合成路由器；小规模实验是 8 个专家、2 张卡，缩放实验是 512 专家、top-10、8 卡但只做负载规划、不执行专家 MLP。没有训练、真实专家权重、All-to-All、带宽、延迟、迁移成本或故障处理；不均衡指标是调用计数，不是 GPU/NPU 实际利用率；初始布局和热点被人为放大。它验证的是 MoE 执行与 EPLB 重映射的**机制正确性**，不能外推到 397B 的性能结论。
+合成数据和权重；512 专家只做规划。真实 HCCL 仅限同机双 rank，使用预计算的路由和分片计划。调用计数不等于设备利用率，单层结果不能外推到整模型吞吐。未运行跨机、397B 或在线迁移。
