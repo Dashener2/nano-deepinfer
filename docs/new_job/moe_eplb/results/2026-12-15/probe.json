@@ -1,0 +1,178 @@
+{
+  "ranks": [
+    {
+      "pid": 1211815,
+      "rank": 0,
+      "device": "npu:0",
+      "group_destroyed": true,
+      "init_ms": 2939.268088899553,
+      "cases": [
+        {
+          "sends": [
+            1,
+            3
+          ],
+          "receives": [
+            1,
+            2
+          ],
+          "actual": [
+            0.0,
+            100.0,
+            101.0
+          ],
+          "expected": [
+            0,
+            100,
+            101
+          ]
+        },
+        {
+          "sends": [
+            0,
+            0
+          ],
+          "receives": [
+            0,
+            2
+          ],
+          "actual": [
+            100.0,
+            101.0
+          ],
+          "expected": [
+            100,
+            101
+          ]
+        },
+        {
+          "sends": [
+            1,
+            0
+          ],
+          "receives": [
+            1,
+            3
+          ],
+          "actual": [
+            0.0,
+            100.0,
+            101.0,
+            102.0
+          ],
+          "expected": [
+            0,
+            100,
+            101,
+            102
+          ]
+        }
+      ],
+      "cleanup_ms": 326.5130743384361
+    },
+    {
+      "pid": 1211816,
+      "rank": 1,
+      "device": "npu:1",
+      "group_destroyed": true,
+      "init_ms": 2943.474995903671,
+      "cases": [
+        {
+          "sends": [
+            2,
+            1
+          ],
+          "receives": [
+            3,
+            1
+          ],
+          "actual": [
+            1.0,
+            2.0,
+            3.0,
+            102.0
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            102
+          ]
+        },
+        {
+          "sends": [
+            2,
+            1
+          ],
+          "receives": [
+            0,
+            1
+          ],
+          "actual": [
+            102.0
+          ],
+          "expected": [
+            102
+          ]
+        },
+        {
+          "sends": [
+            3,
+            0
+          ],
+          "receives": [
+            0,
+            0
+          ],
+          "actual": [],
+          "expected": []
+        }
+      ],
+      "cleanup_ms": 374.01276268064976
+    }
+  ],
+  "exitcodes": [
+    0,
+    0
+  ],
+  "execution_passed": true,
+  "watchdog": {
+    "timeout_detected": true,
+    "deadline_seconds": 2,
+    "exitcodes": [
+      -15,
+      -15
+    ],
+    "execution_passed": false,
+    "resource_confidence": "unknown"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "minideepinfer.moe_collective",
+    "--output",
+    "/tmp/probe-1215.json"
+  ],
+  "commit": "0bf77f5e163d6e76e263d51cbfd5f0d1fbc8f9b3",
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "processes": 2,
+  "devices": [
+    "npu:0",
+    "npu:1"
+  ],
+  "source_sha256": {
+    "moe_collective.py": "3c9b8ef0af212bc276f96e643f3e72631d4657f0ee846c6321d5a2659d3dbf1d",
+    "moe_evidence.py": "3e524d4157e9403ed5183ca29e4a1e2c61b9e27e9b58a62de3f6faffa7cc087e",
+    "moe_eplb.py": "278217db74e03e8b43e3ad7e0b3156f86853e7718c856100bec3368306ff7498"
+  },
+  "physical_ids": {
+    "npu:0": 2,
+    "npu:1": 3
+  },
+  "torch_npu": "2.10.0",
+  "cann": "9.0.0",
+  "backend": "hccl",
+  "tp": 1
+}
