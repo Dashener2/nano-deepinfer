@@ -33,6 +33,32 @@ class SlowRunner:
 
 
 class ArrivalTimeTests(unittest.TestCase):
+    def test_admission_reasons(self):
+        from benchmarks.metrics import enrich_trial
+        for capacity, concurrency, budget, reason in [(6,2,8,'kv_capacity'),(12,1,8,'concurrency'),(12,2,4,'budget')]:
+            clock = FakeClock()
+            work = [dict(name=n,prompt_ids=(1,2,3,4),max_new_tokens=2,arrival_ms=0) for n in 'ab']
+            t = drive_time(SlowRunner(clock),work,capacity=capacity,max_num_seqs=concurrency,
+                           token_budget=budget,chunked_prefill=True,clock=clock.clock,sleep=clock.sleep)
+            event = t['requests']['b']['admission_events'][0]
+            self.assertEqual(event['reason'],reason)
+            self.assertEqual(event['available'],capacity-5)
+            self.assertEqual(enrich_trial(t)['kv_blocked_requests'],int(reason=='kv_capacity'))
+        t = drive_time(SlowRunner(clock),work[:1],capacity=5,max_num_seqs=1,token_budget=4,
+                       chunked_prefill=True,clock=clock.clock,sleep=clock.sleep)
+        self.assertEqual(enrich_trial(t)['full_rounds'],1)
+        self.assertEqual(enrich_trial(t)['kv_blocked_rounds'],0)
+
+    def test_permanent_rejection(self):
+        from minideepinfer.batch_engine import BatchEngine
+        events = []
+        engine = BatchEngine(SlowRunner(FakeClock()),8,1,4,False,
+                             decision_observer=lambda rid,d: events.append(d['reason']))
+        for n in (9,5):
+            with self.assertRaises(ValueError):
+                engine.submit((1,)*n,1)
+        self.assertEqual(events,['permanent_capacity','permanent_budget'])
+
     def test_arrival_during_a_step_keeps_its_scheduled_timestamp(self):
         clock = FakeClock()
         workload = [

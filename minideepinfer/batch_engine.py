@@ -56,7 +56,7 @@ class BatchEngine:
     def __init__(self, runner: BatchRunner | DeferredBatchRunner, cache_capacity=128,
                  max_num_seqs=4, max_num_batched_tokens=None, chunked_prefill=False,
                  *, deferred=False, prefill_policy="fifo", prefill_backfill=False,
-                 admission_observer=None):
+                 admission_observer=None, decision_observer=None):
         budget = cache_capacity if max_num_batched_tokens is None else max_num_batched_tokens
         if type(max_num_seqs) is not int or max_num_seqs < 1:
             raise ValueError("max_num_seqs must be a positive integer")
@@ -88,11 +88,17 @@ class BatchEngine:
         self.prefill_policy = prefill_policy
         self.prefill_backfill = prefill_backfill
         self.admission_observer = admission_observer
+        self.decision_observer = decision_observer
         self._prefill_cursor = 0
         self._plans: tuple[Step, ...] = ()
         self._pending: BatchResult | None = None
 
     def submit(self, prompt_ids, max_new_tokens=4, eos_token_id=None) -> Request:
+        if self.decision_observer and type(max_new_tokens) is int and hasattr(prompt_ids, '__len__'):
+            required = len(prompt_ids) + max_new_tokens - 1
+            if required > self.cache.capacity or (not self.chunked_prefill and len(prompt_ids) > self.max_num_batched_tokens):
+                self._decision(f'req-{len(self._requests)}', required, self.max_num_batched_tokens,
+                               'permanent_capacity' if required > self.cache.capacity else 'permanent_budget')
         prompt = validate_request(prompt_ids, max_new_tokens, eos_token_id, self.cache.capacity)
         if not self.chunked_prefill and len(prompt) > self.max_num_batched_tokens:
             raise ValueError("whole prompt exceeds the batch token budget; enable chunked_prefill")
@@ -132,43 +138,52 @@ class BatchEngine:
                 plan = self._plan(request, slots, budget)
                 plans.append(plan)
                 budget -= len(plan.input_ids)
-        while self._waiting and len(self._running) < self.max_num_seqs and budget:
-            request = self._requests[self._waiting[0]]
-            if request.status == Status.CANCELLED:
-                self._waiting.popleft()
-                continue
-            required = len(request.prompt_ids) + request.max_new_tokens - 1
-            if required > self.cache.free_count or (not self.chunked_prefill and len(request.prompt_ids) > budget):
-                break
-            self._waiting.popleft()
-            self._running[request.request_id] = self.cache.reserve(request.request_id, required)
-            request.status = Status.RUNNING
-            self._notify_admit(request.request_id)
+        while (request := self._admit_one(budget)) is not None:
             plan = self._plan(request, self._running[request.request_id], budget)
             plans.append(plan)
             budget -= len(plan.input_ids)
         return tuple(plans)
 
-    def _admit_waiting(self, prefill_ids, budget):
-        while self._waiting and len(self._running) < self.max_num_seqs and budget:
+    def _admit_one(self, budget):
+        while self._waiting:
             request = self._requests[self._waiting[0]]
             if request.status == Status.CANCELLED:
                 self._waiting.popleft()
                 continue
             required = len(request.prompt_ids) + request.max_new_tokens - 1
-            if required > self.cache.free_count or (
-                    not self.chunked_prefill and len(request.prompt_ids) > budget):
-                break
+            if len(self._running) >= self.max_num_seqs:
+                reason = 'concurrency'
+            elif not budget:
+                reason = 'budget'
+            elif required > self.cache.free_count:
+                reason = 'kv_capacity'
+            elif not self.chunked_prefill and len(request.prompt_ids) > budget:
+                reason = 'budget'
+            else:
+                reason = 'admit'
+            self._decision(request.request_id, required, budget, reason)
+            if reason != 'admit':
+                return None
             self._waiting.popleft()
             self._running[request.request_id] = self.cache.reserve(request.request_id, required)
             request.status = Status.RUNNING
             self._notify_admit(request.request_id)
+            return request
+
+    def _admit_waiting(self, prefill_ids, budget):
+        while (request := self._admit_one(budget)) is not None:
             prefill_ids.append(request.request_id)
         return prefill_ids
 
     def _notify_admit(self, request_id):
         if self.admission_observer is not None:
             self.admission_observer("admit", request_id)
+
+    def _decision(self, request_id, required, budget, reason):
+        if self.decision_observer:
+            self.decision_observer(request_id, dict(reason=reason, required=required,
+                                   available=self.cache.free_count, budget=budget,
+                                   free_sequences=self.max_num_seqs-len(self._running)))
 
     def _decode_plans(self):
         plans = []
@@ -183,6 +198,7 @@ class BatchEngine:
         plans = self._decode_plans()
         budget = self.max_num_batched_tokens - len(plans)
         if budget <= 0:
+            self._admit_one(budget)
             return tuple(plans)
         prefill_ids = [request_id for request_id, slots in self._running.items()
                        if self._requests[request_id].num_cached_tokens <
@@ -201,6 +217,7 @@ class BatchEngine:
         plans = self._decode_plans()
         budget = self.max_num_batched_tokens - len(plans)
         if budget <= 0:
+            self._admit_one(budget)
             return tuple(plans)
         prefill_ids = [request_id for request_id, slots in self._running.items()
                        if self._requests[request_id].num_cached_tokens <

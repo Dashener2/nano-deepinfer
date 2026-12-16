@@ -125,9 +125,15 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
             record["admit_ns"] = clock()
             record["admit_round"] = completed
 
+    def decision(request_id, details):
+        if request_id in records:
+            record = records[request_id]
+            record['admission_events'].append(dict(request_id=record['name'], round=completed,
+                                                    at_ms=(clock()-start_ns)/1e6, **details))
+
     engine = BatchEngine(runner, capacity, max_num_seqs, token_budget, chunked_prefill,
                          prefill_policy=engine_policy, prefill_backfill=backfill,
-                         admission_observer=observe)
+                         admission_observer=observe, decision_observer=decision)
     original_run_batch = runner.run_batch
     batch_start = [None]
 
@@ -142,9 +148,12 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
                 record["first_execute_round"] = completed
                 if record["admit_ns"] is None:
                     raise RuntimeError("admission observer did not fire before execution")
-        return original_run_batch(steps)
+        result = original_run_batch(steps)
+        batch_end[0] = clock()
+        return result
 
     runner.run_batch = capture
+    batch_end = [None]
     start_ns = clock()
 
     def active():
@@ -165,6 +174,7 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
                     enqueue_ns=stamp, enqueue_round=completed, admit_ns=None,
                     admit_round=None, first_execute_ns=None, first_execute_round=None,
                     commit_ns=[], finish_ns=None,
+                    admission_events=[],
                     prompt_tokens=len(entry["prompt_ids"]), request=request)
             if not due and pending and not active():
                 target = start_ns + pending[0]["arrival_ms"] * 1e6
@@ -193,6 +203,8 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
                 if output.finish_reason is not None and record["finish_ns"] is None:
                     record["finish_ns"] = ended
             rounds.append(dict(
+                start_ms=(step_start-start_ns)/1e6, end_ms=(ended-start_ns)/1e6,
+                runner_ms=(batch_end[0]-batch_start[0])/1e6,
                 index=completed, wall_ms=(ended - step_start) / 1e6, schedule_ms=schedule_ms,
                 prefill_tokens=sum(len(step.input_ids) for step in steps if step.phase == "prefill"),
                 decode_tokens=sum(len(step.input_ids) for step in steps if step.phase == "decode"),
@@ -221,6 +233,9 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
         requests[record["name"]] = dict(
             prompt_tokens=record["prompt_tokens"],
             scheduled_arrival_ms=(scheduled - start_ns) / 1e6,
+            first_execute_ms=(record['first_execute_ns']-scheduled)/1e6,
+            deliveries_ms=[(t-start_ns)/1e6 for t in times],
+            tpot_ms=(times[-1]-times[0])/1e6/(len(times)-1) if len(times)>1 else None,
             enqueue_ms=(record["enqueue_ns"] - scheduled) / 1e6,
             admit_ms=(record["admit_ns"] - scheduled) / 1e6,
             queue_wait_ms=(record["admit_ns"] - record["enqueue_ns"]) / 1e6,
@@ -234,6 +249,7 @@ def drive_time(runner, workload, *, capacity, max_num_seqs, token_budget,
             output_tokens=len(times), finish=record["request"].finish_reason,
             short=record["prompt_tokens"] < 64,
             max_stall_rounds=max_stall(names_in_round, record["name"]),
+            admission_events=record['admission_events'],
         )
     elapsed_ms = (end_ns - start_ns) / 1e6
     total_tokens = sum(row["output_tokens"] for row in requests.values())
@@ -329,7 +345,7 @@ def summarize(trials, policy):
 def run(model_directory, device="npu:0", repeats=3, policies=("fifo", "round_robin"),
         output=None, workload_path=None, workload_out=None,
         capacity=512, max_num_seqs=3, token_budget=16, scale_requests=0,
-        scale_seed=2026, scale_span_ms=6000, synthetic=False):
+        scale_seed=2026, scale_span_ms=6000, synthetic=False, chunked_prefill=True):
     if type(repeats) is not int or not 1 <= repeats <= 5:
         raise ValueError("repeats must be between 1 and 5")
     allowed = ("fifo", "admit_first", "round_robin", "round_robin_backfill")
@@ -388,7 +404,7 @@ def run(model_directory, device="npu:0", repeats=3, policies=("fifo", "round_rob
         for policy in order:
             runner = ModelRunner(model, capacity)
             trial = drive_time(runner, workload, capacity=capacity, max_num_seqs=max_num_seqs,
-                               token_budget=budget, chunked_prefill=True,
+                                token_budget=budget, chunked_prefill=chunked_prefill,
                                prefill_policy=policy)
             trial.update(repeat=repeat)
             trials.append(trial)
@@ -405,7 +421,7 @@ def run(model_directory, device="npu:0", repeats=3, policies=("fifo", "round_rob
         model=name, device=device, dtype="float32",
         python=platform.python_version(), torch=torch.__version__,
         repeats=repeats, capacity=capacity, max_num_seqs=max_num_seqs,
-        token_budget=budget, chunked_prefill=True, eos_disabled=True,
+        token_budget=budget, chunked_prefill=chunked_prefill, eos_disabled=True,
         workload=workload,
         scope="fixed-time offline arrivals on one process; time.sleep models idle gaps; "
               "requests arriving during a step are enqueued after it but keep their scheduled "
