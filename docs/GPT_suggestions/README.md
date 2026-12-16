@@ -4,11 +4,17 @@
 
 项目方向保持不变：**基于 mini-deepinfer 二次开发**，完善混合调度、PD 分离、KV 量化、MoE/EPLB。不要求重写现有引擎。
 
+## 第一轮多 Agent 协作
+
+[协作规范](00_multi_agent_coordination/README.md) · [任务板](00_multi_agent_coordination/TASK_BOARD.md) · [设备分配](00_multi_agent_coordination/RESOURCE_ALLOCATION.md) · [分支与接口](00_multi_agent_coordination/BRANCH_POLICY.md) · [集成验收](00_multi_agent_coordination/INTEGRATION_CHECKLIST.md)
+
+本轮 A 继续 BENCH-002B，B/C 分别执行 PROF-001/002，D 独立执行 BENCH-004。以任务板为准，公共文件由协调者维护。
+
 ## 跨模块评测
 
 [BENCH-001～005：公开数据评测任务书](05_public_benchmarks/2026-12-15_01.md)（2026-12-15）。先做 Azure 时间轨迹转换和单设备四策略对照，再开展 PD 配比、LongBench 量化质量和真实 MoE 路由回放。首轮实施反馈见 [2026-12-16_feedback_01.md](05_public_benchmarks/2026-12-16_feedback_01.md)。
 
-[BENCH-002B：调度性能归因与参数敏感性分析](05_public_benchmarks/2026-12-16_02.md)（2026-12-16，待实施）。先修正重复汇总、达标吞吐和 KV 阻塞统计，复核首轮数据，再开展单设备消融。暂缓 BENCH-003～005。
+[BENCH-002B：调度性能归因与参数敏感性分析](05_public_benchmarks/2026-12-16_02.md)（2026-12-16，已有部分提交）。先修正重复汇总、达标吞吐和 KV 阻塞统计，复核首轮数据，再开展单设备消融。暂缓 BENCH-003、005。
 
 [PROF-001～003：单设备基线与 CPU–NPU 等待分析](06_profiling_optimization/2026-12-16_01.md)（2026-12-16，待实施）。复用 BENCH-002B，分开测量 Prefill、Decode 和混合负载，用时间线与配对实验核实瓶颈。
 
