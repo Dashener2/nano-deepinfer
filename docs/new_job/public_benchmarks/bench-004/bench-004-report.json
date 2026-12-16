@@ -1,0 +1,32 @@
+{
+  "bench": "BENCH-004",
+  "status": "blocked_on_model",
+  "branch": "feat/bench-004",
+  "base": "b7b2d6d",
+  "model": "/home/daizijian/shener/shared_models/Qwen3.5-0.8B",
+  "model_ready": false,
+  "device": "physical NPU 8 / container npu:0",
+  "dataset_manifest": "docs/new_job/public_benchmarks/bench-004/longbench-v1-manifest.json",
+  "formats": [
+    "fp32",
+    "int8_head",
+    "int8_group"
+  ],
+  "tasks": [
+    "passage_retrieval_en",
+    "passage_retrieval_zh",
+    "multifieldqa_en",
+    "multifieldqa_zh",
+    "lcc"
+  ],
+  "samples_per_task": 20,
+  "metrics": {
+    "passage_retrieval": "Accuracy",
+    "multifieldqa": "F1",
+    "lcc": "normalized character edit similarity"
+  },
+  "execution": "not_run",
+  "results": null,
+  "blocked_reason": "shared Qwen3.5-0.8B directory does not exist; no other Agent workspace/model/device was used",
+  "cpu_tests": "tests/test_longbench_kv.py"
+}
