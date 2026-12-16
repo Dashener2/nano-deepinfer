@@ -6,7 +6,7 @@
 
 ## 跨模块评测
 
-[BENCH-001～005：公开数据评测任务书](05_public_benchmarks/2026-12-15_01.md)（2026-12-15）。先做 Azure 时间轨迹转换和单设备四策略对照，再开展 PD 配比、LongBench 量化质量和真实 MoE 路由回放。实施反馈追加到 `05_public_benchmarks/`。
+[BENCH-001～005：公开数据评测任务书](05_public_benchmarks/2026-12-15_01.md)（2026-12-15）。先做 Azure 时间轨迹转换和单设备四策略对照，再开展 PD 配比、LongBench 量化质量和真实 MoE 路由回放。首轮实施反馈见 [2026-12-16_feedback_01.md](05_public_benchmarks/2026-12-16_feedback_01.md)。
 
 ## 首轮建议
 

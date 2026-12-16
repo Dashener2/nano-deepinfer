@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-16",
+  "reports": [
+    {
+      "file": "code-high.json",
+      "bytes": 13086904,
+      "sha256": "2e7fdace30fcacce62f3949585c2b49fac373c6328d69a7df61ab73a723e782a",
+      "note": "full per-request/per-round report; intentionally not committed as large log"
+    },
+    {
+      "file": "code-light.json",
+      "bytes": 14691431,
+      "sha256": "465acc51348a43f6205c4157346085b40d218cb0bf7c02c25d3dfa8040db5cc7",
+      "note": "full per-request/per-round report; intentionally not committed as large log"
+    },
+    {
+      "file": "code-medium.json",
+      "bytes": 13662657,
+      "sha256": "0b69adef25127004e82230d24569e092c21a2bf8c8b27c3714b4e2b96d43b8ea",
+      "note": "full per-request/per-round report; intentionally not committed as large log"
+    },
+    {
+      "file": "conversation-high.json",
+      "bytes": 21318779,
+      "sha256": "1b7534b3b71f31e05c2a85d7b3da345b748f1ec5ac8e17ebce28024f25fe2931",
+      "note": "full per-request/per-round report; intentionally not committed as large log"
+    },
+    {
+      "file": "conversation-light.json",
+      "bytes": 23194936,
+      "sha256": "7a42590413acc2547211345451d867c965f1339cffeefa547398c274d9b9cdae",
+      "note": "full per-request/per-round report; intentionally not committed as large log"
+    },
+    {
+      "file": "conversation-medium.json",
+      "bytes": 21577376,
+      "sha256": "c8b178c14591ac342013010e62078fae6dfab9cef959017c29cf435b85b2d5cb",
+      "note": "full per-request/per-round report; intentionally not committed as large log"
+    },
+    {
+      "file": "representative-trace.json",
+      "bytes": 136034,
+      "sha256": "c15d1129396190f9888ed17fe21d4bf267bc20b43247b35370d6cbafd8cdd6d6",
+      "note": "full per-request/per-round report; intentionally not committed as large log"
+    }
+  ]
+}
