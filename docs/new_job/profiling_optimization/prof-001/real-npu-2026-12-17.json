@@ -68,5 +68,20 @@
       "/dev/davinci4+/dev/davinci5",
       "all device nodes + ASCEND_RT_VISIBLE_DEVICES=4"
     ]
+  },
+  "correction_2026_12_17": {
+    "reason": "旧 Markdown 混用了 timeline prefill 433.78ms 与 light elapsed 573.25ms",
+    "corrected_13_8": {
+      "off_elapsed_ms": 535.946995,
+      "light_elapsed_ms": 573.249421,
+      "light_phase_sum_ms": 572.9687,
+      "timeline_elapsed_ms": 1317.921685,
+      "timeline_phase_sum_ms": 796.953176,
+      "prefill_events": 1,
+      "decode_events": 7,
+      "commit_events": 1,
+      "outputs_identical": true,
+      "clean": true
+    }
   }
 }

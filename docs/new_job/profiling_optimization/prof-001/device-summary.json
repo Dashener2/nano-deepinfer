@@ -1,0 +1,199 @@
+{
+  "opfile": "/tmp/prof-work/export_only_prof_dir/npu1-11_1295520_20261217093153489_ascend_pt/PROF_000001_20261217093153501_01295520FPAALBGO/mindstudio_profiler_output/op_summary_20261217093224.csv",
+  "total_op_time_us": 833811.9450000493,
+  "top10": [
+    {
+      "name": "aclnnMatmul_MatMulCommon_MatMulV2",
+      "calls": 12716,
+      "sum_us": 264776.347,
+      "share": 0.3175
+    },
+    {
+      "name": "aclnnMul_MulAiCore_Mul",
+      "calls": 41556,
+      "sum_us": 201951.48,
+      "share": 0.2422
+    },
+    {
+      "name": "aclnnReduceSum_ReduceSumOpAiCore_ReduceSum",
+      "calls": 9360,
+      "sum_us": 87221.783,
+      "share": 0.1046
+    },
+    {
+      "name": "aclnnMul_SliceAiCore_Slice",
+      "calls": 11160,
+      "sum_us": 50365.172,
+      "share": 0.0604
+    },
+    {
+      "name": "aclnnAdd_AddAiCore_Add",
+      "calls": 12432,
+      "sum_us": 39380.073,
+      "share": 0.0472
+    },
+    {
+      "name": "aclnnMean_ReduceMeanAiCore_ReduceMean",
+      "calls": 5372,
+      "sum_us": 23391.872,
+      "share": 0.0281
+    },
+    {
+      "name": "aclnnPowTensorScalar_PowsAiCore_Pows",
+      "calls": 7820,
+      "sum_us": 18914.904,
+      "share": 0.0227
+    },
+    {
+      "name": "aclnnAdds_AddAiCore_Add",
+      "calls": 13192,
+      "sum_us": 16519.478,
+      "share": 0.0198
+    },
+    {
+      "name": "aclnnMatmul_TransposeAiCore_Transpose",
+      "calls": 840,
+      "sum_us": 13375.204,
+      "share": 0.016
+    },
+    {
+      "name": "aclnnCat_ConcatD_ConcatD",
+      "calls": 2924,
+      "sum_us": 12691.063,
+      "share": 0.0152
+    }
+  ],
+  "device_window_us": 4149551.5,
+  "largest_gaps": [
+    {
+      "gap_us": 57695.5,
+      "before": [
+        "aclnnMul_MulAiCore_Mul",
+        1797499913735490.5,
+        5.121
+      ],
+      "after": [
+        "aclnnMatmul_MatMulCommon_MatMulV2",
+        1797499913793191.0,
+        28.064
+      ]
+    },
+    {
+      "gap_us": 25209.0,
+      "before": [
+        "aclnnCat_ConcatD_ConcatD",
+        1797499913797230.8,
+        8.662
+      ],
+      "after": [
+        "aclnnMul_SliceAiCore_Slice",
+        1797499913822448.5,
+        8.922
+      ]
+    },
+    {
+      "gap_us": 18713.25,
+      "before": [
+        "aclnnMul_MulAiCore_Mul",
+        1797499913696322.8,
+        10.222
+      ],
+      "after": [
+        "aclnnCat_ConcatD_ConcatD",
+        1797499913715046.2,
+        3.041
+      ]
+    },
+    {
+      "gap_us": 16070.25,
+      "before": [
+        "aclnnPowTensorScalar_PowsAiCore_Pows",
+        1797499913717013.8,
+        14.623
+      ],
+      "after": [
+        "aclnnMean_ReduceMeanAiCore_ReduceMean",
+        1797499913733098.5,
+        10.122
+      ]
+    },
+    {
+      "gap_us": 13120.25,
+      "before": [
+        "aclnnBitwiseOrTensor_LogicalOrAiCore_LogicalOr",
+        1797499913670942.8,
+        1.22
+      ],
+      "after": [
+        "aclnnEmbedding_GatherV2AiCore_GatherV2",
+        1797499913684064.2,
+        7.021
+      ]
+    },
+    {
+      "gap_us": 6662.5,
+      "before": [
+        "aclnnPowTensorScalar_PowsAiCore_Pows",
+        1797499913824115.8,
+        13.542
+      ],
+      "after": [
+        "aclnnReduceSum_ReduceSumOpAiCore_ReduceSum",
+        1797499913830791.8,
+        12.642
+      ]
+    },
+    {
+      "gap_us": 5574.75,
+      "before": [
+        "aclnnNeTensor_NotEqualAiCore_NotEqual",
+        1797499913663015.0,
+        14.503
+      ],
+      "after": [
+        "aclnnLtTensor_LessAiCore_Less",
+        1797499913668604.2,
+        9.522
+      ]
+    },
+    {
+      "gap_us": 4829.25,
+      "before": [
+        "aclnnMatmul_TransposeAiCore_Transpose",
+        1797499913877209.5,
+        15.383
+      ],
+      "after": [
+        "aclnnMatmul_BatchMatMulNd_BatchMatMulV2",
+        1797499913882054.2,
+        7.341
+      ]
+    },
+    {
+      "gap_us": 3162.0,
+      "before": [
+        "aclnnReciprocal_ReciprocalAiCore_Reciprocal",
+        1797499913691004.5,
+        1.08
+      ],
+      "after": [
+        "aclnnMuls_MulAiCore_Mul",
+        1797499913694167.5,
+        1.4
+      ]
+    },
+    {
+      "gap_us": 2997.0,
+      "before": [
+        "aclnnArange_ArangeAiCore_Range",
+        1797499913684428.8,
+        8.662
+      ],
+      "after": [
+        "aclnnDivs_RealDivAiCore_RealDiv",
+        1797499913687434.5,
+        1.14
+      ]
+    }
+  ]
+}
