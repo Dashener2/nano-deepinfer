@@ -36,8 +36,9 @@ class Figure:
                           f'<path d="{tip}" fill="{color}"/>')
 
     def save(self, name):
-        (DOC / 'assets' / f'nano-{name}.svg').write_text(
-            '\n'.join(self.lines + ['</g></svg>', '']), encoding='utf-8', newline='\n')
+        target = DOC / 'assets' / f'nano-{name}.svg'
+        with target.open('w', encoding='utf-8', newline='\n') as handle:
+            handle.write('\n'.join(self.lines + ['</g></svg>', '']))
 
 
 def architecture():
