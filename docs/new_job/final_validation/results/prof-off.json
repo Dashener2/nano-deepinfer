@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "run_id": "prof-off",
+  "mode": "off",
+  "config": {
+    "mode": "off",
+    "output_dir": "docs/new_job/final_validation/results",
+    "run_id": "prof-off",
+    "case_id": "qwen35-prof001",
+    "repeat": 0,
+    "device": "npu:1",
+    "warmup": 1,
+    "command": []
+  },
+  "metadata": {
+    "model": "model",
+    "device": "npu:1",
+    "dtype": "float32",
+    "prompt_tokens": 13,
+    "max_new_tokens": 8,
+    "compute": "greedy"
+  },
+  "python": "3.11.15",
+  "events": [],
+  "timeline_available": false,
+  "timeline_error": null,
+  "status": "passed",
+  "output_tokens": [
+    198,
+    32,
+    13,
+    2912,
+    198,
+    33,
+    13,
+    3439
+  ],
+  "elapsed_ms": 448.844532,
+  "service_elapsed_ms": 448.844532,
+  "phase_sum_ms": 0,
+  "phase_union_ms": 0.0,
+  "service_start_ns": 4878661494827302,
+  "service_end_ns": 4878661943671834,
+  "warmup_runs": 1,
+  "warmup_ms": 414.119481,
+  "decode_api": "item",
+  "clean": true,
+  "output_sha256": "5c3cdc5480b6511074208c09908302cd4273f6b5b604f348802e000003d3c011",
+  "report_path": "docs/new_job/final_validation/results/prof-off.json"
+}

@@ -1,0 +1,202 @@
+{
+  "passed": false,
+  "device": "npu:1",
+  "dtype": "bfloat16",
+  "atol": 0.125,
+  "rtol": 0.01,
+  "packages": {
+    "torch": "2.10.0+cpu",
+    "torch-npu": "2.10.0",
+    "transformers": "5.5.3",
+    "safetensors": "0.7.0"
+  },
+  "steps": [
+    {
+      "phase": "prefill",
+      "context_tokens": 5,
+      "input_ids": [
+        760,
+        6511,
+        314,
+        9338,
+        369
+      ],
+      "is_last_prompt_chunk": true,
+      "reference": {
+        "passed": true,
+        "max_abs": 0.125,
+        "rms": 0.023042265325784683,
+        "top1_agreement": 1.0
+      },
+      "reference_cached": {
+        "passed": true,
+        "max_abs": 0.125,
+        "rms": 0.023042265325784683,
+        "top1_agreement": 1.0
+      },
+      "full_recompute": {
+        "passed": true,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "top1_agreement": 1.0
+      },
+      "reference_cache_recompute": {
+        "passed": true,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "top1_agreement": 1.0
+      }
+    },
+    {
+      "phase": "decode",
+      "context_tokens": 6,
+      "input_ids": [
+        11751
+      ],
+      "is_last_prompt_chunk": true,
+      "reference": {
+        "passed": false,
+        "max_abs": 0.15625,
+        "rms": 0.037541698664426804,
+        "top1_agreement": 1.0
+      },
+      "reference_cached": {
+        "passed": false,
+        "max_abs": 0.171875,
+        "rms": 0.03592546284198761,
+        "top1_agreement": 1.0
+      },
+      "full_recompute": {
+        "passed": true,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "top1_agreement": 1.0
+      },
+      "reference_cache_recompute": {
+        "passed": false,
+        "max_abs": 0.1484375,
+        "rms": 0.028821663931012154,
+        "top1_agreement": 1.0
+      }
+    },
+    {
+      "phase": "decode",
+      "context_tokens": 7,
+      "input_ids": [
+        13
+      ],
+      "is_last_prompt_chunk": true,
+      "reference": {
+        "passed": true,
+        "max_abs": 0.119140625,
+        "rms": 0.024033598601818085,
+        "top1_agreement": 1.0
+      },
+      "reference_cached": {
+        "passed": false,
+        "max_abs": 0.140625,
+        "rms": 0.026421483606100082,
+        "top1_agreement": 1.0
+      },
+      "full_recompute": {
+        "passed": true,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "top1_agreement": 1.0
+      },
+      "reference_cache_recompute": {
+        "passed": true,
+        "max_abs": 0.125,
+        "rms": 0.02746528387069702,
+        "top1_agreement": 1.0
+      }
+    },
+    {
+      "phase": "decode",
+      "context_tokens": 8,
+      "input_ids": [
+        561
+      ],
+      "is_last_prompt_chunk": true,
+      "reference": {
+        "passed": true,
+        "max_abs": 0.125,
+        "rms": 0.02373717911541462,
+        "top1_agreement": 1.0
+      },
+      "reference_cached": {
+        "passed": false,
+        "max_abs": 0.1484375,
+        "rms": 0.03029913268983364,
+        "top1_agreement": 1.0
+      },
+      "full_recompute": {
+        "passed": true,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "top1_agreement": 1.0
+      },
+      "reference_cache_recompute": {
+        "passed": false,
+        "max_abs": 0.15625,
+        "rms": 0.03038044460117817,
+        "top1_agreement": 1.0
+      }
+    },
+    {
+      "phase": "decode",
+      "context_tokens": 9,
+      "input_ids": [
+        4087
+      ],
+      "is_last_prompt_chunk": true,
+      "reference": {
+        "passed": false,
+        "max_abs": 0.1875,
+        "rms": 0.029545599594712257,
+        "top1_agreement": 1.0
+      },
+      "reference_cached": {
+        "passed": false,
+        "max_abs": 0.1640625,
+        "rms": 0.031557828187942505,
+        "top1_agreement": 1.0
+      },
+      "full_recompute": {
+        "passed": true,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "top1_agreement": 1.0
+      },
+      "reference_cache_recompute": {
+        "passed": false,
+        "max_abs": 0.15625,
+        "rms": 0.03241401165723801,
+        "top1_agreement": 1.0
+      }
+    }
+  ],
+  "prompt_ids": [
+    760,
+    6511,
+    314,
+    9338,
+    369
+  ],
+  "forced_ids": [
+    11751,
+    13,
+    561,
+    4087
+  ],
+  "prefill_chunk_size": null,
+  "source_sha256": {
+    "minideepinfer/model_runner.py": "9008e83f345877e597b83c443237c8f2052372e8d7274bb297ef20a2e8902804",
+    "minideepinfer/models/qwen2.py": "770cc9d762acec84275ac9ca8aa49bcacf21ce6b1775aa28ffe8c662f80cb4af",
+    "minideepinfer/tensor_cache.py": "45fbf511bd21c9ead0e07fdab74ddf9efc10fc7c132c8c828df6ac29b10fc28c",
+    "minideepinfer/verify.py": "6eebba920e35c74f694170e13638a9b4c80ab63314499738292ee1ed707e1230",
+    "minideepinfer/models/qwen3_5.py": "91d0bcfce1782387d4ce0563a48e91817f0a74b6929e7cc86cfb5b02b01c9ae8",
+    "minideepinfer/hybrid_cache.py": "a82a85743b9e8a880a93dd30370f2375b1e73797063adb76d28a93c8c8d6ee70"
+  },
+  "reference_mode": "native"
+}

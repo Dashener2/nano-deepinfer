@@ -1,0 +1,276 @@
+{
+  "git_sha": "4d9324ff3c735a11df0812c8ccb105dd432a1dba",
+  "final_branch_head": "c3a151e",
+  "feature_ancestors": [
+    "fa4130b",
+    "e3e26ff",
+    "51bddd2",
+    "0228868"
+  ],
+  "status": "PARTIAL",
+  "cpu_tests": {
+    "discovered": 371,
+    "passed_effective": 359,
+    "failures": 5,
+    "errors": 5,
+    "skipped": 2,
+    "raw_full_invocation": "FAILED: 5 failures, 5 errors, 2 skips",
+    "error_context": "4 Transformers reference version errors plus 1 worktree GIT_DIR context error. test_prof_precision_report passes with GIT_DIR configured."
+  },
+  "focused_tests": {
+    "command": "tests.test_bench_002c tests.test_kv_quant tests.test_pd tests.test_pd_codec tests.test_pd_runtime tests.test_moe_eplb tests.test_moe_placement tests.test_eplb_control",
+    "result": "PASS"
+  },
+  "render_overview": "PASS",
+  "npu_smoke": {
+    "fp32_verify": {
+      "status": "PASS",
+      "device": "npu:1",
+      "steps": 6
+    },
+    "bf16_verify": {
+      "status": "KNOWN_FAILURE",
+      "passed": false,
+      "reference_mode": "native"
+    },
+    "fp16_basic": {
+      "status": "passed",
+      "tokens": [
+        369,
+        264,
+        913,
+        314,
+        15728,
+        421,
+        369,
+        8677
+      ],
+      "finish": "length",
+      "clean": true
+    },
+    "process-int8_head": {
+      "status": "PASS",
+      "workers_stopped": true,
+      "clean_prefill": true,
+      "clean_decode": true
+    },
+    "process-int8_group": {
+      "status": "PASS",
+      "workers_stopped": true,
+      "clean_prefill": true,
+      "clean_decode": true
+    },
+    "prof-off": {
+      "status": "passed",
+      "mode": "off",
+      "clean": true,
+      "report_path": "docs/new_job/final_validation/results/prof-off.json"
+    },
+    "prof-light": {
+      "status": "passed",
+      "mode": "light",
+      "clean": true,
+      "report_path": "docs/new_job/final_validation/results/prof-light.json"
+    },
+    "prof-timeline": {
+      "status": "passed",
+      "mode": "timeline",
+      "clean": true,
+      "report_path": "docs/new_job/final_validation/results/prof-timeline.json"
+    },
+    "bench002c": {
+      "status": "PASS",
+      "checks": {
+        "output_equal": true,
+        "all_clean": true,
+        "baseline_has_no_chunk": true,
+        "relaxed_has_no_chunk": true,
+        "actual_chunk_observed": true,
+        "candidate_chunk_observed": true
+      },
+      "groups": 3,
+      "trials": 9
+    }
+  },
+  "known_issues": [
+    "BF16 Qwen3.5 recurrent reference requires Transformers 5.12.1 and known batch numeric divergence remains",
+    "FP16 basic inference passes but no FP16 reference accuracy claim",
+    "Profiler timeline generated with CANN parse warnings about short RECORD schedule",
+    "Full suite raw command has worktree/GIT_DIR provenance context when run without the container Git environment"
+  ],
+  "artifacts": [
+    {
+      "file": "batch3.log",
+      "bytes": 652,
+      "sha256": "94c0a834446c14e25538e34ac589fee7dbac82d004727dac0ac0e1d5225e8ca6"
+    },
+    {
+      "file": "batch3.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "bench002c-formal.json",
+      "bytes": 503771,
+      "sha256": "1a32850129161f61c1c55096a785ce3f899d9aa23f39d98c2b092d968f4e8797"
+    },
+    {
+      "file": "bf16-verify.json",
+      "bytes": 4854,
+      "sha256": "c16391f52a38646fb4cd610086f55bece8559a9cc8f5e403314e7ab20ac2ffb2"
+    },
+    {
+      "file": "bf16-verify.log",
+      "bytes": 5619,
+      "sha256": "e07df345298a8504567d4576fff51c8922151da2b1692eb8628cfaa5278ef26a"
+    },
+    {
+      "file": "bf16-verify.rc",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "file": "focused.log",
+      "bytes": 140,
+      "sha256": "bb942e04abc08f86c70c4c9450860476358944db4f3a7b7c2585738502cd7ad1"
+    },
+    {
+      "file": "focused.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "fp16-basic.json",
+      "bytes": 111,
+      "sha256": "dddf32f8611dab2968274e3b4b10de56b12dbcea81013993e7505a57570db762"
+    },
+    {
+      "file": "fp16-basic.log",
+      "bytes": 367,
+      "sha256": "acb4c9cb52d3982f738c568288cd3a1ac38a406db74aded5ee97702c2c3f310c"
+    },
+    {
+      "file": "fp16-basic.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "fp32-verify.json",
+      "bytes": 5917,
+      "sha256": "40b4458475edf9bf0262e65a114b330a77f474c5edc71a761909e2e21f2cec78"
+    },
+    {
+      "file": "fp32-verify.log",
+      "bytes": 6765,
+      "sha256": "ea11119252467f5ebbfc3e5eefc54a9fe471d098e701e9ab873c92ec5dd43b38"
+    },
+    {
+      "file": "fp32-verify.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "full-unittest.log",
+      "bytes": 75041,
+      "sha256": "9cb8160ec2105f8e1fd7cca8ae2dcd943935087f7316e20ec8d387e51a63d650"
+    },
+    {
+      "file": "process-int8_group.json",
+      "bytes": 24284,
+      "sha256": "dd0a8f97de8d48c41a09fe4da16b51a041c24f36216cb70f37866cb0cdc09e3f"
+    },
+    {
+      "file": "process-int8_group.log",
+      "bytes": 1359,
+      "sha256": "95d01324457309612cb46edbe988bfe38e4fd2cc9bb918687d987461375f3ef7"
+    },
+    {
+      "file": "process-int8_group.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "process-int8_head.json",
+      "bytes": 24721,
+      "sha256": "6fa904da0b5469d18f1b4c7acc6ab5686519b38f4a81ed5084c22ca1000f0e8f"
+    },
+    {
+      "file": "process-int8_head.log",
+      "bytes": 1366,
+      "sha256": "c553856de84a739b85fdf9c9da0940d288fbcbdd37c208b0e1e96ea91c93b8c4"
+    },
+    {
+      "file": "process-int8_head.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "prof-light.json",
+      "bytes": 4673,
+      "sha256": "61aaa66b665d3430292f305ede53796494b50fa01e51230d40f66cecfdd78eee"
+    },
+    {
+      "file": "prof-light.log",
+      "bytes": 503,
+      "sha256": "9beaf3aba745fd2450405ec14f5e7e2759a9d7b954668d60ab409b590c01921e"
+    },
+    {
+      "file": "prof-light.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "prof-off.json",
+      "bytes": 1110,
+      "sha256": "0e97a8dff6afdf625ff784eb9ad2922f8b46ed7f13804e0de896a9b2bc0ef818"
+    },
+    {
+      "file": "prof-off.log",
+      "bytes": 501,
+      "sha256": "fe15d917286b295cdd0402b349de03c45ed115b27246b6f7197df38f02640742"
+    },
+    {
+      "file": "prof-off.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "prof-precision.log",
+      "bytes": 100,
+      "sha256": "4b8e6928311e7835ac49d9f277f4cd43630a5a143b7f06d206def3db3c088e74"
+    },
+    {
+      "file": "prof-precision.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "prof-timeline.json",
+      "bytes": 4805,
+      "sha256": "4103021869def3b4ef491d2716a7af0b58542ab35b9d9d1e846daa941f38f110"
+    },
+    {
+      "file": "prof-timeline.log",
+      "bytes": 1401,
+      "sha256": "312891d63d25403e2ac1e0f77a2225985dda58d746a4b0565200da92f30f08d7"
+    },
+    {
+      "file": "prof-timeline.rc",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ],
+  "validation_commit": "c3a151e",
+  "remote_main": "4d9324ff3c735a11df0812c8ccb105dd432a1dba",
+  "branch": "test/final-integration",
+  "full_cpu_command": "python3 -B -m unittest discover -s tests -v",
+  "focused_passed": 41,
+  "prof_precision_passed": 2,
+  "external_artifacts": [
+    {
+      "path": "/tmp/final-validation-prof-timeline.trace.json",
+      "bytes": 36688219,
+      "sha256": "a270af0c67f990ae3b7080faecbe051166c4adbc50f332295112783874e8d9aa"
+    }
+  ]
+}
