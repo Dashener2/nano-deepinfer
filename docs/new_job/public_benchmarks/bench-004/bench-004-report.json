@@ -1,0 +1,1 @@
+{"benchmark":"BENCH-004","cpu_implementation":"f3f8ad6","tasks":4,"samples":80,"paired_predictions":240,"cpu_report":"BENCH-004-report.md","npu_followup":"../bench-004b/README.md","model":"/home/daizijian/shared_models/Qwen3.5-0.8B"}

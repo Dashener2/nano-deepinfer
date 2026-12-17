@@ -1,0 +1,950 @@
+{
+  "benchmark": "LongBench-v1",
+  "dataset_repo": "zai-org/LongBench",
+  "archive_sha256": "cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64",
+  "selection_seed": 2026,
+  "samples_per_task": 20,
+  "tasks": {
+    "passage_retrieval_en": {
+      "file": "data/passage_retrieval_en.jsonl",
+      "file_sha256": "0f34d2955bfc9bd21ccaa3f4c5aa4e41263aaf83d3fb6002ff7118c134f1eabd",
+      "total": 200,
+      "selected": [
+        {
+          "index": 192,
+          "id": "b1ae83c13b038fdf1289f2acf941e953d4813b914f31f866",
+          "length": 9019,
+          "language": "en",
+          "answers": [
+            "Paragraph 24"
+          ]
+        },
+        {
+          "index": 11,
+          "id": "aea9522fd0bc34379944ded926003b0570fe34095eed5764",
+          "length": 10178,
+          "language": "en",
+          "answers": [
+            "Paragraph 30"
+          ]
+        },
+        {
+          "index": 27,
+          "id": "88e4f74376126f62f0f422c2532d2baaaab48998509bea6f",
+          "length": 9513,
+          "language": "en",
+          "answers": [
+            "Paragraph 6"
+          ]
+        },
+        {
+          "index": 155,
+          "id": "8b2039b9bc84be0962f5642e709224df49953d9ef24bea85",
+          "length": 7814,
+          "language": "en",
+          "answers": [
+            "Paragraph 2"
+          ]
+        },
+        {
+          "index": 41,
+          "id": "757b90f375deb27abcf0244be3b6f901c39f4a51e6c1d25a",
+          "length": 10004,
+          "language": "en",
+          "answers": [
+            "Paragraph 26"
+          ]
+        },
+        {
+          "index": 45,
+          "id": "27fc8231a08403f15b65d1dc7bdb4c64936344bb26697d1e",
+          "length": 10742,
+          "language": "en",
+          "answers": [
+            "Paragraph 23"
+          ]
+        },
+        {
+          "index": 135,
+          "id": "3570430028ff232da3619ad4dd68c8b50df20a137e92c899",
+          "length": 9412,
+          "language": "en",
+          "answers": [
+            "Paragraph 24"
+          ]
+        },
+        {
+          "index": 10,
+          "id": "3904ff19a3fb00b1dc090b36de6a31b5a1f609402e6d6fdd",
+          "length": 9273,
+          "language": "en",
+          "answers": [
+            "Paragraph 22"
+          ]
+        },
+        {
+          "index": 95,
+          "id": "b935d8af4ca892e8f1dfb9af0ade863eb5bc9f1bc4e7099b",
+          "length": 10347,
+          "language": "en",
+          "answers": [
+            "Paragraph 13"
+          ]
+        },
+        {
+          "index": 100,
+          "id": "5a61c459d1ed6095d953951f6f1a5c9cc73c81fc09a71576",
+          "length": 9251,
+          "language": "en",
+          "answers": [
+            "Paragraph 19"
+          ]
+        },
+        {
+          "index": 84,
+          "id": "bf68b26de857397a8131824676d76f187b079b318c389bc9",
+          "length": 10176,
+          "language": "en",
+          "answers": [
+            "Paragraph 18"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "4349c909bd2d20abdf107f11c32c821992e085f79e9de5bd",
+          "length": 9273,
+          "language": "en",
+          "answers": [
+            "Paragraph 17"
+          ]
+        },
+        {
+          "index": 35,
+          "id": "1f31b83ce91f9d99d5a93b2af35e02c8eddb5619018b168c",
+          "length": 9483,
+          "language": "en",
+          "answers": [
+            "Paragraph 15"
+          ]
+        },
+        {
+          "index": 24,
+          "id": "0572c1fd4c71cdaecbee7a7e8727697ad01d484b8a6aba83",
+          "length": 8267,
+          "language": "en",
+          "answers": [
+            "Paragraph 24"
+          ]
+        },
+        {
+          "index": 162,
+          "id": "8cbecfb6cf3c50b8e788fe07acaa48038e1071b178e7ac20",
+          "length": 8232,
+          "language": "en",
+          "answers": [
+            "Paragraph 6"
+          ]
+        },
+        {
+          "index": 114,
+          "id": "1f7987b7c7a14eba9fe978296c1704af5c27aff2a0bf0ff0",
+          "length": 9357,
+          "language": "en",
+          "answers": [
+            "Paragraph 20"
+          ]
+        },
+        {
+          "index": 184,
+          "id": "33b598f46eeae7f2a8070cfe3ef68c101ec0e528ec4bcc19",
+          "length": 8275,
+          "language": "en",
+          "answers": [
+            "Paragraph 27"
+          ]
+        },
+        {
+          "index": 75,
+          "id": "d4e5d9d32caa6b2f6e33fa60857d3e71da95fcab4e061ca3",
+          "length": 9713,
+          "language": "en",
+          "answers": [
+            "Paragraph 23"
+          ]
+        },
+        {
+          "index": 176,
+          "id": "f91dbfc8ab1a8d9751da6b99eb4c8794dbeefd8bc91d8ffe",
+          "length": 10754,
+          "language": "en",
+          "answers": [
+            "Paragraph 7"
+          ]
+        },
+        {
+          "index": 187,
+          "id": "12770e16fbd9c64011ecbfe6117e8b96ccaefb5176c0a57e",
+          "length": 9969,
+          "language": "en",
+          "answers": [
+            "Paragraph 30"
+          ]
+        }
+      ]
+    },
+    "passage_retrieval_zh": {
+      "file": "data/passage_retrieval_zh.jsonl",
+      "file_sha256": "d71c1f71f9fee4c2108f822e9c58ac3cef94db47902c40ddfe168ecb5aab3cc0",
+      "total": 200,
+      "selected": [
+        {
+          "index": 175,
+          "id": "a5f6843138ec83d7d5aad3ebb92d5d879ec7aab2fc285724",
+          "length": 8303,
+          "language": "zh",
+          "answers": [
+            "段落22"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "0cb8be933b26f698ecf56f02503311d9c04d6a36e5d789c9",
+          "length": 6654,
+          "language": "zh",
+          "answers": [
+            "段落1"
+          ]
+        },
+        {
+          "index": 181,
+          "id": "224294f78a45398db5d40899c547af612afcd65044460e23",
+          "length": 6056,
+          "language": "zh",
+          "answers": [
+            "段落13"
+          ]
+        },
+        {
+          "index": 28,
+          "id": "afea3dc6864a8d406abd9e00d6850e5188f1da54e84b652f",
+          "length": 5655,
+          "language": "zh",
+          "answers": [
+            "段落8"
+          ]
+        },
+        {
+          "index": 51,
+          "id": "9aa25a52f65bcb7c5d8ab122d0ab75947f305ed97acadd37",
+          "length": 7984,
+          "language": "zh",
+          "answers": [
+            "段落2"
+          ]
+        },
+        {
+          "index": 53,
+          "id": "6937ef6d4d8c1435d0573d0497a13a77d61cf9a8947b9282",
+          "length": 7521,
+          "language": "zh",
+          "answers": [
+            "段落29"
+          ]
+        },
+        {
+          "index": 176,
+          "id": "7316a1d49a4003dcf9bf74c4554707872dbb0ceab70f6e4c",
+          "length": 8760,
+          "language": "zh",
+          "answers": [
+            "段落9"
+          ]
+        },
+        {
+          "index": 18,
+          "id": "e2e853459247e4e3b00a1eb9a3cab815f7a8c1140f0ef51f",
+          "length": 6695,
+          "language": "zh",
+          "answers": [
+            "段落4"
+          ]
+        },
+        {
+          "index": 120,
+          "id": "86bb420753be181ef25b7d1b77dcac338fe3d86ddf26dd4e",
+          "length": 7062,
+          "language": "zh",
+          "answers": [
+            "段落27"
+          ]
+        },
+        {
+          "index": 171,
+          "id": "9e573c5c02406438c9eaeda9d353584a98ad0fd95e1d250b",
+          "length": 6199,
+          "language": "zh",
+          "answers": [
+            "段落22"
+          ]
+        },
+        {
+          "index": 57,
+          "id": "d9fc1c60d78ceb5b08abc3ba4690c89674131b1aee8efe76",
+          "length": 6280,
+          "language": "zh",
+          "answers": [
+            "段落7"
+          ]
+        },
+        {
+          "index": 179,
+          "id": "4e51e1380bd31310e80d0097909630687368311bc20803de",
+          "length": 6218,
+          "language": "zh",
+          "answers": [
+            "段落9"
+          ]
+        },
+        {
+          "index": 198,
+          "id": "9b487849754997b3f5ede73905dcd16287c303ffedbf27b0",
+          "length": 6269,
+          "language": "zh",
+          "answers": [
+            "段落8"
+          ]
+        },
+        {
+          "index": 161,
+          "id": "d7cdf6cbbd0c8b1a02ff375d3a77c71c64e02764159e60e0",
+          "length": 7151,
+          "language": "zh",
+          "answers": [
+            "段落8"
+          ]
+        },
+        {
+          "index": 66,
+          "id": "7f1d94b35f459af17840bc3ef5564c8cda6e8fc6eb6f3f7d",
+          "length": 5197,
+          "language": "zh",
+          "answers": [
+            "段落9"
+          ]
+        },
+        {
+          "index": 105,
+          "id": "dce90136c3253598c80c7050931f21ca46ee47191eaa5be9",
+          "length": 6401,
+          "language": "zh",
+          "answers": [
+            "段落21"
+          ]
+        },
+        {
+          "index": 81,
+          "id": "0325e0e154a3263241e653db1ac552429e9b1cb07920ca2a",
+          "length": 6248,
+          "language": "zh",
+          "answers": [
+            "段落18"
+          ]
+        },
+        {
+          "index": 192,
+          "id": "2aeb65e1ed31b681b4bb6fd1cdc584ac2ebc73d4a4bb522b",
+          "length": 6777,
+          "language": "zh",
+          "answers": [
+            "段落20"
+          ]
+        },
+        {
+          "index": 189,
+          "id": "e2c8cca21f4a6a883e7ae735157ab69466b072574f197bc3",
+          "length": 8219,
+          "language": "zh",
+          "answers": [
+            "段落9"
+          ]
+        },
+        {
+          "index": 196,
+          "id": "7a6ae5b92b70bc2bfa1a4b5514204e963709cef47b1d79c2",
+          "length": 7347,
+          "language": "zh",
+          "answers": [
+            "段落19"
+          ]
+        }
+      ]
+    },
+    "multifieldqa_en": {
+      "file": "data/multifieldqa_en.jsonl",
+      "file_sha256": "0aac182fd317dcf6d74f8e1e0f3e61029407435346c2e0b3ff9fb45ae49c5c3f",
+      "total": 150,
+      "selected": [
+        {
+          "index": 97,
+          "id": "583c9765ccee578fbc4e86090b48ca54163aa00fd5911cfe",
+          "length": 5906,
+          "language": "en",
+          "answers": [
+            "1425 $\\mu_{B}$."
+          ]
+        },
+        {
+          "index": 3,
+          "id": "2f73cf12085e3fb879c775fc4851b72092a060cad5a927c6",
+          "length": 8925,
+          "language": "en",
+          "answers": [
+            "Implantable Cardioverter Defibrillator (ICD) is a surgically implanted electronic device to treat life-threatening heartbeat irregularities."
+          ]
+        },
+        {
+          "index": 54,
+          "id": "420ce59c7a0c084e938dd69dfacf59f61ac3ebbd237780c8",
+          "length": 1856,
+          "language": "en",
+          "answers": [
+            "30,223."
+          ]
+        },
+        {
+          "index": 42,
+          "id": "7a503a81877d3baca86f8d7179209e4899823433ab3326f3",
+          "length": 2748,
+          "language": "en",
+          "answers": [
+            "The maximum velocity scales with the square root of the amplitude."
+          ]
+        },
+        {
+          "index": 88,
+          "id": "394cb48c037481d97cdf1dbd7adef475061b9e77235842e2",
+          "length": 2556,
+          "language": "en",
+          "answers": [
+            "This research paper proposed an approach based on approximating the posterior distribution with an isotropic Gaussian distribution."
+          ]
+        },
+        {
+          "index": 87,
+          "id": "f01044ae4abc16064872421a7dc9b21c98dc2bb4f4b5351a",
+          "length": 1195,
+          "language": "en",
+          "answers": [
+            "Margaret Way wrote more than 120 novels."
+          ]
+        },
+        {
+          "index": 94,
+          "id": "25d54c0a145838996b56def82126f35b3fabe3e100d10fc0",
+          "length": 10003,
+          "language": "en",
+          "answers": [
+            "No excessive overloading and no use for illegal activity."
+          ]
+        },
+        {
+          "index": 78,
+          "id": "7d9bc0ed11dfc39ab91980d15a95fcd9f5902d25f85ec436",
+          "length": 3508,
+          "language": "en",
+          "answers": [
+            "The momentum space curl of the interlayer Berry connection polarizability generates the crossed nonlinear dynamical Hall effect."
+          ]
+        },
+        {
+          "index": 14,
+          "id": "04b588ff2dea15f4a9c4fdbaabc55aaad1ba3446114d6741",
+          "length": 7565,
+          "language": "en",
+          "answers": [
+            "Flexibility."
+          ]
+        },
+        {
+          "index": 26,
+          "id": "91c198d5820bfba5caf396532a0b30a531e9d09a7a9005a4",
+          "length": 5088,
+          "language": "en",
+          "answers": [
+            "A subset that form via kinetic rate processes from state-selected Rydberg gases."
+          ]
+        },
+        {
+          "index": 18,
+          "id": "18ef34b54d2ddc134e1be7cae3d6101432465011d016c77a",
+          "length": 6625,
+          "language": "en",
+          "answers": [
+            "The water depth in the Greater Ekofisk Area is 70-75 meters."
+          ]
+        },
+        {
+          "index": 111,
+          "id": "622b577978afc1346c315f98a18678c8e6d5ccbf82511f74",
+          "length": 1802,
+          "language": "en",
+          "answers": [
+            "Four years."
+          ]
+        },
+        {
+          "index": 113,
+          "id": "45e06726b160cfb851e2179017f90e37f4f4dec62f346e33",
+          "length": 2188,
+          "language": "en",
+          "answers": [
+            "Exposure to sunlight or strong light may cause permanent yellow spot damage on the screen."
+          ]
+        },
+        {
+          "index": 100,
+          "id": "0e9a32e0989483442381f0195e620fea8c5538e42f130bdb",
+          "length": 5466,
+          "language": "en",
+          "answers": [
+            "Reduced computational complexity."
+          ]
+        },
+        {
+          "index": 92,
+          "id": "c60792f391b389a1c44b0a8f62f4a792d9ed82286b1b7f95",
+          "length": 6706,
+          "language": "en",
+          "answers": [
+            "Centralized control of mobile devices and applications."
+          ]
+        },
+        {
+          "index": 30,
+          "id": "6caa98612cf0e2ddf58e1ba70daaf79a3ac616280fb48188",
+          "length": 2947,
+          "language": "en",
+          "answers": [
+            "Verifying other meta-information such as patient's gender, age, race, etc."
+          ]
+        },
+        {
+          "index": 48,
+          "id": "0e2b2bc81542b95fb86a7fe76cf11c52316937c9aac9123e",
+          "length": 2294,
+          "language": "en",
+          "answers": [
+            "Goodwin became a Naval aviator in January 1929."
+          ]
+        },
+        {
+          "index": 127,
+          "id": "5914446861ce8a3d0d9204dfc9d41edd747de735c3c3fc36",
+          "length": 5646,
+          "language": "en",
+          "answers": [
+            "γh."
+          ]
+        },
+        {
+          "index": 15,
+          "id": "470018af720bc15decf8f7a9643250c9a6548c8efeb394cd",
+          "length": 2085,
+          "language": "en",
+          "answers": [
+            "Jacob C. Landau."
+          ]
+        },
+        {
+          "index": 79,
+          "id": "13b04172d2261a0c9545a0e3670c1c43105ccab41ce1a726",
+          "length": 5389,
+          "language": "en",
+          "answers": [
+            "Yes, the denoiser works for non-Clifford local noise channels."
+          ]
+        }
+      ]
+    },
+    "multifieldqa_zh": {
+      "file": "data/multifieldqa_zh.jsonl",
+      "file_sha256": "e5b4fd1a437c53c1c9e4e31eda7a259110b06d14be79c3ec455008c11fb9fab5",
+      "total": 200,
+      "selected": [
+        {
+          "index": 125,
+          "id": "24079a282dc772a3b4d375b81e5ce704b3c894a97c179194",
+          "length": 6312,
+          "language": "zh",
+          "answers": [
+            "谢震宏。"
+          ]
+        },
+        {
+          "index": 141,
+          "id": "8ecffa3d29ff37c657c4e15c22ead5286cf205bc75aa3003",
+          "length": 14317,
+          "language": "zh",
+          "answers": [
+            "有滚动捺印、平面捺印和局部捺印三种。"
+          ]
+        },
+        {
+          "index": 176,
+          "id": "8eb3fa7637dfb03b1818c9f95b1be44f70ae82e159e13f89",
+          "length": 4679,
+          "language": "zh",
+          "answers": [
+            "60%。"
+          ]
+        },
+        {
+          "index": 87,
+          "id": "00c7c19a3315779ea7d7e39753dc21c85f1fd8ef0315b025",
+          "length": 10906,
+          "language": "zh",
+          "answers": [
+            "77.3亿美元。"
+          ]
+        },
+        {
+          "index": 182,
+          "id": "53579c829595bc116a5ec28cc670ebbad29cb829fc976fed",
+          "length": 10456,
+          "language": "zh",
+          "answers": [
+            "34413.33元。"
+          ]
+        },
+        {
+          "index": 144,
+          "id": "c013cef337f01c06a844c957a8da2635d6bb430c9045f4e3",
+          "length": 3563,
+          "language": "zh",
+          "answers": [
+            "从经济实力提升、脱贫攻坚成就、生态环境治理、基础设施条件改善、城乡面貌改观、改革创新推进、人民生活水平提高等方面进行报告。"
+          ]
+        },
+        {
+          "index": 20,
+          "id": "c0965efc3a3198cc3cb782ba195cb037e3ea6846aad9066a",
+          "length": 3650,
+          "language": "zh",
+          "answers": [
+            "一種是直接解釋，是照了經的字句，簡簡單單解釋；一種是用來根解釋，要把來根大略說幾句。"
+          ]
+        },
+        {
+          "index": 131,
+          "id": "f7ebcac2d92642481141f7e156bda7410277ae4288f20369",
+          "length": 16768,
+          "language": "zh",
+          "answers": [
+            "常见的错误消息包括卡纸、无打印盒、背书器错误等。"
+          ]
+        },
+        {
+          "index": 96,
+          "id": "d0f71889df9e30e798986b675ac723e1bf73ddff28a5e147",
+          "length": 9675,
+          "language": "zh",
+          "answers": [
+            "4.6万户。"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "25256db5d953fa971b88f06502dfecacbc5532aea7fb6d91",
+          "length": 5941,
+          "language": "zh",
+          "answers": [
+            "郗鉴拒绝了外戚庾亮废王导的建议。"
+          ]
+        },
+        {
+          "index": 44,
+          "id": "ef415a65d666203c6325a5c30b694b0bb2562192aa01e7d9",
+          "length": 8651,
+          "language": "zh",
+          "answers": [
+            "钢铁项目的设备订购正在加快进行。"
+          ]
+        },
+        {
+          "index": 101,
+          "id": "b95f188a44a6abc37e88a3305a0e7c245247c645e838bf49",
+          "length": 6190,
+          "language": "zh",
+          "answers": [
+            "鹤壁市的经济社会发展还面临着经济下行压力加大、转型任务艰巨、风险隐患不容忽视、自身建设需要加强等困难和挑战。"
+          ]
+        },
+        {
+          "index": 48,
+          "id": "7b881944ef167a57f2ef7c39784bfff3b1f36f0b1bb4f64c",
+          "length": 3962,
+          "language": "zh",
+          "answers": [
+            "漳平市菁××××东路（香樟美地）小区。"
+          ]
+        },
+        {
+          "index": 107,
+          "id": "c5dd19d2a889acfbe4bfc891a78499da637b5b29b88c4cd7",
+          "length": 2145,
+          "language": "zh",
+          "answers": [
+            "可以通过AppStore或文档提供的客户端链接下载MotionPro客户端。"
+          ]
+        },
+        {
+          "index": 92,
+          "id": "e9345d604e0c080549d84f6228dd80b98947b399c3fa21f8",
+          "length": 4520,
+          "language": "zh",
+          "answers": [
+            "首尔蚕室室内体育馆。"
+          ]
+        },
+        {
+          "index": 163,
+          "id": "bcedff0a6829ca68f2c33247af3bea6f5fa81c8d2d940fa2",
+          "length": 6433,
+          "language": "zh",
+          "answers": [
+            "2020-08-27。"
+          ]
+        },
+        {
+          "index": 75,
+          "id": "87121067a48cb26bef61d022077239fa38f9545060d3f7e6",
+          "length": 4576,
+          "language": "zh",
+          "answers": [
+            "50万元。"
+          ]
+        },
+        {
+          "index": 197,
+          "id": "97bc495066b026bd616ee1b802c833ab82db4157d0c73d46",
+          "length": 4969,
+          "language": "zh",
+          "answers": [
+            "城镇居民人均可支配收入、农民人均纯收入年均分别增长15.9%和16.6%。"
+          ]
+        },
+        {
+          "index": 151,
+          "id": "40ce191b2b2d361cbdcdefed7c282049194853a77573037a",
+          "length": 3374,
+          "language": "zh",
+          "answers": [
+            "刘向虽然提倡穀梁学，但其目的并非是为了取代公羊学，而是为了补充公羊学。"
+          ]
+        },
+        {
+          "index": 90,
+          "id": "2dc43735375a7e4beb857bc6d2b69718458686f2d81b796e",
+          "length": 3247,
+          "language": "zh",
+          "answers": [
+            "419001元。"
+          ]
+        }
+      ]
+    },
+    "lcc": {
+      "file": "data/lcc.jsonl",
+      "file_sha256": "a35809a88d899f61c116690b12f9e96d443238852cedc1a9fe48d85bff6f7aa1",
+      "total": 500,
+      "selected": [
+        {
+          "index": 170,
+          "id": "3a72959ac7abd9d2f988ade3c891be2582b4b66a6cc74678",
+          "length": 1259,
+          "language": "python",
+          "answers": [
+            "                 ORDER BY sdate, stime ''', (i,))"
+          ]
+        },
+        {
+          "index": 179,
+          "id": "9ac83f0cb7aff9cd52581d7e6d5bce356b4f5531fcc7b4f2",
+          "length": 1274,
+          "language": "python",
+          "answers": [
+            "        '-l', 'h_vmem=%dM' % request['job_max_vmem'],"
+          ]
+        },
+        {
+          "index": 57,
+          "id": "6e13c44c01f4116cb114d1ed362252ac9e0da0ef7331a74b",
+          "length": 833,
+          "language": "java",
+          "answers": [
+            "\t\tif(beans == null)"
+          ]
+        },
+        {
+          "index": 218,
+          "id": "145cc36abdaa2c8860959982f54fca44c7cae309bc44bcf9",
+          "length": 882,
+          "language": "csharp",
+          "answers": [
+            "\t\t\tVector2 max = viewport.ToVector2 ();"
+          ]
+        },
+        {
+          "index": 101,
+          "id": "fe11c4d3c4d9b1392973aed3ba28df9d9cf6a13123cc8e59",
+          "length": 1595,
+          "language": "python",
+          "answers": [
+            "\t\tloop = gobject.MainLoop()"
+          ]
+        },
+        {
+          "index": 124,
+          "id": "6b78cc0ec714622bb22d89aa972b1eae59e59788b357955a",
+          "length": 910,
+          "language": "csharp",
+          "answers": [
+            "\t\t\treturn new ConstructorBuilder(mb);"
+          ]
+        },
+        {
+          "index": 116,
+          "id": "704587a1d393bef058060b716bb0ae02a9df9635baed95b0",
+          "length": 469,
+          "language": "csharp",
+          "answers": [
+            "\t\t\tif (context != IntPtr.Zero)"
+          ]
+        },
+        {
+          "index": 449,
+          "id": "fb636e04ae087216fc1ed273e49b1e03ab82872bf4ab05e0",
+          "length": 874,
+          "language": "python",
+          "answers": [
+            "      for i in range(energy.size):"
+          ]
+        },
+        {
+          "index": 93,
+          "id": "b3d7b8ae829a609d04350475dc3cbba8c1903ae29d44f33f",
+          "length": 980,
+          "language": "python",
+          "answers": [
+            "    N1 = a/sqrt(1-eccSquared*sin(phi1Rad)*sin(phi1Rad))"
+          ]
+        },
+        {
+          "index": 169,
+          "id": "9ff8464a2c0b3eaf3e56da2bde63d1a0b3109df20a251c6e",
+          "length": 1773,
+          "language": "python",
+          "answers": [
+            "lexers['php'] = PhpLexer(startinline=True)"
+          ]
+        },
+        {
+          "index": 258,
+          "id": "db86b64c8c534e1f3bab91df60822f5e3fd18cea9415e467",
+          "length": 569,
+          "language": "java",
+          "answers": [
+            "            intrinsicCohesion += this.getRepresentativity(component, c);"
+          ]
+        },
+        {
+          "index": 155,
+          "id": "588825a49d4fdd244fc2fb3cce5086b306490b945a3bc787",
+          "length": 609,
+          "language": "python",
+          "answers": [
+            "] + models)"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "3bd5a501fc0327fd7bcda8389c7d11b3a821c9b5ce5a93cc",
+          "length": 1229,
+          "language": "python",
+          "answers": [
+            "        longest = max(self.answers)"
+          ]
+        },
+        {
+          "index": 378,
+          "id": "467203b77592a0dbc3eb517669aab5cd995bdb6136767dd3",
+          "length": 1650,
+          "language": "python",
+          "answers": [
+            "        if ptype == 'BITS':"
+          ]
+        },
+        {
+          "index": 304,
+          "id": "daa27a5d67ba9d011a6296ae7e7effeac588540b3e61d3e5",
+          "length": 961,
+          "language": "java",
+          "answers": [
+            "            if (newLocationList.size() > 0)"
+          ]
+        },
+        {
+          "index": 313,
+          "id": "b81d989e514c39c2fbe5246f88c81834d4b9daf9ea103acc",
+          "length": 819,
+          "language": "java",
+          "answers": [
+            "        action.setAccount( AppMain.instance().getMyAccount() );"
+          ]
+        },
+        {
+          "index": 290,
+          "id": "f928fa8a814e6601eba3952b11bcbc31cc18a3d2f086048f",
+          "length": 1183,
+          "language": "csharp",
+          "answers": [
+            "\t\t\tfor (var i = 0; i < numberToCancel; i++)"
+          ]
+        },
+        {
+          "index": 329,
+          "id": "2edf15bcbfcd4fcf56e4a6731116895a5ed5bb7b70ee804d",
+          "length": 641,
+          "language": "python",
+          "answers": [
+            "        view = navigate_to(self, 'Add')"
+          ]
+        },
+        {
+          "index": 472,
+          "id": "d18db499c41a15c135ce3f82d3cc62afdcd46c02c9a100e3",
+          "length": 924,
+          "language": "java",
+          "answers": [
+            "        if (font == null) {"
+          ]
+        },
+        {
+          "index": 370,
+          "id": "2248a8f904da25fd9ea3437cf9c3da1e73876f14aa5dfa87",
+          "length": 1642,
+          "language": "java",
+          "answers": [
+            "\t\t\tdouble estN = counts[3];"
+          ]
+        }
+      ]
+    }
+  },
+  "official_commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "official_files": {
+    "metrics.py": "e22e2a2662e0f7e683137fa3541f64edb6a801e9138d16d2f3459a6ab9941323",
+    "config/dataset2prompt.json": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+    "config/dataset2maxlen.json": "72966b3c0933e214591637fb085798c5e687ebff4ddaab5d99bbc31120532022"
+  }
+}

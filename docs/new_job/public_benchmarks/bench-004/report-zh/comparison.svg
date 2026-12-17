@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="410">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="15" fill="#193348">
+<text x="190" y="25">Official score / 100</text>
+<text x="550" y="25">KV + linear state (MiB)</text>
+<text x="15" y="55" font-weight="bold">passage_retrieval_zh (n=20)</text>
+<text x="15" y="93">fp32</text>
+<rect x="190" y="76" width="171.5" height="20" fill="#364768"/>
+<text x="369.5" y="93">70.00</text>
+<rect x="550" y="76" width="245.0" height="20" fill="#364768"/>
+<text x="803.0" y="93">125.25</text>
+<text x="15" y="131">int8_head</text>
+<rect x="190" y="114" width="171.5" height="20" fill="#168378"/>
+<text x="369.5" y="131">70.00</text>
+<rect x="550" y="114" width="90.32376409290794" height="20" fill="#168378"/>
+<text x="648.3237640929079" y="131">46.18</text>
+<text x="15" y="169">int8_group</text>
+<rect x="190" y="152" width="171.5" height="20" fill="#a95a18"/>
+<text x="369.5" y="169">70.00</text>
+<rect x="550" y="152" width="95.99252666541916" height="20" fill="#a95a18"/>
+<text x="653.9925266654192" y="169">49.07</text>
+<text x="15" y="235" font-weight="bold">multifieldqa_zh (n=20)</text>
+<text x="15" y="273">fp32</text>
+<rect x="190" y="256" width="143.42862511721208" height="20" fill="#364768"/>
+<text x="341.42862511721205" y="273">58.54</text>
+<rect x="550" y="256" width="212.26150823353294" height="20" fill="#364768"/>
+<text x="770.2615082335329" y="273">108.51</text>
+<text x="15" y="311">int8_head</text>
+<rect x="190" y="294" width="144.24529178387874" height="20" fill="#168378"/>
+<text x="342.24529178387877" y="311">58.88</text>
+<rect x="550" y="294" width="82.0112564178284" height="20" fill="#168378"/>
+<text x="640.0112564178285" y="311">41.93</text>
+<text x="15" y="349">int8_group</text>
+<rect x="190" y="332" width="144.24529178387874" height="20" fill="#a95a18"/>
+<text x="342.24529178387877" y="349">58.88</text>
+<rect x="550" y="332" width="86.7848258561003" height="20" fill="#a95a18"/>
+<text x="644.7848258561003" y="349">44.37</text>
+</g></svg>
