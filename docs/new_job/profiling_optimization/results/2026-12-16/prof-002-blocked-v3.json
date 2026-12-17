@@ -1,0 +1,19 @@
+{
+  "prof_id":"PROF-002",
+  "status":"blocked",
+  "reason":"aclInit 507899 Resource_Busy on dedicated nano-prof-baseline container",
+  "model":"/home/daizijian/shared_models/Qwen3.5-0.8B",
+  "model_config_sha256":"b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "device":"/dev/davinci6",
+  "logical_device":"npu:0",
+  "container":"nano-prof-baseline",
+  "worktree":"feat/prof-002",
+  "commit":"6af958c",
+  "attempts":["single /dev/davinci6 + ASCEND_RT_VISIBLE_DEVICES=0","single /dev/davinci6 without visibility override","devices 2-15 + ASCEND_RT_VISIBLE_DEVICES=4"],
+  "error":"aclInit Resource_Busy 507899; torch.npu.device_count()=0",
+  "original_container_untouched":true,
+  "execution_passed":null,
+  "performance_results":null,
+  "code_cpu_import_test":"passed/skip without torch",
+  "note":"No NPU performance number is claimed. The model is mounted read-only; no model copy was made because the requested shared path already existed."
+}
