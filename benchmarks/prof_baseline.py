@@ -154,12 +154,22 @@ def add_cleanup(row, before, after):
     return row
 
 
+def output_signature(row):
+    if 'requests' in row:
+        return tuple((item['request_id'], tuple(item['output_tokens'])) for item in row['requests'])
+    return tuple(row.get('output_tokens', ()))
+
+
 def run(model_dir,device='npu:0',repeats=3,output=None,warmups=1):
     import torch
     from minideepinfer.model_runner import ModelRunner
     model=ModelRunner.from_pretrained(model_dir,device,torch.float32,512).model
     cases={'prefill':[],'decode':[],'batch':[]}; warmup_count=0; references={}
     configs=[('prefill',x) for x in (32,128,256)]+[('decode',1)]+[('batch',x) for x in (1,2,3)]
+    for kind,value in configs:
+        if kind=='prefill': references[(kind,value)]=output_signature(one_prefill(model,device,value,512))
+        elif kind=='decode': references[(kind,value)]=output_signature(one_decode(model,device))
+        else: references[(kind,value)]=output_signature(batch_decode(model,device,value))
     for kind,value in configs:
         for _ in range(warmups):
             if kind=='prefill': one_prefill(model,device,value,512)
@@ -181,11 +191,13 @@ def run(model_dir,device='npu:0',repeats=3,output=None,warmups=1):
             references.setdefault(key, actual)
             row.update(kind=kind,config=value,repeat=repeat,output_match=(actual==references[key]),
                        completed=bool(actual), resources_clean=(row.get('free_slots') == 512),
+                       reference_output_sha256=hashlib.sha256(repr(references[key]).encode()).hexdigest(),
                        release_allocated_bytes=memory(device).get('allocated'))
             cases[kind].append(row)
     def valid(rows): return all(x['completed'] and x['resources_clean'] and x['output_match'] for x in rows)
     report=dict(prof_id='PROF-002',model=Path(model_dir).name,device=device,dtype='float32',eos_disabled=True,
-                repeats=repeats,warmups=warmups,warmup_cases=warmup_count,cases=cases,
+                repeats=repeats,warmups=warmups,warmup_cases=warmup_count,
+                reference_cases=len(references),reference_output_policy='independent runner/cache per configuration',cases=cases,
                 execution_passed=all(valid(rows) for rows in cases.values()),quality_passed=None,
                 source_sha256={name:hashlib.sha256((Path(__file__).parents[1]/name).read_bytes()).hexdigest() for name in ('minideepinfer/model_runner.py','minideepinfer/planning.py','minideepinfer/batch_engine.py','benchmarks/prof_baseline.py')})
     if output:
