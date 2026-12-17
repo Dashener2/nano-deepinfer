@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260">
+<rect width="860" height="260" fill="white"/>
+<g font-family="sans-serif" fill="#19324d" font-size="15">
+<text x="24" y="30" font-weight="bold">Prefill runner (ms)</text>
+<text x="24" y="75">32 tokens</text>
+<rect x="107" y="58" width="39.70861492183328" height="24" fill="#42b8ae"/>
+<path d="M146.12121518685734 70h1.6831176937377705 M146.12121518685734 64v12 M147.8043328805951 64v12" stroke="#19232c"/>
+<text x="155.8043328805951" y="75">112.79</text>
+<text x="24" y="131">128 tokens</text>
+<rect x="107" y="114" width="123.93177522411098" height="24" fill="#42b8ae"/>
+<path d="M229.12110153842366 126h3.8057077726509334 M229.12110153842366 120v12 M232.92680931107458 120v12" stroke="#19232c"/>
+<text x="240.92680931107458" y="131">352.01</text>
+<text x="24" y="187">256 tokens</text>
+<rect x="107" y="170" width="235.97356356102372" height="24" fill="#42b8ae"/>
+<path d="M341.82485021648415 182h3.175149783515849 M341.82485021648415 176v12 M345.0 176v12" stroke="#19232c"/>
+<text x="353.0" y="187">670.25</text>
+<text x="449" y="30" font-weight="bold">Input tokens/s</text>
+<text x="449" y="75">32 tokens</text>
+<rect x="532" y="58" width="175.93258560371535" height="24" fill="#659eed"/>
+<path d="M703.2082712976464 70h7.3659181944872785 M703.2082712976464 64v12 M710.5741894921338 64v12" stroke="#19232c"/>
+<text x="718.5741894921338" y="75">283.72</text>
+<text x="449" y="131">128 tokens</text>
+<rect x="532" y="114" width="225.48016539930163" height="24" fill="#659eed"/>
+<path d="M753.907926744429 126h6.915403734369448 M753.907926744429 120v12 M760.8233304787984 120v12" stroke="#19232c"/>
+<text x="768.8233304787984" y="131">363.63</text>
+<text x="449" y="187">256 tokens</text>
+<rect x="532" y="170" width="236.841422014082" height="24" fill="#659eed"/>
+<path d="M766.8248502164842 182h3.175149783515849 M766.8248502164842 176v12 M770.0 176v12" stroke="#19232c"/>
+<text x="778.0" y="187">381.95</text>
+<text x="24" y="240">Median and min–max across five runs · FP32 · profiling off</text></g></svg>

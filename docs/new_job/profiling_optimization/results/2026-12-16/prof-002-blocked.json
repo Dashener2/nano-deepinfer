@@ -1,0 +1,12 @@
+{
+  "prof_id": "PROF-002",
+  "status": "blocked",
+  "reason": "shared model Qwen3.5-0.8B is not prepared",
+  "device": "/dev/davinci6",
+  "container": "nano-prof-baseline",
+  "worktree": "feat/prof-002",
+  "commit": "b7b2d6d",
+  "execution_passed": null,
+  "profile_passed": null,
+  "note": "Code, CPU-import test and reproducible command are prepared; NPU execution is not claimed."
+}

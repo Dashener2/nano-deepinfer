@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260">
+<rect width="860" height="260" fill="white"/>
+<g font-family="sans-serif" fill="#19324d" font-size="15">
+<text x="24" y="30" font-weight="bold">Steady decode tokens/s</text>
+<text x="24" y="75">Batch 1</text>
+<rect x="107" y="58" width="133.69023973862187" height="24" fill="#42b8ae"/>
+<path d="M236.81242017335524 70h4.96441747888997 M236.81242017335524 64v12 M241.7768376522452 64v12" stroke="#19232c"/>
+<text x="249.7768376522452" y="75">29.82</text>
+<text x="24" y="131">Batch 2</text>
+<rect x="107" y="114" width="198.74962806928457" height="24" fill="#42b8ae"/>
+<path d="M305.3454403819137 126h2.6069190597508793 M305.3454403819137 120v12 M307.9523594416646 120v12" stroke="#19232c"/>
+<text x="315.9523594416646" y="131">44.34</text>
+<text x="24" y="187">Batch 3</text>
+<rect x="107" y="170" width="235.3548103009436" height="24" fill="#42b8ae"/>
+<path d="M341.53581646762206 182h3.4641835323779446 M341.53581646762206 176v12 M345.0 176v12" stroke="#19232c"/>
+<text x="353.0" y="187">52.50</text>
+<text x="449" y="30" font-weight="bold">ITL p95 (ms)</text>
+<text x="449" y="75">Batch 1</text>
+<rect x="532" y="58" width="137.36689647846737" height="24" fill="#ed9857"/>
+<path d="M668.5713305561183 70h4.757259073663221 M668.5713305561183 64v12 M673.3285896297814 64v12" stroke="#19232c"/>
+<text x="681.3285896297814" y="75">33.68</text>
+<text x="449" y="131">Batch 2</text>
+<rect x="532" y="114" width="185.21211553056324" height="24" fill="#ed9857"/>
+<path d="M715.9979877064246 126h3.9909401544377374 M715.9979877064246 120v12 M719.9889278608623 120v12" stroke="#19232c"/>
+<text x="727.9889278608623" y="131">45.41</text>
+<text x="449" y="187">Batch 3</text>
+<rect x="532" y="170" width="235.0374680679759" height="24" fill="#ed9857"/>
+<path d="M766.3745438830078 182h3.6254561169921544 M766.3745438830078 176v12 M770.0 176v12" stroke="#19232c"/>
+<text x="778.0" y="187">57.62</text>
+<text x="24" y="240">Median and min–max across five runs · FP32 · profiling off</text></g></svg>

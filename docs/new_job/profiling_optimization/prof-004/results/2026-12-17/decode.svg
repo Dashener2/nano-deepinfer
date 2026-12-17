@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260">
+<rect width="860" height="260" fill="white"/>
+<g font-family="sans-serif" fill="#19324d" font-size="15">
+<text x="24" y="30" font-weight="bold">Steady Decode (tokens/s)</text>
+<text x="24" y="75">FP32</text>
+<rect x="107" y="58" width="237.41973405667162" height="24" fill="#39b7ae"/>
+<path d="M340.1678858462029 70h4.832114153797107 M340.1678858462029 64v12 M345.0 64v12" stroke="#19232c"/>
+<text x="353.0" y="75">30.96</text>
+<text x="24" y="131">BF16</text>
+<rect x="107" y="114" width="203.84600566818236" height="24" fill="#39b7ae"/>
+<path d="M310.16491727684945 126h1.9249965809186733 M310.16491727684945 120v12 M312.0899138577681 120v12" stroke="#19232c"/>
+<text x="320.0899138577681" y="131">26.58</text>
+<text x="24" y="187">FP16</text>
+<rect x="107" y="170" width="197.9056107121215" height="24" fill="#39b7ae"/>
+<path d="M303.74262295562596 182h4.097052005387383 M303.74262295562596 176v12 M307.8396749610134 176v12" stroke="#19232c"/>
+<text x="315.8396749610134" y="187">25.81</text>
+<text x="449" y="30" font-weight="bold">Peak allocated (MiB)</text>
+<text x="449" y="75">FP32</text>
+<rect x="532" y="58" width="238.00000000000003" height="24" fill="#699be0"/>
+<path d="M770.0 70h0.0 M770.0 64v12 M770.0 64v12" stroke="#19232c"/>
+<text x="778.0" y="75">3042.70</text>
+<text x="449" y="131">BF16</text>
+<rect x="532" y="114" width="122.5738092139375" height="24" fill="#699be0"/>
+<path d="M654.5738092139375 126h0.0 M654.5738092139375 120v12 M654.5738092139375 120v12" stroke="#19232c"/>
+<text x="662.5738092139375" y="131">1567.04</text>
+<text x="449" y="187">FP16</text>
+<rect x="532" y="170" width="122.5738092139375" height="24" fill="#699be0"/>
+<path d="M654.5738092139375 182h0.0 M654.5738092139375 176v12 M654.5738092139375 176v12" stroke="#19232c"/>
+<text x="662.5738092139375" y="187">1567.04</text>
+<text x="24" y="240">128 → 65 · Median and min–max of three runs per dtype · Physical NPU 6</text></g></svg>

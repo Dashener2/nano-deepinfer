@@ -1,0 +1,12 @@
+{
+  "prof_id": "PROF-002",
+  "status": "blocked",
+  "reason": "shared model Qwen3.5-0.8B is not prepared",
+  "device": "/dev/davinci6",
+  "worktree": "feat/prof-002",
+  "commit": "pending",
+  "code_ready": true,
+  "cpu_tests": {"status": "skipped", "reason": "host Python has no torch; py_compile passed"},
+  "npu_execution": "not_run",
+  "note": "Baseline now separates steady decode throughput from E2E throughput, records warmups, peak/released memory, actual output signatures and cleanup status."
+}
