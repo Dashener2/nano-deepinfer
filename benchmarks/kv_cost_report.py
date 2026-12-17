@@ -41,7 +41,9 @@ def export(root):
             ax.bar([x+(i-1)*.25 for x in (0,1)], [r[field+'_median']/scale for r in group], .25,label=mode)
         ax.set(xticks=[0,1],xticklabels=['512','2048'],xlabel='Input tokens',ylabel=unit,title=title)
     axes[0].legend(fontsize=8)
-    fig.savefig(root/'comparison.svg')
+    chart = root/'comparison.svg'
+    fig.savefig(chart)
+    chart.write_text('\n'.join(line.rstrip() for line in chart.read_text().splitlines())+'\n')
     plt.close(fig)
 
 
