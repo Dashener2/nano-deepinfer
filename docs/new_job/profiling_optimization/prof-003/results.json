@@ -1,0 +1,955 @@
+{
+  "commit": "f3d60af",
+  "evidence": "shared npu-eval physical 4, ASCEND_RT_VISIBLE_DEVICES=4; isolated B container ACL blocked",
+  "old_13_8_correction": {
+    "off": {
+      "elapsed_ms": 535.946995,
+      "phase_sum_ms": 0.0,
+      "prefill": 0,
+      "decode": 0,
+      "commit": 0,
+      "tokens": [
+        198,
+        32,
+        13,
+        2912,
+        198,
+        33,
+        13,
+        3439
+      ],
+      "clean": true
+    },
+    "light": {
+      "elapsed_ms": 573.249421,
+      "phase_sum_ms": 572.9687,
+      "prefill": 1,
+      "decode": 7,
+      "commit": 1,
+      "tokens": [
+        198,
+        32,
+        13,
+        2912,
+        198,
+        33,
+        13,
+        3439
+      ],
+      "clean": true
+    },
+    "timeline": {
+      "elapsed_ms": 1317.921685,
+      "phase_sum_ms": 796.953176,
+      "prefill": 1,
+      "decode": 7,
+      "commit": 1,
+      "tokens": [
+        198,
+        32,
+        13,
+        2912,
+        198,
+        33,
+        13,
+        3439
+      ],
+      "clean": true
+    }
+  },
+  "repeated_128_65": {
+    "off": {
+      "n": 3,
+      "median": 2526.879134,
+      "minimum": 2505.734662,
+      "maximum": 2608.940191,
+      "values": [
+        2505.734662,
+        2526.879134,
+        2608.940191
+      ],
+      "phase_sum": {
+        "n": 3,
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "phase_union": {
+        "n": 3,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "events": {
+        "n": 3,
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "warmup_ms": {
+        "n": 3,
+        "median": 285.635227,
+        "minimum": 285.211181,
+        "maximum": 299.589611,
+        "values": [
+          285.211181,
+          285.635227,
+          299.589611
+        ]
+      },
+      "outputs_identical": true,
+      "clean": true,
+      "tokens": [
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829
+      ]
+    },
+    "light": {
+      "n": 3,
+      "median": 2570.590131,
+      "minimum": 2515.148902,
+      "maximum": 2583.474103,
+      "values": [
+        2515.148902,
+        2570.590131,
+        2583.474103
+      ],
+      "phase_sum": {
+        "n": 3,
+        "median": 2569.4941469999994,
+        "minimum": 2514.0778360000013,
+        "maximum": 2582.203222,
+        "values": [
+          2514.0778360000013,
+          2569.4941469999994,
+          2582.203222
+        ]
+      },
+      "phase_union": {
+        "n": 3,
+        "median": 2569.494147,
+        "minimum": 2514.077836,
+        "maximum": 2582.203222,
+        "values": [
+          2514.077836,
+          2569.494147,
+          2582.203222
+        ]
+      },
+      "events": {
+        "n": 3,
+        "median": 66,
+        "minimum": 66,
+        "maximum": 66,
+        "values": [
+          66,
+          66,
+          66
+        ]
+      },
+      "warmup_ms": {
+        "n": 3,
+        "median": 296.722254,
+        "minimum": 288.447181,
+        "maximum": 300.83196,
+        "values": [
+          288.447181,
+          296.722254,
+          300.83196
+        ]
+      },
+      "outputs_identical": true,
+      "clean": true,
+      "tokens": [
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829
+      ]
+    },
+    "timeline": {
+      "n": 3,
+      "median": 3875.993891,
+      "minimum": 3810.622829,
+      "maximum": 3943.169004,
+      "values": [
+        3810.622829,
+        3875.993891,
+        3943.169004
+      ],
+      "phase_sum": {
+        "n": 3,
+        "median": 3369.223567,
+        "minimum": 3324.1389019999997,
+        "maximum": 3370.442791999999,
+        "values": [
+          3324.1389019999997,
+          3369.223567,
+          3370.442791999999
+        ]
+      },
+      "phase_union": {
+        "n": 3,
+        "median": 3369.223567,
+        "minimum": 3324.138902,
+        "maximum": 3370.442792,
+        "values": [
+          3324.138902,
+          3369.223567,
+          3370.442792
+        ]
+      },
+      "events": {
+        "n": 3,
+        "median": 66,
+        "minimum": 66,
+        "maximum": 66,
+        "values": [
+          66,
+          66,
+          66
+        ]
+      },
+      "warmup_ms": {
+        "n": 3,
+        "median": 299.32023,
+        "minimum": 292.364298,
+        "maximum": 309.163085,
+        "values": [
+          292.364298,
+          299.32023,
+          309.163085
+        ]
+      },
+      "outputs_identical": true,
+      "clean": true,
+      "tokens": [
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829,
+        7320,
+        11,
+        16401,
+        321,
+        4939,
+        20635,
+        13,
+        271,
+        32,
+        53236,
+        15728,
+        1228,
+        11988,
+        829
+      ]
+    }
+  },
+  "mixed": {
+    "mixed-code-fifo": {
+      "policy": "fifo",
+      "elapsed_ms": 3212.789831,
+      "rounds": 42,
+      "mixed_rounds": 25,
+      "forward_calls": 42,
+      "stage_sum_ms": 3207.724118,
+      "max_round_ms": 330.140725,
+      "prefill_tokens": 408,
+      "decode_tokens": 71,
+      "clean": true,
+      "lengths_ok": true,
+      "workload_sha256": "e2a5c748d086b6aadc96cd3092c800fc1acc8361fcf569c3e21d49c2392839d2"
+    },
+    "mixed-code-rr": {
+      "policy": "round_robin",
+      "elapsed_ms": 3499.839336,
+      "rounds": 49,
+      "mixed_rounds": 19,
+      "forward_calls": 49,
+      "stage_sum_ms": 3493.465208,
+      "max_round_ms": 325.358772,
+      "prefill_tokens": 408,
+      "decode_tokens": 71,
+      "clean": true,
+      "lengths_ok": true,
+      "workload_sha256": "e2a5c748d086b6aadc96cd3092c800fc1acc8361fcf569c3e21d49c2392839d2"
+    }
+  },
+  "trace_summary": {
+    "op_summary_file": "/tmp/prof-work/export_only_prof_dir/npu1-11_1295520_20261217093153489_ascend_pt/PROF_000001_20261217093153501_01295520FPAALBGO/mindstudio_profiler_output/op_summary_20261217093224.csv",
+    "op_count": 155838,
+    "top_device_ops": [
+      [
+        "aclnnMatmul_MatMulCommon_MatMulV2",
+        12716,
+        264776.3469999987
+      ],
+      [
+        "aclnnMul_MulAiCore_Mul",
+        41556,
+        201951.4799999948
+      ],
+      [
+        "aclnnReduceSum_ReduceSumOpAiCore_ReduceSum",
+        9360,
+        87221.78300000021
+      ],
+      [
+        "aclnnMul_SliceAiCore_Slice",
+        11160,
+        50365.172000000486
+      ],
+      [
+        "aclnnAdd_AddAiCore_Add",
+        12432,
+        39380.07300000093
+      ],
+      [
+        "aclnnMean_ReduceMeanAiCore_ReduceMean",
+        5372,
+        23391.872000000003
+      ],
+      [
+        "aclnnPowTensorScalar_PowsAiCore_Pows",
+        7820,
+        18914.904000000053
+      ],
+      [
+        "aclnnAdds_AddAiCore_Add",
+        13192,
+        16519.478000000207
+      ],
+      [
+        "aclnnMatmul_TransposeAiCore_Transpose",
+        840,
+        13375.203999999987
+      ],
+      [
+        "aclnnCat_ConcatD_ConcatD",
+        2924,
+        12691.063000000062
+      ],
+      [
+        "aclnnInplaceCopy_SliceAiCore_Slice",
+        1632,
+        12515.853999999968
+      ],
+      [
+        "aclnnStack_PackAiCore_Pack",
+        1224,
+        10860.464999999995
+      ],
+      [
+        "aclnnRsqrt_RsqrtAiCore_Rsqrt",
+        7820,
+        7587.9979999996995
+      ],
+      [
+        "aclnnInplaceMaskedFillScalar_MaskedFillAiCore_MaskedFill",
+        408,
+        7444.121000000001
+      ],
+      [
+        "aclnnIndexSelect_GatherV3AiCore_GatherV3",
+        816,
+        7114.6340000000055
+      ]
+    ],
+    "trace_events": 2428367,
+    "cpu_top": [
+      [
+        "aten::mul",
+        698.95,
+        43256
+      ],
+      [
+        "aten::add",
+        394.64,
+        25624
+      ],
+      [
+        "empty_tensor",
+        358.74,
+        143145
+      ],
+      [
+        "aten::linear",
+        315.8,
+        12716
+      ],
+      [
+        "aclnnMul",
+        272.07,
+        41556
+      ],
+      [
+        "aten::matmul",
+        264.8,
+        13532
+      ],
+      [
+        "aten::square",
+        164.7,
+        7820
+      ],
+      [
+        "aten::pow",
+        160.8,
+        7888
+      ],
+      [
+        "aten::sum",
+        148.81,
+        9360
+      ],
+      [
+        "aten::as_strided",
+        147.4,
+        90554
+      ],
+      [
+        "aten::cat",
+        126.2,
+        4148
+      ],
+      [
+        "aten::repeat_interleave",
+        123.81,
+        3264
+      ],
+      [
+        "aten::select",
+        106.67,
+        27330
+      ],
+      [
+        "aclnnMatmul",
+        105.97,
+        13532
+      ],
+      [
+        "aten::ne",
+        102.27,
+        68
+      ]
+    ],
+    "categories": [
+      [
+        "cpu_op",
+        741494
+      ],
+      [
+        null,
+        471629
+      ],
+      [
+        "HostToDevice",
+        319836
+      ],
+      [
+        "async_npu",
+        319836
+      ],
+      [
+        "async_task_queue",
+        287786
+      ],
+      [
+        "dequeue",
+        143893
+      ],
+      [
+        "enqueue",
+        143893
+      ]
+    ]
+  },
+  "device_summary": {
+    "opfile": "/tmp/prof-work/export_only_prof_dir/npu1-11_1295520_20261217093153489_ascend_pt/PROF_000001_20261217093153501_01295520FPAALBGO/mindstudio_profiler_output/op_summary_20261217093224.csv",
+    "total_op_time_us": 833811.9450000493,
+    "top10": [
+      {
+        "name": "aclnnMatmul_MatMulCommon_MatMulV2",
+        "calls": 12716,
+        "sum_us": 264776.347,
+        "share": 0.3175
+      },
+      {
+        "name": "aclnnMul_MulAiCore_Mul",
+        "calls": 41556,
+        "sum_us": 201951.48,
+        "share": 0.2422
+      },
+      {
+        "name": "aclnnReduceSum_ReduceSumOpAiCore_ReduceSum",
+        "calls": 9360,
+        "sum_us": 87221.783,
+        "share": 0.1046
+      },
+      {
+        "name": "aclnnMul_SliceAiCore_Slice",
+        "calls": 11160,
+        "sum_us": 50365.172,
+        "share": 0.0604
+      },
+      {
+        "name": "aclnnAdd_AddAiCore_Add",
+        "calls": 12432,
+        "sum_us": 39380.073,
+        "share": 0.0472
+      },
+      {
+        "name": "aclnnMean_ReduceMeanAiCore_ReduceMean",
+        "calls": 5372,
+        "sum_us": 23391.872,
+        "share": 0.0281
+      },
+      {
+        "name": "aclnnPowTensorScalar_PowsAiCore_Pows",
+        "calls": 7820,
+        "sum_us": 18914.904,
+        "share": 0.0227
+      },
+      {
+        "name": "aclnnAdds_AddAiCore_Add",
+        "calls": 13192,
+        "sum_us": 16519.478,
+        "share": 0.0198
+      },
+      {
+        "name": "aclnnMatmul_TransposeAiCore_Transpose",
+        "calls": 840,
+        "sum_us": 13375.204,
+        "share": 0.016
+      },
+      {
+        "name": "aclnnCat_ConcatD_ConcatD",
+        "calls": 2924,
+        "sum_us": 12691.063,
+        "share": 0.0152
+      }
+    ],
+    "device_window_us": 4149551.5,
+    "largest_gaps": [
+      {
+        "gap_us": 57695.5,
+        "before": [
+          "aclnnMul_MulAiCore_Mul",
+          1797499913735490.5,
+          5.121
+        ],
+        "after": [
+          "aclnnMatmul_MatMulCommon_MatMulV2",
+          1797499913793191.0,
+          28.064
+        ]
+      },
+      {
+        "gap_us": 25209.0,
+        "before": [
+          "aclnnCat_ConcatD_ConcatD",
+          1797499913797230.8,
+          8.662
+        ],
+        "after": [
+          "aclnnMul_SliceAiCore_Slice",
+          1797499913822448.5,
+          8.922
+        ]
+      },
+      {
+        "gap_us": 18713.25,
+        "before": [
+          "aclnnMul_MulAiCore_Mul",
+          1797499913696322.8,
+          10.222
+        ],
+        "after": [
+          "aclnnCat_ConcatD_ConcatD",
+          1797499913715046.2,
+          3.041
+        ]
+      },
+      {
+        "gap_us": 16070.25,
+        "before": [
+          "aclnnPowTensorScalar_PowsAiCore_Pows",
+          1797499913717013.8,
+          14.623
+        ],
+        "after": [
+          "aclnnMean_ReduceMeanAiCore_ReduceMean",
+          1797499913733098.5,
+          10.122
+        ]
+      },
+      {
+        "gap_us": 13120.25,
+        "before": [
+          "aclnnBitwiseOrTensor_LogicalOrAiCore_LogicalOr",
+          1797499913670942.8,
+          1.22
+        ],
+        "after": [
+          "aclnnEmbedding_GatherV2AiCore_GatherV2",
+          1797499913684064.2,
+          7.021
+        ]
+      },
+      {
+        "gap_us": 6662.5,
+        "before": [
+          "aclnnPowTensorScalar_PowsAiCore_Pows",
+          1797499913824115.8,
+          13.542
+        ],
+        "after": [
+          "aclnnReduceSum_ReduceSumOpAiCore_ReduceSum",
+          1797499913830791.8,
+          12.642
+        ]
+      },
+      {
+        "gap_us": 5574.75,
+        "before": [
+          "aclnnNeTensor_NotEqualAiCore_NotEqual",
+          1797499913663015.0,
+          14.503
+        ],
+        "after": [
+          "aclnnLtTensor_LessAiCore_Less",
+          1797499913668604.2,
+          9.522
+        ]
+      },
+      {
+        "gap_us": 4829.25,
+        "before": [
+          "aclnnMatmul_TransposeAiCore_Transpose",
+          1797499913877209.5,
+          15.383
+        ],
+        "after": [
+          "aclnnMatmul_BatchMatMulNd_BatchMatMulV2",
+          1797499913882054.2,
+          7.341
+        ]
+      },
+      {
+        "gap_us": 3162.0,
+        "before": [
+          "aclnnReciprocal_ReciprocalAiCore_Reciprocal",
+          1797499913691004.5,
+          1.08
+        ],
+        "after": [
+          "aclnnMuls_MulAiCore_Mul",
+          1797499913694167.5,
+          1.4
+        ]
+      },
+      {
+        "gap_us": 2997.0,
+        "before": [
+          "aclnnArange_ArangeAiCore_Range",
+          1797499913684428.8,
+          8.662
+        ],
+        "after": [
+          "aclnnDivs_RealDivAiCore_RealDiv",
+          1797499913687434.5,
+          1.14
+        ]
+      }
+    ]
+  },
+  "raw_files": {
+    "light-0.json": {
+      "bytes": 27622,
+      "sha256": "44803457f935fa5c57f17197f773e603d2858b8aaef7f2383da82b551e2ec02b"
+    },
+    "light-1.json": {
+      "bytes": 27621,
+      "sha256": "abf53dccd43dfcaa78ce8bfdbb120de148f3079569dd350583f16e5515c07705"
+    },
+    "light-2.json": {
+      "bytes": 27615,
+      "sha256": "98cd2a4922ef897cadb56a86fe49866a92f7b88ceaa3d2adfdcb46ed530dc9d4"
+    },
+    "light.json": {
+      "bytes": 27436,
+      "sha256": "57b865d79bdd62007a1d2daba97627204cc714db198e5d25aaea90c173578167"
+    },
+    "mixed-code-fifo-timeline.json": {
+      "bytes": 76113,
+      "sha256": "f85e3bae6699cc85666a64949d8cd4a92aea32bf4856064968dccc517cc963ab"
+    },
+    "mixed-code-fifo.json": {
+      "bytes": 83451,
+      "sha256": "c95330c9929b79dc36ab44b0497dc826e8adc77677e519d325c882720d0570af"
+    },
+    "mixed-code-rr.json": {
+      "bytes": 94450,
+      "sha256": "21e2de3f531015800cdada09bde46e1d58fc0813084469fc42121566e9f459d4"
+    },
+    "off-0.json": {
+      "bytes": 1619,
+      "sha256": "f666644cb33955039a5c2f5d44591099355c0a63b060692fcc56b6e20e0d7e74"
+    },
+    "off-1.json": {
+      "bytes": 1619,
+      "sha256": "4c716efe0666d1efbafb238c3b1763c6b97c451f4a2f5fa18bce5445615e24ad"
+    },
+    "off-2.json": {
+      "bytes": 1619,
+      "sha256": "59451bfb16f581668d1d45e7494486a46651f074d09291c4e47a0b89ae5d38ec"
+    },
+    "off.json": {
+      "bytes": 1564,
+      "sha256": "c72595de192529d0b31879d2f3bc771f7eef73f6547489a159b463379fa2abff"
+    },
+    "timeline-0.json": {
+      "bytes": 27907,
+      "sha256": "212c5abbfba79a7c5831e20f1c8151e149a41a8503b51a74f8c3bfb4a82646b6"
+    },
+    "timeline-1.json": {
+      "bytes": 27907,
+      "sha256": "3efed9105b0f260a07a7642f8cbe191e4e0f3a7ce98094229aece8c2aa9a0fcd"
+    },
+    "timeline-2.json": {
+      "bytes": 27901,
+      "sha256": "6ed0d546c0c121131cff357ece7f2056bf3c0cd9f921bcfe765ae1780e8c8af7"
+    },
+    "timeline.json": {
+      "bytes": 27722,
+      "sha256": "8730b3f91482a6a0bf5ad43f342e3d991f14f5d16c05025778019e10bead0b40"
+    }
+  },
+  "notes": [
+    "phase_sum and phase_union are on the same monotonic clock; off has no stage events",
+    "timeline elapsed includes profiler start/stop and export; device op times are disaggregated from profiler op_summary, not host stage times",
+    "all 128/65 repeated modes produced identical 65-token output and clean=true"
+  ],
+  "ab_sync_path": {
+    "item": {
+      "n": 3,
+      "median_ms": 2567.494826,
+      "range_ms": [
+        2499.829051,
+        2771.012431
+      ],
+      "outputs_identical": true,
+      "clean": true,
+      "values": [
+        2499.829051,
+        2567.494826,
+        2771.012431
+      ]
+    },
+    "run_batch": {
+      "n": 3,
+      "median_ms": 2519.432431,
+      "range_ms": [
+        2503.963588,
+        2556.389089
+      ],
+      "outputs_identical": true,
+      "clean": true,
+      "values": [
+        2503.963588,
+        2556.389089,
+        2519.432431
+      ]
+    }
+  },
+  "trace_files": {
+    "steady_trace": "/home/daizijian/shener/experiment_outputs/nano-prof-infra/prof003/timeline.trace.json",
+    "mixed_trace": "/home/daizijian/shener/experiment_outputs/nano-prof-infra/prof003/mixed-code-fifo-trace.json"
+  }
+}

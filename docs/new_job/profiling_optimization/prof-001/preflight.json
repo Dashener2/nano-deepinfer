@@ -1,0 +1,35 @@
+{
+  "agent": "B",
+  "task": "PROF-001",
+  "branch": "feat/prof-001",
+  "base": "b7b2d6d",
+  "worktree": "/home/daizijian/shener/deepinfer/nano-prof-infra",
+  "container": "nano-prof-infra",
+  "pair_container": "nano-prof-infra-pair",
+  "model": "/home/daizijian/shared_models/Qwen3.5-0.8B",
+  "model_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "host_device": "/dev/davinci4",
+  "container_devices": [
+    "/dev/davinci4"
+  ],
+  "logical_device": "npu:0",
+  "npu_device_count": 0,
+  "status": "blocked_resource_acl",
+  "error": "aclInit 507899 Resource_Busy; torch_npu device count is 0",
+  "attempts": [
+    "single /dev/davinci4",
+    "/dev/davinci4 + /dev/davinci5",
+    "all device nodes with ASCEND_RT_VISIBLE_DEVICES=4"
+  ],
+  "shared_npu_eval_diagnostic": {
+    "device_count": 14,
+    "not_used_as_agent_b_evidence": true
+  },
+  "model_load": "not_run_due_to_acl_block",
+  "inference": "not_run_due_to_acl_block",
+  "timeline": "not_run_due_to_acl_block",
+  "cpu_and_api_tests": {
+    "command": "docker exec -w /work nano-prof-infra-pair python3 -B -m unittest tests.test_profiling",
+    "passed": 3
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "commit": "5cd7fe5",
+  "branch": "feat/prof-001",
+  "container": "npu-eval (shared diagnostic container; isolated B container blocked)",
+  "physical_device": 4,
+  "logical_device": "npu:4 in npu-eval / npu:0 under visibility mapping",
+  "model": "Qwen3.5-0.8B",
+  "model_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "model_weights_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+  "software": {
+    "python": "3.11.15",
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0",
+    "cann": "9.0.0"
+  },
+  "prompt_tokens": 13,
+  "max_new_tokens": 8,
+  "dtype": "float32",
+  "greedy": true,
+  "outputs_identical": true,
+  "tokens": [
+    198,
+    32,
+    13,
+    2912,
+    198,
+    33,
+    13,
+    3439
+  ],
+  "modes": {
+    "off": {
+      "elapsed_ms": 535.946995,
+      "events": 0,
+      "clean": true,
+      "sha256": "40d2f7286723bb92a9036c97eb152ab35cbcab70a1ae7c3ae89a58231d128f68",
+      "bytes": 832
+    },
+    "light": {
+      "elapsed_ms": 573.249421,
+      "events": 9,
+      "clean": true,
+      "sha256": "0517b38652df695a354e6707741d8ee939a0d906aa7d6516f3c7b753d98f5825",
+      "bytes": 4334
+    },
+    "timeline": {
+      "elapsed_ms": 1317.921685,
+      "events": 9,
+      "clean": true,
+      "timeline_available": true,
+      "sha256": "241c4e39b857982e235aa3268c6b67bb09b906460a2eb649d15a4a774b07fa6f",
+      "trace_sha256": "71585efbc35529342c1bf83a33dff74a29f3d459aaa9d9b1d57d562e2b5ef2da",
+      "trace_bytes": 47793238,
+      "bytes": 4444
+    }
+  },
+  "overhead": {
+    "light_vs_off_pct": 6.960096119206716,
+    "timeline_vs_off_pct": 145.90522893033483
+  },
+  "boundary": "all raw JSON/Chrome trace remain in /home/daizijian/shener/experiment_outputs/nano-prof-infra and are not committed",
+  "acl_block": {
+    "container": "nano-prof-infra",
+    "error": "aclInit 507899 Resource_Busy",
+    "device_count": 0,
+    "attempts": [
+      "/dev/davinci4",
+      "/dev/davinci4+/dev/davinci5",
+      "all device nodes + ASCEND_RT_VISIBLE_DEVICES=4"
+    ]
+  },
+  "correction_2026_12_17": {
+    "reason": "旧 Markdown 混用了 timeline prefill 433.78ms 与 light elapsed 573.25ms",
+    "corrected_13_8": {
+      "off_elapsed_ms": 535.946995,
+      "light_elapsed_ms": 573.249421,
+      "light_phase_sum_ms": 572.9687,
+      "timeline_elapsed_ms": 1317.921685,
+      "timeline_phase_sum_ms": 796.953176,
+      "prefill_events": 1,
+      "decode_events": 7,
+      "commit_events": 1,
+      "outputs_identical": true,
+      "clean": true
+    }
+  }
+}
