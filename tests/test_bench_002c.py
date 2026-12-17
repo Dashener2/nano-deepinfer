@@ -1,0 +1,30 @@
+import unittest
+from benchmarks.bench_002c import drive_round
+from tests.test_arrivals_time import FakeClock, SlowRunner
+
+class Bench002CTests(unittest.TestCase):
+    def test_chunked_split_and_disabled_wait(self):
+        work = [
+            dict(name='decode', prompt_ids=tuple(range(8)), max_new_tokens=8, arrival_round=0),
+            dict(name='longA', prompt_ids=tuple(range(96)), max_new_tokens=2, arrival_round=1),
+            dict(name='longB', prompt_ids=tuple(range(96)), max_new_tokens=2, arrival_round=1),
+        ]
+        clock=FakeClock(); on=drive_round(SlowRunner(clock), work, capacity=512, max_num_seqs=3,
+                                          token_budget=128, chunked_prefill=True, clock=clock.clock)
+        clock=FakeClock(); off=drive_round(SlowRunner(clock), work, capacity=512, max_num_seqs=3,
+                                           token_budget=128, chunked_prefill=False, clock=clock.clock)
+        self.assertGreater(on['partial_chunk_step_count'], 0)
+        self.assertEqual(off['partial_chunk_step_count'], 0)
+        self.assertTrue(on['clean'] and on['lengths_ok'])
+        self.assertTrue(off['clean'] and off['lengths_ok'])
+        self.assertEqual(on['outputs'], off['outputs'])
+        self.assertGreater(on['forward_calls'], 0)
+
+    def test_relaxed_budget_no_split(self):
+        work = [dict(name='decode', prompt_ids=tuple(range(8)), max_new_tokens=2, arrival_round=0),
+                dict(name='longA', prompt_ids=tuple(range(96)), max_new_tokens=2, arrival_round=1),
+                dict(name='longB', prompt_ids=tuple(range(96)), max_new_tokens=2, arrival_round=1)]
+        for enabled in (True, False):
+            clock=FakeClock(); row=drive_round(SlowRunner(clock), work, capacity=512, max_num_seqs=3,
+                                                token_budget=512, chunked_prefill=enabled, clock=clock.clock)
+            self.assertEqual(row['partial_chunk_step_count'], 0)
