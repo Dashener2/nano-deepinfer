@@ -128,6 +128,8 @@ def trial(model, case, refs, device):
                peak_bytes=peak, incremental_peak_bytes=peak-base, peak_reserved_bytes=npu.max_memory_reserved(device),
                kv_allocated_bytes=runner.cache.memory_bytes(), reserved_slots=needed,
                kv_used_bytes=runner.cache.memory_bytes()*needed//CAPACITY,
+               model_parameter_dtype=str(next(model.parameters()).dtype),
+               cache_dtype=str(runner.cache.dtype),
                after_requests_bytes=npu.memory_allocated(device))
     del engine, runner
     npu.synchronize(device)
@@ -181,10 +183,14 @@ def run(args):
     import torch
     from minideepinfer.model_runner import ModelRunner
     torch.set_num_threads(1)
+    dtype = getattr(torch, args.dtype)
     env = environment(args.model, args.device)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    config = dict(cases=CASES, repeats=args.repeats, min_warmups=args.warmups, capacity=CAPACITY,
-                  token_budget=BUDGET, eos=None, dtype='float32', sampling='greedy', profiling='off',
+    selected = {name: CASES[name] for name in (args.only.split(',') if args.only else CASES)}
+    if not selected or any(name not in CASES for name in selected):
+        raise ValueError('unknown PROF-002 case')
+    config = dict(cases=selected, repeats=args.repeats, min_warmups=args.warmups, capacity=CAPACITY,
+                  token_budget=BUDGET, eos=None, dtype=args.dtype, sampling='greedy', profiling='off',
                   input_rule='range(2+i, 2+i+length) for zero-based request i', seed=2026)
     torch.manual_seed(config['seed'])
     run_id = digest([env,config])
@@ -193,19 +199,19 @@ def run(args):
         report = json.loads(args.output.read_text())
         if report['run_id'] != run_id:
             raise ValueError('checkpoint identity mismatch')
-    model = ModelRunner.from_pretrained(args.model, args.device, torch.float32, 1).model
+    model = ModelRunner.from_pretrained(args.model, args.device, dtype, 1).model
     refs = {}
-    for length, count, batch in CASES.values():
+    for length, count, batch in selected.values():
         for prompt in inputs(length, batch):
             if (prompt, count) not in refs:
                 refs[prompt, count] = reference(model, prompt, count)
-    expected = {case:[refs[p,n] for p in inputs(l,b)] for case,(l,n,b) in CASES.items()}
+    expected = {case:[refs[p,n] for p in inputs(l,b)] for case,(l,n,b) in selected.items()}
     if report.get('reference',expected) != expected:
         raise RuntimeError('reference changed since checkpoint')
     report['reference'] = expected
     warm = {}
     report['sessions'].append(dict(pid=os.getpid(), start=time.time(), warmup_ms=warm))
-    for case in CASES:
+    for case in selected:
         values = warm[case] = []
         for _ in range(args.warmups+5):
             row = trial(model,case,refs,args.device)
@@ -219,7 +225,7 @@ def run(args):
         print('warm',case,values,flush=True)
     done = {(t['case_id'],t['repeat']) for t in report['trials']}
     for repeat in range(args.repeats):
-        for case in (reversed(CASES) if repeat%2 else CASES):
+        for case in (reversed(selected) if repeat%2 else selected):
             if (case,repeat) in done:
                 continue
             row = trial(model,case,refs,args.device)
@@ -228,13 +234,13 @@ def run(args):
             save(args.output,report)
             print(case,repeat,row['valid'],row['e2e_ms'],flush=True)
     report['summary'] = {}
-    for case in CASES:
+    for case in selected:
         valid = [t for t in report['trials'] if t['case_id']==case and t['valid']]
         fields = ('prefill_ms','input_tps','ttft_ms','tpot_ms','itl_median_ms','itl_p95_ms','decode_tps',
                   'e2e_tps','e2e_ms','model_bytes','peak_bytes','incremental_peak_bytes','peak_reserved_bytes',
                   'after_release_bytes','kv_allocated_bytes','kv_used_bytes')
         report['summary'][case] = {k:summarize(t[k] for t in valid) for k in fields}
-    report['execution_passed'] = (len(report['trials']) == len(CASES)*args.repeats and
+    report['execution_passed'] = (len(report['trials']) == len(selected)*args.repeats and
                                   all(t['valid'] for t in report['trials']))
     save(args.output,report)
     return report['execution_passed']
@@ -247,6 +253,8 @@ if __name__ == '__main__':
     parser.add_argument('--repeats', type=int, default=5)
     parser.add_argument('--warmups', type=int, default=3)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--dtype', choices=('float32','bfloat16','float16'), default='float32')
+    parser.add_argument('--only', help='comma-separated case IDs, for example decode or prefill-256')
     args = parser.parse_args()
     if min(args.repeats, args.warmups)<3:
         parser.error('at least three warmups and repeats required')
