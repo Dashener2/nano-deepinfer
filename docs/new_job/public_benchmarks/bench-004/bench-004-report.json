@@ -1,6 +1,6 @@
 {
   "bench_id": "BENCH-004",
-  "status": "blocked_on_model",
+  "status": "cpu_complete_npu_blocked",
   "branch": "feat/bench-004",
   "commit": "b42eb5b",
   "dataset": {
@@ -81,9 +81,31 @@
     "peak_memory"
   ],
   "model_path": "/home/daizijian/shener/shared_models/Qwen3.5-0.8B",
-  "model_available": false,
+  "model_available": true,
   "npu_physical": 8,
   "npu_logical": "npu:0",
   "results": "not_run",
-  "reason": "shared model directory is absent; no other Agent weights/container/device used"
+  "reason": "shared model directory is absent; no other Agent weights/container/device used",
+  "npu_device": "physical 8",
+  "npu_status": "blocked_aclInit_507899",
+  "cpu_results": [
+    "passage_retrieval_zh:20",
+    "multifieldqa_zh:20",
+    "passage_retrieval_en:20",
+    "multifieldqa_en:20"
+  ],
+  "report": "BENCH-004-report.md",
+  "npu_preflight": "aclInit 507899 Resource_Busy",
+  "cpu_samples": {
+    "passage_retrieval_en": 20,
+    "passage_retrieval_zh": 20,
+    "multifieldqa_en": 20,
+    "multifieldqa_zh": 20
+  },
+  "reports": [
+    "2026-12-17_report.md",
+    "results/summary-en.json",
+    "results/summary-zh.json"
+  ],
+  "npu_results": "not_run"
 }
