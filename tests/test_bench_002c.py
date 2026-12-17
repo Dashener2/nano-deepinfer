@@ -40,3 +40,15 @@ class Bench002CTests(unittest.TestCase):
         self.assertGreater(row['partial_chunk_step_count'], 0)
         self.assertIn(64,row['partial_chunk_sizes'])
         self.assertEqual(row['prefill_token_limit'],64)
+
+    def test_prefill_cap_compatibility_is_explicit(self):
+        from minideepinfer.batch_engine import BatchEngine
+        runner = SlowRunner(FakeClock())
+        with self.assertRaisesRegex(ValueError, 'chunked_prefill'):
+            BatchEngine(runner, 512, 3, 128, False, prefill_token_limit=64)
+        with self.assertRaisesRegex(ValueError, 'fifo'):
+            BatchEngine(runner, 512, 3, 128, True, prefill_policy='round_robin', prefill_token_limit=64)
+        with self.assertRaisesRegex(ValueError, 'fifo'):
+            BatchEngine(runner, 512, 3, 128, True, prefill_policy='admit_first', prefill_token_limit=64)
+        with self.assertRaisesRegex(ValueError, 'budget'):
+            BatchEngine(runner, 512, 3, 128, True, prefill_token_limit=129)

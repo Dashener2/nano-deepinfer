@@ -74,6 +74,12 @@ class BatchEngine:
             raise ValueError("prefill_backfill must be a boolean")
         if prefill_token_limit is not None and (type(prefill_token_limit) is not int or prefill_token_limit < 1):
             raise ValueError("prefill_token_limit must be a positive integer or None")
+        if prefill_token_limit is not None and not chunked_prefill:
+            raise ValueError("prefill_token_limit requires chunked_prefill=True")
+        if prefill_token_limit is not None and prefill_policy != "fifo":
+            raise ValueError("prefill_token_limit currently supports fifo only")
+        if prefill_token_limit is not None and prefill_token_limit > budget:
+            raise ValueError("prefill_token_limit must not exceed token budget")
         if prefill_backfill and prefill_policy != "round_robin":
             raise ValueError("prefill_backfill requires the round_robin policy")
         if admission_observer is not None and not callable(admission_observer):

@@ -50,3 +50,19 @@ python3 -B -m benchmarks.bench_002c --model /tmp/pd-qwen-model --device npu:1 \
 原始结果：[smoke-budget128.json](results/2026-12-17/smoke-budget128.json)（首份最小有效结果）和 [formal-groups3-candidate.json](results/2026-12-17/formal-groups3-candidate.json)（正式结果）。性能图：[bench002c-latency.svg](results/2026-12-17/bench002c-latency.svg)。
 
 局限：离线单设备、合成 token、逻辑轮注入、无 HTTP/生产 P99；只测试一个候选 cap，不外推到真实请求到达或大规模服务。
+
+
+## 收尾修复：prefill_token_limit 兼容性
+
+协调复现发现：`chunked_prefill=False`、`token_budget=128`、`prefill_token_limit=64`、96-token prompt 时，请求会提交但永远 WAITING。根因是 cap 被当成关闭分块路径的准入预算，既不允许整段 96 token，也没有显式失败。
+
+已修复为构造期显式校验：
+
+- `prefill_token_limit=None` 保持所有原有行为；
+- cap 只允许 `chunked_prefill=True`；
+- cap 目前只允许 FIFO；
+- `admit_first`、`round_robin`、backfill 与 cap 组合显式拒绝；
+- cap 不得超过总 token budget；
+- 新增非法配置、请求生命周期和资源回收回归测试。
+
+有效 BENCH-002C 配置仍为 chunked FIFO + cap64，P95 ITL 改善约 41.5%，同时 TTFT 和吞吐出现代价。cap64 不设置为通用默认值。
