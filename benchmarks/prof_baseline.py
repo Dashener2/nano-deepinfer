@@ -1,208 +1,253 @@
-"""Reproducible single-device Prefill/Decode baseline for PROF-002."""
+"""PROF-002: synchronous BatchEngine, fixed inputs, no profiler."""
 import argparse
+import ctypes
 import hashlib
 import json
+import os
 from pathlib import Path
-from statistics import median
 import platform
+from statistics import median
+import subprocess
+import sys
 import time
 
+from benchmarks.metrics import percentile
 
-def sync(device):
-    import torch
-    if str(device).startswith('npu'):
-        torch.npu.synchronize(device)
-
-
-def percentile(values, q):
-    data=sorted(values)
-    if not data:return None
-    pos=(len(data)-1)*q; lo=int(pos); hi=min(lo+1,len(data)-1)
-    return data[lo]+(data[hi]-data[lo])*(pos-lo)
+CAPACITY = 512
+BUDGET = 256
+CASES = {**{f'prefill-{n}': (n, 1, 1) for n in (32, 128, 256)},
+         'decode': (128, 65, 1), **{f'batch-{b}': (64, 65, b) for b in (1, 2, 3)}}
 
 
-def memory(device):
-    if not str(device).startswith('npu'):
-        return dict(available=False)
-    import torch
-    return dict(available=True, allocated=int(torch.npu.memory_allocated(device)),
-                reserved=int(torch.npu.memory_reserved(device)),
-                peak_allocated=int(torch.npu.max_memory_allocated(device)),
-                peak_reserved=int(torch.npu.max_memory_reserved(device)))
+def summarize(values):
+    data = [v for v in values if v is not None]
+    if not data:
+        return None
+    return dict(n=len(data), median=median(data), minimum=min(data), maximum=max(data),
+                relative_range=(max(data)-min(data))/median(data) if median(data) else None)
 
 
-def reset_memory(device):
-    if str(device).startswith('npu'):
-        import torch
-        torch.npu.empty_cache(); torch.npu.reset_peak_memory_stats(device); sync(device)
+def metrics(start, deliveries):
+    """Input ns. One common window across synchronous requests."""
+    if not deliveries or not all(deliveries):
+        raise ValueError('missing first delivery')
+    first = min(t[0] for t in deliveries)
+    last = max(t[-1] for t in deliveries)
+    gaps = [[(b-a)/1e6 for a, b in zip(t, t[1:])] for t in deliveries]
+    intervals = [x for g in gaps for x in g]
+    if first < start or last <= start or any(x <= 0 for x in intervals):
+        raise ValueError('invalid clock order')
+    return dict(ttft_ms=median((t[0]-start)/1e6 for t in deliveries),
+                tpot_ms=median(sum(g)/len(g) for g in gaps if g) if intervals else None,
+                itl_median_ms=percentile(intervals, .5), itl_p95_ms=percentile(intervals, .95),
+                itl_count=len(intervals), decode_ms=(last-first)/1e6 if intervals else None,
+                decode_tps=len(intervals)*1e9/(last-first) if intervals else None,
+                e2e_ms=(last-start)/1e6, e2e_tps=sum(map(len, deliveries))*1e9/(last-start))
 
 
-def request_ids(length):
-    return tuple(2+i for i in range(length))
+def compare(actual, expected):
+    return next((i for i, (a, b) in enumerate(zip(actual, expected)) if a != b),
+                None if len(actual) == len(expected) else min(len(actual), len(expected)))
 
 
-def prefill(runner, prompt, request_id, slots):
-    from minideepinfer.engine import Step
-    step=Step(request_id,'prefill',prompt,tuple(range(len(prompt))),slots[:len(prompt)],slots[:len(prompt)])
-    return int(runner.forward_batch((step,))[0][-1].argmax().item())
+def inputs(length, batch):
+    return [tuple(range(i+2, i+2+length)) for i in range(batch)]
 
 
-def one_prefill(model, device, length, capacity):
-    import torch
+def execute(engine, prompts, count, clock=time.perf_counter_ns):
+    start = clock()
+    requests = [engine.submit(prompt, count) for prompt in prompts]
+    stamps = {req.request_id: [] for req in requests}
+    rounds = []
+    for index in range(count):
+        outputs = engine.step()
+        stamp = clock()
+        if (len(outputs) != len(requests) or {o.request_id for o in outputs} != set(stamps)
+                or any(o.token_id is None or o.phase != ('decode' if index else 'prefill') for o in outputs)):
+            raise RuntimeError('unexpected batch size, phase or partial prefill')
+        for item in outputs:
+            stamps[item.request_id].append(stamp)
+        rounds.append(dict(round_id=index, batch=len(outputs), delivery_ns=stamp-start))
+    return requests, rounds, metrics(start, list(stamps.values()))
+
+
+def reference(model, prompt, count):
+    from minideepinfer.engine import Engine, Status
     from minideepinfer.model_runner import ModelRunner
-    from minideepinfer.kv_cache import SlotPool
-    reset_memory(device); base=memory(device)
-    runner=ModelRunner(model,capacity); after_cache=memory(device); pool=SlotPool(capacity); slots=pool.reserve('p',length)
-    try:
-        sync(device); started=time.perf_counter_ns(); token=prefill(runner,request_ids(length),'p',slots); sync(device)
-        elapsed=(time.perf_counter_ns()-started)/1e6
-        peak=memory(device)
-        result=dict(input_tokens=length, output_tokens=[token], prefill_ms=elapsed,
-                    input_tokens_per_s=length/(elapsed/1000) if elapsed else None,
-                    model_allocated_bytes=base.get('allocated'), cache_bytes=runner.cache.memory_bytes(),
-                    after_cache_allocated_bytes=after_cache.get('allocated'),
-                    peak_allocated_bytes=peak.get('peak_allocated'),
-                    peak_increment_bytes=(peak.get('peak_allocated')-base.get('allocated')) if base.get('allocated') is not None else None)
-        runner.release('p'); pool.release('p'); sync(device)
-        result['release_allocated_bytes']=memory(device).get('allocated'); result['free_slots']=pool.free_count
-        return result
-    except Exception:
-        runner.release('p'); pool.release('p'); sync(device); raise
+    runner = ModelRunner(model, CAPACITY)
+    engine = Engine(runner, CAPACITY)
+    req = engine.submit(prompt, count)
+    list(engine.run())
+    if (req.status != Status.FINISHED or req.finish_reason != 'length' or len(req.output_ids) != count
+            or engine.cache.free_count != CAPACITY or runner._request_id or runner.cache.linear_states):
+        raise RuntimeError('invalid single-request reference')
+    return list(req.output_ids)
 
 
-def one_decode(model, device, prompt_len=128, output_len=65, capacity=512):
+def trial(model, case, refs, device):
     import torch
+    from minideepinfer.batch_engine import BatchEngine
+    from minideepinfer.engine import Status
     from minideepinfer.model_runner import ModelRunner
-    from minideepinfer.kv_cache import SlotPool
-    from minideepinfer.engine import Request
-    from minideepinfer.planning import plan_step
-    reset_memory(device); base=memory(device); runner=ModelRunner(model,capacity); after_cache=memory(device)
-    pool=SlotPool(capacity); slots=pool.reserve('d',prompt_len+output_len-1); req=Request('d',request_ids(prompt_len),output_len,None)
-    try:
-        sync(device); start=time.perf_counter_ns(); first=prefill(runner,req.prompt_ids,'d',slots); req.output_ids.append(first); req.num_cached_tokens=prompt_len; sync(device)
-        first_delivery=time.perf_counter_ns(); deliveries=[first_delivery]
-        for _ in range(output_len-1):
-            step=plan_step(req,slots,req.num_cached_tokens,1,req.output_ids[-1]); token=runner.run_batch((step,))[0]
-            req.num_cached_tokens+=1; req.output_ids.append(token); deliveries.append(time.perf_counter_ns())
-        end=time.perf_counter_ns(); intervals=[(b-a)/1e6 for a,b in zip(deliveries,deliveries[1:])]
-        peak=memory(device)
-        result=dict(prompt_tokens=prompt_len,output_tokens=list(req.output_ids),ttft_ms=(first_delivery-start)/1e6,
-                    steady_decode_ms=(deliveries[-1]-deliveries[0])/1e6,
-                    tpot_ms=(deliveries[-1]-deliveries[0])/1e6/(len(deliveries)-1),
-                    itl_ms=intervals,itl_p95=percentile(intervals,.95),e2e_ms=(end-start)/1e6,
-                    steady_token_throughput=(len(deliveries)-1)/((deliveries[-1]-deliveries[0])/1e9),
-                    e2e_token_throughput=(len(deliveries)-1)/((end-start)/1e9),
-                    model_allocated_bytes=base.get('allocated'),cache_bytes=runner.cache.memory_bytes(),
-                    after_cache_allocated_bytes=after_cache.get('allocated'),peak_allocated_bytes=peak.get('peak_allocated'),
-                    peak_increment_bytes=(peak.get('peak_allocated')-base.get('allocated')) if base.get('allocated') is not None else None)
-        runner.release('d'); pool.release('d'); sync(device)
-        result['release_allocated_bytes']=memory(device).get('allocated'); result['free_slots']=pool.free_count
-        return result
-    except Exception:
-        runner.release('d'); pool.release('d'); sync(device); raise
 
+    class TimedRunner(ModelRunner):
+        def run_batch(self, steps):
+            if steps[0].phase == 'decode':
+                return super().run_batch(steps)
+            begin = time.perf_counter_ns()
+            result = super().run_batch(steps)
+            self.prefill_ms = (time.perf_counter_ns()-begin)/1e6
+            return result
 
-def batch_decode(model,device,concurrency,prompt_len=64,output_len=65,capacity=512):
-    import torch
-    from minideepinfer.model_runner import ModelRunner
-    from minideepinfer.kv_cache import SlotPool
-    from minideepinfer.engine import Request,Step
-    from minideepinfer.planning import plan_step
-    reset_memory(device); base=memory(device); runner=ModelRunner(model,capacity); after_cache=memory(device)
-    pool=SlotPool(capacity); requests=[]; steps=[]
-    try:
-        for i in range(concurrency):
-            rid=f'b{i}'; prompt=request_ids(prompt_len); slots=pool.reserve(rid,prompt_len+output_len-1)
-            requests.append((Request(rid,prompt,output_len,None),slots)); steps.append(Step(rid,'prefill',prompt,tuple(range(prompt_len)),slots[:prompt_len],slots[:prompt_len]))
-        sync(device); start=time.perf_counter_ns(); logits=runner.forward_batch(tuple(steps)); sync(device)
-        deliveries={};
-        for (req,_),rows in zip(requests,logits):
-            req.output_ids.append(int(rows[-1].argmax().item())); req.num_cached_tokens=prompt_len; deliveries[req.request_id]=[time.perf_counter_ns()]
-        for _ in range(output_len-1):
-            decode_steps=tuple(plan_step(req,slots,req.num_cached_tokens,1,req.output_ids[-1]) for req,slots in requests)
-            tokens=runner.run_batch(decode_steps); stamp=time.perf_counter_ns()
-            for (req,_),token in zip(requests,tokens):
-                req.num_cached_tokens+=1; req.output_ids.append(token); deliveries[req.request_id].append(stamp)
-        end=time.perf_counter_ns(); peak=memory(device); rows=[]
-        for req,_ in requests:
-            times=deliveries[req.request_id]; gaps=[(b-a)/1e6 for a,b in zip(times,times[1:])]
-            rows.append(dict(request_id=req.request_id,output_tokens=list(req.output_ids),
-                             ttft_ms=(times[0]-start)/1e6,tpot_ms=(times[-1]-times[0])/1e6/(len(times)-1),
-                             itl_p95=percentile(gaps,.95),max_itl=max(gaps),itl_ms=gaps))
-        steady=(max(deliveries[r][ -1] for r in deliveries)-min(deliveries[r][0] for r in deliveries))/1e9
-        result=dict(concurrency=concurrency,prompt_tokens=prompt_len,output_tokens=output_len,
-                    elapsed_ms=(end-start)/1e6,steady_decode_ms=steady*1000,
-                    steady_token_throughput=concurrency*(output_len-1)/steady,
-                    e2e_token_throughput=concurrency*(output_len-1)/((end-start)/1e9),
-                    requests=rows,batch_size=concurrency,model_allocated_bytes=base.get('allocated'),
-                    cache_bytes=runner.cache.memory_bytes(),after_cache_allocated_bytes=after_cache.get('allocated'),
-                    peak_allocated_bytes=peak.get('peak_allocated'),
-                    peak_increment_bytes=(peak.get('peak_allocated')-base.get('allocated')) if base.get('allocated') is not None else None)
-        for req,_ in requests:
-            runner.release(req.request_id); pool.release(req.request_id)
-        sync(device); result['release_allocated_bytes']=memory(device).get('allocated'); result['free_slots']=pool.free_count
-        return result
-    except Exception:
-        for req,_ in requests:
-            runner.release(req.request_id); pool.release(req.request_id)
-        sync(device); raise
-
-
-def add_cleanup(row, before, after):
-    row['release_allocated_bytes']=after.get('allocated') if after else None
-    row['cleanup_bytes_delta']=(after.get('allocated')-before.get('allocated')) if after and before.get('allocated') is not None else None
+    length, count, batch = CASES[case]
+    prompts = inputs(length, batch)
+    needed = batch*(length+count-1)
+    if needed > CAPACITY or length+count-1 > model.config.max_position_embeddings or length*batch > BUDGET:
+        raise ValueError('case exceeds KV, model context or prefill budget')
+    npu = torch.npu
+    npu.synchronize(device)
+    base = npu.memory_allocated(device)
+    npu.reset_peak_memory_stats(device)
+    runner = TimedRunner(model, CAPACITY)
+    engine = BatchEngine(runner, CAPACITY, batch, BUDGET, chunked_prefill=False)
+    npu.synchronize(device)
+    requests, rounds, row = execute(engine, prompts, count)
+    npu.synchronize(device)
+    peak = npu.max_memory_allocated(device)
+    outputs = [list(q.output_ids) for q in requests]
+    differences = [compare(tokens, refs[prompt, count]) for tokens, prompt in zip(outputs, prompts)]
+    clean = (engine.cache.free_count == CAPACITY and not engine._running and not engine._waiting
+             and not runner._prefixes and not runner.cache.linear_states)
+    complete = all(q.status == Status.FINISHED and q.finish_reason == 'length' and
+                   len(q.output_ids) == count for q in requests)
+    row.update(case_id=case, input_sha256=digest(prompts), output_ids=outputs,
+               first_difference=differences, output_match=all(d is None for d in differences),
+               completed=complete, resources_clean=clean, rounds=rounds,
+               free_slots=engine.cache.free_count, prefill_ms=runner.prefill_ms,
+               input_tps=length*batch*1000/runner.prefill_ms, model_bytes=base,
+               peak_bytes=peak, incremental_peak_bytes=peak-base, peak_reserved_bytes=npu.max_memory_reserved(device),
+               kv_allocated_bytes=runner.cache.memory_bytes(), reserved_slots=needed,
+               kv_used_bytes=runner.cache.memory_bytes()*needed//CAPACITY,
+               after_requests_bytes=npu.memory_allocated(device))
+    del engine, runner
+    npu.synchronize(device)
+    row['after_release_bytes'] = npu.memory_allocated(device)
+    row['valid'] = complete and clean and row['output_match']
     return row
 
 
-def output_signature(row):
-    if 'requests' in row:
-        return tuple((item['request_id'], tuple(item['output_tokens'])) for item in row['requests'])
-    return tuple(row.get('output_tokens', ()))
+def digest(value):
+    return hashlib.sha256(json.dumps(value, separators=(',', ':')).encode()).hexdigest()
 
 
-def run(model_dir,device='npu:0',repeats=3,output=None,warmups=1):
+def sha(path):
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def environment(model, device):
+    import torch
+    import torch_npu
+    from torch_npu.utils.collect_env import get_cann_version
+    if device != 'npu:0' or torch.npu.device_count() != 1:
+        raise RuntimeError('expected a single logical npu:0')
+    torch.npu.init()
+    phy = ctypes.c_int()
+    if ctypes.CDLL('libascendcl.so').aclrtGetPhyDevIdByLogicDevId(0, ctypes.byref(phy)) or phy.value != 6:
+        raise RuntimeError('physical NPU 6 required')
+    files = list(Path('minideepinfer').rglob('*.py')) + [Path(__file__).relative_to(Path.cwd()),
+            Path('benchmarks/metrics.py'), Path('benchmarks/prof_baseline_host.sh')]
+    return dict(commit=subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
+                dirty=subprocess.check_output(['git','status','--porcelain'], text=True).splitlines(),
+                command=sys.orig_argv, python=platform.python_version(), torch=torch.__version__,
+                torch_npu=torch_npu.__version__, cann=get_cann_version(), driver=os.getenv('PROF_DRIVER'),
+                device=device, physical=phy.value, hardware=torch.npu.get_device_name(0),
+                threads=torch.get_num_threads(), visible=os.getenv('ASCEND_RT_VISIBLE_DEVICES'),
+                source_sha256={str(p):sha(p) for p in sorted(files)},
+                model_sha256={p.name:sha(p) for p in sorted(model.iterdir()) if p.suffix == '.safetensors'
+                              or p.name in ('config.json','model.safetensors.index.json')})
+
+
+def save(path, data):
+    tmp = path.with_suffix('.partial')
+    tmp.write_text(json.dumps(data, indent=1)+'\n')
+    tmp.replace(path)
+
+
+def run(args):
     import torch
     from minideepinfer.model_runner import ModelRunner
-    model=ModelRunner.from_pretrained(model_dir,device,torch.float32,512).model
-    cases={'prefill':[],'decode':[],'batch':[]}; warmup_count=0; references={}
-    configs=[('prefill',x) for x in (32,128,256)]+[('decode',1)]+[('batch',x) for x in (1,2,3)]
-    for kind,value in configs:
-        if kind=='prefill': references[(kind,value)]=output_signature(one_prefill(model,device,value,512))
-        elif kind=='decode': references[(kind,value)]=output_signature(one_decode(model,device))
-        else: references[(kind,value)]=output_signature(batch_decode(model,device,value))
-    for kind,value in configs:
-        for _ in range(warmups):
-            if kind=='prefill': one_prefill(model,device,value,512)
-            elif kind=='decode': one_decode(model,device)
-            else: batch_decode(model,device,value)
-            warmup_count+=1
-    for repeat in range(repeats):
-        order=configs if repeat%2==0 else list(reversed(configs))
-        for kind,value in order:
-            before=memory(device)
-            if kind=='prefill': row=one_prefill(model,device,value,512)
-            elif kind=='decode': row=one_decode(model,device)
-            else: row=batch_decode(model,device,value)
-            if 'requests' in row:
-                actual=tuple((q['request_id'],tuple(q['output_tokens'])) for q in row['requests'])
-            else:
-                actual=tuple(row.get('output_tokens', []))
-            key=(kind,value)
-            references.setdefault(key, actual)
-            row.update(kind=kind,config=value,repeat=repeat,output_match=(actual==references[key]),
-                       completed=bool(actual), resources_clean=(row.get('free_slots') == 512),
-                       reference_output_sha256=hashlib.sha256(repr(references[key]).encode()).hexdigest(),
-                       release_allocated_bytes=memory(device).get('allocated'))
-            cases[kind].append(row)
-    def valid(rows): return all(x['completed'] and x['resources_clean'] and x['output_match'] for x in rows)
-    report=dict(prof_id='PROF-002',model=Path(model_dir).name,device=device,dtype='float32',eos_disabled=True,
-                repeats=repeats,warmups=warmups,warmup_cases=warmup_count,
-                reference_cases=len(references),reference_output_policy='independent runner/cache per configuration',cases=cases,
-                execution_passed=all(valid(rows) for rows in cases.values()),quality_passed=None,
-                source_sha256={name:hashlib.sha256((Path(__file__).parents[1]/name).read_bytes()).hexdigest() for name in ('minideepinfer/model_runner.py','minideepinfer/planning.py','minideepinfer/batch_engine.py','benchmarks/prof_baseline.py')})
-    if output:
-        output=Path(output); output.parent.mkdir(parents=True,exist_ok=True); output.write_text(json.dumps(report,indent=2)+'\n')
-    return report
+    torch.set_num_threads(1)
+    env = environment(args.model, args.device)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    config = dict(cases=CASES, repeats=args.repeats, min_warmups=args.warmups, capacity=CAPACITY,
+                  token_budget=BUDGET, eos=None, dtype='float32', sampling='greedy', profiling='off',
+                  input_rule='range(2+i, 2+i+length) for zero-based request i', seed=2026)
+    torch.manual_seed(config['seed'])
+    run_id = digest([env,config])
+    report = dict(run_id=run_id, environment=env, config=config, sessions=[], trials=[], execution_passed=None)
+    if args.output.exists():
+        report = json.loads(args.output.read_text())
+        if report['run_id'] != run_id:
+            raise ValueError('checkpoint identity mismatch')
+    model = ModelRunner.from_pretrained(args.model, args.device, torch.float32, 1).model
+    refs = {}
+    for length, count, batch in CASES.values():
+        for prompt in inputs(length, batch):
+            if (prompt, count) not in refs:
+                refs[prompt, count] = reference(model, prompt, count)
+    expected = {case:[refs[p,n] for p in inputs(l,b)] for case,(l,n,b) in CASES.items()}
+    if report.get('reference',expected) != expected:
+        raise RuntimeError('reference changed since checkpoint')
+    report['reference'] = expected
+    warm = {}
+    report['sessions'].append(dict(pid=os.getpid(), start=time.time(), warmup_ms=warm))
+    for case in CASES:
+        values = warm[case] = []
+        for _ in range(args.warmups+5):
+            row = trial(model,case,refs,args.device)
+            if not row['valid']:
+                report['failed_warmup'] = row
+                save(args.output,report)
+                raise RuntimeError('invalid warmup '+case)
+            values.append(row['e2e_ms'])
+            if len(values)>=args.warmups and summarize(values[-3:])['relative_range'] <= .10:
+                break
+        print('warm',case,values,flush=True)
+    done = {(t['case_id'],t['repeat']) for t in report['trials']}
+    for repeat in range(args.repeats):
+        for case in (reversed(CASES) if repeat%2 else CASES):
+            if (case,repeat) in done:
+                continue
+            row = trial(model,case,refs,args.device)
+            row.update(repeat=repeat,session=len(report['sessions'])-1)
+            report['trials'].append(row)
+            save(args.output,report)
+            print(case,repeat,row['valid'],row['e2e_ms'],flush=True)
+    report['summary'] = {}
+    for case in CASES:
+        valid = [t for t in report['trials'] if t['case_id']==case and t['valid']]
+        fields = ('prefill_ms','input_tps','ttft_ms','tpot_ms','itl_median_ms','itl_p95_ms','decode_tps',
+                  'e2e_tps','e2e_ms','model_bytes','peak_bytes','incremental_peak_bytes','peak_reserved_bytes',
+                  'after_release_bytes','kv_allocated_bytes','kv_used_bytes')
+        report['summary'][case] = {k:summarize(t[k] for t in valid) for k in fields}
+    report['execution_passed'] = (len(report['trials']) == len(CASES)*args.repeats and
+                                  all(t['valid'] for t in report['trials']))
+    save(args.output,report)
+    return report['execution_passed']
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--model',required=True);p.add_argument('--device',default='npu:0');p.add_argument('--repeats',type=int,default=3);p.add_argument('--warmups',type=int,default=1);p.add_argument('--output',type=Path,required=True);a=p.parse_args();print(json.dumps(run(a.model,a.device,a.repeats,a.output,a.warmups)))
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model', type=Path, required=True)
+    parser.add_argument('--device', default='npu:0')
+    parser.add_argument('--repeats', type=int, default=5)
+    parser.add_argument('--warmups', type=int, default=3)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if min(args.repeats, args.warmups)<3:
+        parser.error('at least three warmups and repeats required')
+    raise SystemExit(int(not run(args)))
