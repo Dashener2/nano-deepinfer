@@ -56,7 +56,7 @@ class BatchEngine:
     def __init__(self, runner: BatchRunner | DeferredBatchRunner, cache_capacity=128,
                  max_num_seqs=4, max_num_batched_tokens=None, chunked_prefill=False,
                  *, deferred=False, prefill_policy="fifo", prefill_backfill=False,
-                 admission_observer=None, decision_observer=None):
+                 admission_observer=None, decision_observer=None, prefill_token_limit=None):
         budget = cache_capacity if max_num_batched_tokens is None else max_num_batched_tokens
         if type(max_num_seqs) is not int or max_num_seqs < 1:
             raise ValueError("max_num_seqs must be a positive integer")
@@ -72,6 +72,8 @@ class BatchEngine:
             raise ValueError("non-fifo prefill policies require chunked_prefill")
         if type(prefill_backfill) is not bool:
             raise ValueError("prefill_backfill must be a boolean")
+        if prefill_token_limit is not None and (type(prefill_token_limit) is not int or prefill_token_limit < 1):
+            raise ValueError("prefill_token_limit must be a positive integer or None")
         if prefill_backfill and prefill_policy != "round_robin":
             raise ValueError("prefill_backfill requires the round_robin policy")
         if admission_observer is not None and not callable(admission_observer):
@@ -89,6 +91,7 @@ class BatchEngine:
         self.prefill_backfill = prefill_backfill
         self.admission_observer = admission_observer
         self.decision_observer = decision_observer
+        self.prefill_token_limit = prefill_token_limit
         self._prefill_cursor = 0
         self._plans: tuple[Step, ...] = ()
         self._pending: BatchResult | None = None
@@ -131,17 +134,21 @@ class BatchEngine:
             if request.num_cached_tokens >= len(request.prompt_ids):
                 plans.append(self._plan(request, slots, 1))
         budget = self.max_num_batched_tokens - len(plans)
+        # Optional candidate: reserve decode headroom while leaving total budget unchanged.
+        prefill_budget = budget
+        if self.prefill_token_limit is not None:
+            prefill_budget = min(prefill_budget, self.prefill_token_limit)
         # Existing decodes get a turn before any prompt consumes the remaining budget.
         for request_id, slots in self._running.items():
             request = self._requests[request_id]
-            if request.num_cached_tokens < len(request.prompt_ids) and budget:
-                plan = self._plan(request, slots, budget)
+            if request.num_cached_tokens < len(request.prompt_ids) and prefill_budget:
+                plan = self._plan(request, slots, prefill_budget)
                 plans.append(plan)
-                budget -= len(plan.input_ids)
-        while (request := self._admit_one(budget)) is not None:
-            plan = self._plan(request, self._running[request.request_id], budget)
+                prefill_budget -= len(plan.input_ids)
+        while (request := self._admit_one(prefill_budget)) is not None:
+            plan = self._plan(request, self._running[request.request_id], prefill_budget)
             plans.append(plan)
-            budget -= len(plan.input_ids)
+            prefill_budget -= len(plan.input_ids)
         return tuple(plans)
 
     def _admit_one(self, budget):

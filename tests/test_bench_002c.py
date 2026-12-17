@@ -13,7 +13,9 @@ class Bench002CTests(unittest.TestCase):
                                           token_budget=128, chunked_prefill=True, clock=clock.clock)
         clock=FakeClock(); off=drive_round(SlowRunner(clock), work, capacity=512, max_num_seqs=3,
                                            token_budget=128, chunked_prefill=False, clock=clock.clock)
-        self.assertGreater(on['partial_chunk_step_count'], 0)
+        self.assertEqual(on['partial_chunk_step_count'], 1)
+        self.assertEqual(on['partial_chunk_sizes'], [31])
+        self.assertEqual(on['partial_prefill_rounds'], [1])
         self.assertEqual(off['partial_chunk_step_count'], 0)
         self.assertTrue(on['clean'] and on['lengths_ok'])
         self.assertTrue(off['clean'] and off['lengths_ok'])
@@ -28,3 +30,13 @@ class Bench002CTests(unittest.TestCase):
             clock=FakeClock(); row=drive_round(SlowRunner(clock), work, capacity=512, max_num_seqs=3,
                                                 token_budget=512, chunked_prefill=enabled, clock=clock.clock)
             self.assertEqual(row['partial_chunk_step_count'], 0)
+
+    def test_candidate_prefill_cap_splits_more(self):
+        work=[dict(name='decode',prompt_ids=tuple(range(8)),max_new_tokens=8,arrival_round=0),
+              dict(name='longA',prompt_ids=tuple(range(96)),max_new_tokens=2,arrival_round=1),
+              dict(name='longB',prompt_ids=tuple(range(96)),max_new_tokens=2,arrival_round=1)]
+        clock=FakeClock(); row=drive_round(SlowRunner(clock),work,capacity=512,max_num_seqs=3,
+            token_budget=128,chunked_prefill=True,prefill_token_limit=64,clock=clock.clock)
+        self.assertGreater(row['partial_chunk_step_count'], 0)
+        self.assertIn(64,row['partial_chunk_sizes'])
+        self.assertEqual(row['prefill_token_limit'],64)
