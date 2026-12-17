@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="404" viewBox="0 0 1080 404" role="img" aria-label="Nano-DeepInfer execution and measurement paths">
+<rect width="100%" height="100%" rx="16" fill="#f3f7fa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="25" font-weight="700" text-anchor="start" fill="#132d42">Nano-DeepInfer</text>
+<text x="1050" y="37" font-size="16" font-weight="700" text-anchor="end" fill="#486079">SINGLE DEVICE   /   ASCEND 910C</text>
+<rect x="28" y="66" width="236" height="128" rx="10" fill="white"/>
+<text x="43" y="101" font-size="23" font-weight="700" text-anchor="start" fill="#007b70">Workload</text>
+<text x="43" y="137" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">Fixed token IDs</text>
+<text x="43" y="166" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">Azure trace replay</text>
+<rect x="290" y="66" width="236" height="128" rx="10" fill="white"/>
+<text x="305" y="101" font-size="23" font-weight="700" text-anchor="start" fill="#007b70">BatchEngine</text>
+<text x="305" y="137" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">Admission &amp; KV slots</text>
+<text x="305" y="166" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">Prefill / Decode plan</text>
+<path d="M264 130 h16" fill="none" stroke="#007b70" stroke-width="3"/><path d="M278 123 l11 7 -11 7Z" fill="#007b70"/>
+<rect x="552" y="66" width="236" height="128" rx="10" fill="white"/>
+<text x="567" y="101" font-size="23" font-weight="700" text-anchor="start" fill="#007b70">ModelRunner</text>
+<text x="567" y="137" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">Qwen3.5 forward</text>
+<text x="567" y="166" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">Sampling &amp; readback</text>
+<path d="M526 130 h16" fill="none" stroke="#007b70" stroke-width="3"/><path d="M540 123 l11 7 -11 7Z" fill="#007b70"/>
+<rect x="814" y="66" width="236" height="128" rx="10" fill="white"/>
+<text x="829" y="101" font-size="23" font-weight="700" text-anchor="start" fill="#007b70">Commit</text>
+<text x="829" y="137" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">Deliver output tokens</text>
+<text x="829" y="166" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">Finish &amp; free slots</text>
+<path d="M788 130 h16" fill="none" stroke="#007b70" stroke-width="3"/><path d="M802 123 l11 7 -11 7Z" fill="#007b70"/>
+<path d="M932 194 V232 H408 V204" fill="none" stroke="#007b70" stroke-width="3"/><path d="M401 206 l7 -12 7 12Z" fill="#007b70"/>
+<rect x="568" y="213" width="220" height="36" rx="10" fill="#f3f7fa"/>
+<text x="678" y="238" font-size="19" font-weight="700" text-anchor="middle" fill="#007b70">Next decoding step</text>
+<rect x="28" y="267" width="500" height="113" rx="10" fill="#132d42"/>
+<text x="46" y="296" font-size="16" font-weight="700" text-anchor="start" fill="#80e2d2">01   /   BENCHMARK</text>
+<text x="46" y="329" font-size="22" font-weight="700" text-anchor="start" fill="white">Profiler off</text>
+<text x="46" y="358" font-size="19" font-weight="400" text-anchor="start" fill="#d8e7f2">Delivery timestamps → TTFT, ITL, tokens/s</text>
+<rect x="552" y="267" width="500" height="113" rx="10" fill="#132d42"/>
+<text x="570" y="296" font-size="16" font-weight="700" text-anchor="start" fill="#80e2d2">02   /   PROFILING</text>
+<text x="570" y="329" font-size="22" font-weight="700" text-anchor="start" fill="white">Separate trace run</text>
+<text x="570" y="358" font-size="19" font-weight="400" text-anchor="start" fill="#d8e7f2">Host stages + device tasks → hotspots</text>
+</g></svg>
