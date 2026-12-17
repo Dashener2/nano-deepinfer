@@ -111,6 +111,14 @@ class Profiler:
         if target is None:
             return self.report()
         target.parent.mkdir(parents=True, exist_ok=True)
+        timeline_path = None
+        if self._timeline is not None and self.config.mode == "timeline":
+            try:
+                timeline_path = target.with_suffix('.trace.json')
+                self._timeline.export_chrome_trace(str(timeline_path))
+                self.metadata['timeline_trace_path'] = str(timeline_path)
+            except Exception as error:
+                self._timeline_error = f"{type(error).__name__}: {error}"
         target.write_text(json.dumps(self.report(), ensure_ascii=False, indent=2) + "\n")
         return target
 
