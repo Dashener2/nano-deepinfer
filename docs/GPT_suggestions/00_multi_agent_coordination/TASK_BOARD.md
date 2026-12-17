@@ -1,5 +1,7 @@
 # 第一轮任务板
 
+**当前执行 [第二轮分工与验收](ROUND_02.md)**（2026-12-17）。A 做有效分块对照，B 分析 CPU–NPU 等待，C 验证低精度收益，D 测量 INT8 KV 开销。下方第一轮安排保留供追溯。
+
 [协作规范](README.md) · [资源分配](RESOURCE_ALLOCATION.md) · [接口约定](BRANCH_POLICY.md)
 
 | Agent | 任务 | 初始状态 | 独占反馈路径（相对 docs/GPT_suggestions） |
