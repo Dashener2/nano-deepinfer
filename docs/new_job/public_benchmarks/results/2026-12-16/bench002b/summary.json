@@ -1,0 +1,7901 @@
+{
+ "schema": 1,
+ "rows": [
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "b128",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.58726175460169,
+    "min": 21.559384770082673,
+    "max": 21.60517888256475
+   },
+   "slo_goodput": {
+    "median": 0.21775986975052145,
+    "min": 0.21747866277823813,
+    "max": 0.2324699812515373
+   },
+   "budget_util": {
+    "median": 0.16769727316602318,
+    "min": 0.1673741570327553,
+    "max": 0.16769727316602318
+   },
+   "ttft_med": {
+    "median": 17990.341239,
+    "min": 17919.773831500002,
+    "max": 18168.4395295
+   },
+   "ttft_p95": {
+    "median": 27508.233150999997,
+    "min": 27476.5066557,
+    "max": 27598.870109
+   },
+   "tpot_med": {
+    "median": 92.74411626315788,
+    "min": 91.8777605263158,
+    "max": 92.94639951578947
+   },
+   "itl_p95": {
+    "median": 544.339653,
+    "min": 538.0890248999991,
+    "max": 547.7069623999998
+   },
+   "req_max_itl_p95": {
+    "median": 570.87448695,
+    "min": 570.169573,
+    "max": 571.9434494
+   },
+   "elapsed_ms": {
+    "median": 68883.215338,
+    "min": 68826.090637,
+    "max": 68972.283572
+   },
+   "forward_calls": {
+    "median": 518,
+    "min": 518,
+    "max": 519
+   },
+   "mixed_rounds": {
+    "median": 145,
+    "min": 145,
+    "max": 145
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 481,
+    "min": 480,
+    "max": 481
+   },
+   "budget_blocked_rounds": {
+    "median": 1,
+    "min": 1,
+    "max": 3
+   },
+   "slo_count": {
+    "median": 15,
+    "min": 15,
+    "max": 16
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "b128",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.604950764268118,
+    "min": 21.442459591714425,
+    "max": 21.651912451869627
+   },
+   "slo_goodput": {
+    "median": 0.2184120287680191,
+    "min": 0.21793830629725738,
+    "max": 0.23071913481333609
+   },
+   "budget_util": {
+    "median": 0.16673164587332054,
+    "min": 0.16673164587332054,
+    "max": 0.16802163926499034
+   },
+   "ttft_med": {
+    "median": 18093.841477,
+    "min": 17927.532134,
+    "max": 18112.6269475
+   },
+   "ttft_p95": {
+    "median": 27419.22223185,
+    "min": 27342.880517949998,
+    "max": 27853.88737505
+   },
+   "tpot_med": {
+    "median": 90.58109514285715,
+    "min": 90.54030682894737,
+    "max": 94.98992097222222
+   },
+   "itl_p95": {
+    "median": 485.092876,
+    "min": 482.636915,
+    "max": 496.8563351999942
+   },
+   "req_max_itl_p95": {
+    "median": 567.2629223499999,
+    "min": 567.0204462,
+    "max": 570.441251
+   },
+   "elapsed_ms": {
+    "median": 68826.817345,
+    "min": 68677.536144,
+    "max": 69348.387653
+   },
+   "forward_calls": {
+    "median": 521,
+    "min": 517,
+    "max": 521
+   },
+   "mixed_rounds": {
+    "median": 146,
+    "min": 146,
+    "max": 149
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 485,
+    "min": 484,
+    "max": 485
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 15,
+    "min": 15,
+    "max": 16
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "b32",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.87725553767788,
+    "min": 18.147897053520875,
+    "max": 18.934378315579274
+   },
+   "slo_goodput": {
+    "median": 0.13964345051409327,
+    "min": 0.1342480615929587,
+    "max": 0.14006601309439945
+   },
+   "budget_util": {
+    "median": 0.5586314308681672,
+    "min": 0.5586314308681672,
+    "max": 0.5586314308681672
+   },
+   "ttft_med": {
+    "median": 23317.9973445,
+    "min": 23266.947566,
+    "max": 23358.2617245
+   },
+   "ttft_p95": {
+    "median": 36487.9280277,
+    "min": 36443.10935869999,
+    "max": 39814.95265835
+   },
+   "tpot_med": {
+    "median": 102.81403332608696,
+    "min": 101.61351886956521,
+    "max": 109.06986645652174
+   },
+   "itl_p95": {
+    "median": 201.42209,
+    "min": 200.696139,
+    "max": 232.949439
+   },
+   "req_max_itl_p95": {
+    "median": 204.290505,
+    "min": 202.78826565,
+    "max": 237.470681
+   },
+   "elapsed_ms": {
+    "median": 78772.043798,
+    "min": 78534.397867,
+    "max": 81937.868372
+   },
+   "forward_calls": {
+    "median": 622,
+    "min": 622,
+    "max": 622
+   },
+   "mixed_rounds": {
+    "median": 353,
+    "min": 353,
+    "max": 353
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 592,
+    "min": 592,
+    "max": 592
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 11,
+    "min": 11,
+    "max": 11
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "b32",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.794502670740176,
+    "min": 18.79442056846054,
+    "max": 18.906609395258812
+   },
+   "slo_goodput": {
+    "median": 0.13903068342506117,
+    "min": 0.1144313951293405,
+    "max": 0.13903129077211965
+   },
+   "budget_util": {
+    "median": 0.5586314308681672,
+    "min": 0.5586314308681672,
+    "max": 0.5586314308681672
+   },
+   "ttft_med": {
+    "median": 23301.305652000003,
+    "min": 23258.4133445,
+    "max": 23580.3357905
+   },
+   "ttft_p95": {
+    "median": 36956.729555599995,
+    "min": 36553.3716893,
+    "max": 36966.8859941
+   },
+   "tpot_med": {
+    "median": 103.67250899360614,
+    "min": 102.4133316826087,
+    "max": 103.95076334057971
+   },
+   "itl_p95": {
+    "median": 203.5803311,
+    "min": 202.4168721,
+    "max": 204.487767
+   },
+   "req_max_itl_p95": {
+    "median": 208.49902125,
+    "min": 203.9295367,
+    "max": 209.70242994999998
+   },
+   "elapsed_ms": {
+    "median": 79118.879922,
+    "min": 78649.74459,
+    "max": 79119.225548
+   },
+   "forward_calls": {
+    "median": 622,
+    "min": 622,
+    "max": 622
+   },
+   "mixed_rounds": {
+    "median": 353,
+    "min": 353,
+    "max": 353
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 522,
+    "min": 521,
+    "max": 523
+   },
+   "budget_blocked_rounds": {
+    "median": 71,
+    "min": 71,
+    "max": 71
+   },
+   "slo_count": {
+    "median": 11,
+    "min": 9,
+    "max": 11
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "b32",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.54896586439056,
+    "min": 19.53865616038459,
+    "max": 19.634612014036783
+   },
+   "slo_goodput": {
+    "median": 0.14461239038890122,
+    "min": 0.14453612492550807,
+    "max": 0.14524595302918938
+   },
+   "budget_util": {
+    "median": 0.5437695618153364,
+    "min": 0.5412285825545171,
+    "max": 0.5437695618153364
+   },
+   "ttft_med": {
+    "median": 21924.460936000003,
+    "min": 21899.6044855,
+    "max": 21930.981361500002
+   },
+   "ttft_p95": {
+    "median": 34319.663817399996,
+    "min": 34184.294615599996,
+    "max": 34360.1222645
+   },
+   "tpot_med": {
+    "median": 96.86653319736843,
+    "min": 96.25323268125,
+    "max": 97.60664685714286
+   },
+   "itl_p95": {
+    "median": 201.3956512,
+    "min": 200.987324,
+    "max": 201.9958954
+   },
+   "req_max_itl_p95": {
+    "median": 202.9311504,
+    "min": 202.6487876,
+    "max": 204.5853179
+   },
+   "elapsed_ms": {
+    "median": 76065.404703,
+    "min": 75733.607516,
+    "max": 76105.541128
+   },
+   "forward_calls": {
+    "median": 639,
+    "min": 639,
+    "max": 642
+   },
+   "mixed_rounds": {
+    "median": 357,
+    "min": 346,
+    "max": 357
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 605,
+    "min": 605,
+    "max": 608
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 11,
+    "min": 11,
+    "max": 11
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "b32",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.31548069435406,
+    "min": 19.311174423279706,
+    "max": 19.428381505926858
+   },
+   "slo_goodput": {
+    "median": 0.1428851967975082,
+    "min": 0.12986667399650106,
+    "max": 0.1437203742872868
+   },
+   "budget_util": {
+    "median": 0.5515376984126984,
+    "min": 0.5506636291600634,
+    "max": 0.5515376984126984
+   },
+   "ttft_med": {
+    "median": 22597.6914965,
+    "min": 22528.0920985,
+    "max": 23015.6513135
+   },
+   "ttft_p95": {
+    "median": 35055.246399150004,
+    "min": 34692.86151845,
+    "max": 35194.220261400005
+   },
+   "tpot_med": {
+    "median": 98.09513359646739,
+    "min": 97.28400980208335,
+    "max": 100.38432453940219
+   },
+   "itl_p95": {
+    "median": 202.1764501,
+    "min": 201.660031,
+    "max": 203.3368861
+   },
+   "req_max_itl_p95": {
+    "median": 204.42600430000002,
+    "min": 203.931839,
+    "max": 207.148969
+   },
+   "elapsed_ms": {
+    "median": 76984.881895,
+    "min": 76537.512893,
+    "max": 77002.049042
+   },
+   "forward_calls": {
+    "median": 630,
+    "min": 630,
+    "max": 631
+   },
+   "mixed_rounds": {
+    "median": 342,
+    "min": 340,
+    "max": 342
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 599,
+    "min": 598,
+    "max": 599
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 11,
+    "min": 10,
+    "max": 11
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "b64",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 20.86814985910953,
+    "min": 20.83672900843865,
+    "max": 20.880582343108916
+   },
+   "slo_goodput": {
+    "median": 0.21050588290964553,
+    "min": 0.21018892745566894,
+    "max": 0.2106312946514013
+   },
+   "budget_util": {
+    "median": 0.31936465992647056,
+    "min": 0.31877866972477065,
+    "max": 0.31936465992647056
+   },
+   "ttft_med": {
+    "median": 19387.7803765,
+    "min": 19297.4413375,
+    "max": 19415.0452345
+   },
+   "ttft_p95": {
+    "median": 29560.682490299998,
+    "min": 29526.179728699997,
+    "max": 29672.87185755
+   },
+   "tpot_med": {
+    "median": 94.5166404375,
+    "min": 93.64998247203948,
+    "max": 95.26323811111111
+   },
+   "itl_p95": {
+    "median": 322.435515,
+    "min": 321.8060832,
+    "max": 322.819039
+   },
+   "req_max_itl_p95": {
+    "median": 327.35844705,
+    "min": 326.87518915,
+    "max": 330.2702527
+   },
+   "elapsed_ms": {
+    "median": 71256.915924,
+    "min": 71214.488924,
+    "max": 71364.36815
+   },
+   "forward_calls": {
+    "median": 544,
+    "min": 544,
+    "max": 545
+   },
+   "mixed_rounds": {
+    "median": 206,
+    "min": 205,
+    "max": 206
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 494,
+    "min": 494,
+    "max": 495
+   },
+   "budget_blocked_rounds": {
+    "median": 13,
+    "min": 13,
+    "max": 13
+   },
+   "slo_count": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "b64",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 20.67279354112941,
+    "min": 20.634767438650307,
+    "max": 20.7695544171972
+   },
+   "slo_goodput": {
+    "median": 0.20853524083183667,
+    "min": 0.20815165539996947,
+    "max": 0.20951130884866037
+   },
+   "budget_util": {
+    "median": 0.3153073956442831,
+    "min": 0.3153073956442831,
+    "max": 0.3153073956442831
+   },
+   "ttft_med": {
+    "median": 19650.222306000003,
+    "min": 19577.626472,
+    "max": 19699.648969
+   },
+   "ttft_p95": {
+    "median": 30156.035713549998,
+    "min": 29977.921481949998,
+    "max": 30329.949717849995
+   },
+   "tpot_med": {
+    "median": 93.83813196875,
+    "min": 93.8229773569079,
+    "max": 94.57207952083333
+   },
+   "itl_p95": {
+    "median": 322.50052209999996,
+    "min": 322.1927921,
+    "max": 323.137063
+   },
+   "req_max_itl_p95": {
+    "median": 328.92082615,
+    "min": 326.94731855,
+    "max": 330.521347
+   },
+   "elapsed_ms": {
+    "median": 71930.28833,
+    "min": 71595.180625,
+    "max": 72062.842696
+   },
+   "forward_calls": {
+    "median": 551,
+    "min": 551,
+    "max": 551
+   },
+   "mixed_rounds": {
+    "median": 216,
+    "min": 216,
+    "max": 216
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 517,
+    "min": 517,
+    "max": 517
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 23.628867527292684,
+    "min": 23.23174205882745,
+    "max": 23.835052693936536
+   },
+   "slo_goodput": {
+    "median": 0.3336961789328489,
+    "min": 0.2499716697654601,
+    "max": 0.3366080071100654
+   },
+   "budget_util": {
+    "median": 0.7969466743119266,
+    "min": 0.7969466743119266,
+    "max": 0.8006192396313364
+   },
+   "ttft_med": {
+    "median": 15694.782008,
+    "min": 15279.073396,
+    "max": 16751.3398015
+   },
+   "ttft_p95": {
+    "median": 21874.041926949998,
+    "min": 21433.723397549995,
+    "max": 23019.046332549995
+   },
+   "tpot_med": {
+    "median": 72.14421854861112,
+    "min": 71.07086901923077,
+    "max": 73.04419397727273
+   },
+   "itl_p95": {
+    "median": 86.43939139999999,
+    "min": 85.78469709999999,
+    "max": 90.107936
+   },
+   "req_max_itl_p95": {
+    "median": 92.46894714999999,
+    "min": 87.1335091,
+    "max": 95.7135194
+   },
+   "elapsed_ms": {
+    "median": 62931.49675,
+    "min": 62387.107723,
+    "max": 64007.253362
+   },
+   "forward_calls": {
+    "median": 872,
+    "min": 868,
+    "max": 872
+   },
+   "mixed_rounds": {
+    "median": 569,
+    "min": 569,
+    "max": 570
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 793,
+    "min": 790,
+    "max": 795
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 21,
+    "min": 16,
+    "max": 21
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "profile",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 23.87679131326757,
+    "min": 23.683684178586248,
+    "max": 24.064011682355716
+   },
+   "slo_goodput": {
+    "median": 0.3532544780712082,
+    "min": 0.33447032128467463,
+    "max": 0.3560243826575829
+   },
+   "budget_util": {
+    "median": 0.7969466743119266,
+    "min": 0.7969466743119266,
+    "max": 0.797861653272101
+   },
+   "ttft_med": {
+    "median": 15822.3910015,
+    "min": 15038.9149885,
+    "max": 15855.956797499999
+   },
+   "ttft_p95": {
+    "median": 21378.603270199997,
+    "min": 20868.24379225,
+    "max": 21707.283831249995
+   },
+   "tpot_med": {
+    "median": 71.06434211428572,
+    "min": 70.19715504800725,
+    "max": 71.70593490993788
+   },
+   "itl_p95": {
+    "median": 86.05548239999999,
+    "min": 84.213398,
+    "max": 86.3302702
+   },
+   "req_max_itl_p95": {
+    "median": 93.9800448,
+    "min": 93.654128,
+    "max": 97.39196079999999
+   },
+   "elapsed_ms": {
+    "median": 62278.049864,
+    "min": 61793.520533,
+    "max": 62785.83977
+   },
+   "forward_calls": {
+    "median": 872,
+    "min": 871,
+    "max": 872
+   },
+   "mixed_rounds": {
+    "median": 569,
+    "min": 569,
+    "max": 569
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 451,
+    "min": 449,
+    "max": 451
+   },
+   "budget_blocked_rounds": {
+    "median": 349,
+    "min": 349,
+    "max": 350
+   },
+   "slo_count": {
+    "median": 22,
+    "min": 21,
+    "max": 22
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 24.196086512454503,
+    "min": 23.949877125575778,
+    "max": 24.268196408067567
+   },
+   "slo_goodput": {
+    "median": 0.357978415113651,
+    "min": 0.3382296029839215,
+    "max": 0.359045273017812
+   },
+   "budget_util": {
+    "median": 0.7969466743119266,
+    "min": 0.7969466743119266,
+    "max": 0.797861653272101
+   },
+   "ttft_med": {
+    "median": 14904.782278499999,
+    "min": 14829.951939499999,
+    "max": 15259.321959500001
+   },
+   "ttft_p95": {
+    "median": 20540.751986099996,
+    "min": 20346.1044012,
+    "max": 21165.79606505
+   },
+   "tpot_med": {
+    "median": 70.10193469871794,
+    "min": 69.87721794070512,
+    "max": 70.17708095714286
+   },
+   "itl_p95": {
+    "median": 83.318802,
+    "min": 83.211921,
+    "max": 84.791515
+   },
+   "req_max_itl_p95": {
+    "median": 84.19797985,
+    "min": 84.115984,
+    "max": 86.398689
+   },
+   "elapsed_ms": {
+    "median": 61456.219345,
+    "min": 61273.609913,
+    "max": 62088.001212
+   },
+   "forward_calls": {
+    "median": 872,
+    "min": 871,
+    "max": 872
+   },
+   "mixed_rounds": {
+    "median": 569,
+    "min": 569,
+    "max": 569
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 449,
+    "min": 449,
+    "max": 452
+   },
+   "budget_blocked_rounds": {
+    "median": 349,
+    "min": 349,
+    "max": 349
+   },
+   "slo_count": {
+    "median": 22,
+    "min": 21,
+    "max": 22
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "profile",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.969147290974224,
+    "min": 21.531921223727664,
+    "max": 22.189426688954118
+   },
+   "slo_goodput": {
+    "median": 0.26593453344824214,
+    "min": 0.2606419515985864,
+    "max": 0.28352327309356307
+   },
+   "budget_util": {
+    "median": 0.764507700770077,
+    "min": 0.764507700770077,
+    "max": 0.7653496696035242
+   },
+   "ttft_med": {
+    "median": 17765.918256999998,
+    "min": 17486.151734,
+    "max": 17882.111037000002
+   },
+   "ttft_p95": {
+    "median": 26607.858465549998,
+    "min": 25986.4999106,
+    "max": 27835.1585966
+   },
+   "tpot_med": {
+    "median": 73.47345246675191,
+    "min": 73.23971735326086,
+    "max": 74.05949062500001
+   },
+   "itl_p95": {
+    "median": 84.918518,
+    "min": 83.7369061,
+    "max": 95.67814
+   },
+   "req_max_itl_p95": {
+    "median": 98.99254094999999,
+    "min": 96.33148609999999,
+    "max": 113.862203
+   },
+   "elapsed_ms": {
+    "median": 67685.831421,
+    "min": 67013.899045,
+    "max": 69060.256377
+   },
+   "forward_calls": {
+    "median": 909,
+    "min": 908,
+    "max": 909
+   },
+   "mixed_rounds": {
+    "median": 552,
+    "min": 552,
+    "max": 552
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 832,
+    "min": 832,
+    "max": 833
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 18,
+    "min": 18,
+    "max": 19
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.9220299644397,
+    "min": 21.845603143864395,
+    "max": 22.14715058605481
+   },
+   "slo_goodput": {
+    "median": 0.2653641824881739,
+    "min": 0.26443904276365776,
+    "max": 0.2680892471748397
+   },
+   "budget_util": {
+    "median": 0.764507700770077,
+    "min": 0.764507700770077,
+    "max": 0.764507700770077
+   },
+   "ttft_med": {
+    "median": 18070.7703515,
+    "min": 17698.7214775,
+    "max": 18139.957944499998
+   },
+   "ttft_p95": {
+    "median": 26755.5607208,
+    "min": 26087.3657119,
+    "max": 26915.6814255
+   },
+   "tpot_med": {
+    "median": 73.94174865705126,
+    "min": 73.55180188618925,
+    "max": 74.431270375
+   },
+   "itl_p95": {
+    "median": 84.84490910000001,
+    "min": 84.518988,
+    "max": 85.356007
+   },
+   "req_max_itl_p95": {
+    "median": 85.78561455,
+    "min": 85.7717691,
+    "max": 86.834386
+   },
+   "elapsed_ms": {
+    "median": 67831.309528,
+    "min": 67141.820083,
+    "max": 68068.617296
+   },
+   "forward_calls": {
+    "median": 909,
+    "min": 909,
+    "max": 909
+   },
+   "mixed_rounds": {
+    "median": 552,
+    "min": 552,
+    "max": 552
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 832,
+    "min": 832,
+    "max": 832
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 18,
+    "min": 18,
+    "max": 18
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 22.286777947685998,
+    "min": 22.26949518108266,
+    "max": 22.36585812149579
+   },
+   "slo_goodput": {
+    "median": 0.2697794237110612,
+    "min": 0.2695702173903752,
+    "max": 0.27073668203559126
+   },
+   "budget_util": {
+    "median": 0.792403078677309,
+    "min": 0.792403078677309,
+    "max": 0.792403078677309
+   },
+   "ttft_med": {
+    "median": 17385.137573,
+    "min": 17280.646311999997,
+    "max": 17537.4527345
+   },
+   "ttft_p95": {
+    "median": 25699.443605149998,
+    "min": 25521.82559905,
+    "max": 25765.78269035
+   },
+   "tpot_med": {
+    "median": 72.48538319999999,
+    "min": 72.15123626249999,
+    "max": 72.49370516666667
+   },
+   "itl_p95": {
+    "median": 85.921516,
+    "min": 84.857789,
+    "max": 86.46927
+   },
+   "req_max_itl_p95": {
+    "median": 87.118314,
+    "min": 85.86966475,
+    "max": 87.783743
+   },
+   "elapsed_ms": {
+    "median": 66721.174478,
+    "min": 66485.264814,
+    "max": 66772.955018
+   },
+   "forward_calls": {
+    "median": 877,
+    "min": 877,
+    "max": 877
+   },
+   "mixed_rounds": {
+    "median": 536,
+    "min": 535,
+    "max": 536
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 804,
+    "min": 802,
+    "max": 804
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 18,
+    "min": 18,
+    "max": 18
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "c4",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 24.602520216252085,
+    "min": 24.555875621605363,
+    "max": 24.622551208393297
+   },
+   "slo_goodput": {
+    "median": 0.39708169817757233,
+    "min": 0.39632886006626006,
+    "max": 0.39740499596599804
+   },
+   "budget_util": {
+    "median": 0.8886668797953964,
+    "min": 0.8886668797953964,
+    "max": 0.8898047375160051
+   },
+   "ttft_med": {
+    "median": 14429.183953,
+    "min": 14336.840718,
+    "max": 14462.1682055
+   },
+   "ttft_p95": {
+    "median": 19440.256139299996,
+    "min": 19386.24084,
+    "max": 19544.792640599997
+   },
+   "tpot_med": {
+    "median": 79.63057163186812,
+    "min": 79.5752289294872,
+    "max": 79.80621491666668
+   },
+   "itl_p95": {
+    "median": 94.194143,
+    "min": 94.00248309999999,
+    "max": 94.2046987
+   },
+   "req_max_itl_p95": {
+    "median": 95.014112,
+    "min": 94.9299326,
+    "max": 95.898292
+   },
+   "elapsed_ms": {
+    "median": 60440.962427,
+    "min": 60391.792362,
+    "max": 60555.77178
+   },
+   "forward_calls": {
+    "median": 782,
+    "min": 781,
+    "max": 782
+   },
+   "mixed_rounds": {
+    "median": 591,
+    "min": 591,
+    "max": 591
+   },
+   "kv_blocked_rounds": {
+    "median": 6,
+    "min": 6,
+    "max": 6
+   },
+   "concurrency_blocked_rounds": {
+    "median": 196,
+    "min": 196,
+    "max": 198
+   },
+   "budget_blocked_rounds": {
+    "median": 493,
+    "min": 492,
+    "max": 493
+   },
+   "slo_count": {
+    "median": 24,
+    "min": 24,
+    "max": 24
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "c4",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.37749091933065,
+    "min": 21.1477845105534,
+    "max": 21.476232861128505
+   },
+   "slo_goodput": {
+    "median": 0.18689131267740314,
+    "min": 0.18488311946011712,
+    "max": 0.21663987418757738
+   },
+   "budget_util": {
+    "median": 0.848519536019536,
+    "min": 0.847484756097561,
+    "max": 0.848519536019536
+   },
+   "ttft_med": {
+    "median": 19015.9528665,
+    "min": 18716.6523285,
+    "max": 19549.396791
+   },
+   "ttft_p95": {
+    "median": 28254.408642699993,
+    "min": 27916.575696099993,
+    "max": 29062.624769499995
+   },
+   "tpot_med": {
+    "median": 85.51601718750001,
+    "min": 84.92976488888888,
+    "max": 85.71874708695651
+   },
+   "itl_p95": {
+    "median": 94.3582241,
+    "min": 94.288274,
+    "max": 95.9002251
+   },
+   "req_max_itl_p95": {
+    "median": 95.601435,
+    "min": 95.43188705,
+    "max": 97.22734235
+   },
+   "elapsed_ms": {
+    "median": 69559.14544,
+    "min": 69239.3312,
+    "max": 70314.694159
+   },
+   "forward_calls": {
+    "median": 819,
+    "min": 819,
+    "max": 820
+   },
+   "mixed_rounds": {
+    "median": 561,
+    "min": 561,
+    "max": 562
+   },
+   "kv_blocked_rounds": {
+    "median": 143,
+    "min": 143,
+    "max": 143
+   },
+   "concurrency_blocked_rounds": {
+    "median": 584,
+    "min": 584,
+    "max": 585
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 13,
+    "min": 13,
+    "max": 15
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "c8",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 24.584846362553343,
+    "min": 24.266307841746308,
+    "max": 24.642730640752394
+   },
+   "slo_goodput": {
+    "median": 0.41332962949820684,
+    "min": 0.40797424078255395,
+    "max": 0.4143028016266374
+   },
+   "budget_util": {
+    "median": 0.9265833333333333,
+    "min": 0.9253495339547271,
+    "max": 0.9278204272363151
+   },
+   "ttft_med": {
+    "median": 14652.498849,
+    "min": 14354.931553,
+    "max": 15034.582771000001
+   },
+   "ttft_p95": {
+    "median": 19549.705293149997,
+    "min": 19366.281001449996,
+    "max": 20300.692020249997
+   },
+   "tpot_med": {
+    "median": 84.40205057894735,
+    "min": 83.82116930555556,
+    "max": 85.74717667420816
+   },
+   "itl_p95": {
+    "median": 112.91246589999999,
+    "min": 112.33483,
+    "max": 113.595281
+   },
+   "req_max_itl_p95": {
+    "median": 122.158544,
+    "min": 122.0831246,
+    "max": 123.508558
+   },
+   "elapsed_ms": {
+    "median": 60484.412962,
+    "min": 60342.338748,
+    "max": 61278.378635
+   },
+   "forward_calls": {
+    "median": 750,
+    "min": 749,
+    "max": 751
+   },
+   "mixed_rounds": {
+    "median": 591,
+    "min": 591,
+    "max": 591
+   },
+   "kv_blocked_rounds": {
+    "median": 547,
+    "min": 545,
+    "max": 551
+   },
+   "concurrency_blocked_rounds": {
+    "median": 52,
+    "min": 52,
+    "max": 53
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "c8",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 24.713630097426023,
+    "min": 24.6754589991799,
+    "max": 24.717481290746903
+   },
+   "slo_goodput": {
+    "median": 0.4154947898020515,
+    "min": 0.4148530430258894,
+    "max": 0.41555953750415103
+   },
+   "budget_util": {
+    "median": 0.9241190159574468,
+    "min": 0.9241190159574468,
+    "max": 0.9253495339547271
+   },
+   "ttft_med": {
+    "median": 14449.2289685,
+    "min": 14386.9195865,
+    "max": 14504.259403
+   },
+   "ttft_p95": {
+    "median": 19210.931059299997,
+    "min": 19203.748909349997,
+    "max": 19327.5471471
+   },
+   "tpot_med": {
+    "median": 83.76227742307694,
+    "min": 83.66092288461539,
+    "max": 84.35167992482519
+   },
+   "itl_p95": {
+    "median": 111.39235059999999,
+    "min": 111.147991,
+    "max": 112.0434301
+   },
+   "req_max_itl_p95": {
+    "median": 120.348701,
+    "min": 120.33189,
+    "max": 120.863992
+   },
+   "elapsed_ms": {
+    "median": 60169.226218,
+    "min": 60159.851342,
+    "max": 60262.303532
+   },
+   "forward_calls": {
+    "median": 752,
+    "min": 751,
+    "max": 752
+   },
+   "mixed_rounds": {
+    "median": 590,
+    "min": 590,
+    "max": 590
+   },
+   "kv_blocked_rounds": {
+    "median": 27,
+    "min": 27,
+    "max": 27
+   },
+   "concurrency_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "budget_blocked_rounds": {
+    "median": 639,
+    "min": 639,
+    "max": 639
+   },
+   "slo_count": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "c8",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.889428371814283,
+    "min": 19.806468598567537,
+    "max": 19.98284323151476
+   },
+   "slo_goodput": {
+    "median": 0.20063310395239692,
+    "min": 0.19979625351614866,
+    "max": 0.21501378056774456
+   },
+   "budget_util": {
+    "median": 0.8423484848484849,
+    "min": 0.8423484848484849,
+    "max": 0.8423484848484849
+   },
+   "ttft_med": {
+    "median": 20750.3707945,
+    "min": 20669.8117445,
+    "max": 21098.460417000002
+   },
+   "ttft_p95": {
+    "median": 33599.46023495,
+    "min": 33264.876801649996,
+    "max": 33920.52915165
+   },
+   "tpot_med": {
+    "median": 93.44511474999999,
+    "min": 93.2836457724359,
+    "max": 93.7714426190476
+   },
+   "itl_p95": {
+    "median": 116.912833,
+    "min": 116.81217869999999,
+    "max": 117.035898
+   },
+   "req_max_itl_p95": {
+    "median": 130.32241480000002,
+    "min": 129.50950735,
+    "max": 130.343184
+   },
+   "elapsed_ms": {
+    "median": 74763.335185,
+    "min": 74413.835047,
+    "max": 75076.482847
+   },
+   "forward_calls": {
+    "median": 825,
+    "min": 825,
+    "max": 825
+   },
+   "mixed_rounds": {
+    "median": 556,
+    "min": 555,
+    "max": 556
+   },
+   "kv_blocked_rounds": {
+    "median": 699,
+    "min": 698,
+    "max": 701
+   },
+   "concurrency_blocked_rounds": {
+    "median": 28,
+    "min": 26,
+    "max": 29
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 15,
+    "min": 15,
+    "max": 16
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "c8",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.06659452047985,
+    "min": 20.948819620495534,
+    "max": 21.102767232628135
+   },
+   "slo_goodput": {
+    "median": 0.21250767841775237,
+    "min": 0.21131963302450102,
+    "max": 0.21287256791487694
+   },
+   "budget_util": {
+    "median": 0.9192294973544973,
+    "min": 0.9192294973544973,
+    "max": 0.9192294973544973
+   },
+   "ttft_med": {
+    "median": 19379.231196,
+    "min": 19269.5267825,
+    "max": 19691.720478000003
+   },
+   "ttft_p95": {
+    "median": 29637.502860999994,
+    "min": 29520.159418899995,
+    "max": 30012.398583999995
+   },
+   "tpot_med": {
+    "median": 94.94311855263157,
+    "min": 94.73554825,
+    "max": 96.10241582142858
+   },
+   "itl_p95": {
+    "median": 121.49355879999999,
+    "min": 121.334651,
+    "max": 121.757249
+   },
+   "req_max_itl_p95": {
+    "median": 132.26875,
+    "min": 132.050322,
+    "max": 132.88513655
+   },
+   "elapsed_ms": {
+    "median": 70585.68477,
+    "min": 70464.692313,
+    "max": 70982.519633
+   },
+   "forward_calls": {
+    "median": 756,
+    "min": 756,
+    "max": 756
+   },
+   "mixed_rounds": {
+    "median": 547,
+    "min": 547,
+    "max": 547
+   },
+   "kv_blocked_rounds": {
+    "median": 643,
+    "min": 643,
+    "max": 643
+   },
+   "concurrency_blocked_rounds": {
+    "median": 16,
+    "min": 16,
+    "max": 16
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "k1024",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 23.9504445880835,
+    "min": 23.74648645782677,
+    "max": 23.978346004495513
+   },
+   "slo_goodput": {
+    "median": 0.3513266321938056,
+    "min": 0.33823761691308235,
+    "max": 0.35475696845924765
+   },
+   "budget_util": {
+    "median": 0.7969466743119266,
+    "min": 0.7960337915234822,
+    "max": 0.797861653272101
+   },
+   "ttft_med": {
+    "median": 15226.790927499998,
+    "min": 15210.5866525,
+    "max": 15242.007723
+   },
+   "ttft_p95": {
+    "median": 21109.445441649998,
+    "min": 21045.508475549996,
+    "max": 21614.166532799998
+   },
+   "tpot_med": {
+    "median": 71.28742861050725,
+    "min": 71.06780313333334,
+    "max": 71.6356578478261
+   },
+   "itl_p95": {
+    "median": 84.0338771,
+    "min": 83.88201509999999,
+    "max": 85.601644
+   },
+   "req_max_itl_p95": {
+    "median": 84.94181195,
+    "min": 84.71289664999999,
+    "max": 86.642316
+   },
+   "elapsed_ms": {
+    "median": 62086.530149,
+    "min": 62014.285711,
+    "max": 62619.790201
+   },
+   "forward_calls": {
+    "median": 872,
+    "min": 871,
+    "max": 873
+   },
+   "mixed_rounds": {
+    "median": 569,
+    "min": 569,
+    "max": 569
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 451,
+    "min": 449,
+    "max": 452
+   },
+   "budget_blocked_rounds": {
+    "median": 349,
+    "min": 349,
+    "max": 349
+   },
+   "slo_count": {
+    "median": 22,
+    "min": 21,
+    "max": 22
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "k1024",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.82963737736729,
+    "min": 21.578698430765076,
+    "max": 22.00750300995002
+   },
+   "slo_goodput": {
+    "median": 0.26120818544302044,
+    "min": 0.23488513654194798,
+    "max": 0.2663988259442504
+   },
+   "budget_util": {
+    "median": 0.7653496696035242,
+    "min": 0.7653496696035242,
+    "max": 0.7653496696035242
+   },
+   "ttft_med": {
+    "median": 18431.4965405,
+    "min": 17898.467692500002,
+    "max": 18683.706602500002
+   },
+   "ttft_p95": {
+    "median": 27086.894143949998,
+    "min": 26490.1338327,
+    "max": 27786.8391696
+   },
+   "tpot_med": {
+    "median": 74.26227670434781,
+    "min": 73.5176709375,
+    "max": 75.36312015
+   },
+   "itl_p95": {
+    "median": 84.7804625,
+    "min": 84.2052181,
+    "max": 85.608379
+   },
+   "req_max_itl_p95": {
+    "median": 86.860085,
+    "min": 85.08064795,
+    "max": 90.8829678
+   },
+   "elapsed_ms": {
+    "median": 68118.401341,
+    "min": 67567.865347,
+    "max": 68910.551059
+   },
+   "forward_calls": {
+    "median": 908,
+    "min": 908,
+    "max": 908
+   },
+   "mixed_rounds": {
+    "median": 552,
+    "min": 552,
+    "max": 552
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 833,
+    "min": 833,
+    "max": 833
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 18,
+    "min": 16,
+    "max": 18
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "k2048",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 23.931476675358855,
+    "min": 23.86500744013843,
+    "max": 23.985232498362453
+   },
+   "slo_goodput": {
+    "median": 0.35406354193536976,
+    "min": 0.33703103984055616,
+    "max": 0.35485885337187223
+   },
+   "budget_util": {
+    "median": 0.7969466743119266,
+    "min": 0.7969466743119266,
+    "max": 0.7969466743119266
+   },
+   "ttft_med": {
+    "median": 15234.521112499999,
+    "min": 15202.9866425,
+    "max": 15280.524258000001
+   },
+   "ttft_p95": {
+    "median": 21173.10075055,
+    "min": 21061.977747999998,
+    "max": 21357.999496849996
+   },
+   "tpot_med": {
+    "median": 71.0939133447205,
+    "min": 70.9739193642857,
+    "max": 71.24029117619048
+   },
+   "itl_p95": {
+    "median": 84.1296951,
+    "min": 83.9440381,
+    "max": 84.19561
+   },
+   "req_max_itl_p95": {
+    "median": 85.0675208,
+    "min": 84.884255,
+    "max": 85.3413736
+   },
+   "elapsed_ms": {
+    "median": 62135.739477,
+    "min": 61996.480547,
+    "max": 62308.801023
+   },
+   "forward_calls": {
+    "median": 872,
+    "min": 872,
+    "max": 872
+   },
+   "mixed_rounds": {
+    "median": 569,
+    "min": 569,
+    "max": 569
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 451,
+    "min": 451,
+    "max": 451
+   },
+   "budget_blocked_rounds": {
+    "median": 349,
+    "min": 349,
+    "max": 349
+   },
+   "slo_count": {
+    "median": 22,
+    "min": 21,
+    "max": 22
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "k2048",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 22.002641986279812,
+    "min": 21.96067117625804,
+    "max": 22.04654064321634
+   },
+   "slo_goodput": {
+    "median": 0.26633998369403944,
+    "min": 0.2658319308491222,
+    "max": 0.2816975603369942
+   },
+   "budget_util": {
+    "median": 0.764507700770077,
+    "min": 0.764507700770077,
+    "max": 0.7653496696035242
+   },
+   "ttft_med": {
+    "median": 18005.586394500002,
+    "min": 17768.4165955,
+    "max": 18033.0514845
+   },
+   "ttft_p95": {
+    "median": 26589.5212614,
+    "min": 26367.00277115,
+    "max": 26619.17462455
+   },
+   "tpot_med": {
+    "median": 74.04677471739132,
+    "min": 73.90292579166666,
+    "max": 74.0691910380435
+   },
+   "itl_p95": {
+    "median": 83.9212261,
+    "min": 83.89246610000001,
+    "max": 84.0990921
+   },
+   "req_max_itl_p95": {
+    "median": 84.913846,
+    "min": 84.90860265,
+    "max": 85.18575179999999
+   },
+   "elapsed_ms": {
+    "median": 67582.793054,
+    "min": 67448.223468,
+    "max": 67711.955981
+   },
+   "forward_calls": {
+    "median": 909,
+    "min": 908,
+    "max": 909
+   },
+   "mixed_rounds": {
+    "median": 552,
+    "min": 551,
+    "max": 552
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 832,
+    "min": 831,
+    "max": 832
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 18,
+    "min": 18,
+    "max": 19
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "off",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 22.16998846443676,
+    "min": 22.032837845184,
+    "max": 22.187766285056764
+   },
+   "slo_goodput": {
+    "median": 0.2387385746879006,
+    "min": 0.22225458485390723,
+    "max": 0.25345649219598176
+   },
+   "budget_util": {
+    "median": 0.11444952239789197,
+    "min": 0.11444952239789197,
+    "max": 0.11444952239789197
+   },
+   "ttft_med": {
+    "median": 17244.047257,
+    "min": 17178.5415805,
+    "max": 17244.316588
+   },
+   "ttft_p95": {
+    "median": 25893.326200350002,
+    "min": 25841.1109431,
+    "max": 26064.13158845
+   },
+   "tpot_med": {
+    "median": 91.36703853076924,
+    "min": 91.0814421,
+    "max": 91.937874975
+   },
+   "itl_p95": {
+    "median": 559.2855354999999,
+    "min": 558.7186497999999,
+    "max": 559.5985732
+   },
+   "req_max_itl_p95": {
+    "median": 746.212984,
+    "min": 726.3526277999999,
+    "max": 748.83325
+   },
+   "elapsed_ms": {
+    "median": 67072.655558,
+    "min": 67018.913977,
+    "max": 67490.171282
+   },
+   "forward_calls": {
+    "median": 506,
+    "min": 506,
+    "max": 506
+   },
+   "mixed_rounds": {
+    "median": 116,
+    "min": 116,
+    "max": 121
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 466,
+    "min": 466,
+    "max": 469
+   },
+   "budget_blocked_rounds": {
+    "median": 1,
+    "min": 1,
+    "max": 1
+   },
+   "slo_count": {
+    "median": 16,
+    "min": 15,
+    "max": 17
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "code",
+   "load": "high",
+   "window": 0,
+   "key": "on",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 22.0695603572117,
+    "min": 22.01062057129898,
+    "max": 22.13658150488775
+   },
+   "slo_goodput": {
+    "median": 0.2226250204157199,
+    "min": 0.22203046978445506,
+    "max": 0.22330109117237137
+   },
+   "budget_util": {
+    "median": 0.11444952239789197,
+    "min": 0.11444952239789197,
+    "max": 0.11444952239789197
+   },
+   "ttft_med": {
+    "median": 17213.906917,
+    "min": 17157.5958585,
+    "max": 17355.1576985
+   },
+   "ttft_p95": {
+    "median": 25941.676128049996,
+    "min": 25733.965262199996,
+    "max": 26205.490885299998
+   },
+   "tpot_med": {
+    "median": 91.60414031875,
+    "min": 90.91610631465515,
+    "max": 91.92099853663792
+   },
+   "itl_p95": {
+    "median": 556.789643,
+    "min": 554.501321,
+    "max": 560.418957
+   },
+   "req_max_itl_p95": {
+    "median": 763.3833204499999,
+    "min": 750.86417905,
+    "max": 764.4365588
+   },
+   "elapsed_ms": {
+    "median": 67377.871418,
+    "min": 67173.876855,
+    "max": 67558.295105
+   },
+   "forward_calls": {
+    "median": 506,
+    "min": 506,
+    "max": 506
+   },
+   "mixed_rounds": {
+    "median": 121,
+    "min": 121,
+    "max": 121
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 470,
+    "min": 470,
+    "max": 470
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "windows",
+   "dataset": "code",
+   "load": "high",
+   "window": 1,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 16.008512408334028,
+    "min": 15.984936848664017,
+    "max": 16.02572810829557
+   },
+   "slo_goodput": {
+    "median": 1.353953785779495,
+    "min": 1.3519598329715836,
+    "max": 1.355409840005098
+   },
+   "budget_util": {
+    "median": 0.6513429752066116,
+    "min": 0.6473305954825462,
+    "max": 0.6513429752066116
+   },
+   "ttft_med": {
+    "median": 924.148758,
+    "min": 907.6220655,
+    "max": 925.1698289999999
+   },
+   "ttft_p95": {
+    "median": 5307.489807549995,
+    "min": 5253.486499899996,
+    "max": 5448.348354199996
+   },
+   "tpot_med": {
+    "median": 62.053122124999994,
+    "min": 61.46240644444444,
+    "max": 62.27427912499999
+   },
+   "itl_p95": {
+    "median": 88.663211,
+    "min": 88.385,
+    "max": 88.790467
+   },
+   "req_max_itl_p95": {
+    "median": 90.181078,
+    "min": 89.8473635,
+    "max": 91.0934895
+   },
+   "elapsed_ms": {
+    "median": 75334.9199,
+    "min": 75253.991073,
+    "max": 75446.028434
+   },
+   "forward_calls": {
+    "median": 968,
+    "min": 968,
+    "max": 974
+   },
+   "mixed_rounds": {
+    "median": 369,
+    "min": 366,
+    "max": 370
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 146,
+    "min": 145,
+    "max": 148
+   },
+   "budget_blocked_rounds": {
+    "median": 292,
+    "min": 292,
+    "max": 293
+   },
+   "slo_count": {
+    "median": 102,
+    "min": 102,
+    "max": 102
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "windows",
+   "dataset": "code",
+   "load": "high",
+   "window": 1,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 15.414606871599023,
+    "min": 15.35560743960967,
+    "max": 15.45553252363299
+   },
+   "slo_goodput": {
+    "median": 1.0568121206364864,
+    "min": 1.0480910144868325,
+    "max": 1.0636892201173616
+   },
+   "budget_util": {
+    "median": 0.6446830265848671,
+    "min": 0.6433673469387755,
+    "max": 0.6446830265848671
+   },
+   "ttft_med": {
+    "median": 1134.263724,
+    "min": 1129.6520755,
+    "max": 1150.014965
+   },
+   "ttft_p95": {
+    "median": 7980.759113799997,
+    "min": 7794.138740549997,
+    "max": 8238.344008699996
+   },
+   "tpot_med": {
+    "median": 68.64840775,
+    "min": 68.35648925000001,
+    "max": 69.61650933333333
+   },
+   "itl_p95": {
+    "median": 88.37814795,
+    "min": 88.346508,
+    "max": 88.80572000000001
+   },
+   "req_max_itl_p95": {
+    "median": 90.008501,
+    "min": 89.7896115,
+    "max": 90.15973
+   },
+   "elapsed_ms": {
+    "median": 78237.480206,
+    "min": 78030.310386,
+    "max": 78538.084849
+   },
+   "forward_calls": {
+    "median": 978,
+    "min": 978,
+    "max": 980
+   },
+   "mixed_rounds": {
+    "median": 390,
+    "min": 390,
+    "max": 391
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 416,
+    "min": 415,
+    "max": 417
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 83,
+    "min": 82,
+    "max": 83
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "windows",
+   "dataset": "code",
+   "load": "high",
+   "window": 2,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.184131790108164,
+    "min": 21.102496859311014,
+    "max": 21.249375669189654
+   },
+   "slo_goodput": {
+    "median": 0.18938559710186098,
+    "min": 0.18865578290571786,
+    "max": 0.18996887571433918
+   },
+   "budget_util": {
+    "median": 0.8048857868020305,
+    "min": 0.8048857868020305,
+    "max": 0.8048857868020305
+   },
+   "ttft_med": {
+    "median": 12193.891641499999,
+    "min": 11853.8101445,
+    "max": 12224.961586000001
+   },
+   "ttft_p95": {
+    "median": 30845.653502499998,
+    "min": 30588.880347849994,
+    "max": 31087.209020999995
+   },
+   "tpot_med": {
+    "median": 77.82746383333333,
+    "min": 77.71744563461539,
+    "max": 78.26822880769231
+   },
+   "itl_p95": {
+    "median": 89.39888515,
+    "min": 89.260919,
+    "max": 89.72214615
+   },
+   "req_max_itl_p95": {
+    "median": 91.338495,
+    "min": 90.537394,
+    "max": 91.79024754999999
+   },
+   "elapsed_ms": {
+    "median": 73923.25612,
+    "min": 73696.282864,
+    "max": 74209.227962
+   },
+   "forward_calls": {
+    "median": 985,
+    "min": 985,
+    "max": 985
+   },
+   "mixed_rounds": {
+    "median": 578,
+    "min": 578,
+    "max": 578
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 492,
+    "min": 492,
+    "max": 492
+   },
+   "budget_blocked_rounds": {
+    "median": 383,
+    "min": 382,
+    "max": 384
+   },
+   "slo_count": {
+    "median": 14,
+    "min": 14,
+    "max": 14
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "windows",
+   "dataset": "code",
+   "load": "high",
+   "window": 2,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.276671479000388,
+    "min": 19.192124859551665,
+    "max": 19.280205432158873
+   },
+   "slo_goodput": {
+    "median": 0.11078546827011716,
+    "min": 0.07353304543889527,
+    "max": 0.11080577834574065
+   },
+   "budget_util": {
+    "median": 0.7543411037107517,
+    "min": 0.7536240494296578,
+    "max": 0.7704689018464529
+   },
+   "ttft_med": {
+    "median": 14872.1074615,
+    "min": 14841.9978405,
+    "max": 15022.1876775
+   },
+   "ttft_p95": {
+    "median": 37795.08179595,
+    "min": 37767.54545475,
+    "max": 38121.38745815
+   },
+   "tpot_med": {
+    "median": 73.69558006666668,
+    "min": 72.07641966666667,
+    "max": 75.0917405169082
+   },
+   "itl_p95": {
+    "median": 89.161518,
+    "min": 88.98279015,
+    "max": 89.5307983
+   },
+   "req_max_itl_p95": {
+    "median": 90.39473939999999,
+    "min": 90.09186515,
+    "max": 102.59259664999998
+   },
+   "elapsed_ms": {
+    "median": 81238.091426,
+    "min": 81223.200941,
+    "max": 81595.967693
+   },
+   "forward_calls": {
+    "median": 1051,
+    "min": 1029,
+    "max": 1052
+   },
+   "mixed_rounds": {
+    "median": 547,
+    "min": 543,
+    "max": 557
+   },
+   "kv_blocked_rounds": {
+    "median": 39,
+    "min": 38,
+    "max": 45
+   },
+   "concurrency_blocked_rounds": {
+    "median": 888,
+    "min": 885,
+    "max": 893
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 9,
+    "min": 6,
+    "max": 9
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "b32",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 17.76110280307996,
+    "min": 17.45725249229937,
+    "max": 17.776596735279536
+   },
+   "slo_goodput": {
+    "median": 0.3702718136486071,
+    "min": 0.31697768479628985,
+    "max": 0.3825494926220209
+   },
+   "budget_util": {
+    "median": 0.5225093984962406,
+    "min": 0.5225093984962406,
+    "max": 0.5225093984962406
+   },
+   "ttft_med": {
+    "median": 3995.1687305,
+    "min": 3945.7239965,
+    "max": 5273.2409575
+   },
+   "ttft_p95": {
+    "median": 12351.25211385,
+    "min": 12346.4761304,
+    "max": 12556.164242899998
+   },
+   "tpot_med": {
+    "median": 99.71583002777777,
+    "min": 99.20622047342994,
+    "max": 101.72489053362574
+   },
+   "itl_p95": {
+    "median": 201.5209391,
+    "min": 201.466455,
+    "max": 205.90937459999998
+   },
+   "req_max_itl_p95": {
+    "median": 203.79739795,
+    "min": 202.8719311,
+    "max": 229.06380185
+   },
+   "elapsed_ms": {
+    "median": 83722.278762,
+    "min": 83649.307128,
+    "max": 85179.497785
+   },
+   "forward_calls": {
+    "median": 665,
+    "min": 665,
+    "max": 665
+   },
+   "mixed_rounds": {
+    "median": 339,
+    "min": 339,
+    "max": 339
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 539,
+    "min": 538,
+    "max": 540
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 31,
+    "min": 27,
+    "max": 32
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "b32",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 17.84159696197881,
+    "min": 17.820261386595988,
+    "max": 17.909729172432176
+   },
+   "slo_goodput": {
+    "median": 0.3719499030405804,
+    "min": 0.3715051129687126,
+    "max": 0.38541448118213156
+   },
+   "budget_util": {
+    "median": 0.5225093984962406,
+    "min": 0.5217248498498499,
+    "max": 0.5232963102409639
+   },
+   "ttft_med": {
+    "median": 3702.9514275,
+    "min": 3401.3378995000003,
+    "max": 3875.0413289999997
+   },
+   "ttft_p95": {
+    "median": 12100.127804299998,
+    "min": 12073.808743149999,
+    "max": 12289.70384035
+   },
+   "tpot_med": {
+    "median": 99.02705466812864,
+    "min": 97.67116090277776,
+    "max": 99.1634625994152
+   },
+   "itl_p95": {
+    "median": 201.015796,
+    "min": 200.2133151,
+    "max": 201.465414
+   },
+   "req_max_itl_p95": {
+    "median": 203.0149087,
+    "min": 202.46047285,
+    "max": 203.3582428
+   },
+   "elapsed_ms": {
+    "median": 83344.557282,
+    "min": 83027.49783,
+    "max": 83444.342804
+   },
+   "forward_calls": {
+    "median": 665,
+    "min": 664,
+    "max": 666
+   },
+   "mixed_rounds": {
+    "median": 340,
+    "min": 339,
+    "max": 341
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 472,
+    "min": 470,
+    "max": 473
+   },
+   "budget_blocked_rounds": {
+    "median": 70,
+    "min": 68,
+    "max": 70
+   },
+   "slo_count": {
+    "median": 31,
+    "min": 31,
+    "max": 32
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "b32",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.095506941715144,
+    "min": 18.033833653749372,
+    "max": 18.10801129300155
+   },
+   "slo_goodput": {
+    "median": 0.4624272116914428,
+    "min": 0.4608511626378454,
+    "max": 0.4627467579919696
+   },
+   "budget_util": {
+    "median": 0.5028491316931982,
+    "min": 0.5021224710982659,
+    "max": 0.5087390190336749
+   },
+   "ttft_med": {
+    "median": 3122.1351640000003,
+    "min": 3118.4190630000003,
+    "max": 3324.7793304999996
+   },
+   "ttft_p95": {
+    "median": 11499.865208299998,
+    "min": 11345.688894449999,
+    "max": 11767.360435649998
+   },
+   "tpot_med": {
+    "median": 97.039853568323,
+    "min": 95.73437754605263,
+    "max": 97.55370701041667
+   },
+   "itl_p95": {
+    "median": 202.2633792,
+    "min": 201.055724,
+    "max": 202.391402
+   },
+   "req_max_itl_p95": {
+    "median": 205.801338,
+    "min": 202.64788615,
+    "max": 209.618738
+   },
+   "elapsed_ms": {
+    "median": 82175.094889,
+    "min": 82118.349494,
+    "max": 82456.122672
+   },
+   "forward_calls": {
+    "median": 691,
+    "min": 683,
+    "max": 692
+   },
+   "mixed_rounds": {
+    "median": 338,
+    "min": 338,
+    "max": 338
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 529,
+    "min": 529,
+    "max": 538
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 38,
+    "min": 38,
+    "max": 38
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "b32",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.098250245221088,
+    "min": 17.931262828955905,
+    "max": 18.12564745967672
+   },
+   "slo_goodput": {
+    "median": 0.4631974468511872,
+    "min": 0.4220539334320489,
+    "max": 0.47466829829429885
+   },
+   "budget_util": {
+    "median": 0.5124907817109144,
+    "min": 0.5043087808417998,
+    "max": 0.5170665922619048
+   },
+   "ttft_med": {
+    "median": 3211.5201815,
+    "min": 3128.908829,
+    "max": 3471.6222335
+   },
+   "ttft_p95": {
+    "median": 11709.414385399996,
+    "min": 11226.064011699997,
+    "max": 11768.571815499998
+   },
+   "tpot_med": {
+    "median": 96.721996475,
+    "min": 95.99812952017544,
+    "max": 98.02414366666666
+   },
+   "itl_p95": {
+    "median": 202.02505539999999,
+    "min": 201.305326,
+    "max": 206.302089
+   },
+   "req_max_itl_p95": {
+    "median": 206.514638,
+    "min": 203.11512575,
+    "max": 210.945285
+   },
+   "elapsed_ms": {
+    "median": 82162.638921,
+    "min": 82038.44874,
+    "max": 82927.790094
+   },
+   "forward_calls": {
+    "median": 678,
+    "min": 672,
+    "max": 689
+   },
+   "mixed_rounds": {
+    "median": 330,
+    "min": 330,
+    "max": 331
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 522,
+    "min": 520,
+    "max": 538
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 38,
+    "min": 35,
+    "max": 39
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "base",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.411732913711877,
+    "min": 18.410779274002355,
+    "max": 18.412525803424636
+   },
+   "slo_goodput": {
+    "median": 1.1391253719310643,
+    "min": 1.1390663706847457,
+    "max": 1.139174427649675
+   },
+   "budget_util": {
+    "median": 0.6399056169429097,
+    "min": 0.6399056169429097,
+    "max": 0.6422712569316081
+   },
+   "ttft_med": {
+    "median": 1117.050589,
+    "min": 1113.776703,
+    "max": 1141.6844115
+   },
+   "ttft_p95": {
+    "median": 6431.011533249999,
+    "min": 6342.96356315,
+    "max": 6434.930794349999
+   },
+   "tpot_med": {
+    "median": 67.31975776298702,
+    "min": 67.282015,
+    "max": 67.6514205
+   },
+   "itl_p95": {
+    "median": 84.377364,
+    "min": 84.353191,
+    "max": 84.67036
+   },
+   "req_max_itl_p95": {
+    "median": 86.267616,
+    "min": 85.66964055,
+    "max": 86.333738
+   },
+   "elapsed_ms": {
+    "median": 80763.717732,
+    "min": 80760.239843,
+    "max": 80767.901123
+   },
+   "forward_calls": {
+    "median": 1086,
+    "min": 1082,
+    "max": 1086
+   },
+   "mixed_rounds": {
+    "median": 490,
+    "min": 489,
+    "max": 492
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 399,
+    "min": 396,
+    "max": 404
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 92,
+    "min": 92,
+    "max": 92
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.4117063878042,
+    "min": 18.40917241850419,
+    "max": 18.412355795371077
+   },
+   "slo_goodput": {
+    "median": 1.1391237307854651,
+    "min": 1.1389669552806896,
+    "max": 1.1391639093302885
+   },
+   "budget_util": {
+    "median": 0.6410862546125461,
+    "min": 0.6404953917050691,
+    "max": 0.6428654024051804
+   },
+   "ttft_med": {
+    "median": 1154.09474,
+    "min": 1139.462636,
+    "max": 1164.529219
+   },
+   "ttft_p95": {
+    "median": 6428.867745199999,
+    "min": 6390.8743878,
+    "max": 6589.769957999999
+   },
+   "tpot_med": {
+    "median": 67.8418954732143,
+    "min": 67.37824387500001,
+    "max": 68.249752875
+   },
+   "itl_p95": {
+    "median": 84.946292,
+    "min": 84.809716,
+    "max": 85.034778
+   },
+   "req_max_itl_p95": {
+    "median": 87.47515745,
+    "min": 86.686912,
+    "max": 91.156997
+   },
+   "elapsed_ms": {
+    "median": 80763.834089,
+    "min": 80760.985532,
+    "max": 80774.950997
+   },
+   "forward_calls": {
+    "median": 1084,
+    "min": 1081,
+    "max": 1085
+   },
+   "mixed_rounds": {
+    "median": 489,
+    "min": 489,
+    "max": 490
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 220,
+    "min": 215,
+    "max": 224
+   },
+   "budget_blocked_rounds": {
+    "median": 284,
+    "min": 282,
+    "max": 286
+   },
+   "slo_count": {
+    "median": 92,
+    "min": 92,
+    "max": 92
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.341319508124446,
+    "min": 18.33366108665022,
+    "max": 18.370162303465246
+   },
+   "slo_goodput": {
+    "median": 0.7767455604969495,
+    "min": 0.7647355813743884,
+    "max": 0.7906458556972265
+   },
+   "budget_util": {
+    "median": 0.6766674780915287,
+    "min": 0.6766674780915287,
+    "max": 0.6793132942326491
+   },
+   "ttft_med": {
+    "median": 2029.2003304999998,
+    "min": 2025.5180535,
+    "max": 2074.900798
+   },
+   "ttft_p95": {
+    "median": 9171.79555935,
+    "min": 9128.176805399999,
+    "max": 9481.14913775
+   },
+   "tpot_med": {
+    "median": 72.205161975,
+    "min": 71.28588872222223,
+    "max": 72.43707426666666
+   },
+   "itl_p95": {
+    "median": 85.903734,
+    "min": 85.75189189999999,
+    "max": 85.922034
+   },
+   "req_max_itl_p95": {
+    "median": 87.4243724,
+    "min": 86.80086845,
+    "max": 87.59856365
+   },
+   "elapsed_ms": {
+    "median": 81073.7744,
+    "min": 80946.481334,
+    "max": 81107.640911
+   },
+   "forward_calls": {
+    "median": 1027,
+    "min": 1023,
+    "max": 1027
+   },
+   "mixed_rounds": {
+    "median": 523,
+    "min": 521,
+    "max": 536
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 598,
+    "min": 589,
+    "max": 599
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 63,
+    "min": 62,
+    "max": 64
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.412780135464764,
+    "min": 18.412659804145104,
+    "max": 18.41283982280509
+   },
+   "slo_goodput": {
+    "median": 0.9162991429097093,
+    "min": 0.9039226293805837,
+    "max": 0.9410731852946784
+   },
+   "budget_util": {
+    "median": 0.6605869771863118,
+    "min": 0.6574621570482497,
+    "max": 0.6618452380952381
+   },
+   "ttft_med": {
+    "median": 1578.71506,
+    "min": 1571.7484625,
+    "max": 1649.6509205000002
+   },
+   "ttft_p95": {
+    "median": 7739.472127999999,
+    "min": 7669.575374749999,
+    "max": 7964.87933725
+   },
+   "tpot_med": {
+    "median": 70.45518582777777,
+    "min": 70.15854325000001,
+    "max": 70.67412814375
+   },
+   "itl_p95": {
+    "median": 85.77947,
+    "min": 84.661653,
+    "max": 86.375669
+   },
+   "req_max_itl_p95": {
+    "median": 86.834132,
+    "min": 86.527621,
+    "max": 88.3733594
+   },
+   "elapsed_ms": {
+    "median": 80759.124318,
+    "min": 80758.862528,
+    "max": 80759.652099
+   },
+   "forward_calls": {
+    "median": 1052,
+    "min": 1050,
+    "max": 1057
+   },
+   "mixed_rounds": {
+    "median": 469,
+    "min": 467,
+    "max": 471
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 498,
+    "min": 478,
+    "max": 502
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 74,
+    "min": 73,
+    "max": 76
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "c8",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.41562601719947,
+    "min": 18.413249942227985,
+    "max": 18.416489187280316
+   },
+   "slo_goodput": {
+    "median": 1.1517506520508076,
+    "min": 1.1516020474964377,
+    "max": 1.164189632551681
+   },
+   "budget_util": {
+    "median": 0.6612155090390105,
+    "min": 0.6605869771863118,
+    "max": 0.6714371980676328
+   },
+   "ttft_med": {
+    "median": 949.010006,
+    "min": 943.0208805,
+    "max": 971.1698719999999
+   },
+   "ttft_p95": {
+    "median": 6202.959857399999,
+    "min": 6193.44368875,
+    "max": 6218.22692715
+   },
+   "tpot_med": {
+    "median": 76.60245701552795,
+    "min": 76.20776995714286,
+    "max": 76.74540647252746
+   },
+   "itl_p95": {
+    "median": 100.349119,
+    "min": 99.843729,
+    "max": 101.729164
+   },
+   "req_max_itl_p95": {
+    "median": 105.397443,
+    "min": 103.946264,
+    "max": 107.50936129999998
+   },
+   "elapsed_ms": {
+    "median": 80746.644106,
+    "min": 80742.859558,
+    "max": 80757.063781
+   },
+   "forward_calls": {
+    "median": 1051,
+    "min": 1035,
+    "max": 1052
+   },
+   "mixed_rounds": {
+    "median": 504,
+    "min": 503,
+    "max": 507
+   },
+   "kv_blocked_rounds": {
+    "median": 215,
+    "min": 213,
+    "max": 216
+   },
+   "concurrency_blocked_rounds": {
+    "median": 19,
+    "min": 19,
+    "max": 19
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 93,
+    "min": 93,
+    "max": 94
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "c8",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.413207601255053,
+    "min": 18.364385318188774,
+    "max": 18.414033768086114
+   },
+   "slo_goodput": {
+    "median": 1.123846041664545,
+    "min": 1.1144510316832246,
+    "max": 1.1640344143914556
+   },
+   "budget_util": {
+    "median": 0.6720865570599613,
+    "min": 0.6643761950286807,
+    "max": 0.6746966019417475
+   },
+   "ttft_med": {
+    "median": 1053.1385894999999,
+    "min": 925.204055,
+    "max": 1092.743972
+   },
+   "ttft_p95": {
+    "median": 6289.867533699999,
+    "min": 6136.393491149999,
+    "max": 6895.000399699999
+   },
+   "tpot_med": {
+    "median": 76.98874707142858,
+    "min": 75.8386256,
+    "max": 77.35424575213676
+   },
+   "itl_p95": {
+    "median": 103.001046,
+    "min": 101.160351,
+    "max": 103.274367
+   },
+   "req_max_itl_p95": {
+    "median": 113.142522,
+    "min": 109.584541,
+    "max": 113.94535105
+   },
+   "elapsed_ms": {
+    "median": 80757.249481,
+    "min": 80753.626214,
+    "max": 80971.945112
+   },
+   "forward_calls": {
+    "median": 1034,
+    "min": 1030,
+    "max": 1046
+   },
+   "mixed_rounds": {
+    "median": 508,
+    "min": 503,
+    "max": 513
+   },
+   "kv_blocked_rounds": {
+    "median": 8,
+    "min": 8,
+    "max": 8
+   },
+   "concurrency_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "budget_blocked_rounds": {
+    "median": 443,
+    "min": 409,
+    "max": 444
+   },
+   "slo_count": {
+    "median": 91,
+    "min": 90,
+    "max": 94
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "c8",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.265907514324084,
+    "min": 18.20772239161671,
+    "max": 18.350401106478316
+   },
+   "slo_goodput": {
+    "median": 0.5265178633756009,
+    "min": 0.515916688366921,
+    "max": 0.5800059529283663
+   },
+   "budget_util": {
+    "median": 0.7545466883821933,
+    "min": 0.7512837837837838,
+    "max": 0.7586653930131004
+   },
+   "ttft_med": {
+    "median": 3987.8130419999998,
+    "min": 3795.548874,
+    "max": 4482.7379955
+   },
+   "ttft_p95": {
+    "median": 12416.849875499998,
+    "min": 12121.5554825,
+    "max": 12843.3330077
+   },
+   "tpot_med": {
+    "median": 89.6906050375,
+    "min": 88.79692114285714,
+    "max": 89.87218716369047
+   },
+   "itl_p95": {
+    "median": 120.41952069999998,
+    "min": 120.411578,
+    "max": 124.310535
+   },
+   "req_max_itl_p95": {
+    "median": 130.733045,
+    "min": 127.834447,
+    "max": 134.6480732
+   },
+   "elapsed_ms": {
+    "median": 81408.49278,
+    "min": 81033.651056,
+    "max": 81668.644107
+   },
+   "forward_calls": {
+    "median": 921,
+    "min": 916,
+    "max": 925
+   },
+   "mixed_rounds": {
+    "median": 535,
+    "min": 526,
+    "max": 554
+   },
+   "kv_blocked_rounds": {
+    "median": 543,
+    "min": 512,
+    "max": 546
+   },
+   "concurrency_blocked_rounds": {
+    "median": 21,
+    "min": 21,
+    "max": 29
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 43,
+    "min": 42,
+    "max": 47
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "code",
+   "load": "medium",
+   "window": 0,
+   "key": "c8",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.397243866559183,
+    "min": 18.38579186916509,
+    "max": 18.410484880260125
+   },
+   "slo_goodput": {
+    "median": 0.7175791151717772,
+    "min": 0.7057146188129301,
+    "max": 0.7418611379622767
+   },
+   "budget_util": {
+    "median": 0.7636675824175824,
+    "min": 0.7628293084522503,
+    "max": 0.7661934950385888
+   },
+   "ttft_med": {
+    "median": 2302.8932969999996,
+    "min": 2291.1459885,
+    "max": 2394.525565
+   },
+   "ttft_p95": {
+    "median": 10087.76823495,
+    "min": 10085.3762894,
+    "max": 10311.5978476
+   },
+   "tpot_med": {
+    "median": 87.49160475,
+    "min": 86.3812005,
+    "max": 87.89197151587302
+   },
+   "itl_p95": {
+    "median": 121.0449263,
+    "min": 119.851785,
+    "max": 124.095317
+   },
+   "req_max_itl_p95": {
+    "median": 132.05086975,
+    "min": 130.555386,
+    "max": 134.78754735
+   },
+   "elapsed_ms": {
+    "median": 80827.324505,
+    "min": 80769.192646,
+    "max": 80877.669593
+   },
+   "forward_calls": {
+    "median": 910,
+    "min": 907,
+    "max": 911
+   },
+   "mixed_rounds": {
+    "median": 490,
+    "min": 489,
+    "max": 499
+   },
+   "kv_blocked_rounds": {
+    "median": 426,
+    "min": 409,
+    "max": 445
+   },
+   "concurrency_blocked_rounds": {
+    "median": 19,
+    "min": 19,
+    "max": 24
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 58,
+    "min": 57,
+    "max": 60
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "b128",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.810432581221587,
+    "min": 18.757386905089156,
+    "max": 18.828123020323936
+   },
+   "slo_goodput": {
+    "median": 0.034641680628400714,
+    "min": 0.034543990617107105,
+    "max": 0.034674259705937266
+   },
+   "budget_util": {
+    "median": 0.17373091063348417,
+    "min": 0.17373091063348417,
+    "max": 0.17373091063348417
+   },
+   "ttft_med": {
+    "median": 28389.3759375,
+    "min": 28132.2058605,
+    "max": 28603.336573499997
+   },
+   "ttft_p95": {
+    "median": 61869.907156099995,
+    "min": 61766.41451235,
+    "max": 62202.108029949995
+   },
+   "tpot_med": {
+    "median": 93.08200214367818,
+    "min": 92.88144197222222,
+    "max": 93.34253966666668
+   },
+   "itl_p95": {
+    "median": 553.21662125,
+    "min": 553.0272135499999,
+    "max": 553.8853357
+   },
+   "req_max_itl_p95": {
+    "median": 570.1647957499999,
+    "min": 569.630369,
+    "max": 571.5341256999999
+   },
+   "elapsed_ms": {
+    "median": 115467.838957,
+    "min": 115359.348229,
+    "max": 115794.380688
+   },
+   "forward_calls": {
+    "median": 884,
+    "min": 884,
+    "max": 884
+   },
+   "mixed_rounds": {
+    "median": 190,
+    "min": 190,
+    "max": 190
+   },
+   "kv_blocked_rounds": {
+    "median": 310,
+    "min": 310,
+    "max": 310
+   },
+   "concurrency_blocked_rounds": {
+    "median": 503,
+    "min": 503,
+    "max": 503
+   },
+   "budget_blocked_rounds": {
+    "median": 38,
+    "min": 38,
+    "max": 38
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "b128",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.7357154425327,
+    "min": 18.646174695371307,
+    "max": 18.774913632262955
+   },
+   "slo_goodput": {
+    "median": 0.034504080004664275,
+    "min": 0.03433917991781088,
+    "max": 0.034576268199379284
+   },
+   "budget_util": {
+    "median": 0.17255969101123594,
+    "min": 0.17255969101123594,
+    "max": 0.17255969101123594
+   },
+   "ttft_med": {
+    "median": 28644.9474615,
+    "min": 28339.3808525,
+    "max": 28908.3635175
+   },
+   "ttft_p95": {
+    "median": 62394.636548149996,
+    "min": 62175.6602765,
+    "max": 63019.126233799994
+   },
+   "tpot_med": {
+    "median": 82.35367985119048,
+    "min": 82.11140632142857,
+    "max": 82.40911803362573
+   },
+   "itl_p95": {
+    "median": 548.98024,
+    "min": 545.8801554999999,
+    "max": 554.11158355
+   },
+   "req_max_itl_p95": {
+    "median": 570.2957368499999,
+    "min": 569.59125605,
+    "max": 570.71396515
+   },
+   "elapsed_ms": {
+    "median": 115928.319186,
+    "min": 115686.284504,
+    "max": 116485.018267
+   },
+   "forward_calls": {
+    "median": 890,
+    "min": 890,
+    "max": 890
+   },
+   "mixed_rounds": {
+    "median": 189,
+    "min": 189,
+    "max": 189
+   },
+   "kv_blocked_rounds": {
+    "median": 344,
+    "min": 344,
+    "max": 344
+   },
+   "concurrency_blocked_rounds": {
+    "median": 512,
+    "min": 512,
+    "max": 512
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "b32",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 15.740728549775437,
+    "min": 15.376754464579456,
+    "max": 15.74640355504138
+   },
+   "slo_goodput": {
+    "median": 0.02174133777593292,
+    "min": 0.0212386111389219,
+    "max": 0.021749176180996383
+   },
+   "budget_util": {
+    "median": 0.5436393805309735,
+    "min": 0.5436393805309735,
+    "max": 0.5436393805309735
+   },
+   "ttft_med": {
+    "median": 39332.647493,
+    "min": 39006.5103455,
+    "max": 42254.445793499995
+   },
+   "ttft_p95": {
+    "median": 83193.6390599,
+    "min": 83124.5600784,
+    "max": 86350.26317005
+   },
+   "tpot_med": {
+    "median": 99.5571746837607,
+    "min": 99.44371705263157,
+    "max": 99.61724692004049
+   },
+   "itl_p95": {
+    "median": 202.17462335,
+    "min": 201.462875,
+    "max": 208.97509509999995
+   },
+   "req_max_itl_p95": {
+    "median": 205.05911,
+    "min": 204.6472386,
+    "max": 234.47516245
+   },
+   "elapsed_ms": {
+    "median": 137985.989221,
+    "min": 137936.259058,
+    "max": 141252.174183
+   },
+   "forward_calls": {
+    "median": 1130,
+    "min": 1130,
+    "max": 1130
+   },
+   "mixed_rounds": {
+    "median": 549,
+    "min": 549,
+    "max": 549
+   },
+   "kv_blocked_rounds": {
+    "median": 453,
+    "min": 453,
+    "max": 453
+   },
+   "concurrency_blocked_rounds": {
+    "median": 633,
+    "min": 633,
+    "max": 634
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "b32",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 15.852252945191488,
+    "min": 15.820760161995361,
+    "max": 15.923299591437926
+   },
+   "slo_goodput": {
+    "median": 0.02189537699612084,
+    "min": 0.02185187867678917,
+    "max": 0.02199350772298056
+   },
+   "budget_util": {
+    "median": 0.5436393805309735,
+    "min": 0.5436393805309735,
+    "max": 0.5436393805309735
+   },
+   "ttft_med": {
+    "median": 38779.074936000005,
+    "min": 38298.212971500005,
+    "max": 39002.064879
+   },
+   "ttft_p95": {
+    "median": 82365.29386559999,
+    "min": 81606.75683125,
+    "max": 82537.90540989999
+   },
+   "tpot_med": {
+    "median": 98.3508616025641,
+    "min": 97.47977555116958,
+    "max": 99.39747155769233
+   },
+   "itl_p95": {
+    "median": 201.052824,
+    "min": 200.883657,
+    "max": 201.4171992
+   },
+   "req_max_itl_p95": {
+    "median": 202.60820305,
+    "min": 202.3100908,
+    "max": 204.55198145
+   },
+   "elapsed_ms": {
+    "median": 137015.224745,
+    "min": 136403.889629,
+    "max": 137287.967061
+   },
+   "forward_calls": {
+    "median": 1130,
+    "min": 1130,
+    "max": 1130
+   },
+   "mixed_rounds": {
+    "median": 549,
+    "min": 549,
+    "max": 549
+   },
+   "kv_blocked_rounds": {
+    "median": 299,
+    "min": 299,
+    "max": 299
+   },
+   "concurrency_blocked_rounds": {
+    "median": 500,
+    "min": 500,
+    "max": 500
+   },
+   "budget_blocked_rounds": {
+    "median": 294,
+    "min": 294,
+    "max": 294
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "b32",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 16.322100620284434,
+    "min": 16.31502842767829,
+    "max": 16.391090545252265
+   },
+   "slo_goodput": {
+    "median": 0.02254433787332104,
+    "min": 0.02253456965148935,
+    "max": 0.022639627824934068
+   },
+   "budget_util": {
+    "median": 0.5232644804088586,
+    "min": 0.5232644804088586,
+    "max": 0.5232644804088586
+   },
+   "ttft_med": {
+    "median": 36541.333075,
+    "min": 36433.1055105,
+    "max": 36685.118952000004
+   },
+   "ttft_p95": {
+    "median": 78632.20551715,
+    "min": 78066.90031975,
+    "max": 78705.15751409999
+   },
+   "tpot_med": {
+    "median": 83.55924408333334,
+    "min": 82.97316228030303,
+    "max": 84.83277299999999
+   },
+   "itl_p95": {
+    "median": 201.036019,
+    "min": 200.980751,
+    "max": 201.385218
+   },
+   "req_max_itl_p95": {
+    "median": 202.355197,
+    "min": 202.2987162,
+    "max": 202.507878
+   },
+   "elapsed_ms": {
+    "median": 133071.107116,
+    "min": 132511.012248,
+    "max": 133128.790405
+   },
+   "forward_calls": {
+    "median": 1174,
+    "min": 1174,
+    "max": 1174
+   },
+   "mixed_rounds": {
+    "median": 529,
+    "min": 529,
+    "max": 531
+   },
+   "kv_blocked_rounds": {
+    "median": 497,
+    "min": 497,
+    "max": 501
+   },
+   "concurrency_blocked_rounds": {
+    "median": 636,
+    "min": 632,
+    "max": 636
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "b32",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 16.169987147237475,
+    "min": 16.119517582097362,
+    "max": 16.22873506935508
+   },
+   "slo_goodput": {
+    "median": 0.022334236391211983,
+    "min": 0.022264527047095806,
+    "max": 0.02241537993004845
+   },
+   "budget_util": {
+    "median": 0.5304943868739206,
+    "min": 0.5304943868739206,
+    "max": 0.5304943868739206
+   },
+   "ttft_med": {
+    "median": 36744.144690500005,
+    "min": 36563.482308000006,
+    "max": 36765.379134500006
+   },
+   "ttft_p95": {
+    "median": 79257.005847,
+    "min": 79207.66138605,
+    "max": 79754.14972264999
+   },
+   "tpot_med": {
+    "median": 79.51198012500001,
+    "min": 79.2997155048077,
+    "max": 81.76646390277777
+   },
+   "itl_p95": {
+    "median": 201.06519945,
+    "min": 200.332953,
+    "max": 201.664683
+   },
+   "req_max_itl_p95": {
+    "median": 203.945989,
+    "min": 203.713079,
+    "max": 211.94259964999995
+   },
+   "elapsed_ms": {
+    "median": 134322.926804,
+    "min": 133836.678627,
+    "max": 134743.486518
+   },
+   "forward_calls": {
+    "median": 1158,
+    "min": 1158,
+    "max": 1158
+   },
+   "mixed_rounds": {
+    "median": 524,
+    "min": 524,
+    "max": 524
+   },
+   "kv_blocked_rounds": {
+    "median": 492,
+    "min": 492,
+    "max": 492
+   },
+   "concurrency_blocked_rounds": {
+    "median": 624,
+    "min": 624,
+    "max": 624
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "b64",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 17.853654260410224,
+    "min": 17.79369547130118,
+    "max": 17.880457457904047
+   },
+   "slo_goodput": {
+    "median": 0.024659743453605283,
+    "min": 0.02457692744654859,
+    "max": 0.024696764444618848
+   },
+   "budget_util": {
+    "median": 0.3229823869610936,
+    "min": 0.3229823869610936,
+    "max": 0.3229823869610936
+   },
+   "ttft_med": {
+    "median": 31149.236014000002,
+    "min": 31110.840165,
+    "max": 31565.3327575
+   },
+   "ttft_p95": {
+    "median": 67766.97956265,
+    "min": 67683.29470059999,
+    "max": 68166.20697985
+   },
+   "tpot_med": {
+    "median": 96.08357035212201,
+    "min": 95.89856816631578,
+    "max": 96.37673560461536
+   },
+   "itl_p95": {
+    "median": 321.57149555,
+    "min": 321.213736,
+    "max": 321.770727
+   },
+   "req_max_itl_p95": {
+    "median": 325.369946,
+    "min": 324.57784065,
+    "max": 328.28756979999997
+   },
+   "elapsed_ms": {
+    "median": 121655.766843,
+    "min": 121473.402183,
+    "max": 122065.705997
+   },
+   "forward_calls": {
+    "median": 951,
+    "min": 951,
+    "max": 951
+   },
+   "mixed_rounds": {
+    "median": 312,
+    "min": 312,
+    "max": 312
+   },
+   "kv_blocked_rounds": {
+    "median": 311,
+    "min": 311,
+    "max": 311
+   },
+   "concurrency_blocked_rounds": {
+    "median": 510,
+    "min": 510,
+    "max": 510
+   },
+   "budget_blocked_rounds": {
+    "median": 94,
+    "min": 94,
+    "max": 94
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "b64",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 17.515126878283535,
+    "min": 17.51481507577478,
+    "max": 17.65059660956034
+   },
+   "slo_goodput": {
+    "median": 0.02419216419652422,
+    "min": 0.02419173353007566,
+    "max": 0.02437927708502809
+   },
+   "budget_util": {
+    "median": 0.3169827141382869,
+    "min": 0.3169827141382869,
+    "max": 0.3169827141382869
+   },
+   "ttft_med": {
+    "median": 32622.454999499998,
+    "min": 32222.1386495,
+    "max": 32770.793409000005
+   },
+   "ttft_p95": {
+    "median": 70005.5144916,
+    "min": 69203.77821895,
+    "max": 70008.257401
+   },
+   "tpot_med": {
+    "median": 87.83335872318008,
+    "min": 87.59941169348659,
+    "max": 88.32457469827587
+   },
+   "itl_p95": {
+    "median": 321.260019,
+    "min": 321.25536085000005,
+    "max": 322.102485
+   },
+   "req_max_itl_p95": {
+    "median": 329.4231282,
+    "min": 328.9820893,
+    "max": 330.15463335
+   },
+   "elapsed_ms": {
+    "median": 124007.094844,
+    "min": 123055.330539,
+    "max": 124009.302445
+   },
+   "forward_calls": {
+    "median": 969,
+    "min": 969,
+    "max": 969
+   },
+   "mixed_rounds": {
+    "median": 309,
+    "min": 309,
+    "max": 309
+   },
+   "kv_blocked_rounds": {
+    "median": 387,
+    "min": 387,
+    "max": 387
+   },
+   "concurrency_blocked_rounds": {
+    "median": 545,
+    "min": 544,
+    "max": 545
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 20.375771684642576,
+    "min": 20.334102853785765,
+    "max": 20.37655718435584
+   },
+   "slo_goodput": {
+    "median": 0.037524441408181536,
+    "min": 0.03744770322980804,
+    "max": 0.03752588800065532
+   },
+   "budget_util": {
+    "median": 0.8004071661237785,
+    "min": 0.8004071661237785,
+    "max": 0.8004071661237785
+   },
+   "ttft_med": {
+    "median": 24182.8388565,
+    "min": 24131.607659499998,
+    "max": 24245.0233295
+   },
+   "ttft_p95": {
+    "median": 53597.13613744999,
+    "min": 53584.671613649996,
+    "max": 53817.55967694999
+   },
+   "tpot_med": {
+    "median": 73.08413772654463,
+    "min": 72.9140242880117,
+    "max": 73.08640655148741
+   },
+   "itl_p95": {
+    "median": 85.33570985,
+    "min": 85.2707557,
+    "max": 85.48413835000001
+   },
+   "req_max_itl_p95": {
+    "median": 86.56589545,
+    "min": 86.432159,
+    "max": 87.112217
+   },
+   "elapsed_ms": {
+    "median": 106597.189722,
+    "min": 106593.080487,
+    "max": 106815.629665
+   },
+   "forward_calls": {
+    "median": 1535,
+    "min": 1535,
+    "max": 1535
+   },
+   "mixed_rounds": {
+    "median": 993,
+    "min": 993,
+    "max": 993
+   },
+   "kv_blocked_rounds": {
+    "median": 627,
+    "min": 627,
+    "max": 627
+   },
+   "concurrency_blocked_rounds": {
+    "median": 837,
+    "min": 837,
+    "max": 837
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "profile",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 20.080695403695284,
+    "min": 19.872273620456266,
+    "max": 20.732209391098653
+   },
+   "slo_goodput": {
+    "median": 0.03698102284290107,
+    "min": 0.03659718898794893,
+    "max": 0.03818086444032901
+   },
+   "budget_util": {
+    "median": 0.8004071661237785,
+    "min": 0.8004071661237785,
+    "max": 0.8004071661237785
+   },
+   "ttft_med": {
+    "median": 23842.1792805,
+    "min": 23179.0320525,
+    "max": 24911.579064
+   },
+   "ttft_p95": {
+    "median": 55230.06506354999,
+    "min": 51754.78303394999,
+    "max": 56409.47853074999
+   },
+   "tpot_med": {
+    "median": 72.38870404347827,
+    "min": 71.11367575,
+    "max": 73.93058588666666
+   },
+   "itl_p95": {
+    "median": 88.530055,
+    "min": 84.1864455,
+    "max": 95.416713
+   },
+   "req_max_itl_p95": {
+    "median": 100.25047839999999,
+    "min": 85.77699315,
+    "max": 109.633975
+   },
+   "elapsed_ms": {
+    "median": 108163.584793,
+    "min": 104764.521669,
+    "max": 109298.011968
+   },
+   "forward_calls": {
+    "median": 1535,
+    "min": 1535,
+    "max": 1535
+   },
+   "mixed_rounds": {
+    "median": 993,
+    "min": 993,
+    "max": 993
+   },
+   "kv_blocked_rounds": {
+    "median": 228,
+    "min": 228,
+    "max": 228
+   },
+   "concurrency_blocked_rounds": {
+    "median": 446,
+    "min": 446,
+    "max": 446
+   },
+   "budget_blocked_rounds": {
+    "median": 807,
+    "min": 807,
+    "max": 808
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 20.450500360082685,
+    "min": 20.408432792460435,
+    "max": 20.58049251063378
+   },
+   "slo_goodput": {
+    "median": 0.037662063278236985,
+    "min": 0.03758459077801185,
+    "max": 0.037901459503929605
+   },
+   "budget_util": {
+    "median": 0.8004071661237785,
+    "min": 0.8004071661237785,
+    "max": 0.8004071661237785
+   },
+   "ttft_med": {
+    "median": 24094.5486895,
+    "min": 23766.352576999998,
+    "max": 24240.469994
+   },
+   "ttft_p95": {
+    "median": 53263.71909789999,
+    "min": 52586.66126449999,
+    "max": 53479.28162065
+   },
+   "tpot_med": {
+    "median": 72.14688795864663,
+    "min": 71.75581763157895,
+    "max": 72.73616890018147
+   },
+   "itl_p95": {
+    "median": 85.206454,
+    "min": 84.817737,
+    "max": 85.392446
+   },
+   "req_max_itl_p95": {
+    "median": 86.848785,
+    "min": 85.843649,
+    "max": 86.9163688
+   },
+   "elapsed_ms": {
+    "median": 106207.670314,
+    "min": 105536.832944,
+    "max": 106426.594442
+   },
+   "forward_calls": {
+    "median": 1535,
+    "min": 1535,
+    "max": 1535
+   },
+   "mixed_rounds": {
+    "median": 993,
+    "min": 993,
+    "max": 993
+   },
+   "kv_blocked_rounds": {
+    "median": 228,
+    "min": 228,
+    "max": 228
+   },
+   "concurrency_blocked_rounds": {
+    "median": 446,
+    "min": 446,
+    "max": 446
+   },
+   "budget_blocked_rounds": {
+    "median": 807,
+    "min": 807,
+    "max": 807
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "profile",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.61978448230254,
+    "min": 18.022803701238754,
+    "max": 19.060448163906923
+   },
+   "slo_goodput": {
+    "median": 0.025717934367821188,
+    "min": 0.02489337527795408,
+    "max": 0.026326585861749897
+   },
+   "budget_util": {
+    "median": 0.7473388077858881,
+    "min": 0.7473388077858881,
+    "max": 0.7473388077858881
+   },
+   "ttft_med": {
+    "median": 29230.937206000002,
+    "min": 28402.5082215,
+    "max": 31894.557510500003
+   },
+   "ttft_p95": {
+    "median": 63460.44048454999,
+    "min": 60930.67891204999,
+    "max": 67277.50448399999
+   },
+   "tpot_med": {
+    "median": 65.3693137008772,
+    "min": 63.19176252419355,
+    "max": 68.25789428508773
+   },
+   "itl_p95": {
+    "median": 86.704852,
+    "min": 83.568451,
+    "max": 90.37763455
+   },
+   "req_max_itl_p95": {
+    "median": 98.61047375,
+    "min": 84.510759,
+    "max": 101.55623154999999
+   },
+   "elapsed_ms": {
+    "median": 116650.114939,
+    "min": 113953.249227,
+    "max": 120513.990831
+   },
+   "forward_calls": {
+    "median": 1644,
+    "min": 1644,
+    "max": 1644
+   },
+   "mixed_rounds": {
+    "median": 845,
+    "min": 845,
+    "max": 845
+   },
+   "kv_blocked_rounds": {
+    "median": 702,
+    "min": 702,
+    "max": 702
+   },
+   "concurrency_blocked_rounds": {
+    "median": 879,
+    "min": 879,
+    "max": 880
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.7101042868273,
+    "min": 18.63724692014674,
+    "max": 18.738546702774364
+   },
+   "slo_goodput": {
+    "median": 0.025842685479043233,
+    "min": 0.025742053757108755,
+    "max": 0.025881970583942492
+   },
+   "budget_util": {
+    "median": 0.7473388077858881,
+    "min": 0.7473388077858881,
+    "max": 0.7473388077858881
+   },
+   "ttft_med": {
+    "median": 29365.4829075,
+    "min": 29268.6349425,
+    "max": 29974.890636
+   },
+   "ttft_p95": {
+    "median": 62660.02726734999,
+    "min": 62653.66512709999,
+    "max": 63423.45469214999
+   },
+   "tpot_med": {
+    "median": 64.10587866383702,
+    "min": 64.0506652078853,
+    "max": 64.48703227339182
+   },
+   "itl_p95": {
+    "median": 84.951809,
+    "min": 84.833699,
+    "max": 85.460859
+   },
+   "req_max_itl_p95": {
+    "median": 86.081505,
+    "min": 85.652992,
+    "max": 87.844135
+   },
+   "elapsed_ms": {
+    "median": 116087.006609,
+    "min": 115910.803247,
+    "max": 116540.817928
+   },
+   "forward_calls": {
+    "median": 1644,
+    "min": 1644,
+    "max": 1644
+   },
+   "mixed_rounds": {
+    "median": 845,
+    "min": 845,
+    "max": 847
+   },
+   "kv_blocked_rounds": {
+    "median": 702,
+    "min": 702,
+    "max": 704
+   },
+   "concurrency_blocked_rounds": {
+    "median": 879,
+    "min": 878,
+    "max": 880
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.85510229694247,
+    "min": 18.45203095621111,
+    "max": 18.9248893601532
+   },
+   "slo_goodput": {
+    "median": 0.026042958973677442,
+    "min": 0.025486230602501537,
+    "max": 0.02613934994496298
+   },
+   "budget_util": {
+    "median": 0.7602877475247525,
+    "min": 0.7588789376158123,
+    "max": 0.7602877475247525
+   },
+   "ttft_med": {
+    "median": 28736.480912500003,
+    "min": 28215.889609500002,
+    "max": 31102.0591985
+   },
+   "ttft_p95": {
+    "median": 62113.85734884998,
+    "min": 61658.83557999999,
+    "max": 64553.64874384999
+   },
+   "tpot_med": {
+    "median": 65.05346044444445,
+    "min": 63.84909539298244,
+    "max": 65.10482602046784
+   },
+   "itl_p95": {
+    "median": 85.935699,
+    "min": 85.344436,
+    "max": 95.3764675
+   },
+   "req_max_itl_p95": {
+    "median": 87.78759794999999,
+    "min": 86.67213015,
+    "max": 97.87239249999999
+   },
+   "elapsed_ms": {
+    "median": 115194.283531,
+    "min": 114769.495275,
+    "max": 117710.619777
+   },
+   "forward_calls": {
+    "median": 1616,
+    "min": 1616,
+    "max": 1619
+   },
+   "mixed_rounds": {
+    "median": 815,
+    "min": 812,
+    "max": 815
+   },
+   "kv_blocked_rounds": {
+    "median": 695,
+    "min": 695,
+    "max": 699
+   },
+   "concurrency_blocked_rounds": {
+    "median": 857,
+    "min": 856,
+    "max": 858
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "c4",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 20.628889578305323,
+    "min": 20.607524530205605,
+    "max": 20.675243128071376
+   },
+   "slo_goodput": {
+    "median": 0.03799058854199875,
+    "min": 0.03795124222873961,
+    "max": 0.03807595419534324
+   },
+   "budget_util": {
+    "median": 0.8120456047587574,
+    "min": 0.8120456047587574,
+    "max": 0.8120456047587574
+   },
+   "ttft_med": {
+    "median": 23581.9636655,
+    "min": 23258.2303475,
+    "max": 23735.814529
+   },
+   "ttft_p95": {
+    "median": 52348.73717054999,
+    "min": 52137.142549649994,
+    "max": 52461.00628539999
+   },
+   "tpot_med": {
+    "median": 73.49380936842105,
+    "min": 73.16535106250001,
+    "max": 73.75993458333333
+   },
+   "itl_p95": {
+    "median": 85.208668,
+    "min": 85.079513,
+    "max": 85.2684427
+   },
+   "req_max_itl_p95": {
+    "median": 92.313103,
+    "min": 91.627194,
+    "max": 94.21659
+   },
+   "elapsed_ms": {
+    "median": 105289.234874,
+    "min": 105053.178168,
+    "max": 105398.394495
+   },
+   "forward_calls": {
+    "median": 1513,
+    "min": 1513,
+    "max": 1513
+   },
+   "mixed_rounds": {
+    "median": 997,
+    "min": 997,
+    "max": 997
+   },
+   "kv_blocked_rounds": {
+    "median": 284,
+    "min": 284,
+    "max": 284
+   },
+   "concurrency_blocked_rounds": {
+    "median": 61,
+    "min": 61,
+    "max": 61
+   },
+   "budget_blocked_rounds": {
+    "median": 1114,
+    "min": 1113,
+    "max": 1114
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "c4",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.74134108220208,
+    "min": 18.612326599630308,
+    "max": 18.744156297949285
+   },
+   "slo_goodput": {
+    "median": 0.02588583022403602,
+    "min": 0.02570763342490374,
+    "max": 0.02588971864357636
+   },
+   "budget_util": {
+    "median": 0.7537576687116564,
+    "min": 0.7537576687116564,
+    "max": 0.7537576687116564
+   },
+   "ttft_med": {
+    "median": 29216.6346055,
+    "min": 29200.033518999997,
+    "max": 29909.309073
+   },
+   "ttft_p95": {
+    "median": 62728.33280584999,
+    "min": 62720.820090749985,
+    "max": 63541.32008324999
+   },
+   "tpot_med": {
+    "median": 69.44393677307693,
+    "min": 69.37022836923077,
+    "max": 69.7498151602564
+   },
+   "itl_p95": {
+    "median": 93.158987,
+    "min": 92.758921,
+    "max": 94.1976617
+   },
+   "req_max_itl_p95": {
+    "median": 94.82220615,
+    "min": 94.4048628,
+    "max": 95.768286
+   },
+   "elapsed_ms": {
+    "median": 115893.520665,
+    "min": 115876.114426,
+    "max": 116696.85616
+   },
+   "forward_calls": {
+    "median": 1630,
+    "min": 1630,
+    "max": 1630
+   },
+   "mixed_rounds": {
+    "median": 853,
+    "min": 853,
+    "max": 853
+   },
+   "kv_blocked_rounds": {
+    "median": 1440,
+    "min": 1440,
+    "max": 1440
+   },
+   "concurrency_blocked_rounds": {
+    "median": 129,
+    "min": 129,
+    "max": 129
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "c8",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 20.62235072062548,
+    "min": 20.574826234251194,
+    "max": 20.675639849221316
+   },
+   "slo_goodput": {
+    "median": 0.037978546446824094,
+    "min": 0.03789102437246997,
+    "max": 0.0380766848051958
+   },
+   "budget_util": {
+    "median": 0.8251343183344526,
+    "min": 0.8251343183344526,
+    "max": 0.8251343183344526
+   },
+   "ttft_med": {
+    "median": 23423.9236095,
+    "min": 23318.378885,
+    "max": 23483.892163999997
+   },
+   "ttft_p95": {
+    "median": 52324.568096749994,
+    "min": 52083.42160849999,
+    "max": 52596.126800649996
+   },
+   "tpot_med": {
+    "median": 74.33813358333333,
+    "min": 74.20966873333333,
+    "max": 74.55008079999999
+   },
+   "itl_p95": {
+    "median": 110.995759,
+    "min": 110.979928,
+    "max": 111.395062
+   },
+   "req_max_itl_p95": {
+    "median": 117.34395999999998,
+    "min": 114.34846089999998,
+    "max": 121.29023
+   },
+   "elapsed_ms": {
+    "median": 105322.61959,
+    "min": 105051.162423,
+    "max": 105565.89763
+   },
+   "forward_calls": {
+    "median": 1489,
+    "min": 1489,
+    "max": 1489
+   },
+   "mixed_rounds": {
+    "median": 996,
+    "min": 996,
+    "max": 996
+   },
+   "kv_blocked_rounds": {
+    "median": 291,
+    "min": 291,
+    "max": 291
+   },
+   "concurrency_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "budget_blocked_rounds": {
+    "median": 1144,
+    "min": 1144,
+    "max": 1144
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "c8",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.67838134197786,
+    "min": 18.656885311158312,
+    "max": 18.778626923973466
+   },
+   "slo_goodput": {
+    "median": 0.0257988692568755,
+    "min": 0.025769178606572254,
+    "max": 0.02593733000548821
+   },
+   "budget_util": {
+    "median": 0.762174317617866,
+    "min": 0.762174317617866,
+    "max": 0.762174317617866
+   },
+   "ttft_med": {
+    "median": 29281.840853499998,
+    "min": 29259.6932575,
+    "max": 29419.5492275
+   },
+   "ttft_p95": {
+    "median": 63112.17061609999,
+    "min": 62483.21593149999,
+    "max": 63251.84178644999
+   },
+   "tpot_med": {
+    "median": 69.01795419358973,
+    "min": 68.54683048846154,
+    "max": 69.12852833974358
+   },
+   "itl_p95": {
+    "median": 109.350559,
+    "min": 108.165675,
+    "max": 110.564822
+   },
+   "req_max_itl_p95": {
+    "median": 112.4143838,
+    "min": 111.76352434999997,
+    "max": 120.703879
+   },
+   "elapsed_ms": {
+    "median": 116284.166183,
+    "min": 115663.408661,
+    "max": 116418.146104
+   },
+   "forward_calls": {
+    "median": 1612,
+    "min": 1612,
+    "max": 1612
+   },
+   "mixed_rounds": {
+    "median": 837,
+    "min": 837,
+    "max": 837
+   },
+   "kv_blocked_rounds": {
+    "median": 1552,
+    "min": 1552,
+    "max": 1552
+   },
+   "concurrency_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "k1024",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.01027670737039,
+    "min": 20.994850780568783,
+    "max": 21.03580850050918
+   },
+   "slo_goodput": {
+    "median": 0.0386929589454335,
+    "min": 0.03866455024045816,
+    "max": 0.038739978822300514
+   },
+   "budget_util": {
+    "median": 0.9007514662756598,
+    "min": 0.9007514662756598,
+    "max": 0.9007514662756598
+   },
+   "ttft_med": {
+    "median": 22980.1273295,
+    "min": 22927.3738025,
+    "max": 23022.026541
+   },
+   "ttft_p95": {
+    "median": 50632.32250529999,
+    "min": 50496.88675594999,
+    "max": 50691.590951449994
+   },
+   "tpot_med": {
+    "median": 78.32345167692307,
+    "min": 78.22315201851853,
+    "max": 78.4295800541872
+   },
+   "itl_p95": {
+    "median": 85.322203,
+    "min": 85.305622,
+    "max": 85.405816
+   },
+   "req_max_itl_p95": {
+    "median": 86.38977365,
+    "min": 86.2340342,
+    "max": 86.76256215000001
+   },
+   "elapsed_ms": {
+    "median": 103377.981654,
+    "min": 103252.50869,
+    "max": 103453.93843
+   },
+   "forward_calls": {
+    "median": 1364,
+    "min": 1364,
+    "max": 1364
+   },
+   "mixed_rounds": {
+    "median": 1092,
+    "min": 1092,
+    "max": 1092
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 740,
+    "min": 740,
+    "max": 740
+   },
+   "budget_blocked_rounds": {
+    "median": 570,
+    "min": 570,
+    "max": 570
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "k1024",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.86768079355066,
+    "min": 18.80730259740289,
+    "max": 18.878678769565333
+   },
+   "slo_goodput": {
+    "median": 0.03474711011703621,
+    "min": 0.03463591638564069,
+    "max": 0.03476736421651074
+   },
+   "budget_util": {
+    "median": 0.8256888440860215,
+    "min": 0.8251343183344526,
+    "max": 0.8256888440860215
+   },
+   "ttft_med": {
+    "median": 28306.727467,
+    "min": 28132.710371499998,
+    "max": 28312.947148
+   },
+   "ttft_p95": {
+    "median": 61680.282023449996,
+    "min": 61635.087420749995,
+    "max": 62035.688395499994
+   },
+   "tpot_med": {
+    "median": 78.0283197002924,
+    "min": 77.84626153923077,
+    "max": 78.06939500213676
+   },
+   "itl_p95": {
+    "median": 85.169326,
+    "min": 84.941806,
+    "max": 85.27390150000001
+   },
+   "req_max_itl_p95": {
+    "median": 85.95267700000001,
+    "min": 85.7645,
+    "max": 86.107885
+   },
+   "elapsed_ms": {
+    "median": 115117.487081,
+    "min": 115050.424159,
+    "max": 115487.05556
+   },
+   "forward_calls": {
+    "median": 1488,
+    "min": 1488,
+    "max": 1489
+   },
+   "mixed_rounds": {
+    "median": 992,
+    "min": 992,
+    "max": 993
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 1424,
+    "min": 1424,
+    "max": 1425
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "k2048",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 20.648104360253974,
+    "min": 20.411677304097847,
+    "max": 20.6624672053893
+   },
+   "slo_goodput": {
+    "median": 0.038025974880762384,
+    "min": 0.037590565937565094,
+    "max": 0.038052425792613816
+   },
+   "budget_util": {
+    "median": 0.9007514662756598,
+    "min": 0.9007514662756598,
+    "max": 0.9007514662756598
+   },
+   "ttft_med": {
+    "median": 23971.146456,
+    "min": 23595.903888499997,
+    "max": 24486.117265499997
+   },
+   "ttft_p95": {
+    "median": 52356.249103199996,
+    "min": 52257.12412664999,
+    "max": 53637.52717944999
+   },
+   "tpot_med": {
+    "median": 80.04997012931034,
+    "min": 79.96279619230769,
+    "max": 80.71162210526315
+   },
+   "itl_p95": {
+    "median": 87.697886,
+    "min": 87.281874,
+    "max": 88.769969
+   },
+   "req_max_itl_p95": {
+    "median": 96.28400314999999,
+    "min": 89.61770159999999,
+    "max": 96.35312689999999
+   },
+   "elapsed_ms": {
+    "median": 105191.254466,
+    "min": 105118.134171,
+    "max": 106409.677541
+   },
+   "forward_calls": {
+    "median": 1364,
+    "min": 1364,
+    "max": 1364
+   },
+   "mixed_rounds": {
+    "median": 1092,
+    "min": 1092,
+    "max": 1092
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 1295,
+    "min": 1294,
+    "max": 1295
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "k2048",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 21.078633753312282,
+    "min": 21.002671154818618,
+    "max": 21.096646239757032
+   },
+   "slo_goodput": {
+    "median": 0.038818846691182844,
+    "min": 0.03867895240298088,
+    "max": 0.03885201885774776
+   },
+   "budget_util": {
+    "median": 0.9007514662756598,
+    "min": 0.9007514662756598,
+    "max": 0.9007514662756598
+   },
+   "ttft_med": {
+    "median": 22961.5938595,
+    "min": 22913.3459775,
+    "max": 23090.5991145
+   },
+   "ttft_p95": {
+    "median": 50334.61690859999,
+    "min": 50265.284817499996,
+    "max": 50648.056301549994
+   },
+   "tpot_med": {
+    "median": 78.05855059615385,
+    "min": 77.75990243131868,
+    "max": 78.43331988888889
+   },
+   "itl_p95": {
+    "median": 85.321213,
+    "min": 85.2883,
+    "max": 85.94862465
+   },
+   "req_max_itl_p95": {
+    "median": 86.62258565,
+    "min": 86.377815,
+    "max": 86.69689275
+   },
+   "elapsed_ms": {
+    "median": 103042.731584,
+    "min": 102954.75287,
+    "max": 103415.41721
+   },
+   "forward_calls": {
+    "median": 1364,
+    "min": 1364,
+    "max": 1364
+   },
+   "mixed_rounds": {
+    "median": 1092,
+    "min": 1092,
+    "max": 1092
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 740,
+    "min": 740,
+    "max": 741
+   },
+   "budget_blocked_rounds": {
+    "median": 570,
+    "min": 570,
+    "max": 571
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "k2048",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.80626901830418,
+    "min": 18.69516122583995,
+    "max": 18.824752868569586
+   },
+   "slo_goodput": {
+    "median": 0.03463401292505374,
+    "min": 0.034429394522725504,
+    "max": 0.0346680531649532
+   },
+   "budget_util": {
+    "median": 0.8256888440860215,
+    "min": 0.8256888440860215,
+    "max": 0.8256888440860215
+   },
+   "ttft_med": {
+    "median": 28215.827992,
+    "min": 28190.5054745,
+    "max": 28219.511962
+   },
+   "ttft_p95": {
+    "median": 62004.8661627,
+    "min": 61993.47314735,
+    "max": 62618.24341064999
+   },
+   "tpot_med": {
+    "median": 78.18918366,
+    "min": 78.07056188942309,
+    "max": 79.03399355
+   },
+   "itl_p95": {
+    "median": 85.39693700000001,
+    "min": 85.21624,
+    "max": 86.740633
+   },
+   "req_max_itl_p95": {
+    "median": 86.34586999999999,
+    "min": 86.331547,
+    "max": 88.08345905
+   },
+   "elapsed_ms": {
+    "median": 115493.402646,
+    "min": 115380.000745,
+    "max": 116179.795069
+   },
+   "forward_calls": {
+    "median": 1488,
+    "min": 1488,
+    "max": 1488
+   },
+   "mixed_rounds": {
+    "median": 992,
+    "min": 992,
+    "max": 992
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 1424,
+    "min": 1424,
+    "max": 1424
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "k2048",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.055917013778643,
+    "min": 19.037797984230078,
+    "max": 19.112223712440983
+   },
+   "slo_goodput": {
+    "median": 0.035093769822796765,
+    "min": 0.03506040144425429,
+    "max": 0.0351974654004438
+   },
+   "budget_util": {
+    "median": 0.8543984700973575,
+    "min": 0.8543984700973575,
+    "max": 0.8543984700973575
+   },
+   "ttft_med": {
+    "median": 27382.250858,
+    "min": 27342.889961,
+    "max": 27537.4572085
+   },
+   "ttft_p95": {
+    "median": 60313.88080865,
+    "min": 59952.65757914999,
+    "max": 60468.3797314
+   },
+   "tpot_med": {
+    "median": 77.13790032559682,
+    "min": 76.49652555172413,
+    "max": 77.58663307692308
+   },
+   "itl_p95": {
+    "median": 86.4350483,
+    "min": 86.20336535,
+    "max": 87.0780805
+   },
+   "req_max_itl_p95": {
+    "median": 89.15074349999999,
+    "min": 88.0586654,
+    "max": 89.4116947
+   },
+   "elapsed_ms": {
+    "median": 113980.345235,
+    "min": 113644.546688,
+    "max": 114088.824863
+   },
+   "forward_calls": {
+    "median": 1438,
+    "min": 1438,
+    "max": 1438
+   },
+   "mixed_rounds": {
+    "median": 943,
+    "min": 943,
+    "max": 943
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 1366,
+    "min": 1366,
+    "max": 1366
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "off",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.251213289077903,
+    "min": 19.172801883228146,
+    "max": 19.27102696865612
+   },
+   "slo_goodput": {
+    "median": 0.03545343147159835,
+    "min": 0.03530902740925994,
+    "max": 0.03548992075258954
+   },
+   "budget_util": {
+    "median": 0.1149106808829031,
+    "min": 0.1149106808829031,
+    "max": 0.1149106808829031
+   },
+   "ttft_med": {
+    "median": 27063.5699225,
+    "min": 27031.02149,
+    "max": 27383.431660000002
+   },
+   "ttft_p95": {
+    "median": 59565.17714489999,
+    "min": 59479.39747374999,
+    "max": 60036.17905424999
+   },
+   "tpot_med": {
+    "median": 85.54046729202037,
+    "min": 85.45536983333332,
+    "max": 86.73208137037037
+   },
+   "itl_p95": {
+    "median": 601.9716569499996,
+    "min": 601.1903765499994,
+    "max": 603.8726796999999
+   },
+   "req_max_itl_p95": {
+    "median": 794.4261653,
+    "min": 791.000928,
+    "max": 794.76252305
+   },
+   "elapsed_ms": {
+    "median": 112824.057756,
+    "min": 112708.056687,
+    "max": 113285.476647
+   },
+   "forward_calls": {
+    "median": 891,
+    "min": 891,
+    "max": 891
+   },
+   "mixed_rounds": {
+    "median": 116,
+    "min": 116,
+    "max": 116
+   },
+   "kv_blocked_rounds": {
+    "median": 308,
+    "min": 308,
+    "max": 308
+   },
+   "concurrency_blocked_rounds": {
+    "median": 452,
+    "min": 452,
+    "max": 452
+   },
+   "budget_blocked_rounds": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "scan",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 0,
+   "key": "on",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.3406488981728,
+    "min": 19.290720122853692,
+    "max": 19.38330353655374
+   },
+   "slo_goodput": {
+    "median": 0.03561813793401989,
+    "min": 0.03552618807155376,
+    "max": 0.03569669159586324
+   },
+   "budget_util": {
+    "median": 0.12045343137254902,
+    "min": 0.12045343137254902,
+    "max": 0.12045343137254902
+   },
+   "ttft_med": {
+    "median": 27160.743812,
+    "min": 26972.851007,
+    "max": 27169.1723545
+   },
+   "ttft_p95": {
+    "median": 58995.3023638,
+    "min": 58796.36848229999,
+    "max": 59286.87690345
+   },
+   "tpot_med": {
+    "median": 90.6526805979532,
+    "min": 90.36963199122806,
+    "max": 90.84756689814814
+   },
+   "itl_p95": {
+    "median": 691.3735521999996,
+    "min": 676.165526,
+    "max": 696.6229815999997
+   },
+   "req_max_itl_p95": {
+    "median": 812.8540203,
+    "min": 808.00023015,
+    "max": 814.6858082
+   },
+   "elapsed_ms": {
+    "median": 112302.333362,
+    "min": 112055.20235,
+    "max": 112592.997367
+   },
+   "forward_calls": {
+    "median": 850,
+    "min": 850,
+    "max": 850
+   },
+   "mixed_rounds": {
+    "median": 129,
+    "min": 129,
+    "max": 129
+   },
+   "kv_blocked_rounds": {
+    "median": 314,
+    "min": 314,
+    "max": 314
+   },
+   "concurrency_blocked_rounds": {
+    "median": 502,
+    "min": 502,
+    "max": 502
+   },
+   "budget_blocked_rounds": {
+    "median": 2,
+    "min": 2,
+    "max": 2
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "windows",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 1,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 20.032968983159652,
+    "min": 20.021560926464907,
+    "max": 20.039462080369596
+   },
+   "slo_goodput": {
+    "median": 0.036423579969381184,
+    "min": 0.03640283804811801,
+    "max": 0.03643538560067199
+   },
+   "budget_util": {
+    "median": 0.8030810448760884,
+    "min": 0.8030810448760884,
+    "max": 0.8030810448760884
+   },
+   "ttft_med": {
+    "median": 28505.5111055,
+    "min": 28336.039114,
+    "max": 28667.015141
+   },
+   "ttft_p95": {
+    "median": 58630.9392541,
+    "min": 58621.409105299994,
+    "max": 58752.32192934999
+   },
+   "tpot_med": {
+    "median": 76.57966195833333,
+    "min": 76.22870073853991,
+    "max": 76.5821082141577
+   },
+   "itl_p95": {
+    "median": 89.750176,
+    "min": 89.495846,
+    "max": 89.7672195
+   },
+   "req_max_itl_p95": {
+    "median": 91.53338425,
+    "min": 90.970685,
+    "max": 91.994246
+   },
+   "elapsed_ms": {
+    "median": 109818.969013,
+    "min": 109783.38596,
+    "max": 109881.542607
+   },
+   "forward_calls": {
+    "median": 1493,
+    "min": 1493,
+    "max": 1493
+   },
+   "mixed_rounds": {
+    "median": 952,
+    "min": 952,
+    "max": 952
+   },
+   "kv_blocked_rounds": {
+    "median": 159,
+    "min": 159,
+    "max": 159
+   },
+   "concurrency_blocked_rounds": {
+    "median": 493,
+    "min": 493,
+    "max": 493
+   },
+   "budget_blocked_rounds": {
+    "median": 797,
+    "min": 797,
+    "max": 797
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "windows",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 1,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.209281261953524,
+    "min": 18.09451464033808,
+    "max": 18.2174301499581
+   },
+   "slo_goodput": {
+    "median": 0.03310778411264277,
+    "min": 0.03289911752788742,
+    "max": 0.03312260027265109
+   },
+   "budget_util": {
+    "median": 0.749375,
+    "min": 0.749375,
+    "max": 0.749375
+   },
+   "ttft_med": {
+    "median": 33749.8447935,
+    "min": 33704.073146,
+    "max": 33941.1470365
+   },
+   "ttft_p95": {
+    "median": 69165.04669305,
+    "min": 69156.0281406,
+    "max": 69961.79437784999
+   },
+   "tpot_med": {
+    "median": 71.34679499831651,
+    "min": 71.1039160513468,
+    "max": 71.40869280555555
+   },
+   "itl_p95": {
+    "median": 89.469933,
+    "min": 89.447073,
+    "max": 90.1729715
+   },
+   "req_max_itl_p95": {
+    "median": 91.60014875,
+    "min": 90.907463,
+    "max": 92.765057
+   },
+   "elapsed_ms": {
+    "median": 120817.508849,
+    "min": 120763.465642,
+    "max": 121583.808338
+   },
+   "forward_calls": {
+    "median": 1600,
+    "min": 1600,
+    "max": 1600
+   },
+   "mixed_rounds": {
+    "median": 909,
+    "min": 907,
+    "max": 909
+   },
+   "kv_blocked_rounds": {
+    "median": 538,
+    "min": 536,
+    "max": 538
+   },
+   "concurrency_blocked_rounds": {
+    "median": 1016,
+    "min": 1016,
+    "max": 1018
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "windows",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 2,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.74100689488594,
+    "min": 19.679258487321285,
+    "max": 19.746110619676095
+   },
+   "slo_goodput": {
+    "median": 0.03664224017612239,
+    "min": 0.03652762596254531,
+    "max": 0.03665171344719461
+   },
+   "budget_util": {
+    "median": 0.7973178137651822,
+    "min": 0.7973178137651822,
+    "max": 0.7973178137651822
+   },
+   "ttft_med": {
+    "median": 30622.2237045,
+    "min": 30359.3837285,
+    "max": 30737.2260075
+   },
+   "ttft_p95": {
+    "median": 56033.83943645,
+    "min": 56004.594412449995,
+    "max": 56447.811327749994
+   },
+   "tpot_med": {
+    "median": 75.62190399712644,
+    "min": 75.50131105,
+    "max": 75.78373849444446
+   },
+   "itl_p95": {
+    "median": 90.021855,
+    "min": 89.87893739999998,
+    "max": 90.771361
+   },
+   "req_max_itl_p95": {
+    "median": 92.425968,
+    "min": 91.66008665,
+    "max": 93.621768
+   },
+   "elapsed_ms": {
+    "median": 109163.631393,
+    "min": 109135.416159,
+    "max": 109506.158547
+   },
+   "forward_calls": {
+    "median": 1482,
+    "min": 1482,
+    "max": 1482
+   },
+   "mixed_rounds": {
+    "median": 929,
+    "min": 929,
+    "max": 929
+   },
+   "kv_blocked_rounds": {
+    "median": 143,
+    "min": 143,
+    "max": 143
+   },
+   "concurrency_blocked_rounds": {
+    "median": 514,
+    "min": 514,
+    "max": 514
+   },
+   "budget_blocked_rounds": {
+    "median": 757,
+    "min": 757,
+    "max": 757
+   },
+   "slo_count": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "windows",
+   "dataset": "conversation",
+   "load": "high",
+   "window": 2,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.39097757469133,
+    "min": 18.300107743299094,
+    "max": 18.408410558381934
+   },
+   "slo_goodput": {
+    "median": 0.025475788041715675,
+    "min": 0.01708437174791827,
+    "max": 0.0256022889670877
+   },
+   "budget_util": {
+    "median": 0.7564820742637645,
+    "min": 0.7564820742637645,
+    "max": 0.7564820742637645
+   },
+   "ttft_med": {
+    "median": 34638.697279,
+    "min": 34565.9223455,
+    "max": 34698.19155
+   },
+   "ttft_p95": {
+    "median": 64109.33792065,
+    "min": 64038.93645635,
+    "max": 64684.2224693
+   },
+   "tpot_med": {
+    "median": 71.32754951442308,
+    "min": 70.70631517663044,
+    "max": 72.3322949378882
+   },
+   "itl_p95": {
+    "median": 89.450541,
+    "min": 89.449156,
+    "max": 89.5042247
+   },
+   "req_max_itl_p95": {
+    "median": 90.56865855000001,
+    "min": 90.322145,
+    "max": 90.706141
+   },
+   "elapsed_ms": {
+    "median": 117177.022877,
+    "min": 117066.054843,
+    "max": 117758.869523
+   },
+   "forward_calls": {
+    "median": 1562,
+    "min": 1562,
+    "max": 1562
+   },
+   "mixed_rounds": {
+    "median": 867,
+    "min": 867,
+    "max": 867
+   },
+   "kv_blocked_rounds": {
+    "median": 607,
+    "min": 607,
+    "max": 607
+   },
+   "concurrency_blocked_rounds": {
+    "median": 874,
+    "min": 874,
+    "max": 874
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 3,
+    "min": 2,
+    "max": 3
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "b32",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 15.806743880236116,
+    "min": 15.752071804488663,
+    "max": 15.958332960745688
+   },
+   "slo_goodput": {
+    "median": 0.04366503834319369,
+    "min": 0.04351401050963719,
+    "max": 0.05143109149411594
+   },
+   "budget_util": {
+    "median": 0.5431587091069849,
+    "min": 0.5431587091069849,
+    "max": 0.5431587091069849
+   },
+   "ttft_med": {
+    "median": 12939.414514,
+    "min": 11963.721991999999,
+    "max": 13161.4019
+   },
+   "ttft_p95": {
+    "median": 36125.28177025,
+    "min": 34918.8033709,
+    "max": 36574.635160549995
+   },
+   "tpot_med": {
+    "median": 98.88022774493928,
+    "min": 98.5754399686235,
+    "max": 99.69606149797573
+   },
+   "itl_p95": {
+    "median": 201.04355114999998,
+    "min": 198.680768,
+    "max": 201.47299785
+   },
+   "req_max_itl_p95": {
+    "median": 203.0911228,
+    "min": 200.601236,
+    "max": 207.6512229
+   },
+   "elapsed_ms": {
+    "median": 137409.70414,
+    "min": 136104.44182,
+    "max": 137886.623865
+   },
+   "forward_calls": {
+    "median": 1131,
+    "min": 1131,
+    "max": 1131
+   },
+   "mixed_rounds": {
+    "median": 556,
+    "min": 556,
+    "max": 556
+   },
+   "kv_blocked_rounds": {
+    "median": 441,
+    "min": 440,
+    "max": 441
+   },
+   "concurrency_blocked_rounds": {
+    "median": 607,
+    "min": 605,
+    "max": 607
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 6,
+    "min": 6,
+    "max": 7
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "b32",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 15.813634617825134,
+    "min": 15.723506591182199,
+    "max": 15.86062872244728
+   },
+   "slo_goodput": {
+    "median": 0.04368407352990369,
+    "min": 0.04343510108061381,
+    "max": 0.05111620674821868
+   },
+   "budget_util": {
+    "median": 0.5431587091069849,
+    "min": 0.5431587091069849,
+    "max": 0.5431587091069849
+   },
+   "ttft_med": {
+    "median": 12837.7006635,
+    "min": 12649.7077135,
+    "max": 13170.923535000002
+   },
+   "ttft_p95": {
+    "median": 36054.05800045,
+    "min": 35800.7837331,
+    "max": 36895.139279999996
+   },
+   "tpot_med": {
+    "median": 98.58837286695908,
+    "min": 97.94973051754386,
+    "max": 100.10878182186235
+   },
+   "itl_p95": {
+    "median": 201.14353105,
+    "min": 200.47462,
+    "max": 201.433563
+   },
+   "req_max_itl_p95": {
+    "median": 203.38189935,
+    "min": 202.856017,
+    "max": 206.31249655
+   },
+   "elapsed_ms": {
+    "median": 137349.828328,
+    "min": 136942.868912,
+    "max": 138137.125291
+   },
+   "forward_calls": {
+    "median": 1131,
+    "min": 1131,
+    "max": 1131
+   },
+   "mixed_rounds": {
+    "median": 556,
+    "min": 556,
+    "max": 556
+   },
+   "kv_blocked_rounds": {
+    "median": 290,
+    "min": 289,
+    "max": 290
+   },
+   "concurrency_blocked_rounds": {
+    "median": 486,
+    "min": 484,
+    "max": 487
+   },
+   "budget_blocked_rounds": {
+    "median": 286,
+    "min": 284,
+    "max": 286
+   },
+   "slo_count": {
+    "median": 6,
+    "min": 6,
+    "max": 7
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "b32",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 16.195146998260096,
+    "min": 16.110270892340132,
+    "max": 16.383429702153823
+   },
+   "slo_goodput": {
+    "median": 0.05219430432220105,
+    "min": 0.04450351075232081,
+    "max": 0.06788713964980865
+   },
+   "budget_util": {
+    "median": 0.5228191489361702,
+    "min": 0.5228191489361702,
+    "max": 0.5228191489361702
+   },
+   "ttft_med": {
+    "median": 11102.413144499998,
+    "min": 10647.418127500001,
+    "max": 11435.911546
+   },
+   "ttft_p95": {
+    "median": 33113.44305655,
+    "min": 31543.4407257,
+    "max": 33758.19260549999
+   },
+   "tpot_med": {
+    "median": 85.07246497222224,
+    "min": 84.42920622222223,
+    "max": 85.69055530555556
+   },
+   "itl_p95": {
+    "median": 200.734744,
+    "min": 198.691169,
+    "max": 201.369156
+   },
+   "req_max_itl_p95": {
+    "median": 203.616121,
+    "min": 201.114966,
+    "max": 205.33374415
+   },
+   "elapsed_ms": {
+    "median": 134114.250413,
+    "min": 132572.974004,
+    "max": 134820.824213
+   },
+   "forward_calls": {
+    "median": 1175,
+    "min": 1175,
+    "max": 1175
+   },
+   "mixed_rounds": {
+    "median": 533,
+    "min": 533,
+    "max": 533
+   },
+   "kv_blocked_rounds": {
+    "median": 485,
+    "min": 484,
+    "max": 485
+   },
+   "concurrency_blocked_rounds": {
+    "median": 602,
+    "min": 600,
+    "max": 604
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 7,
+    "min": 6,
+    "max": 9
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "b32",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 16.235710655705123,
+    "min": 16.187380693281508,
+    "max": 16.389817896189705
+   },
+   "slo_goodput": {
+    "median": 0.059622028336211816,
+    "min": 0.0523250343415911,
+    "max": 0.060367653392963926
+   },
+   "budget_util": {
+    "median": 0.5300366695427092,
+    "min": 0.5300366695427092,
+    "max": 0.5300366695427092
+   },
+   "ttft_med": {
+    "median": 11147.168165,
+    "min": 10568.955309500001,
+    "max": 11285.8991875
+   },
+   "ttft_p95": {
+    "median": 32721.410672049995,
+    "min": 31638.012625699994,
+    "max": 33128.996190399994
+   },
+   "tpot_med": {
+    "median": 81.32560121407406,
+    "min": 81.13153789333333,
+    "max": 81.63987376148148
+   },
+   "itl_p95": {
+    "median": 200.612108,
+    "min": 199.24285475,
+    "max": 201.83860900000002
+   },
+   "req_max_itl_p95": {
+    "median": 204.95041104999999,
+    "min": 204.8951256,
+    "max": 206.42561
+   },
+   "elapsed_ms": {
+    "median": 133779.176413,
+    "min": 132521.301564,
+    "max": 134178.595114
+   },
+   "forward_calls": {
+    "median": 1159,
+    "min": 1159,
+    "max": 1159
+   },
+   "mixed_rounds": {
+    "median": 528,
+    "min": 528,
+    "max": 528
+   },
+   "kv_blocked_rounds": {
+    "median": 478,
+    "min": 478,
+    "max": 478
+   },
+   "concurrency_blocked_rounds": {
+    "median": 592,
+    "min": 592,
+    "max": 594
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 8,
+    "min": 7,
+    "max": 8
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "base",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.31937355788087,
+    "min": 19.18374769836046,
+    "max": 19.477686037095463
+   },
+   "slo_goodput": {
+    "median": 0.3735790466993538,
+    "min": 0.344459558119732,
+    "max": 0.4035432190005966
+   },
+   "budget_util": {
+    "median": 0.7274274718768502,
+    "min": 0.7269970414201183,
+    "max": 0.7274274718768502
+   },
+   "ttft_med": {
+    "median": 4195.1658075,
+    "min": 3860.252175,
+    "max": 4839.852158
+   },
+   "ttft_p95": {
+    "median": 12890.525005049996,
+    "min": 12152.760188249997,
+    "max": 13652.334439799995
+   },
+   "tpot_med": {
+    "median": 68.07391145593871,
+    "min": 67.50183351867815,
+    "max": 68.49115992307694
+   },
+   "itl_p95": {
+    "median": 85.3324585,
+    "min": 84.21896035,
+    "max": 86.888155
+   },
+   "req_max_itl_p95": {
+    "median": 88.10120500000001,
+    "min": 86.637446,
+    "max": 88.3164064
+   },
+   "elapsed_ms": {
+    "median": 112426.00561,
+    "min": 111512.219463,
+    "max": 113220.838501
+   },
+   "forward_calls": {
+    "median": 1689,
+    "min": 1689,
+    "max": 1690
+   },
+   "mixed_rounds": {
+    "median": 914,
+    "min": 914,
+    "max": 915
+   },
+   "kv_blocked_rounds": {
+    "median": 587,
+    "min": 582,
+    "max": 589
+   },
+   "concurrency_blocked_rounds": {
+    "median": 547,
+    "min": 542,
+    "max": 561
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 42,
+    "min": 39,
+    "max": 45
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "base",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.39250141945086,
+    "min": 19.166802581167005,
+    "max": 19.43855301159133
+   },
+   "slo_goodput": {
+    "median": 0.39284993667395846,
+    "min": 0.37945327393654754,
+    "max": 0.3937828418554414
+   },
+   "budget_util": {
+    "median": 0.7274274718768502,
+    "min": 0.7269970414201183,
+    "max": 0.735263315380012
+   },
+   "ttft_med": {
+    "median": 3864.1951259999996,
+    "min": 3798.815411,
+    "max": 4130.510577499999
+   },
+   "ttft_p95": {
+    "median": 12509.056606699996,
+    "min": 12224.851041599995,
+    "max": 13928.264291949996
+   },
+   "tpot_med": {
+    "median": 67.97623590247252,
+    "min": 67.87544398275861,
+    "max": 67.987518867374
+   },
+   "itl_p95": {
+    "median": 84.4445112,
+    "min": 84.23686685,
+    "max": 86.1342357
+   },
+   "req_max_itl_p95": {
+    "median": 86.75976005,
+    "min": 85.890605,
+    "max": 89.460891
+   },
+   "elapsed_ms": {
+    "median": 112002.054455,
+    "min": 111736.712023,
+    "max": 113320.93555
+   },
+   "forward_calls": {
+    "median": 1689,
+    "min": 1671,
+    "max": 1690
+   },
+   "mixed_rounds": {
+    "median": 914,
+    "min": 914,
+    "max": 917
+   },
+   "kv_blocked_rounds": {
+    "median": 203,
+    "min": 202,
+    "max": 208
+   },
+   "concurrency_blocked_rounds": {
+    "median": 278,
+    "min": 273,
+    "max": 284
+   },
+   "budget_blocked_rounds": {
+    "median": 735,
+    "min": 734,
+    "max": 735
+   },
+   "slo_count": {
+    "median": 44,
+    "min": 43,
+    "max": 44
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 17.935707239614718,
+    "min": 17.88012257834304,
+    "max": 18.036347662883756
+   },
+   "slo_goodput": {
+    "median": 0.2574248515420794,
+    "min": 0.255988455077374,
+    "max": 0.26342722030707977
+   },
+   "budget_util": {
+    "median": 0.716399416909621,
+    "min": 0.7139018012783266,
+    "max": 0.7176547897196262
+   },
+   "ttft_med": {
+    "median": 7220.1066555,
+    "min": 6937.57389,
+    "max": 8072.548984999999
+   },
+   "ttft_p95": {
+    "median": 21210.435473999994,
+    "min": 20573.192724999994,
+    "max": 21823.626296949995
+   },
+   "tpot_med": {
+    "median": 61.96014710964913,
+    "min": 61.20084484210527,
+    "max": 62.07403391666665
+   },
+   "itl_p95": {
+    "median": 86.510886,
+    "min": 85.88220965000001,
+    "max": 86.9838252
+   },
+   "req_max_itl_p95": {
+    "median": 88.93556355,
+    "min": 87.29682395,
+    "max": 89.03732545
+   },
+   "elapsed_ms": {
+    "median": 121099.211254,
+    "min": 120423.493747,
+    "max": 121475.677277
+   },
+   "forward_calls": {
+    "median": 1715,
+    "min": 1712,
+    "max": 1721
+   },
+   "mixed_rounds": {
+    "median": 805,
+    "min": 798,
+    "max": 807
+   },
+   "kv_blocked_rounds": {
+    "median": 653,
+    "min": 653,
+    "max": 656
+   },
+   "concurrency_blocked_rounds": {
+    "median": 638,
+    "min": 633,
+    "max": 641
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 31,
+    "min": 31,
+    "max": 32
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "base",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.34768045424384,
+    "min": 18.215018113019422,
+    "max": 18.432139735096566
+   },
+   "slo_goodput": {
+    "median": 0.31029266582952053,
+    "min": 0.2800463219420749,
+    "max": 0.31255256759071
+   },
+   "budget_util": {
+    "median": 0.7114215402431963,
+    "min": 0.7097775852108608,
+    "max": 0.7184941520467836
+   },
+   "ttft_med": {
+    "median": 5926.9722835,
+    "min": 5797.3750435,
+    "max": 6327.5187965000005
+   },
+   "ttft_p95": {
+    "median": 18797.789588999993,
+    "min": 18325.521601799992,
+    "max": 19561.705434999993
+   },
+   "tpot_med": {
+    "median": 59.37879226900922,
+    "min": 58.2143247228836,
+    "max": 60.01186226785714
+   },
+   "itl_p95": {
+    "median": 85.666089,
+    "min": 85.456452,
+    "max": 86.459458
+   },
+   "req_max_itl_p95": {
+    "median": 87.66270565,
+    "min": 86.86343645,
+    "max": 88.79195265
+   },
+   "elapsed_ms": {
+    "median": 118380.086541,
+    "min": 117837.648326,
+    "max": 119242.264077
+   },
+   "forward_calls": {
+    "median": 1727,
+    "min": 1710,
+    "max": 1731
+   },
+   "mixed_rounds": {
+    "median": 753,
+    "min": 749,
+    "max": 762
+   },
+   "kv_blocked_rounds": {
+    "median": 647,
+    "min": 647,
+    "max": 651
+   },
+   "concurrency_blocked_rounds": {
+    "median": 602,
+    "min": 602,
+    "max": 607
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 37,
+    "min": 33,
+    "max": 37
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "k2048",
+   "policy": "admit_first",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.76957937754684,
+    "min": 19.767270465641232,
+    "max": 19.802744468843798
+   },
+   "slo_goodput": {
+    "median": 0.4277448028937099,
+    "min": 0.41869274924822963,
+    "max": 0.4376297120186475
+   },
+   "budget_util": {
+    "median": 0.80197454308094,
+    "min": 0.8014514024787998,
+    "max": 0.8024983670803396
+   },
+   "ttft_med": {
+    "median": 3336.4473725,
+    "min": 3220.2851124999997,
+    "max": 3425.748066
+   },
+   "ttft_p95": {
+    "median": 10567.134050149998,
+    "min": 10352.436492649998,
+    "max": 10580.387659699998
+   },
+   "tpot_med": {
+    "median": 77.10377230846154,
+    "min": 76.6892251,
+    "max": 77.69337079761905
+   },
+   "itl_p95": {
+    "median": 86.13631735,
+    "min": 86.045286,
+    "max": 86.24708135
+   },
+   "req_max_itl_p95": {
+    "median": 87.26493885,
+    "min": 86.976833,
+    "max": 88.737264
+   },
+   "elapsed_ms": {
+    "median": 109865.76692,
+    "min": 109681.766758,
+    "max": 109878.599768
+   },
+   "forward_calls": {
+    "median": 1532,
+    "min": 1531,
+    "max": 1533
+   },
+   "mixed_rounds": {
+    "median": 1003,
+    "min": 1002,
+    "max": 1004
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 935,
+    "min": 927,
+    "max": 938
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 47,
+    "min": 46,
+    "max": 48
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "k2048",
+   "policy": "fifo",
+   "runs": 3,
+   "token_throughput": {
+    "median": 19.85074273024041,
+    "min": 19.712655319001623,
+    "max": 19.855363103228754
+   },
+   "slo_goodput": {
+    "median": 0.43869044707713606,
+    "min": 0.4356387915801464,
+    "max": 0.43879255476748624
+   },
+   "budget_util": {
+    "median": 0.80197454308094,
+    "min": 0.8014514024787998,
+    "max": 0.8024983670803396
+   },
+   "ttft_med": {
+    "median": 3204.308881,
+    "min": 3179.677657,
+    "max": 3287.6164075
+   },
+   "ttft_p95": {
+    "median": 10124.611137849999,
+    "min": 10115.567385499999,
+    "max": 10841.681759049998
+   },
+   "tpot_med": {
+    "median": 77.0927174118037,
+    "min": 76.57867818589745,
+    "max": 77.3405176879699
+   },
+   "itl_p95": {
+    "median": 85.76174,
+    "min": 85.6798495,
+    "max": 86.9759437
+   },
+   "req_max_itl_p95": {
+    "median": 86.80430595,
+    "min": 86.53661765,
+    "max": 87.88050080000001
+   },
+   "elapsed_ms": {
+    "median": 109416.560857,
+    "min": 109391.099458,
+    "max": 110183.025313
+   },
+   "forward_calls": {
+    "median": 1532,
+    "min": 1531,
+    "max": 1533
+   },
+   "mixed_rounds": {
+    "median": 1004,
+    "min": 1004,
+    "max": 1004
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 495,
+    "min": 493,
+    "max": 497
+   },
+   "budget_blocked_rounds": {
+    "median": 522,
+    "min": 520,
+    "max": 529
+   },
+   "slo_count": {
+    "median": 48,
+    "min": 48,
+    "max": 48
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "k2048",
+   "policy": "round_robin",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.138734694453678,
+    "min": 18.10743009150305,
+    "max": 18.160764369222917
+   },
+   "slo_goodput": {
+    "median": 0.2584393797590215,
+    "min": 0.2505350095919016,
+    "max": 0.2842845251167492
+   },
+   "budget_util": {
+    "median": 0.7885911424903723,
+    "min": 0.783561862244898,
+    "max": 0.7906209781209781
+   },
+   "ttft_med": {
+    "median": 5812.190374,
+    "min": 5795.040509,
+    "max": 5833.442104
+   },
+   "ttft_p95": {
+    "median": 19600.78891245,
+    "min": 19409.793704749998,
+    "max": 19859.8325453
+   },
+   "tpot_med": {
+    "median": 79.53491419142858,
+    "min": 78.90174652272728,
+    "max": 79.71303358555555
+   },
+   "itl_p95": {
+    "median": 86.3532515,
+    "min": 86.073849,
+    "max": 86.510504
+   },
+   "req_max_itl_p95": {
+    "median": 87.51334995,
+    "min": 87.48522739999999,
+    "max": 88.90385655
+   },
+   "elapsed_ms": {
+    "median": 119743.743794,
+    "min": 119598.490231,
+    "max": 119950.759938
+   },
+   "forward_calls": {
+    "median": 1558,
+    "min": 1554,
+    "max": 1568
+   },
+   "mixed_rounds": {
+    "median": 962,
+    "min": 955,
+    "max": 968
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 1133,
+    "min": 1126,
+    "max": 1137
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 31,
+    "min": 30,
+    "max": 34
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "stage": "extend",
+   "dataset": "conversation",
+   "load": "medium",
+   "window": 0,
+   "key": "k2048",
+   "policy": "round_robin_backfill",
+   "runs": 3,
+   "token_throughput": {
+    "median": 18.726290266587174,
+    "min": 18.70942855185575,
+    "max": 18.726515572788312
+   },
+   "slo_goodput": {
+    "median": 0.3190021822577005,
+    "min": 0.31871494310251514,
+    "max": 0.3190060203467622
+   },
+   "budget_util": {
+    "median": 0.7952265372168285,
+    "min": 0.7901125401929261,
+    "max": 0.7957415803108808
+   },
+   "ttft_med": {
+    "median": 4817.7161495,
+    "min": 4665.8787185,
+    "max": 4991.235356499999
+   },
+   "ttft_p95": {
+    "median": 15947.741264199998,
+    "min": 15843.802243299999,
+    "max": 16076.0342375
+   },
+   "tpot_med": {
+    "median": 76.19357976108375,
+    "min": 76.07101583571429,
+    "max": 76.73694735344827
+   },
+   "itl_p95": {
+    "median": 86.130251,
+    "min": 85.98193915,
+    "max": 86.66523835000001
+   },
+   "req_max_itl_p95": {
+    "median": 87.76670615,
+    "min": 86.928393,
+    "max": 87.90048
+   },
+   "elapsed_ms": {
+    "median": 115986.667358,
+    "min": 115985.271876,
+    "max": 116091.199364
+   },
+   "forward_calls": {
+    "median": 1545,
+    "min": 1544,
+    "max": 1555
+   },
+   "mixed_rounds": {
+    "median": 916,
+    "min": 914,
+    "max": 920
+   },
+   "kv_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "concurrency_blocked_rounds": {
+    "median": 1063,
+    "min": 1063,
+    "max": 1071
+   },
+   "budget_blocked_rounds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "slo_count": {
+    "median": 37,
+    "min": 37,
+    "max": 37
+   },
+   "completed_count": {
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "failed_count": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  }
+ ]
+}

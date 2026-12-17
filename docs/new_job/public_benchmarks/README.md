@@ -1,6 +1,6 @@
 # BENCH-001/002 公开负载基准
 
-本目录记录 Azure LLM Inference Trace 2024 到达轨迹转换和单设备 Chunked Prefill 四策略对照。只完成 BENCH-001/002；没有进入 PD 配比、量化质量或 MoE 专家回放。
+本目录记录 Azure LLM Inference Trace 2024 到达轨迹转换和单设备 Chunked Prefill 四策略对照，并追加 BENCH-002B 指标修复、参数敏感性、窗口复核和退化归因。只完成 BENCH-001/002/002B；没有进入 BENCH-003/004/005。
 
 ## 数据集
 
