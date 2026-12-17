@@ -1,0 +1,39 @@
+{
+ "source": "be1a50b8ab31388ec01a017cb7454f098073372959cca3ffdb4da4711532145d",
+ "record_sha256": "d0a84f9101355b6a090b1d58b8a5cebfefa22802d39234ea28d20cd198e73d15",
+ "physical": 6,
+ "dtype": "bfloat16",
+ "request": 2,
+ "zero_based_index": 26,
+ "prefix": "dddfbf48e4681aaa9b0a4ecaf3c80596b813922e8d839b5339351c812b54fd14",
+ "single": {
+  "argmax": 43194,
+  "top2_ids": [
+   43194,
+   38
+  ],
+  "scores": [
+   17.625,
+   17.5
+  ],
+  "margin": 0.125,
+  "max_ties": 1
+ },
+ "batch": {
+  "argmax": 38,
+  "top2_ids": [
+   38,
+   43194
+  ],
+  "scores": [
+   17.625,
+   17.625
+  ],
+  "margin": 0.0,
+  "max_ties": 2
+ },
+ "max_abs": 0.21875,
+ "mean_abs": 0.033196911215782166,
+ "reproduced": true,
+ "valid_for_performance": false
+}

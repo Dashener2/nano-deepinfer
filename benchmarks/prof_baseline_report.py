@@ -11,13 +11,13 @@ import subprocess
 from .prof_baseline import digest, inputs, summarize
 
 
-def audit(data):
+def audit(data, *, source_commit=None):
     env = data['environment']
     config = data['config']
-    if env['dirty'] or env['physical'] != 6 or config['profiling'] != 'off':
+    if (env['dirty'] and not source_commit) or env['physical'] != 6 or config['profiling'] != 'off':
         raise ValueError('unexpected environment')
     for path, expected in env['source_sha256'].items():
-        blob = subprocess.check_output(['git', 'show', env['commit'] + ':' + path])
+        blob = subprocess.check_output(['git', 'show', (source_commit or env['commit']) + ':' + path])
         if hashlib.sha256(blob).hexdigest() != expected:
             raise ValueError(path)
     if digest([env, config]) != data['run_id'] or not data['execution_passed']:
@@ -63,7 +63,7 @@ def audit(data):
                 raise ValueError((name,key))
 
 
-def plot(summary, names, labels, panels, path):
+def plot(summary, names, labels, panels, path, caption='Median and min–max across five runs · FP32 · profiling off'):
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260">',
            '<rect width="860" height="260" fill="white"/>',
            '<g font-family="sans-serif" fill="#19324d" font-size="15">']
@@ -80,7 +80,7 @@ def plot(summary, names, labels, panels, path):
                         f'<rect x="{left}" y="{y-12}" width="{mid}" height="24" fill="{color}"/>',
                         f'<path d="M{left+lo} {y}h{hi-lo} M{left+lo} {y-6}v12 M{left+hi} {y-6}v12" stroke="#19232c"/>',
                         f'<text x="{left+hi+8}" y="{y+5}">{s["median"]:.2f}</text>'])
-    svg.append('<text x="24" y="240">Median and min–max across five runs · FP32 · profiling off</text></g></svg>')
+    svg.append(f'<text x="24" y="240">{caption}</text></g></svg>')
     path.write_text('\n'.join(svg)+'\n')
 
 

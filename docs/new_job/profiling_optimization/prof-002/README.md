@@ -27,8 +27,8 @@ python3 -B -m benchmarks.prof_baseline_report \
 ## 指标定义
 
 - Prefill：从提交首 token 求解开始到同步完成；`ttft_ms` 与 `e2e_ms` 定义相同，包含这一单次 prefill 的模型执行和 host 调度/同步。
-- 单请求 Decode：`ttft_ms` 为首 token 前 prefill；`steady_decode_ms` 为首次到末次交付期间；`decode_tps=(输出数-1)/steady_decode_s`；`e2e_tps` 为全部实际输出 token 除以首 token 前开始到末次交付的墙钟时间；`tpot_ms` 为稳态平均交付间隔；`itl_*` 为 64 个间隔。
-- 批量 Decode：`decode_tps=batch*(输出数-1)/统一首末交付窗口`，`e2e_tps=batch*输出数/墙钟`；每请求 ITL 与最大 ITL 均保留，不用单请求吞吐相加。
+- 单请求 Decode 的 `ttft_ms` 从提交前到首 token 交付，`decode_ms` 从首次到末次交付。`decode_tps` 用 64 除以该窗口秒数，`e2e_tps` 用 65 除以提交前至末次交付秒数。`tpot_ms` 为 64 个间隔的平均值。
+- 同步批的每次交付共用时间戳。稳态和 E2E 的分子分别为 `batch*64` 和 `batch*65`。每请求 ITL 可从逐轮时间戳复算。
 - 显存：`model_bytes` 为模型基础 allocated；`peak_bytes` 为 `npu.max_memory_allocated`；`incremental_peak_bytes=peak_bytes-model_bytes`；`after_release_bytes` 为请求释放后的 allocated；`kv_allocated_bytes` 为完整 512-slot KV cache 逻辑分配量，`kv_used_bytes` 按实际预留 slots 折算。`peak_reserved_bytes` 只作为 allocator 统计，不是整卡峰值。
 
 ## 结果（5 次中位数，min–max 见 JSON/CSV）
@@ -47,7 +47,7 @@ python3 -B -m benchmarks.prof_baseline_report \
 
 ## 结论与限制
 
-- 单请求稳态 Decode 约 29.9 tok/s；批量 2/3 的稳态总吞吐约 44.3/52.5 tok/s，但每请求 ITL p95 同时上升至 45.4/57.6 ms。吞吐提升配置降低了单请求尾延迟，二者不能混为一个结论。
+- 固定 64 输入、65 输出时，批量从 1 增至 3，总吞吐从 29.82 提升至 52.50 tok/s，每请求 ITL p95 从 33.68 上升至 57.62 ms。更高吞吐伴随更长的单请求尾延迟。
 - 本结果只覆盖单设备 Qwen3.5-0.8B FP32 greedy、固定合成 token IDs、同步 BatchEngine 和关闭 profiling；不能外推 HTTP 服务 P99、真实文本质量或整模型 production throughput。
 - 混合 Azure 回放的 A/B 指标与采集接口未在本分支合并，因此本报告未将其作为已验收数据；该部分是协调端集成后的待复测项。
 - 专属容器直接执行仍受 ACL 资源映射错误影响；正式测量路径与容器挂载、模型目录和设备号已记录，环境限制不应当被隐藏。

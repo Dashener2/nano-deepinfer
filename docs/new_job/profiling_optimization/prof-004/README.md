@@ -1,49 +1,58 @@
-# PROF-004 FP32/BF16/FP16 对照
+# PROF-004 · Qwen3.5-0.8B 单卡精度对照
 
-## 实验环境
+在 Ascend 910C 上建立可复算的 FP32、BF16、FP16 单请求推理基线。128 输入、65 输出下，两种低精度配置的峰值 allocated 均降低 48.5%，稳态 Decode 吞吐分别下降 14.1% 和 16.6%。
 
-- Agent C worktree `feat/prof-002`
-- FP32/BF16/FP16 首批代码提交 `a0487e8`
-- NPU 物理 6，逻辑 `npu:0`，Ascend910_9382
-- CANN 9.0.0、torch_npu 2.10.0、PyTorch 2.10.0+cpu、Python 3.11.15
-- Qwen3.5-0.8B，模型只读路径 `/home/daizijian/shared_models/Qwen3.5-0.8B`
-- FP32/greedy/EOS disabled，capacity 512，token budget 256，profiling off
-- 每组 3 次 warmup、3 次正式测量，固定 token IDs，独立 Engine 参考输出
+## 面试复盘
 
-专属容器直接初始化仍返回 `aclInit 507899 Resource_Busy`。正式测量使用宿主机独立 Python/CANN 运行库路径，ACL 查询确认 `npu:0 -> physical 6`。没有修改其他 Agent 容器。
+- **问题**　低精度节约的显存能否转化为当前同步引擎的吞吐收益？
+- **方法**　固定设备、权重来源、输入和预算，以独立同精度 Engine 核对 BatchEngine，按实际交付时间复算。
+- **数据**　首批稳态速度为 30.96、26.58、25.81 tok/s。BF16 Batch3 出现并列最高分，输出与单请求分叉。
+- **局限**　每种精度在独立进程内连续测三次，未逐次交替。FP16 采集时间较晚，环境漂移可能影响差值。仅对当前固定输入和软件栈给出描述性结果。
 
-## 首组 FP32/BF16 单请求 Decode
+## 单请求 Decode
 
-输入 128，输出 65，稳态窗口从首 token 到末 token，E2E 窗口从 prefill 开始到末 token。
+每行取三次正式运行中位数，方括号为最小至最大值。时延单位 ms，吞吐单位输出 token/s。ITL p95 先在每次的 64 个间隔内线性插值，再取三次中位数。解码速度为 64 除以首末交付间的秒数，E2E 为 65 除以提交前至末次交付的秒数，TTFT 从提交前到首 token。均含同步引擎的主机开销，排除加载、参考计算和预热。
 
-| dtype | steady tok/s | TPOT ms | ITL p95 ms | E2E tok/s | model allocated | peak allocated | incremental peak |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| FP32 | 31.57 | 31.68 | 33.01 | 26.81 | 2870.31 MiB | 3042.70 MiB | 172.40 MiB |
-| BF16 | 24.24 | 41.26 | 38.39 | 20.48 | 1471.57 MiB | 1566.75 MiB | 94.88 MiB |
+|首批原始记录|TTFT|TPOT|ITL 中位 / p95|稳态 Decode [范围]|E2E|
+|---|---:|---:|---:|---:|---:|
+|[FP32](results/2026-12-17/formal-float32-decode.json)|356.98|32.30|32.37 / 33.01|30.96 [30.40,31.03]|26.81|
+|[BF16](results/2026-12-17/formal-bfloat16-decode.json)|342.66|37.62|37.50 / 38.39|26.58 [26.49,26.74]|23.70|
+|[FP16](results/2026-12-17/formal-float16-decode.json)|350.98|38.75|38.60 / 39.80|25.81 [25.65,26.19]|22.96|
 
-BF16 相对 FP32 稳态 Decode 慢约 23.2%，但模型常驻显存约降低 48.7%。这是本次真实配对结果，未预设低精度加速。
+![稳态输出吞吐与峰值分配量](results/2026-12-17/decode.svg)
 
-BF16 固定前缀 logits 最大绝对差为 0.1473，Top1 一致，NaN/Inf 为 0。单请求 65 token 输出和资源释放通过。
+|另一次复测|TTFT|TPOT|ITL 中位 / p95|稳态 Decode [范围]|E2E|
+|---|---:|---:|---:|---:|---:|
+|[FP32](results/2026-12-17/prof004-float32-decode.json)|331.61|31.68|31.63 / 31.99|31.57 [31.50,31.62]|27.56|
+|[BF16](results/2026-12-17/prof004-bfloat16-decode.json)|351.19|41.26|41.75 / 43.64|24.24 [24.13,26.33]|21.73|
 
-## FP16 与 Prefill/Batch3
+复测 BF16 稳态吞吐较同期 FP32 低 23.2%，自身极差约为中位数的 9.1%。两批均观察到下降，TTFT 的相对方向则反转。原报告混用了两批 ITL 和 E2E，以上表和[逐次 CSV](results/2026-12-17/decode.csv)为准。混合负载另含请求到达、排队和排空，本轮未测。
 
-FP16 Decode、Prefill 256、Batch3 均可运行并通过资源清理。固定前缀 logits 最大绝对差为 0.0236，Top1 一致，NaN/Inf 为 0。FP16 Batch3 的稳态吞吐约 45.78 tok/s。
+|精度|模型常驻 MiB|峰值 allocated|增量峰值|峰值 reserved|K/V 分配|释放后 allocated|
+|---|---:|---:|---:|---:|---:|---:|
+|FP32|2870.31|3042.70|172.40|3292|12|2870.31|
+|BF16|1472.17|1567.04|94.87|1612|6|1472.17|
+|FP16|1472.17|1567.04|94.87|1612|6|1472.17|
 
-BF16 Batch3 出现数值边界：第三个请求第 26 个 token 与独立单请求参考分叉。该组保留为 `execution_passed=null/invalid`，没有被计入正向性能结论。
+模型常驻取预热后创建 runner 前的框架 allocated，峰值由重置峰值统计后读取，增量以常驻为基准。K/V 为完整 512 槽分配，未含卷积和递推状态。两种低精度常驻均减少 48.7%。记录的模型首参数与 KV dtype 均符合请求精度，关闭 INT8 KV。激活、内部累加、逐算子回退未独立测量，收益按整体精度配置解释。速度优先时本例选 FP32，显存受限时可评估低精度并复核目标批量。
 
-## 报告和复现
+## 正确性与其他已有用例
 
-机器可读结果在 [results/2026-12-17](results/2026-12-17)。基础测量实现与报告工具在 `benchmarks/prof_baseline.py`、`benchmarks/prof_precision.py`、`benchmarks/prof_baseline_report.py`。
+15 次 Decode 各实际交付 65 个 token，均与同精度独立参考以及同期 FP32 输出一致，按长度结束、512 槽归还、释放后 allocated 回到基线。单独的固定前缀检查仅覆盖 128 输入的最后位置，三者 Top-1 均为 233，logits 有限。BF16、FP16 对 FP32 最大绝对差分别为 0.14730、0.02360，不能外推到任务质量。
+
+256 输入、1 输出的 FP32/BF16/FP16 TTFT 中位数为 609.02/657.36/702.27 ms。Batch3（64→65）FP32 和 FP16 的稳态总吞吐为 57.08 和 45.78 tok/s，同步窗口分子为 192。详见[原始记录目录](results/2026-12-17/)。
+
+**BF16 Batch3 无效。** [预热记录](results/2026-12-17/prof004-bfloat16-batch-3-v2.json)中第三请求在零基索引 26（第 27 个输出）首次分叉，正式测量 0 次。用完全相同的前 26 个 token 做[同精度诊断](results/2026-12-17/divergence.json)，单请求 Top-2 为 43194、38，分数 17.625、17.5，批量为 38、43194，均为 17.625。并列时 argmax 选择较小索引 38。全词表最大/平均绝对差为 0.21875/0.03320。复现了选择差异，未定位到具体算子。
+
+## 来源与复算
+
+2026-12-17，宿主机隔离运行库，物理 6 映射逻辑 `npu:0`，Ascend910_9382、驱动 26.1.1、CANN 9.0.0、torch_npu 2.10.0、PyTorch 2.10.0+cpu、Python 3.11.15，单线程。固定 token IDs 2～129，greedy，EOS 关闭，KV 512，预算 256，profiling 关闭。首批各预热 3 次，复测 FP32/BF16 各 4/3 次，末三次 E2E 极差除以中位数 ≤10%。
+
+首批 HEAD `256847a`，工作区存在尚未提交的 dtype 改动。所有记录的源码 SHA-256 均与 `a0487e8` 对应文件一致。复测直接使用干净的 `a0487e8`。保留原始 dirty 字段。权重 SHA-256 为 `04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696`，输入 SHA-256 为 `f8d3804c9d1752f395f95018dd7258a56633cf8285a0fb7bde3e339613a95958`。
+
+在有上述 Git 历史的仓库根目录运行下列命令即可离线核验并重建 CSV/SVG。原测量命令在各 JSON 的 `environment.command`，使用 `bash benchmarks/prof_baseline_host.sh -m benchmarks.prof_baseline` 及其后参数，复现时指定新的输出路径。
 
 ```bash
-bash benchmarks/prof_baseline_host.sh -m benchmarks.prof_baseline \
-  --model /home/daizijian/shared_models/Qwen3.5-0.8B --device npu:0 \
-  --dtype float32 --only decode --repeats 3 --warmups 3 \
-  --output /outputs/prof004-float32-decode.json
+python3 -B -m unittest tests.test_prof_baseline tests.test_prof_precision_report
+python3 -B -m benchmarks.prof_precision_report
 ```
-
-输入、权重、软件和源代码 hash 保存在每份 JSON。性能测量关闭 profiling。固定前缀 logits 对照单独运行，不计入正式性能计时。
-
-## 边界
-
-本轮没有把 BF16 批量数值分叉隐藏为通过，也没有把 FP16 的可运行性写成全面质量等价。混合 Azure 回放、HTTP 延迟、图模式、算子融合和 PROF-003 时间线不在本轮。

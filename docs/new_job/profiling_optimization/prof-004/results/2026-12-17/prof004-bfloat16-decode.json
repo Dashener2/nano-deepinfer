@@ -1,0 +1,1651 @@
+{
+ "run_id": "9a769f58ca26bb3a33cec3b25c49ac68b78984325dee0959486a0628bc4b77f8",
+ "environment": {
+  "commit": "a0487e8be5a48716eed4a3242bd950370f5e2057",
+  "dirty": [],
+  "command": [
+   "/home/daizijian/experiment_outputs/nano-prof-baseline/python/bin/python3.11",
+   "-B",
+   "-m",
+   "benchmarks.prof_baseline",
+   "--model",
+   "/home/daizijian/shared_models/Qwen3.5-0.8B",
+   "--device",
+   "npu:0",
+   "--dtype",
+   "bfloat16",
+   "--only",
+   "decode",
+   "--repeats",
+   "3",
+   "--warmups",
+   "3",
+   "--output",
+   "/home/daizijian/experiment_outputs/nano-prof-baseline/prof004-bfloat16-decode.json"
+  ],
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "torch_npu": "2.10.0",
+  "cann": "9.0.0",
+  "driver": "| npu-smi 26.1.1                              Version: 26.1.1                                                      |",
+  "device": "npu:0",
+  "physical": 6,
+  "hardware": "Ascend910_9382",
+  "threads": 1,
+  "visible": "6",
+  "source_sha256": {
+   "benchmarks/metrics.py": "506f02863f37abe54bb50d95aa96862a151341540e210c6e2ada0aabc683557c",
+   "benchmarks/prof_baseline.py": "20258203ced5d11aca4d34e4301f987bb262b6e4a0a022e862d014152ce11659",
+   "benchmarks/prof_baseline_host.sh": "b1db6e6c3e0782d752d86b30156ce4db6b04b8f11f92eb51c1c28b96ea3f7d11",
+   "minideepinfer/__init__.py": "b1a96cfd54f9d7bc4a14f4951d95ae17f43d3b6f9eda6148e62417a03e852720",
+   "minideepinfer/__main__.py": "5bb72cb66b28fc9c3abcb6c4c4773c3fe0aad5e5e4b97a7e872f5f7463610be9",
+   "minideepinfer/analyze_prepare_trace.py": "23b8038e360f025ad45563a68bf5f200f0cae4cc54cd2c9cc7e9b8365bb01bc6",
+   "minideepinfer/batch_demo.py": "3262e78453c41f56a9789229fe9cd9b78b8b79b2cba05f93e674144146ff3105",
+   "minideepinfer/batch_engine.py": "99b1a3d3ab87c5f29cfb35a67af80487193dbe5622901af1ff027d83bf99dc33",
+   "minideepinfer/benchmark_arrivals_time.py": "3dc0eca40c3b446715fa4ec18c1181c755595c5acce2e97091b4f5d55c36aa26",
+   "minideepinfer/benchmark_first_result.py": "f7643b0a6dcb331fbeb6ec68f0e00a95190c6cb686340c29e1b96dc700381739",
+   "minideepinfer/benchmark_kv_long.py": "37486a150218eb778c8a5bd9dfdcebd6cba94e2878bc3445eab4103a45860ca7",
+   "minideepinfer/benchmark_kv_profile.py": "67a05c888a9e243a7510207399619ac968392687a5a1cfb7377a315a7a89f143",
+   "minideepinfer/benchmark_kv_quant.py": "c12f22ff57e51766f403975f6481576239f92d6ac2c8812b7082aad74bbda7df",
+   "minideepinfer/benchmark_moe_collective.py": "18997a114d538b2aa10d499fb4fc00683949803f1f62ff499b1cbc5bfdd8190e",
+   "minideepinfer/benchmark_pipeline.py": "c8e0a16f7f1235eafa8370f73afc8b682838066bbece5c970347c3461c2e3e61",
+   "minideepinfer/benchmark_prepare.py": "44824507ebad0c4b6fdbcf36011761769cad52d709f350389fd644fabdc2c025",
+   "minideepinfer/benchmark_schedule.py": "f4addd0d62f54184670a55558f75ec6512ea9e4b0a089f99da9f10e4620eeec5",
+   "minideepinfer/chat.py": "5fc06e39f7e663acbcff609a2ba937599767ec687cb1ea17cff8429866316147",
+   "minideepinfer/decode_pipeline.py": "13bb8e41dbcf2c2e74768acd08abf56f8039c2566e6afb6ffa5f9990075cd5b9",
+   "minideepinfer/deferred_runner.py": "c14296990ddad9bdd915be1afcaef8cba2c2bcb22477627a5dd4d62b7fbd4422",
+   "minideepinfer/demo.py": "90f8a17a146952da24d4c5137d51756c021b70df1a6f1cb7b78a57b0b47de2b7",
+   "minideepinfer/engine.py": "53d9b3d045983136ff433f71ca55be14c0dd718a2cfa80ec92f62927c51d015a",
+   "minideepinfer/eplb_control.py": "24dbf5f0dd284d36f11557b0a931450089d51b5af0e438b0a3f2a39ef70c0b5a",
+   "minideepinfer/generate.py": "fcb6bf1cd5de7983720fbdcb642ff06e02dc377d8be8ece3d9b1008022693943",
+   "minideepinfer/hybrid_cache.py": "a82a85743b9e8a880a93dd30370f2375b1e73797063adb76d28a93c8c8d6ee70",
+   "minideepinfer/kv_cache.py": "69e684c4716882a5760bf560ff4383634d6d00da3833694184f42f16c1e342d5",
+   "minideepinfer/kv_group.py": "d7acf3fbcf7f5897b5d12b2366d9d0e7a8a5960a8e47f9e656acbe13fd2d307d",
+   "minideepinfer/lookup_draft.py": "ddbad9eb543172580a5ecfe2c3df8d636bcd666cc9ffff60551f149986ac4e97",
+   "minideepinfer/model_draft.py": "849471dbc034fde08eee57f4d737c6428f372d92e4a2f23e3ffb411fd95b2de5",
+   "minideepinfer/model_draft_demo.py": "ed25b9aa44b06ed6c6bd74776d9457a5e08eaf776a0734e954f21be8a35ca9c0",
+   "minideepinfer/model_draft_trace.py": "7717fdbe3f8aada55c877cb36f562ab3e83f1289904958a843d4599a147b075b",
+   "minideepinfer/model_runner.py": "9008e83f345877e597b83c443237c8f2052372e8d7274bb297ef20a2e8902804",
+   "minideepinfer/models/__init__.py": "898698f1ad574918d0b6989b2288735c893674a7073fe35ffcec27c854df72fd",
+   "minideepinfer/models/qwen2.py": "770cc9d762acec84275ac9ca8aa49bcacf21ce6b1775aa28ffe8c662f80cb4af",
+   "minideepinfer/models/qwen3_5.py": "91d0bcfce1782387d4ce0563a48e91817f0a74b6929e7cc86cfb5b02b01c9ae8",
+   "minideepinfer/moe_collective.py": "3c9b8ef0af212bc276f96e643f3e72631d4657f0ee846c6321d5a2659d3dbf1d",
+   "minideepinfer/moe_eplb.py": "278217db74e03e8b43e3ad7e0b3156f86853e7718c856100bec3368306ff7498",
+   "minideepinfer/moe_evidence.py": "3e524d4157e9403ed5183ca29e4a1e2c61b9e27e9b58a62de3f6faffa7cc087e",
+   "minideepinfer/moe_exchange.py": "e88e32f5eded6fd43035b383d2a46100b95b4a63f541924e3168dcc6f13efb35",
+   "minideepinfer/npu_events.py": "669a89efd1390f197d20f7e9e4ee5bfef35173d1fba8779094ef51f750fab0b1",
+   "minideepinfer/npu_step_demo.py": "d463847100cc92323c57ba7881df880edf0c5210990ba9ba1244497ff15a11d2",
+   "minideepinfer/pd_codec.py": "faba9f7a48efb21bcea6f35a315ab7e5c2f212d1b65a9b70de9e187c70f32271",
+   "minideepinfer/pd_process.py": "3e10be24f8739153aad45c0f54c7d69dee6d86f2b4b2d9f0e52eb658389b9504",
+   "minideepinfer/pd_router.py": "2420173f619050469709d275c5777d2009ec0f6acaa14b39837da2e7bcae0d43",
+   "minideepinfer/pd_runtime.py": "fd285707c6d3011a824645e3df9161ce3a02676d49a6d27db39e6170c98aa08d",
+   "minideepinfer/pd_state.py": "6739f567e0c35df5643c22b62a62d07b450eafa02c0fde57ac46d2ae8b38f900",
+   "minideepinfer/pd_topology.py": "11a935b5482bde97c3b5b947d456ea0e0af312e9e4d3b24549117062b5ed3f04",
+   "minideepinfer/pipeline_demo.py": "2ba97da4ba2c35e69939898e6b44c00afeaea03e31bc33fef642fab4a1b0758c",
+   "minideepinfer/pipeline_text.py": "98bdae71fb90a6c90077fcc00ffe9da197bec0679a8d57944f98b0a3dddc0b31",
+   "minideepinfer/planning.py": "4e94702014a8110ce4698437b7a75166da73d89a3df3d706c0334c8e6661cca8",
+   "minideepinfer/probe_fp8.py": "8f0c3b1cbd930e16b5d8d862eb377f1a6f83feae995f4c1c0d41ddcd8e536c98",
+   "minideepinfer/reference_qwen3_5.py": "8c5f1ff365b5ff64e0f305524c24f51a82a02aa21f49a0c0a5509e550796fb3e",
+   "minideepinfer/sampling.py": "90eaf74316608a9fa434220afc51af995f70662668314975016dc4f8ffe726b7",
+   "minideepinfer/sampling_demo.py": "d2f8640bf5356d091c3668407ac4878b4d1061275c681b6e207dfa0159f1794c",
+   "minideepinfer/sampling_filters_demo.py": "1a9fe447dd3b513c6c3c248bcf41e397e7f23cdc9957aed448920698d779032e",
+   "minideepinfer/schedule_policy.py": "502082762cdd77e12a391606a8dd88b3395c9b72d24434e81f57df3935b6ae5d",
+   "minideepinfer/spec_demo.py": "a55b298d3bcef6ca3efaaaa93fca0c2722b2cd9138e83706a6369db8e8d1331d",
+   "minideepinfer/speculative.py": "4c0a5f67ebdf5325415faf3e4ed74f7143554f9b21a91fff728c4a735ede3077",
+   "minideepinfer/speculative_text.py": "0735c9a9cb0a40365cbe199e171ebd68a026e6cf6cfcabfb9351f1f8ff97e474",
+   "minideepinfer/step_demo.py": "27f8ef87845fec6f7aa532457b07b64c6656929cd99c4546d1de65c329da5b86",
+   "minideepinfer/step_state.py": "d5fd5f47d0ab94a996ed7fbdd9306719ad4ba33ab6a52b3d383d704c9b18da05",
+   "minideepinfer/stopping_pipeline.py": "af2579a2da66e502314b946e35707b666dadbb0dd9ec7f13f425115489d8df34",
+   "minideepinfer/target_text.py": "fe75d5368c6b6ded74061c3b234b59fe07cc81c7fc498ae594e5c6b01e9b43de",
+   "minideepinfer/tensor_cache.py": "45fbf511bd21c9ead0e07fdab74ddf9efc10fc7c132c8c828df6ac29b10fc28c",
+   "minideepinfer/text_loop.py": "cc5d07d283fd42756d0aeaf31954db83b5a06c9fe2cf6b809ca3553cfa798d03",
+   "minideepinfer/verify.py": "6eebba920e35c74f694170e13638a9b4c80ab63314499738292ee1ed707e1230",
+   "minideepinfer/verify_arrivals.py": "c8966de1e5e05efcbd0cfd214db829a61c1fed81b7a6c3a8405b92b92b89d522",
+   "minideepinfer/verify_batch.py": "c5a85b70d6a8050525afb34a5141f9b7e93bce2730deb01818142a52dab51db9",
+   "minideepinfer/verify_chunk_pipeline.py": "1107981b39cc4c7bcc920294e381ee15daa8cc6f2515c5326826d1839b7fe46b",
+   "minideepinfer/verify_decode_pipeline.py": "87ad660e8ca41a4d2ea415bcf15c4e314cdfabd970ffcf0126a39412a9aaebd7",
+   "minideepinfer/verify_deferred.py": "2e1d02beb48a6b6e2f1a58cba1a454d8b8dbc55265da44e330b1473968f3d535",
+   "minideepinfer/verify_deferred_engine.py": "7f0ea4c7d23197864b58a8910b6e06a09988f242980f88f0e4eb7f4ae0c79fee",
+   "minideepinfer/verify_fair_logits.py": "6bbd8820afe2f4bf0f8665126dc3cb789cda5040509324054e09239e38fd01b4",
+   "minideepinfer/verify_kv_quality.py": "fbef11ec5ec357e8549e49a0c5b4f8e40237ffcd9f480ba192ac7784c8cfff21",
+   "minideepinfer/verify_moe_ep.py": "2c1f0bf8e4ba9975976d0973a85cc86b330460725d416d024c81516735091d5c",
+   "minideepinfer/verify_moe_eplb.py": "1c4e38df09cf95817436c9e0d14439f03664bcb72808b71600e1c30fd5fbfaea",
+   "minideepinfer/verify_pd.py": "79c9ff5af73f0440093067434dfc5ee256cf88d6044083b6f6cc05d83b5fb9a5",
+   "minideepinfer/verify_pd_4colocated.py": "a91b9c77944a16bf0441736efaec0366f44616f1ea0c0db1c58e3876eb795533",
+   "minideepinfer/verify_pd_colocated.py": "a43b70a62b3b962070c87be96a0c9cb13858805c40063e2bbecc80a4bb139268",
+   "minideepinfer/verify_pd_multi.py": "7ae5738bccfae50743c634c8cb4e7773040d63336464e14dbc7c2d7492037dfd",
+   "minideepinfer/verify_pd_process.py": "e127d0ccb4700d980e029b8926f573efa82102578ef17da4e27a6e2cf8230d6b",
+   "minideepinfer/verify_pd_process_1p2d.py": "8246725e8d3f4db700f2aa09dd974f3371fafcd65e1e86315c8eb473ab16fdba",
+   "minideepinfer/verify_pd_process_topology.py": "b1d6a0979146fd45a370ca85a795a76c8dbad08696a5afbf475c9b14c32c271b",
+   "minideepinfer/verify_pd_recovery.py": "2d0ec6b61f8c9712015b3a71dd03c5e56e1d0475e5e45f6e965ee964e59ff996",
+   "minideepinfer/verify_pd_topology.py": "0350304802b77ca9dd2c793dfa3eb2451031455d8bbf2b583215e408f8d5317b",
+   "minideepinfer/verify_pipeline_text.py": "a3aeac1694ca7c0b3b20624214f3b67c7ee9b8652128f6911bfb8c2215d0e3f9",
+   "minideepinfer/verify_sampling.py": "9ee25ee072010a02acceb0377774ff562bd5c0664ffa88a28b4acf9345a88541",
+   "minideepinfer/verify_stopping_pipeline.py": "42f7bd2eef46301781f3f572c3e3c7fa0f66aebaa339df52794786bfda71931d",
+   "minideepinfer/verify_target_text.py": "7315233e3b2849eabd3081f8c261f010ff55c814ca390df52cdd03a16f61887c"
+  },
+  "model_sha256": {
+   "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+   "model.safetensors-00001-of-00001.safetensors": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+   "model.safetensors.index.json": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e"
+  }
+ },
+ "config": {
+  "cases": {
+   "decode": [
+    128,
+    65,
+    1
+   ]
+  },
+  "repeats": 3,
+  "min_warmups": 3,
+  "capacity": 512,
+  "token_budget": 256,
+  "eos": null,
+  "dtype": "bfloat16",
+  "sampling": "greedy",
+  "profiling": "off",
+  "input_rule": "range(2+i, 2+i+length) for zero-based request i",
+  "seed": 2026
+ },
+ "sessions": [
+  {
+   "pid": 1314890,
+   "start": 1797506567.5526426,
+   "warmup_ms": {
+    "decode": [
+     2967.877451,
+     2825.58487,
+     2778.829899
+    ]
+   }
+  }
+ ],
+ "trials": [
+  {
+   "ttft_ms": 344.447344,
+   "tpot_ms": 37.98472921875,
+   "itl_median_ms": 37.972030000000004,
+   "itl_p95_ms": 39.210622699999995,
+   "itl_count": 64,
+   "decode_ms": 2431.02267,
+   "decode_tps": 26.326369058499978,
+   "e2e_ms": 2775.470014,
+   "e2e_tps": 23.41945676664767,
+   "case_id": "decode",
+   "input_sha256": "f8d3804c9d1752f395f95018dd7258a56633cf8285a0fb7bde3e339613a95958",
+   "output_ids": [
+    [
+     233,
+     126,
+     116,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119
+    ]
+   ],
+   "first_difference": [
+    null
+   ],
+   "output_match": true,
+   "completed": true,
+   "resources_clean": true,
+   "rounds": [
+    {
+     "round_id": 0,
+     "batch": 1,
+     "delivery_ns": 344447344
+    },
+    {
+     "round_id": 1,
+     "batch": 1,
+     "delivery_ns": 384560155
+    },
+    {
+     "round_id": 2,
+     "batch": 1,
+     "delivery_ns": 422199677
+    },
+    {
+     "round_id": 3,
+     "batch": 1,
+     "delivery_ns": 459179342
+    },
+    {
+     "round_id": 4,
+     "batch": 1,
+     "delivery_ns": 496183487
+    },
+    {
+     "round_id": 5,
+     "batch": 1,
+     "delivery_ns": 533086009
+    },
+    {
+     "round_id": 6,
+     "batch": 1,
+     "delivery_ns": 570144597
+    },
+    {
+     "round_id": 7,
+     "batch": 1,
+     "delivery_ns": 607003717
+    },
+    {
+     "round_id": 8,
+     "batch": 1,
+     "delivery_ns": 643815815
+    },
+    {
+     "round_id": 9,
+     "batch": 1,
+     "delivery_ns": 680515149
+    },
+    {
+     "round_id": 10,
+     "batch": 1,
+     "delivery_ns": 717173701
+    },
+    {
+     "round_id": 11,
+     "batch": 1,
+     "delivery_ns": 753861684
+    },
+    {
+     "round_id": 12,
+     "batch": 1,
+     "delivery_ns": 790858239
+    },
+    {
+     "round_id": 13,
+     "batch": 1,
+     "delivery_ns": 828087024
+    },
+    {
+     "round_id": 14,
+     "batch": 1,
+     "delivery_ns": 868897154
+    },
+    {
+     "round_id": 15,
+     "batch": 1,
+     "delivery_ns": 909801047
+    },
+    {
+     "round_id": 16,
+     "batch": 1,
+     "delivery_ns": 947253731
+    },
+    {
+     "round_id": 17,
+     "batch": 1,
+     "delivery_ns": 984417353
+    },
+    {
+     "round_id": 18,
+     "batch": 1,
+     "delivery_ns": 1021474541
+    },
+    {
+     "round_id": 19,
+     "batch": 1,
+     "delivery_ns": 1058901614
+    },
+    {
+     "round_id": 20,
+     "batch": 1,
+     "delivery_ns": 1097621669
+    },
+    {
+     "round_id": 21,
+     "batch": 1,
+     "delivery_ns": 1135917518
+    },
+    {
+     "round_id": 22,
+     "batch": 1,
+     "delivery_ns": 1174178764
+    },
+    {
+     "round_id": 23,
+     "batch": 1,
+     "delivery_ns": 1212357317
+    },
+    {
+     "round_id": 24,
+     "batch": 1,
+     "delivery_ns": 1250527170
+    },
+    {
+     "round_id": 25,
+     "batch": 1,
+     "delivery_ns": 1288750326
+    },
+    {
+     "round_id": 26,
+     "batch": 1,
+     "delivery_ns": 1327932829
+    },
+    {
+     "round_id": 27,
+     "batch": 1,
+     "delivery_ns": 1366237848
+    },
+    {
+     "round_id": 28,
+     "batch": 1,
+     "delivery_ns": 1404442772
+    },
+    {
+     "round_id": 29,
+     "batch": 1,
+     "delivery_ns": 1442693548
+    },
+    {
+     "round_id": 30,
+     "batch": 1,
+     "delivery_ns": 1480885052
+    },
+    {
+     "round_id": 31,
+     "batch": 1,
+     "delivery_ns": 1519166600
+    },
+    {
+     "round_id": 32,
+     "batch": 1,
+     "delivery_ns": 1557430806
+    },
+    {
+     "round_id": 33,
+     "batch": 1,
+     "delivery_ns": 1595635931
+    },
+    {
+     "round_id": 34,
+     "batch": 1,
+     "delivery_ns": 1633675469
+    },
+    {
+     "round_id": 35,
+     "batch": 1,
+     "delivery_ns": 1671645543
+    },
+    {
+     "round_id": 36,
+     "batch": 1,
+     "delivery_ns": 1709582287
+    },
+    {
+     "round_id": 37,
+     "batch": 1,
+     "delivery_ns": 1748797872
+    },
+    {
+     "round_id": 38,
+     "batch": 1,
+     "delivery_ns": 1787270587
+    },
+    {
+     "round_id": 39,
+     "batch": 1,
+     "delivery_ns": 1825024893
+    },
+    {
+     "round_id": 40,
+     "batch": 1,
+     "delivery_ns": 1862865593
+    },
+    {
+     "round_id": 41,
+     "batch": 1,
+     "delivery_ns": 1900718293
+    },
+    {
+     "round_id": 42,
+     "batch": 1,
+     "delivery_ns": 1938466259
+    },
+    {
+     "round_id": 43,
+     "batch": 1,
+     "delivery_ns": 1976259177
+    },
+    {
+     "round_id": 44,
+     "batch": 1,
+     "delivery_ns": 2014188030
+    },
+    {
+     "round_id": 45,
+     "batch": 1,
+     "delivery_ns": 2052009339
+    },
+    {
+     "round_id": 46,
+     "batch": 1,
+     "delivery_ns": 2090152211
+    },
+    {
+     "round_id": 47,
+     "batch": 1,
+     "delivery_ns": 2128141126
+    },
+    {
+     "round_id": 48,
+     "batch": 1,
+     "delivery_ns": 2166249817
+    },
+    {
+     "round_id": 49,
+     "batch": 1,
+     "delivery_ns": 2204253113
+    },
+    {
+     "round_id": 50,
+     "batch": 1,
+     "delivery_ns": 2242431616
+    },
+    {
+     "round_id": 51,
+     "batch": 1,
+     "delivery_ns": 2280401901
+    },
+    {
+     "round_id": 52,
+     "batch": 1,
+     "delivery_ns": 2318375676
+    },
+    {
+     "round_id": 53,
+     "batch": 1,
+     "delivery_ns": 2356395973
+    },
+    {
+     "round_id": 54,
+     "batch": 1,
+     "delivery_ns": 2394353928
+    },
+    {
+     "round_id": 55,
+     "batch": 1,
+     "delivery_ns": 2432238649
+    },
+    {
+     "round_id": 56,
+     "batch": 1,
+     "delivery_ns": 2470129811
+    },
+    {
+     "round_id": 57,
+     "batch": 1,
+     "delivery_ns": 2508089435
+    },
+    {
+     "round_id": 58,
+     "batch": 1,
+     "delivery_ns": 2545873223
+    },
+    {
+     "round_id": 59,
+     "batch": 1,
+     "delivery_ns": 2583807436
+    },
+    {
+     "round_id": 60,
+     "batch": 1,
+     "delivery_ns": 2621944028
+    },
+    {
+     "round_id": 61,
+     "batch": 1,
+     "delivery_ns": 2660095540
+    },
+    {
+     "round_id": 62,
+     "batch": 1,
+     "delivery_ns": 2698307454
+    },
+    {
+     "round_id": 63,
+     "batch": 1,
+     "delivery_ns": 2736955017
+    },
+    {
+     "round_id": 64,
+     "batch": 1,
+     "delivery_ns": 2775470014
+    }
+   ],
+   "free_slots": 512,
+   "prefill_ms": 344.321409,
+   "input_tps": 371.74569066659456,
+   "model_bytes": 1543684608,
+   "peak_bytes": 1643160064,
+   "incremental_peak_bytes": 99475456,
+   "peak_reserved_bytes": 1690304512,
+   "kv_allocated_bytes": 6291456,
+   "reserved_slots": 192,
+   "kv_used_bytes": 2359296,
+   "model_parameter_dtype": "torch.bfloat16",
+   "cache_dtype": "torch.bfloat16",
+   "after_requests_bytes": 1549977088,
+   "after_release_bytes": 1543684608,
+   "valid": true,
+   "repeat": 0,
+   "session": 0
+  },
+  {
+   "ttft_ms": 351.192946,
+   "tpot_ms": 41.256274781250006,
+   "itl_median_ms": 41.750503,
+   "itl_p95_ms": 43.821707,
+   "itl_count": 64,
+   "decode_ms": 2640.401586,
+   "decode_tps": 24.238737144888233,
+   "e2e_ms": 2991.594532,
+   "e2e_tps": 21.72754339022839,
+   "case_id": "decode",
+   "input_sha256": "f8d3804c9d1752f395f95018dd7258a56633cf8285a0fb7bde3e339613a95958",
+   "output_ids": [
+    [
+     233,
+     126,
+     116,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119
+    ]
+   ],
+   "first_difference": [
+    null
+   ],
+   "output_match": true,
+   "completed": true,
+   "resources_clean": true,
+   "rounds": [
+    {
+     "round_id": 0,
+     "batch": 1,
+     "delivery_ns": 351192946
+    },
+    {
+     "round_id": 1,
+     "batch": 1,
+     "delivery_ns": 389616829
+    },
+    {
+     "round_id": 2,
+     "batch": 1,
+     "delivery_ns": 427808733
+    },
+    {
+     "round_id": 3,
+     "batch": 1,
+     "delivery_ns": 467481007
+    },
+    {
+     "round_id": 4,
+     "batch": 1,
+     "delivery_ns": 506062846
+    },
+    {
+     "round_id": 5,
+     "batch": 1,
+     "delivery_ns": 544443108
+    },
+    {
+     "round_id": 6,
+     "batch": 1,
+     "delivery_ns": 582786718
+    },
+    {
+     "round_id": 7,
+     "batch": 1,
+     "delivery_ns": 621070705
+    },
+    {
+     "round_id": 8,
+     "batch": 1,
+     "delivery_ns": 659293601
+    },
+    {
+     "round_id": 9,
+     "batch": 1,
+     "delivery_ns": 697479524
+    },
+    {
+     "round_id": 10,
+     "batch": 1,
+     "delivery_ns": 736042143
+    },
+    {
+     "round_id": 11,
+     "batch": 1,
+     "delivery_ns": 774406524
+    },
+    {
+     "round_id": 12,
+     "batch": 1,
+     "delivery_ns": 812645230
+    },
+    {
+     "round_id": 13,
+     "batch": 1,
+     "delivery_ns": 851018001
+    },
+    {
+     "round_id": 14,
+     "batch": 1,
+     "delivery_ns": 889399762
+    },
+    {
+     "round_id": 15,
+     "batch": 1,
+     "delivery_ns": 927725181
+    },
+    {
+     "round_id": 16,
+     "batch": 1,
+     "delivery_ns": 966021200
+    },
+    {
+     "round_id": 17,
+     "batch": 1,
+     "delivery_ns": 1004637231
+    },
+    {
+     "round_id": 18,
+     "batch": 1,
+     "delivery_ns": 1046251053
+    },
+    {
+     "round_id": 19,
+     "batch": 1,
+     "delivery_ns": 1090267412
+    },
+    {
+     "round_id": 20,
+     "batch": 1,
+     "delivery_ns": 1134166457
+    },
+    {
+     "round_id": 21,
+     "batch": 1,
+     "delivery_ns": 1178005399
+    },
+    {
+     "round_id": 22,
+     "batch": 1,
+     "delivery_ns": 1221819332
+    },
+    {
+     "round_id": 23,
+     "batch": 1,
+     "delivery_ns": 1265642359
+    },
+    {
+     "round_id": 24,
+     "batch": 1,
+     "delivery_ns": 1309395363
+    },
+    {
+     "round_id": 25,
+     "batch": 1,
+     "delivery_ns": 1352153147
+    },
+    {
+     "round_id": 26,
+     "batch": 1,
+     "delivery_ns": 1394495404
+    },
+    {
+     "round_id": 27,
+     "batch": 1,
+     "delivery_ns": 1436725336
+    },
+    {
+     "round_id": 28,
+     "batch": 1,
+     "delivery_ns": 1479246240
+    },
+    {
+     "round_id": 29,
+     "batch": 1,
+     "delivery_ns": 1523060467
+    },
+    {
+     "round_id": 30,
+     "batch": 1,
+     "delivery_ns": 1565444135
+    },
+    {
+     "round_id": 31,
+     "batch": 1,
+     "delivery_ns": 1607533022
+    },
+    {
+     "round_id": 32,
+     "batch": 1,
+     "delivery_ns": 1649673461
+    },
+    {
+     "round_id": 33,
+     "batch": 1,
+     "delivery_ns": 1691912123
+    },
+    {
+     "round_id": 34,
+     "batch": 1,
+     "delivery_ns": 1734181927
+    },
+    {
+     "round_id": 35,
+     "batch": 1,
+     "delivery_ns": 1776222202
+    },
+    {
+     "round_id": 36,
+     "batch": 1,
+     "delivery_ns": 1817861840
+    },
+    {
+     "round_id": 37,
+     "batch": 1,
+     "delivery_ns": 1859615743
+    },
+    {
+     "round_id": 38,
+     "batch": 1,
+     "delivery_ns": 1901362846
+    },
+    {
+     "round_id": 39,
+     "batch": 1,
+     "delivery_ns": 1943030715
+    },
+    {
+     "round_id": 40,
+     "batch": 1,
+     "delivery_ns": 1984795849
+    },
+    {
+     "round_id": 41,
+     "batch": 1,
+     "delivery_ns": 2027031311
+    },
+    {
+     "round_id": 42,
+     "batch": 1,
+     "delivery_ns": 2068617078
+    },
+    {
+     "round_id": 43,
+     "batch": 1,
+     "delivery_ns": 2110274607
+    },
+    {
+     "round_id": 44,
+     "batch": 1,
+     "delivery_ns": 2152015969
+    },
+    {
+     "round_id": 45,
+     "batch": 1,
+     "delivery_ns": 2193616516
+    },
+    {
+     "round_id": 46,
+     "batch": 1,
+     "delivery_ns": 2235307496
+    },
+    {
+     "round_id": 47,
+     "batch": 1,
+     "delivery_ns": 2277049549
+    },
+    {
+     "round_id": 48,
+     "batch": 1,
+     "delivery_ns": 2318774121
+    },
+    {
+     "round_id": 49,
+     "batch": 1,
+     "delivery_ns": 2360560575
+    },
+    {
+     "round_id": 50,
+     "batch": 1,
+     "delivery_ns": 2402221114
+    },
+    {
+     "round_id": 51,
+     "batch": 1,
+     "delivery_ns": 2443901004
+    },
+    {
+     "round_id": 52,
+     "batch": 1,
+     "delivery_ns": 2485627096
+    },
+    {
+     "round_id": 53,
+     "batch": 1,
+     "delivery_ns": 2528894881
+    },
+    {
+     "round_id": 54,
+     "batch": 1,
+     "delivery_ns": 2571822491
+    },
+    {
+     "round_id": 55,
+     "batch": 1,
+     "delivery_ns": 2613852275
+    },
+    {
+     "round_id": 56,
+     "batch": 1,
+     "delivery_ns": 2655616079
+    },
+    {
+     "round_id": 57,
+     "batch": 1,
+     "delivery_ns": 2697770608
+    },
+    {
+     "round_id": 58,
+     "batch": 1,
+     "delivery_ns": 2739751130
+    },
+    {
+     "round_id": 59,
+     "batch": 1,
+     "delivery_ns": 2781781264
+    },
+    {
+     "round_id": 60,
+     "batch": 1,
+     "delivery_ns": 2823693694
+    },
+    {
+     "round_id": 61,
+     "batch": 1,
+     "delivery_ns": 2865673766
+    },
+    {
+     "round_id": 62,
+     "batch": 1,
+     "delivery_ns": 2907615937
+    },
+    {
+     "round_id": 63,
+     "batch": 1,
+     "delivery_ns": 2949361829
+    },
+    {
+     "round_id": 64,
+     "batch": 1,
+     "delivery_ns": 2991594532
+    }
+   ],
+   "free_slots": 512,
+   "prefill_ms": 350.921696,
+   "input_tps": 364.7537369704266,
+   "model_bytes": 1543684608,
+   "peak_bytes": 1643160064,
+   "incremental_peak_bytes": 99475456,
+   "peak_reserved_bytes": 1690304512,
+   "kv_allocated_bytes": 6291456,
+   "reserved_slots": 192,
+   "kv_used_bytes": 2359296,
+   "model_parameter_dtype": "torch.bfloat16",
+   "cache_dtype": "torch.bfloat16",
+   "after_requests_bytes": 1549977088,
+   "after_release_bytes": 1543684608,
+   "valid": true,
+   "repeat": 1,
+   "session": 0
+  },
+  {
+   "ttft_ms": 380.888094,
+   "tpot_ms": 41.442302390624995,
+   "itl_median_ms": 42.9695925,
+   "itl_p95_ms": 43.636612299999996,
+   "itl_count": 64,
+   "decode_ms": 2652.307353,
+   "decode_tps": 24.12993348135547,
+   "e2e_ms": 3033.195447,
+   "e2e_tps": 21.42954555213006,
+   "case_id": "decode",
+   "input_sha256": "f8d3804c9d1752f395f95018dd7258a56633cf8285a0fb7bde3e339613a95958",
+   "output_ids": [
+    [
+     233,
+     126,
+     116,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119,
+     126,
+     120,
+     126,
+     121,
+     126,
+     122,
+     126,
+     123,
+     126,
+     117,
+     126,
+     118,
+     126,
+     119
+    ]
+   ],
+   "first_difference": [
+    null
+   ],
+   "output_match": true,
+   "completed": true,
+   "resources_clean": true,
+   "rounds": [
+    {
+     "round_id": 0,
+     "batch": 1,
+     "delivery_ns": 380888094
+    },
+    {
+     "round_id": 1,
+     "batch": 1,
+     "delivery_ns": 423242371
+    },
+    {
+     "round_id": 2,
+     "batch": 1,
+     "delivery_ns": 465400201
+    },
+    {
+     "round_id": 3,
+     "batch": 1,
+     "delivery_ns": 507326861
+    },
+    {
+     "round_id": 4,
+     "batch": 1,
+     "delivery_ns": 549172327
+    },
+    {
+     "round_id": 5,
+     "batch": 1,
+     "delivery_ns": 591006103
+    },
+    {
+     "round_id": 6,
+     "batch": 1,
+     "delivery_ns": 632912133
+    },
+    {
+     "round_id": 7,
+     "batch": 1,
+     "delivery_ns": 673102062
+    },
+    {
+     "round_id": 8,
+     "batch": 1,
+     "delivery_ns": 710510769
+    },
+    {
+     "round_id": 9,
+     "batch": 1,
+     "delivery_ns": 748490779
+    },
+    {
+     "round_id": 10,
+     "batch": 1,
+     "delivery_ns": 785934167
+    },
+    {
+     "round_id": 11,
+     "batch": 1,
+     "delivery_ns": 823388546
+    },
+    {
+     "round_id": 12,
+     "batch": 1,
+     "delivery_ns": 860688658
+    },
+    {
+     "round_id": 13,
+     "batch": 1,
+     "delivery_ns": 904755845
+    },
+    {
+     "round_id": 14,
+     "batch": 1,
+     "delivery_ns": 948432776
+    },
+    {
+     "round_id": 15,
+     "batch": 1,
+     "delivery_ns": 991880758
+    },
+    {
+     "round_id": 16,
+     "batch": 1,
+     "delivery_ns": 1035160473
+    },
+    {
+     "round_id": 17,
+     "batch": 1,
+     "delivery_ns": 1078453148
+    },
+    {
+     "round_id": 18,
+     "batch": 1,
+     "delivery_ns": 1121756784
+    },
+    {
+     "round_id": 19,
+     "batch": 1,
+     "delivery_ns": 1165118442
+    },
+    {
+     "round_id": 20,
+     "batch": 1,
+     "delivery_ns": 1208295803
+    },
+    {
+     "round_id": 21,
+     "batch": 1,
+     "delivery_ns": 1251415161
+    },
+    {
+     "round_id": 22,
+     "batch": 1,
+     "delivery_ns": 1294762389
+    },
+    {
+     "round_id": 23,
+     "batch": 1,
+     "delivery_ns": 1338087716
+    },
+    {
+     "round_id": 24,
+     "batch": 1,
+     "delivery_ns": 1383103351
+    },
+    {
+     "round_id": 25,
+     "batch": 1,
+     "delivery_ns": 1426415847
+    },
+    {
+     "round_id": 26,
+     "batch": 1,
+     "delivery_ns": 1469575227
+    },
+    {
+     "round_id": 27,
+     "batch": 1,
+     "delivery_ns": 1512651114
+    },
+    {
+     "round_id": 28,
+     "batch": 1,
+     "delivery_ns": 1555864126
+    },
+    {
+     "round_id": 29,
+     "batch": 1,
+     "delivery_ns": 1598986784
+    },
+    {
+     "round_id": 30,
+     "batch": 1,
+     "delivery_ns": 1642302681
+    },
+    {
+     "round_id": 31,
+     "batch": 1,
+     "delivery_ns": 1685570655
+    },
+    {
+     "round_id": 32,
+     "batch": 1,
+     "delivery_ns": 1728755336
+    },
+    {
+     "round_id": 33,
+     "batch": 1,
+     "delivery_ns": 1771856274
+    },
+    {
+     "round_id": 34,
+     "batch": 1,
+     "delivery_ns": 1814879498
+    },
+    {
+     "round_id": 35,
+     "batch": 1,
+     "delivery_ns": 1857855901
+    },
+    {
+     "round_id": 36,
+     "batch": 1,
+     "delivery_ns": 1900893446
+    },
+    {
+     "round_id": 37,
+     "batch": 1,
+     "delivery_ns": 1943930471
+    },
+    {
+     "round_id": 38,
+     "batch": 1,
+     "delivery_ns": 1987600371
+    },
+    {
+     "round_id": 39,
+     "batch": 1,
+     "delivery_ns": 2030655617
+    },
+    {
+     "round_id": 40,
+     "batch": 1,
+     "delivery_ns": 2073618399
+    },
+    {
+     "round_id": 41,
+     "batch": 1,
+     "delivery_ns": 2116623303
+    },
+    {
+     "round_id": 42,
+     "batch": 1,
+     "delivery_ns": 2159490501
+    },
+    {
+     "round_id": 43,
+     "batch": 1,
+     "delivery_ns": 2202483054
+    },
+    {
+     "round_id": 44,
+     "batch": 1,
+     "delivery_ns": 2245411185
+    },
+    {
+     "round_id": 45,
+     "batch": 1,
+     "delivery_ns": 2288463061
+    },
+    {
+     "round_id": 46,
+     "batch": 1,
+     "delivery_ns": 2331628271
+    },
+    {
+     "round_id": 47,
+     "batch": 1,
+     "delivery_ns": 2374630584
+    },
+    {
+     "round_id": 48,
+     "batch": 1,
+     "delivery_ns": 2417567865
+    },
+    {
+     "round_id": 49,
+     "batch": 1,
+     "delivery_ns": 2459741835
+    },
+    {
+     "round_id": 50,
+     "batch": 1,
+     "delivery_ns": 2497664463
+    },
+    {
+     "round_id": 51,
+     "batch": 1,
+     "delivery_ns": 2535588651
+    },
+    {
+     "round_id": 52,
+     "batch": 1,
+     "delivery_ns": 2574876834
+    },
+    {
+     "round_id": 53,
+     "batch": 1,
+     "delivery_ns": 2613429747
+    },
+    {
+     "round_id": 54,
+     "batch": 1,
+     "delivery_ns": 2651556943
+    },
+    {
+     "round_id": 55,
+     "batch": 1,
+     "delivery_ns": 2689569464
+    },
+    {
+     "round_id": 56,
+     "batch": 1,
+     "delivery_ns": 2727668949
+    },
+    {
+     "round_id": 57,
+     "batch": 1,
+     "delivery_ns": 2765942971
+    },
+    {
+     "round_id": 58,
+     "batch": 1,
+     "delivery_ns": 2804002634
+    },
+    {
+     "round_id": 59,
+     "batch": 1,
+     "delivery_ns": 2842188213
+    },
+    {
+     "round_id": 60,
+     "batch": 1,
+     "delivery_ns": 2880343520
+    },
+    {
+     "round_id": 61,
+     "batch": 1,
+     "delivery_ns": 2918630802
+    },
+    {
+     "round_id": 62,
+     "batch": 1,
+     "delivery_ns": 2956793519
+    },
+    {
+     "round_id": 63,
+     "batch": 1,
+     "delivery_ns": 2994882064
+    },
+    {
+     "round_id": 64,
+     "batch": 1,
+     "delivery_ns": 3033195447
+    }
+   ],
+   "free_slots": 512,
+   "prefill_ms": 380.680906,
+   "input_tps": 336.2396116604808,
+   "model_bytes": 1543684608,
+   "peak_bytes": 1643160064,
+   "incremental_peak_bytes": 99475456,
+   "peak_reserved_bytes": 1690304512,
+   "kv_allocated_bytes": 6291456,
+   "reserved_slots": 192,
+   "kv_used_bytes": 2359296,
+   "model_parameter_dtype": "torch.bfloat16",
+   "cache_dtype": "torch.bfloat16",
+   "after_requests_bytes": 1549977088,
+   "after_release_bytes": 1543684608,
+   "valid": true,
+   "repeat": 2,
+   "session": 0
+  }
+ ],
+ "execution_passed": true,
+ "reference": {
+  "decode": [
+   [
+    233,
+    126,
+    116,
+    126,
+    117,
+    126,
+    118,
+    126,
+    119,
+    126,
+    120,
+    126,
+    121,
+    126,
+    122,
+    126,
+    123,
+    126,
+    117,
+    126,
+    118,
+    126,
+    119,
+    126,
+    120,
+    126,
+    121,
+    126,
+    122,
+    126,
+    123,
+    126,
+    117,
+    126,
+    118,
+    126,
+    119,
+    126,
+    120,
+    126,
+    121,
+    126,
+    122,
+    126,
+    123,
+    126,
+    117,
+    126,
+    118,
+    126,
+    119,
+    126,
+    120,
+    126,
+    121,
+    126,
+    122,
+    126,
+    123,
+    126,
+    117,
+    126,
+    118,
+    126,
+    119
+   ]
+  ]
+ },
+ "summary": {
+  "decode": {
+   "prefill_ms": {
+    "n": 3,
+    "median": 350.921696,
+    "minimum": 344.321409,
+    "maximum": 380.680906,
+    "relative_range": 0.10361142503996099
+   },
+   "input_tps": {
+    "n": 3,
+    "median": 364.7537369704266,
+    "minimum": 336.2396116604808,
+    "maximum": 371.74569066659456,
+    "relative_range": 0.09734260518074553
+   },
+   "ttft_ms": {
+    "n": 3,
+    "median": 351.192946,
+    "minimum": 344.447344,
+    "maximum": 380.888094,
+    "relative_range": 0.10376276179533525
+   },
+   "tpot_ms": {
+    "n": 3,
+    "median": 41.256274781250006,
+    "minimum": 37.98472921875,
+    "maximum": 41.442302390624995,
+    "relative_range": 0.08380720727229551
+   },
+   "itl_median_ms": {
+    "n": 3,
+    "median": 41.750503,
+    "minimum": 37.972030000000004,
+    "maximum": 42.9695925,
+    "relative_range": 0.11970065366637603
+   },
+   "itl_p95_ms": {
+    "n": 3,
+    "median": 43.636612299999996,
+    "minimum": 39.210622699999995,
+    "maximum": 43.821707,
+    "relative_range": 0.10567007970964806
+   },
+   "decode_tps": {
+    "n": 3,
+    "median": 24.238737144888233,
+    "minimum": 24.12993348135547,
+    "maximum": 26.326369058499978,
+    "relative_range": 0.0906167497099873
+   },
+   "e2e_tps": {
+    "n": 3,
+    "median": 21.72754339022839,
+    "minimum": 21.42954555213006,
+    "maximum": 23.41945676664767,
+    "relative_range": 0.09158473090025164
+   },
+   "e2e_ms": {
+    "n": 3,
+    "median": 2991.594532,
+    "minimum": 2775.470014,
+    "maximum": 3033.195447,
+    "relative_range": 0.08614985428112157
+   },
+   "model_bytes": {
+    "n": 3,
+    "median": 1543684608,
+    "minimum": 1543684608,
+    "maximum": 1543684608,
+    "relative_range": 0.0
+   },
+   "peak_bytes": {
+    "n": 3,
+    "median": 1643160064,
+    "minimum": 1643160064,
+    "maximum": 1643160064,
+    "relative_range": 0.0
+   },
+   "incremental_peak_bytes": {
+    "n": 3,
+    "median": 99475456,
+    "minimum": 99475456,
+    "maximum": 99475456,
+    "relative_range": 0.0
+   },
+   "peak_reserved_bytes": {
+    "n": 3,
+    "median": 1690304512,
+    "minimum": 1690304512,
+    "maximum": 1690304512,
+    "relative_range": 0.0
+   },
+   "after_release_bytes": {
+    "n": 3,
+    "median": 1543684608,
+    "minimum": 1543684608,
+    "maximum": 1543684608,
+    "relative_range": 0.0
+   },
+   "kv_allocated_bytes": {
+    "n": 3,
+    "median": 6291456,
+    "minimum": 6291456,
+    "maximum": 6291456,
+    "relative_range": 0.0
+   },
+   "kv_used_bytes": {
+    "n": 3,
+    "median": 2359296,
+    "minimum": 2359296,
+    "maximum": 2359296,
+    "relative_range": 0.0
+   }
+  }
+ }
+}
