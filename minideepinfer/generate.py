@@ -1,4 +1,4 @@
-"""Offline text generation with local Qwen3.5 or Qwen2 weights; greedy by default."""
+"""Offline generation with local Qwen3.5, Qwen2 or Qwen1.5-MoE weights."""
 
 import argparse
 
@@ -215,6 +215,9 @@ def main(argv=None):
             sources = ('generate.py', 'target_text.py', 'text_loop.py', 'speculative.py', 'sampling.py',
                        'model_runner.py', 'models/qwen2.py', 'models/qwen3_5.py',
                        'tensor_cache.py', 'hybrid_cache.py', 'engine.py', 'kv_cache.py')
+        if any(getattr(getattr(m, 'config', None), 'model_type', None) == 'qwen2_moe'
+               for m in (target, small)):
+            sources += ('models/qwen2_moe.py',)
         result['source_sha256'] = {'minideepinfer/'+name: hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
                                   for name in sources}
         if args.output:

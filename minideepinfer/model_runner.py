@@ -77,6 +77,9 @@ class ModelRunner:
         if model_type in ("qwen3_5", "qwen3_5_text"):
             from .models.qwen3_5 import Qwen3_5ForCausalLM
             implementation = Qwen3_5ForCausalLM
+        elif model_type == "qwen2_moe":
+            from .models.qwen2_moe import Qwen2MoeForCausalLM
+            implementation = Qwen2MoeForCausalLM
         else:
             implementation = Qwen2ForCausalLM
         model = implementation.from_pretrained(directory, dtype=dtype).to(target)
