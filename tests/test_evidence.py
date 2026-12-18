@@ -2,9 +2,11 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import shutil
 import subprocess
 
@@ -51,24 +53,28 @@ class EvidenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             entry = self.fixture(root)
-            def git(*args):
-                return subprocess.check_output(['git', *args], cwd=root, stderr=subprocess.DEVNULL)
-            git('init', '-q')
-            git('add', 'source.py')
-            git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'reference')
-            entry['source_revision'] = git('rev-parse', 'HEAD').decode().strip()
-            (root/'source.py').write_text('print(2)\n')
-            self.assertEqual(verify(root, entry), 1)
-            with self.assertRaisesRegex(ValueError, 'source differs'):
-                verify(root, entry, current=True)
-            git('add', 'source.py')
-            git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'changed')
-            entry['source_revision'] = git('rev-parse', 'HEAD').decode().strip()
-            with self.assertRaisesRegex(ValueError, 'source differs'):
-                verify(root, entry)
-            entry['source_revision'] = '0'*40
-            with self.assertRaisesRegex(ValueError, 'cannot read historical source'):
-                verify(root, entry)
+            env = {key: value for key, value in os.environ.items()
+                   if not key.startswith('GIT_')}
+            with patch.dict(os.environ, env, clear=True):
+                def git(*args):
+                    return subprocess.check_output(['git', *args], cwd=root,
+                                                   stderr=subprocess.DEVNULL)
+                git('init', '-q')
+                git('add', 'source.py')
+                git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'reference')
+                entry['source_revision'] = git('rev-parse', 'HEAD').decode().strip()
+                (root/'source.py').write_text('print(2)\n')
+                self.assertEqual(verify(root, entry), 1)
+                with self.assertRaisesRegex(ValueError, 'source differs'):
+                    verify(root, entry, current=True)
+                git('add', 'source.py')
+                git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'changed')
+                entry['source_revision'] = git('rev-parse', 'HEAD').decode().strip()
+                with self.assertRaisesRegex(ValueError, 'source differs'):
+                    verify(root, entry)
+                entry['source_revision'] = '0'*40
+                with self.assertRaisesRegex(ValueError, 'cannot read historical source'):
+                    verify(root, entry)
 
     def test_moving_revision_names_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,28 @@
+{
+  "command": "/tmp/tf5121-venv/bin/python -B -m minideepinfer.verify --model /model --device npu:1 --dtype bfloat16 --steps 4 --output /tmp/bf16-verify-tf5121.json",
+  "device": "npu:1",
+  "dtype": "bfloat16",
+  "packages": {
+    "torch": "2.10.0+cpu",
+    "torch-npu": "2.10.0",
+    "transformers": "5.12.1",
+    "safetensors": "0.7.0"
+  },
+  "comparison_with_archived_default_env_result": {
+    "archived_file": "bf16-verify.json",
+    "archived_transformers": "5.5.3",
+    "steps_identical": true,
+    "prompt_and_forced_ids_identical": true,
+    "source_sha256_identical": true
+  },
+  "atol": 0.125,
+  "rtol": 0.01,
+  "overall_passed": false,
+  "top1_agreement_all": 1.0,
+  "comparisons_passed": 11,
+  "comparisons_failed": 9,
+  "comparisons_total": 20,
+  "max_abs": 0.1875,
+  "max_rms": 0.037541698664426804,
+  "limitation_retained": "BF16 reference/full-recompute differences exceed the unchanged tolerance on 9 of 20 comparisons even though Top1 agreement is 1.0 in every comparison."
+}

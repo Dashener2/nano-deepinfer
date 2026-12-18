@@ -1,0 +1,188 @@
+{
+  "branch": "test/final-integration",
+  "baseline_commit": "4d9324ff3c735a11df0812c8ccb105dd432a1dba",
+  "reviewed_pre_review_commit": "d7f30f85baee875eb36655c4f01d3390aba63713",
+  "status": "PARTIAL",
+  "environment": {
+    "default": {
+      "python": "3.11.15",
+      "torch": "2.10.0+cpu",
+      "torch_npu": "2.10.0",
+      "transformers": "5.5.3",
+      "cann": "9.0.0",
+      "conclusion": "5 failures and 4 errors; all are Transformers 5.5.3 reference-version differences, identical on baseline and current."
+    },
+    "isolated": {
+      "venv": "/tmp/tf5121-venv",
+      "python": "3.11.15",
+      "torch": "2.10.0+cpu",
+      "torch_npu": "2.10.0",
+      "transformers": "5.12.1",
+      "cann": "9.0.0",
+      "conclusion": "Full CPU suite passes: 371 discovered, 369 effective passes, 0 failures, 0 errors, 2 skipped."
+    }
+  },
+  "suite_counts": {
+    "default_transformers_5_5_3": {
+      "command": "cd /workspace/deepinfer/nano-final-integration && GIT_DIR=/workspace/deepinfer/mini-deepinfer/.git/worktrees/nano-final-integration GIT_WORK_TREE=/workspace/deepinfer/nano-final-integration python3 -B -m unittest discover -s tests -v",
+      "discovered": 371,
+      "passed_effective": 360,
+      "failures": 5,
+      "errors": 4,
+      "skipped": 2,
+      "result": "FAILED (failures=5, errors=4, skipped=2)"
+    },
+    "isolated_transformers_5_12_1": {
+      "command": "cd /workspace/deepinfer/nano-final-integration && GIT_DIR=/workspace/deepinfer/mini-deepinfer/.git/worktrees/nano-final-integration GIT_WORK_TREE=/workspace/deepinfer/nano-final-integration /tmp/tf5121-venv/bin/python -B -m unittest discover -s tests -v",
+      "discovered": 371,
+      "passed_effective": 369,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "result": "OK (skipped=2)"
+    }
+  },
+  "failures": [
+    {
+      "id": "QWEN-NUM-01",
+      "test": "tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots",
+      "subtest": "size=2, length=4",
+      "classification": "Transformers 5.5.3 reference numeric difference; resolved by pinned Transformers 5.12.1",
+      "summary": "Mismatched elements: 194 / 194 (100.0%); greatest absolute difference: 0.023897353559732437 at index (1, 48); greatest relative difference: 2.8917758464813232 at index (1, 32); atol=3e-6, rtol=3e-5.",
+      "baseline_4d9324f_transformers_5_5_3": "FAIL, same failure",
+      "current_transformers_5_5_3": "FAIL",
+      "baseline_4d9324f_transformers_5_12_1": "PASS",
+      "current_transformers_5_12_1": "PASS",
+      "reproduction_command": "python3 -B -m unittest -v tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots"
+    },
+    {
+      "id": "QWEN-NUM-02",
+      "test": "tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots",
+      "subtest": "size=2, length=5",
+      "classification": "Transformers 5.5.3 reference numeric difference; resolved by pinned Transformers 5.12.1",
+      "summary": "Mismatched elements: 97 / 97 (100.0%); greatest absolute difference: 0.014582589268684387 at index (0, 22); greatest relative difference: 2.058023452758789 at index (0, 8); atol=3e-6, rtol=3e-5.",
+      "baseline_4d9324f_transformers_5_5_3": "FAIL, same failure",
+      "current_transformers_5_5_3": "FAIL",
+      "baseline_4d9324f_transformers_5_12_1": "PASS",
+      "current_transformers_5_12_1": "PASS",
+      "reproduction_command": "python3 -B -m unittest -v tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots"
+    },
+    {
+      "id": "QWEN-NUM-03",
+      "test": "tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots",
+      "subtest": "size=2, length=6",
+      "classification": "Transformers 5.5.3 reference numeric difference; resolved by pinned Transformers 5.12.1",
+      "summary": "Mismatched elements: 96 / 97 (99.0%); greatest absolute difference: 0.0022507458925247192 at index (0, 33); greatest relative difference: 1.1745262145996094 at index (0, 47); atol=3e-6, rtol=3e-5.",
+      "baseline_4d9324f_transformers_5_5_3": "FAIL, same failure",
+      "current_transformers_5_5_3": "FAIL",
+      "baseline_4d9324f_transformers_5_12_1": "PASS",
+      "current_transformers_5_12_1": "PASS",
+      "reproduction_command": "python3 -B -m unittest -v tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots"
+    },
+    {
+      "id": "QWEN-NUM-04",
+      "test": "tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots",
+      "subtest": "size=2, length=7",
+      "classification": "Transformers 5.5.3 reference numeric difference; resolved by pinned Transformers 5.12.1",
+      "summary": "Mismatched elements: 97 / 97 (100.0%); greatest absolute difference: 0.005900442600250244 at index (0, 48); greatest relative difference: 82.5987548828125 at index (0, 12); atol=3e-6, rtol=3e-5.",
+      "baseline_4d9324f_transformers_5_5_3": "FAIL, same failure",
+      "current_transformers_5_5_3": "FAIL",
+      "baseline_4d9324f_transformers_5_12_1": "PASS",
+      "current_transformers_5_12_1": "PASS",
+      "reproduction_command": "python3 -B -m unittest -v tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots"
+    },
+    {
+      "id": "QWEN-NUM-05",
+      "test": "tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots",
+      "subtest": "size=2, length=8",
+      "classification": "Transformers 5.5.3 reference numeric difference; resolved by pinned Transformers 5.12.1",
+      "summary": "Mismatched elements: 96 / 97 (99.0%); greatest absolute difference: 0.003281842917203903 at index (0, 48); greatest relative difference: 0.38540422916412354 at index (0, 93); atol=3e-6, rtol=3e-5.",
+      "baseline_4d9324f_transformers_5_5_3": "FAIL, same failure",
+      "current_transformers_5_5_3": "FAIL",
+      "baseline_4d9324f_transformers_5_12_1": "PASS",
+      "current_transformers_5_12_1": "PASS",
+      "reproduction_command": "python3 -B -m unittest -v tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots"
+    }
+  ],
+  "errors": [
+    {
+      "id": "QWEN-REF-01",
+      "test": "tests.test_qwen3_5.Qwen35Tests.test_bfloat16_chunk_continuation_uses_independent_recurrent_fp32_reference",
+      "classification": "Transformers reference version error; resolved by pinned Transformers 5.12.1",
+      "summary": "ValueError: recurrent-fp32 reference requires Transformers 5.12.1 (minideepinfer/reference_qwen3_5.py:37).",
+      "baseline_4d9324f_transformers_5_5_3": "ERROR, same error",
+      "current_transformers_5_5_3": "ERROR",
+      "baseline_4d9324f_transformers_5_12_1": "PASS",
+      "current_transformers_5_12_1": "PASS",
+      "reproduction_command": "python3 -B -m unittest -v tests.test_qwen3_5.Qwen35Tests.test_bfloat16_chunk_continuation_uses_independent_recurrent_fp32_reference"
+    },
+    {
+      "id": "QWEN-REF-02",
+      "test": "tests.test_qwen3_5.Qwen35Tests.test_reference_adapter_restores_model_after_error_and_rejects_mixed_caches",
+      "classification": "Transformers reference version error; resolved by pinned Transformers 5.12.1",
+      "summary": "ValueError: recurrent-fp32 reference requires Transformers 5.12.1 (minideepinfer/reference_qwen3_5.py:37).",
+      "baseline_4d9324f_transformers_5_5_3": "ERROR, same error",
+      "current_transformers_5_5_3": "ERROR",
+      "baseline_4d9324f_transformers_5_12_1": "PASS",
+      "current_transformers_5_12_1": "PASS",
+      "reproduction_command": "python3 -B -m unittest -v tests.test_qwen3_5.Qwen35Tests.test_reference_adapter_restores_model_after_error_and_rejects_mixed_caches"
+    },
+    {
+      "id": "QWEN-REF-03",
+      "test": "tests.test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source",
+      "subtest": "tool='minideepinfer.verify'",
+      "classification": "Transformers reference version error; resolved by pinned Transformers 5.12.1",
+      "summary": "ValueError: recurrent-fp32 reference requires Transformers 5.12.1 via minideepinfer/verify.py:52.",
+      "baseline_4d9324f_transformers_5_5_3": "ERROR, same error",
+      "current_transformers_5_5_3": "ERROR",
+      "baseline_4d9324f_transformers_5_12_1": "PASS",
+      "current_transformers_5_12_1": "PASS",
+      "reproduction_command": "python3 -B -m unittest -v tests.test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source"
+    },
+    {
+      "id": "QWEN-REF-04",
+      "test": "tests.test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source",
+      "subtest": "follow-on after tool='minideepinfer.verify' failure",
+      "classification": "Follow-on JSON parse error from QWEN-REF-03; resolved by pinned Transformers 5.12.1",
+      "summary": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0) because verify.main exited before emitting the report.",
+      "baseline_4d9324f_transformers_5_5_3": "ERROR, same error",
+      "current_transformers_5_5_3": "ERROR",
+      "baseline_4d9324f_transformers_5_12_1": "PASS",
+      "current_transformers_5_12_1": "PASS",
+      "reproduction_command": "python3 -B -m unittest -v tests.test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source"
+    }
+  ],
+  "resolved_during_review": [
+    {
+      "id": "EVIDENCE-GIT-01",
+      "test": "tests.test_evidence.EvidenceTests.test_immutable_history_does_not_certify_changed_working_source",
+      "classification": "Inherited GIT_DIR/GIT_WORK_TREE environment conflict in isolated temporary Git repository test",
+      "baseline_4d9324f_with_inherited_git_env": "ERROR (1 error; nested git add exited 128)",
+      "current_with_inherited_git_env_before_fix": "ERROR (1 error; nested git add exited 128)",
+      "resolution": "tests/test_evidence.py now temporarily removes inherited GIT_* variables while exercising the temporary repository and scripts.check_evidence.verify.",
+      "current_after_fix": "PASS (5 evidence tests + 2 prof precision tests OK under inherited GIT_DIR/GIT_WORK_TREE)",
+      "verification_command": "cd /workspace/deepinfer/nano-final-integration && GIT_DIR=/workspace/deepinfer/mini-deepinfer/.git/worktrees/nano-final-integration GIT_WORK_TREE=/workspace/deepinfer/nano-final-integration python3 -B -m unittest -v tests.test_evidence tests.test_prof_precision_report"
+    }
+  ],
+  "non_blocking_findings": {
+    "bf16_verify": {
+      "status": "KNOWN_FAILURE",
+      "top1_agreement": 1.0,
+      "comparisons_passed": 11,
+      "comparisons_total": 20,
+      "max_abs": 0.1875,
+      "max_rms": 0.037541698664426804,
+      "transformers_5_5_3_and_5_12_1_steps_identical": true,
+      "note": "BF16 logits differ above the unchanged 0.125/0.01 threshold while every recorded Top1 agrees; limitation retained."
+    },
+    "render_compatibility": {
+      "host_python": "3.9.9",
+      "container_python": "3.11.15",
+      "baseline_script_host_python_3_9_9": "FAIL TypeError: write_text() got an unexpected keyword argument 'newline'",
+      "baseline_script_container_python_3_11_15": "PASS",
+      "current_script_host_python_3_9_9": "PASS",
+      "current_script_container_python_3_11_15": "PASS",
+      "note": "c3a151e is a Python 3.9 compatibility fix; Python 3.11.15 already accepts newline in Path.write_text."
+    }
+  }
+}
