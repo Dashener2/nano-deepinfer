@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import platform
 import time
+from statistics import median, quantiles
 
 import torch
 import torch.distributed as dist
@@ -116,14 +117,19 @@ def run_reference(model_dir, device, output_json, reference_file):
     torch.npu.matmul.allow_hf32 = False
     torch.npu.conv.allow_hf32 = False
     tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
-    prompt_ids = {key: tokenizer.encode(text) for key, text in PROMPTS.items()}
+    prompt_manifest = os.getenv("QWEN15_EP_PROMPTS")
+    if prompt_manifest:
+        prompt_ids = json.loads(Path(prompt_manifest).read_text())["prompts"]
+    else:
+        prompt_ids = {key: tokenizer.encode(text) for key, text in PROMPTS.items()}
     forced_ids = tokenizer.encode(FORCED_TEXT, add_special_tokens=False)[:FORCED_STEPS]
+    max_new_tokens = int(os.getenv("QWEN15_EP_MAX_NEW", "6"))
     model = ModelRunner.from_pretrained(model_dir, device, torch.bfloat16, 64)
     expected_sequences = {}
-    for key in ("capital", "fibonacci", "fox"):
+    for key in prompt_ids:
         reference_runner = ModelRunner(model.model, 64)
         engine = BatchEngine(reference_runner, 64, 1, 64, False)
-        request = engine.submit(prompt_ids[key], 6, None)
+        request = engine.submit(prompt_ids[key], max_new_tokens, None)
         list(engine.run())
         expected_sequences[key] = list(request.output_ids)
         if engine.cache.free_count != 64 or reference_runner._prefixes:
@@ -219,6 +225,19 @@ def run_reference(model_dir, device, output_json, reference_file):
     return summary
 
 
+def active_cases():
+    path = os.getenv("QWEN15_EP_CASES")
+    if path:
+        data = json.loads(Path(path).read_text())
+        return data["cases"] if isinstance(data, dict) else data
+    return CASES
+
+
+def case_requests(case, rank):
+    return [(item, case["max_new_tokens"]) if isinstance(item, str) else tuple(item)
+            for item in case["ranks"][rank]]
+
+
 def verify(rank, device):
     torch_npu = __import__("torch_npu")
     torch.npu.set_device(device)
@@ -236,6 +255,7 @@ def verify(rank, device):
     )
     load_seconds = time.perf_counter() - started
 
+    benchmark_mode = os.getenv("QWEN15_EP_BENCHMARK") == "1"
     result = {
         "rank": rank,
         "device": device,
@@ -249,92 +269,95 @@ def verify(rank, device):
         "cases": {},
     }
 
-    # One real MoE layer, using the real hidden input captured from the
-    # single-device full-model prefill of the capital prompt.
-    layer_input = reference["layer0_input"]
-    layer_output = reference["layer0_output"]
-    length = layer_input.shape[0]
-    split = (length + 1) // 2
-    start, end = ((0, split) if rank == 0 else (split, length))
-    model.reset_ep_stats()
-    with torch.inference_mode():
-        actual_layer = model.model.layers[0].mlp(layer_input[start:end].to(device))
-    layer_metrics = logit_metrics(actual_layer, layer_output[start:end])
-    layer_metrics["local_tokens"] = end - start
-    layer_metrics["stats"] = model.ep_stats()
-    result["layer_case"] = layer_metrics
-
-    # Fixed-prefix logits: each rank owns one prompt and compares every
-    # prefill/decode step against the isolated single-device Nano baseline.
-    prompt_key = "capital" if rank == 0 else "fibonacci"
-    runner = ModelRunner(model, 64)
-    model.reset_ep_stats()
-    fixed_rows = []
-    layer_captures = {}
-
-    def capture_layer(index):
-        def hook(_module, _inputs, output):
-            if index not in layer_captures:
-                layer_captures[index] = output.detach().cpu().clone()
-        return hook
-
-    layer_handles = [
-        layer.register_forward_hook(capture_layer(index))
-        for index, layer in enumerate(model.model.layers)
-    ]
-    prefix = []
-    step_number = 0
-    try:
+    if benchmark_mode:
+        result["layer_case"] = {"passed": True, "skipped": True, "reason": "MOE-031 generation-only benchmark"}
+        result["fixed_prefix"] = {"passed": True, "skipped": True, "reason": "MOE-031 generation-only benchmark"}
+    else:
+        # One real MoE layer, using the real hidden input captured from the
+        # single-device full-model prefill of the capital prompt.
+        layer_input = reference["layer0_input"]
+        layer_output = reference["layer0_output"]
+        length = layer_input.shape[0]
+        split = (length + 1) // 2
+        start, end = ((0, split) if rank == 0 else (split, length))
+        model.reset_ep_stats()
         with torch.inference_mode():
-            work = [("prefill", reference["prompts"][prompt_key])]
-            work += [("decode", [token]) for token in reference["forced_ids"]]
-            for phase, tokens in work:
-                start_pos = len(prefix)
-                prefix.extend(tokens)
-                end_pos = len(prefix)
-                step = Step("fixed", phase, tuple(tokens), tuple(range(start_pos, end_pos)),
-                            tuple(range(start_pos, end_pos)), tuple(range(end_pos)), True)
-                actual = runner.forward(step)
-                expected = reference["fixed_prefix"][prompt_key][step_number]
-                metrics = logit_metrics(actual, expected)
-                metrics.update(phase=phase, step=step_number, context_tokens=end_pos,
-                               input_ids=list(tokens))
-                fixed_rows.append(metrics)
-                step_number += 1
-            torch.npu.synchronize(device)
-    finally:
-        for item in layer_handles:
-            item.remove()
-        runner.release("fixed")
-    layer_rows = []
-    for index, expected in enumerate(reference["layer_outputs"][prompt_key]):
-        actual = layer_captures[index]
-        metrics = logit_metrics(actual, expected)
-        metrics["layer"] = index
-        layer_rows.append(metrics)
-    result["fixed_prefix"] = {
-        "prompt": prompt_key,
-        "rows": fixed_rows,
-        "layer_rows": layer_rows,
-        "layer_outputs_passed": all(row["passed"] for row in layer_rows),
-        "layer_outputs_max_abs": max(row["max_abs"] for row in layer_rows),
-        "layer_outputs_max_rms": max(row["rms"] for row in layer_rows),
-        "passed": (all(row["passed"] for row in fixed_rows)
-                   and all(row["passed"] for row in layer_rows)),
-        "stats": model.ep_stats(),
-    }
+            actual_layer = model.model.layers[0].mlp(layer_input[start:end].to(device))
+        layer_metrics = logit_metrics(actual_layer, layer_output[start:end])
+        layer_metrics["local_tokens"] = end - start
+        layer_metrics["stats"] = model.ep_stats()
+        result["layer_case"] = layer_metrics
+
+        # Fixed-prefix logits: each rank owns one prompt and compares every
+        # prefill/decode step against the isolated single-device Nano baseline.
+        prompt_key = "capital" if rank == 0 else "fibonacci"
+        runner = ModelRunner(model, 64)
+        model.reset_ep_stats()
+        fixed_rows = []
+        layer_captures = {}
+
+        def capture_layer(index):
+            def hook(_module, _inputs, output):
+                if index not in layer_captures:
+                    layer_captures[index] = output.detach().cpu().clone()
+            return hook
+
+        layer_handles = [
+            layer.register_forward_hook(capture_layer(index))
+            for index, layer in enumerate(model.model.layers)
+        ]
+        prefix = []
+        step_number = 0
+        try:
+            with torch.inference_mode():
+                work = [("prefill", reference["prompts"][prompt_key])]
+                work += [("decode", [token]) for token in reference["forced_ids"]]
+                for phase, tokens in work:
+                    start_pos = len(prefix)
+                    prefix.extend(tokens)
+                    end_pos = len(prefix)
+                    step = Step("fixed", phase, tuple(tokens), tuple(range(start_pos, end_pos)),
+                                tuple(range(start_pos, end_pos)), tuple(range(end_pos)), True)
+                    actual = runner.forward(step)
+                    expected = reference["fixed_prefix"][prompt_key][step_number]
+                    metrics = logit_metrics(actual, expected)
+                    metrics.update(phase=phase, step=step_number, context_tokens=end_pos,
+                                   input_ids=list(tokens))
+                    fixed_rows.append(metrics)
+                    step_number += 1
+                torch.npu.synchronize(device)
+        finally:
+            for item in layer_handles:
+                item.remove()
+            runner.release("fixed")
+        layer_rows = []
+        for index, expected in enumerate(reference["layer_outputs"][prompt_key]):
+            actual = layer_captures[index]
+            metrics = logit_metrics(actual, expected)
+            metrics["layer"] = index
+            layer_rows.append(metrics)
+        result["fixed_prefix"] = {
+            "prompt": prompt_key,
+            "rows": fixed_rows,
+            "layer_rows": layer_rows,
+            "layer_outputs_passed": all(row["passed"] for row in layer_rows),
+            "layer_outputs_max_abs": max(row["max_abs"] for row in layer_rows),
+            "layer_outputs_max_rms": max(row["rms"] for row in layer_rows),
+            "passed": (all(row["passed"] for row in fixed_rows)
+                       and all(row["passed"] for row in layer_rows)),
+            "stats": model.ep_stats(),
+        }
 
     # Full generation cases under the project BatchEngine and ModelRunner.
-    for case in CASES:
+    for case in active_cases():
         model.reset_ep_stats()
         wrapped = ObservedRunner(ModelRunner(model, case["capacity"]))
         engine = BatchEngine(
             wrapped, case["capacity"], 2, case["budget"], case["chunked"],
         )
-        requests = [
-            engine.submit(reference["prompts"][key], max_new, None)
-            for key, max_new in case["ranks"][rank]
-        ]
+        specs = case_requests(case, rank)
+        requests = [engine.submit(reference["prompts"][key], max_new, None)
+                    for key, max_new in specs]
         rounds = []
         sync_empty_rounds = 0
         active_rounds = 0
@@ -357,16 +380,18 @@ def verify(rank, device):
                          num_cached_tokens=output.num_cached_tokens)
                     for output in outputs
                 ]
-                rounds.append(dict(active=True, sync_empty=False, plans=plans, outputs=token_rows))
+                rounds.append(dict(active=True, sync_empty=False, plans=plans, outputs=token_rows,
+                                   elapsed_ms=(time.perf_counter() - case_start) * 1000))
             else:
                 model.sync_empty()
                 sync_empty_rounds += 1
-                rounds.append(dict(active=False, sync_empty=True, plans=[], outputs=[]))
+                rounds.append(dict(active=False, sync_empty=True, plans=[], outputs=[],
+                                   elapsed_ms=(time.perf_counter() - case_start) * 1000))
             torch.npu.synchronize(device)
         case_seconds = time.perf_counter() - case_start
         expected_rows = []
         match = True
-        for request, (key, max_new) in zip(requests, case["ranks"][rank]):
+        for request, (key, max_new) in zip(requests, specs):
             expected = reference["expected_sequences"][key][:max_new]
             output = list(request.output_ids)
             matches = output == expected
@@ -377,7 +402,7 @@ def verify(rank, device):
                 finish_reason=request.finish_reason,
             ))
         result["cases"][case["name"]] = {
-            "rank_requests": case["ranks"][rank],
+            "rank_requests": specs,
             "requests": expected_rows,
             "all_match": match,
             "seconds": case_seconds,
@@ -405,7 +430,7 @@ def summarize(report, devices, reference_path):
     if set(ranks) != {0, 1}:
         raise ValueError("missing EP rank result")
     cases = {}
-    for case in CASES:
+    for case in active_cases():
         name = case["name"]
         rows = [ranks[rank]["cases"][name] for rank in range(2)]
         rounds = [row["round_count"] for row in rows]
@@ -444,6 +469,15 @@ def summarize(report, devices, reference_path):
             for rank in range(2)
         )
         weight_bytes = [ranks[rank]["model_info"]["weight_bytes"] for rank in range(2)]
+        delivery = {}
+        for rank_row in rows:
+            for round_row in rank_row["rounds"]:
+                for output in round_row["outputs"]:
+                    if output["token_id"] is not None:
+                        delivery.setdefault(output["request_id"], []).append(round_row["elapsed_ms"])
+        ttft = [times[0] for times in delivery.values() if times]
+        itl = [b - a for times in delivery.values() for a, b in zip(times, times[1:])]
+
         cases[name] = {
             "passed": (all(row["all_match"] for row in rows) and synchronized
                        and total_calls == expected_calls and remote_observed),
@@ -459,6 +493,10 @@ def summarize(report, devices, reference_path):
             "max_rank_seconds": max_seconds,
             "output_tokens": output_tokens,
             "output_tokens_per_s": output_tokens / max_seconds if max_seconds > 0 else None,
+            "ttft_p50": median(ttft) if ttft else None,
+            "ttft_p95": quantiles(ttft, n=100, method="inclusive")[94] if len(ttft) > 1 else (ttft[0] if ttft else None),
+            "itl_p50": median(itl) if itl else None,
+            "itl_p95": quantiles(itl, n=100, method="inclusive")[94] if len(itl) > 1 else (itl[0] if itl else None),
             "outputs": [
                 {"rank": rank, "requests": rows[rank]["requests"]}
                 for rank in range(2)
@@ -510,10 +548,12 @@ def summarize(report, devices, reference_path):
         },
         "layer0": {
             "passed": all(row["passed"] for row in layer_rows),
+            "skipped": all(row.get("skipped", False) for row in layer_rows),
             "rank_rows": layer_rows,
         },
         "fixed_prefix": {
             "passed": all(row["passed"] for row in fixed_rows),
+            "skipped": all(row.get("skipped", False) for row in fixed_rows),
             "rank_rows": fixed_rows,
         },
         "cases": cases,
@@ -545,6 +585,8 @@ def main(argv=None):
     ep.add_argument("--output", type=Path, required=True)
     ep.add_argument("--devices", default="npu:0,npu:1")
     ep.add_argument("--timeout", type=float, default=900)
+    ep.add_argument("--cases", type=Path)
+    ep.add_argument("--benchmark", action="store_true")
     args = parser.parse_args(argv)
     if args.mode == "reference":
         summary = run_reference(args.model, args.device, args.output, args.reference_file)
@@ -554,6 +596,10 @@ def main(argv=None):
         return 0
     devices = args.devices.split(",")
     os.environ["QWEN15_EP_MODEL"] = str(Path(args.model).resolve())
+    if args.cases:
+        os.environ["QWEN15_EP_CASES"] = str(args.cases.resolve())
+    if args.benchmark:
+        os.environ["QWEN15_EP_BENCHMARK"] = "1"
     os.environ["QWEN15_EP_REFERENCE"] = str(Path(args.reference_file).resolve())
     report = launch(devices, experiment=verify, timeout=args.timeout)
     ep_report = summarize(report, devices, args.reference_file)
