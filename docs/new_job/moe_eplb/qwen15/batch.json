@@ -1,0 +1,733 @@
+{
+  "passed": true,
+  "mixed": true,
+  "prompts": [
+    "The capital of France is",
+    "def fibonacci(n):"
+  ],
+  "inputs": [
+    [
+      785,
+      6722,
+      315,
+      9625,
+      374
+    ],
+    [
+      750,
+      75698,
+      1445,
+      1648
+    ]
+  ],
+  "peak_allocated": 28664446464,
+  "runs": [
+    {
+      "selected": [
+        0
+      ],
+      "budget": 32,
+      "seconds": 1.1257583145052195,
+      "rounds": [
+        [
+          {
+            "phase": "prefill",
+            "token_id": 32671
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 624
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 59604
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 39572
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 94409
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 49
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 635
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 102349
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 510
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 32
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 151643
+          }
+        ]
+      ],
+      "ids": [
+        [
+          32671,
+          624,
+          59604,
+          198,
+          39572,
+          198,
+          94409,
+          198,
+          49,
+          635,
+          198,
+          102349,
+          510,
+          32,
+          151643
+        ]
+      ],
+      "text": [
+        " ______.\nParis\nLondon\nBerlin\nRome\n\u7b54\u6848:\nA<|endoftext|>"
+      ],
+      "finish": [
+        "eos"
+      ],
+      "free_slots": 128,
+      "live_prefixes": 0,
+      "tokens_per_s": 13.324351956123575
+    },
+    {
+      "selected": [
+        1
+      ],
+      "budget": 32,
+      "seconds": 0.7910127276554704,
+      "rounds": [
+        [
+          {
+            "phase": "prefill",
+            "token_id": 715
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 262
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 421
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 308
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 621
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 220
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 15
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 510
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 286
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 470
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 220
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 15
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 262
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 4409
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 308
+          }
+        ]
+      ],
+      "ids": [
+        [
+          715,
+          262,
+          421,
+          308,
+          621,
+          220,
+          15,
+          510,
+          286,
+          470,
+          220,
+          15,
+          198,
+          262,
+          4409,
+          308
+        ]
+      ],
+      "text": [
+        " \n    if n == 0:\n        return 0\n    elif n"
+      ],
+      "finish": [
+        "length"
+      ],
+      "free_slots": 128,
+      "live_prefixes": 0,
+      "tokens_per_s": 20.227234582461588
+    },
+    {
+      "selected": [
+        0,
+        1
+      ],
+      "budget": 32,
+      "seconds": 1.0235923416912556,
+      "rounds": [
+        [
+          {
+            "phase": "prefill",
+            "token_id": 32671
+          },
+          {
+            "phase": "prefill",
+            "token_id": 715
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 624
+          },
+          {
+            "phase": "decode",
+            "token_id": 262
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 59604
+          },
+          {
+            "phase": "decode",
+            "token_id": 421
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          },
+          {
+            "phase": "decode",
+            "token_id": 308
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 39572
+          },
+          {
+            "phase": "decode",
+            "token_id": 621
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          },
+          {
+            "phase": "decode",
+            "token_id": 220
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 94409
+          },
+          {
+            "phase": "decode",
+            "token_id": 15
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          },
+          {
+            "phase": "decode",
+            "token_id": 510
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 49
+          },
+          {
+            "phase": "decode",
+            "token_id": 286
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 635
+          },
+          {
+            "phase": "decode",
+            "token_id": 470
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          },
+          {
+            "phase": "decode",
+            "token_id": 220
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 102349
+          },
+          {
+            "phase": "decode",
+            "token_id": 15
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 510
+          },
+          {
+            "phase": "decode",
+            "token_id": 198
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 32
+          },
+          {
+            "phase": "decode",
+            "token_id": 262
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 151643
+          },
+          {
+            "phase": "decode",
+            "token_id": 4409
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 308
+          }
+        ]
+      ],
+      "ids": [
+        [
+          32671,
+          624,
+          59604,
+          198,
+          39572,
+          198,
+          94409,
+          198,
+          49,
+          635,
+          198,
+          102349,
+          510,
+          32,
+          151643
+        ],
+        [
+          715,
+          262,
+          421,
+          308,
+          621,
+          220,
+          15,
+          510,
+          286,
+          470,
+          220,
+          15,
+          198,
+          262,
+          4409,
+          308
+        ]
+      ],
+      "text": [
+        " ______.\nParis\nLondon\nBerlin\nRome\n\u7b54\u6848:\nA<|endoftext|>",
+        " \n    if n == 0:\n        return 0\n    elif n"
+      ],
+      "finish": [
+        "eos",
+        "length"
+      ],
+      "free_slots": 128,
+      "live_prefixes": 0,
+      "tokens_per_s": 30.285494270873002
+    },
+    {
+      "selected": [
+        0,
+        1
+      ],
+      "budget": 3,
+      "seconds": 1.1079101134091616,
+      "rounds": [
+        [
+          {
+            "phase": "prefill",
+            "token_id": null
+          }
+        ],
+        [
+          {
+            "phase": "prefill",
+            "token_id": 32671
+          },
+          {
+            "phase": "prefill",
+            "token_id": null
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 624
+          },
+          {
+            "phase": "prefill",
+            "token_id": null
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 59604
+          },
+          {
+            "phase": "prefill",
+            "token_id": 715
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          },
+          {
+            "phase": "decode",
+            "token_id": 262
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 39572
+          },
+          {
+            "phase": "decode",
+            "token_id": 421
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          },
+          {
+            "phase": "decode",
+            "token_id": 308
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 94409
+          },
+          {
+            "phase": "decode",
+            "token_id": 621
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          },
+          {
+            "phase": "decode",
+            "token_id": 220
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 49
+          },
+          {
+            "phase": "decode",
+            "token_id": 15
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 635
+          },
+          {
+            "phase": "decode",
+            "token_id": 510
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 198
+          },
+          {
+            "phase": "decode",
+            "token_id": 286
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 102349
+          },
+          {
+            "phase": "decode",
+            "token_id": 470
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 510
+          },
+          {
+            "phase": "decode",
+            "token_id": 220
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 32
+          },
+          {
+            "phase": "decode",
+            "token_id": 15
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 151643
+          },
+          {
+            "phase": "decode",
+            "token_id": 198
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 262
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 4409
+          }
+        ],
+        [
+          {
+            "phase": "decode",
+            "token_id": 308
+          }
+        ]
+      ],
+      "ids": [
+        [
+          32671,
+          624,
+          59604,
+          198,
+          39572,
+          198,
+          94409,
+          198,
+          49,
+          635,
+          198,
+          102349,
+          510,
+          32,
+          151643
+        ],
+        [
+          715,
+          262,
+          421,
+          308,
+          621,
+          220,
+          15,
+          510,
+          286,
+          470,
+          220,
+          15,
+          198,
+          262,
+          4409,
+          308
+        ]
+      ],
+      "text": [
+        " ______.\nParis\nLondon\nBerlin\nRome\n\u7b54\u6848:\nA<|endoftext|>",
+        " \n    if n == 0:\n        return 0\n    elif n"
+      ],
+      "finish": [
+        "eos",
+        "length"
+      ],
+      "free_slots": 128,
+      "live_prefixes": 0,
+      "tokens_per_s": 27.980609279402263
+    }
+  ]
+}
