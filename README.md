@@ -4,7 +4,7 @@
 
 **面向 Ascend 910C 的大模型推理与性能分析项目** · Python 3.10+ · PyTorch · CANN · [Apache-2.0](LICENSE)
 
-[快速开始](#快速开始) · [调度实验](#每轮应该给-prefill-多少预算) · [性能分析](#从请求追到设备算子) · [实验档案](docs/new_job/README.md) · [代码来源](#代码来源)
+[快速开始](#快速开始) · [调度实验](#每轮应该给-prefill-多少预算) · [性能分析](#从请求追到设备算子) · [实验档案](docs/new_job/README.md) · [最终验收](docs/new_job/final_validation/final_report.md) · [代码来源](#代码来源)
 
 本项目参照 [DeepInfer](https://github.com/deepseek-ai/DeepInfer) 的执行设计，在已有推理引擎上扩展了混合调度、轨迹回放、性能采集和 KV 量化评测。项目用 Qwen3.5-0.8B 真实权重研究一个具体问题：**当长提示词进入正在生成文本的批次时，怎样减少已有请求的停顿，又能让新请求尽快收到第一个 token？**
 

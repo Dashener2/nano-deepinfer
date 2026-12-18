@@ -4,7 +4,7 @@
 
 **LLM inference and performance analysis on Ascend 910C** · Python 3.10+ · PyTorch · CANN · [Apache-2.0](LICENSE)
 
-[Quick start](#quick-start) · [Scheduling](#how-much-prefill-fits-in-a-step) · [Profiling](#from-request-to-device-kernel) · [Experiments](docs/new_job/README.md) · [Origins](#origins)
+[Quick start](#quick-start) · [Scheduling](#how-much-prefill-fits-in-a-step) · [Profiling](#from-request-to-device-kernel) · [Experiments](docs/new_job/README.md) · [Final validation](docs/new_job/final_validation/final_report.md) · [Origins](#origins)
 
 When long prompts arrive during generation, how much work should the engine admit before delivering the next token? Nano-DeepInfer explores that question with Qwen3.5-0.8B weights, a scheduler based on [DeepInfer](https://github.com/deepseek-ai/DeepInfer)'s execution model, reproducible trace replay and separate CPU/NPU profiling runs.
 

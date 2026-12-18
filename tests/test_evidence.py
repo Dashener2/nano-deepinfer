@@ -1,12 +1,12 @@
 """A passing historical report must not silently certify different source."""
 
+from contextlib import ExitStack
 import hashlib
 import json
 import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 import shutil
 import subprocess
 
@@ -53,9 +53,14 @@ class EvidenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             entry = self.fixture(root)
-            env = {key: value for key, value in os.environ.items()
-                   if not key.startswith('GIT_')}
-            with patch.dict(os.environ, env, clear=True):
+            with ExitStack() as restore:
+                # Clearing the entire environment can lose empty Git config values on Windows.
+                for key in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE',
+                            'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES',
+                            'GIT_NAMESPACE', 'GIT_PREFIX', 'GIT_SHALLOW_FILE'):
+                    if key in os.environ:
+                        restore.callback(os.environ.__setitem__, key, os.environ.pop(key))
+
                 def git(*args):
                     return subprocess.check_output(['git', *args], cwd=root,
                                                    stderr=subprocess.DEVNULL)

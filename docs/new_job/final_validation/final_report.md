@@ -6,7 +6,7 @@
 - 最小必要修复：`c3a151e`，修复 `render_nano_overview.py` 在主机默认 Python 3.9.9 中传入 `Path.write_text(newline=...)` 的兼容性错误
 - 本次复核修复：`tests/test_evidence.py` 隔离继承的 `GIT_*` 环境变量，避免临时 Git 仓库证据测试与 profiler 历史证据测试冲突
 - 四个功能提交已确认在集成历史：`fa4130b`、`e3e26ff`、`51bddd2`、`0228868`
-- 远端 main 未修改
+- 服务器验收期间未修改远端 main。合并前在 Windows 上进一步收窄了测试隔离范围，只临时移除指向外部仓库的 Git 变量，保留空值配置。下文服务器结果对应此调整前的版本。
 
 ## 结论
 
