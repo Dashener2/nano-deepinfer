@@ -3,6 +3,7 @@
 from dataclasses import dataclass, replace
 
 import torch
+import torch.distributed as dist
 from torch import nn
 
 from .qwen2 import MLP, Qwen2Config, Qwen2ForCausalLM
@@ -74,3 +75,214 @@ class SparseMLP(nn.Module):
 class Qwen2MoeForCausalLM(Qwen2ForCausalLM):
     config_cls = Qwen2MoeConfig
     mlp_cls = SparseMLP
+
+
+class ExpertParallelSparseMLP(SparseMLP):
+    def __init__(self, config, device=None, dtype=None, *, rank, world_size, group=None):
+        if world_size < 1 or not 0 <= rank < world_size or config.num_experts % world_size:
+            raise ValueError("routed experts must divide across EP ranks")
+        nn.Module.__init__(self)
+        self.top_k = config.num_experts_per_tok
+        self.normalize = config.norm_topk_prob
+        self.rank = rank
+        self.world_size = world_size
+        self.group = group
+        self.experts_per_rank = config.num_experts // world_size
+        first = rank * self.experts_per_rank
+        self.local_expert_ids = tuple(range(first, first + self.experts_per_rank))
+        self.gate = nn.Linear(config.hidden_size, config.num_experts, bias=False, device=device, dtype=dtype)
+        expert = replace(config, intermediate_size=config.moe_intermediate_size)
+        shared = replace(config, intermediate_size=config.shared_expert_intermediate_size)
+        self.experts = nn.ModuleDict({
+            str(expert_id): MLP(expert, device, dtype) for expert_id in self.local_expert_ids
+        })
+        self.shared_expert = MLP(shared, device, dtype)
+        self.shared_expert_gate = nn.Linear(config.hidden_size, 1, bias=False, device=device, dtype=dtype)
+        self.ep_calls = {}
+        self.ep_sends = [0] * world_size
+        self.ep_receives = [0] * world_size
+        self.ep_payload_bytes = 0
+        self.ep_metadata_bytes = 0
+        self.ep_layer_calls = 0
+
+    def forward(self, x):
+        from ..moe_collective import exchange
+
+        count = x.size(0)
+        if count:
+            experts, weights = self.route(x)
+        else:
+            experts = torch.empty((0, self.top_k), dtype=torch.long, device=x.device)
+            weights = torch.empty((0, self.top_k), dtype=x.dtype, device=x.device)
+        flat_experts = experts.reshape(-1)
+        flat_x = x.repeat_interleave(self.top_k, dim=0)
+        owner = flat_experts // self.experts_per_rank
+        slots = torch.arange(count * self.top_k, device=x.device)
+        token_ids = slots // self.top_k
+        positions = slots % self.top_k
+        payload_parts, meta_parts, sends = [], [], []
+        for destination in range(self.world_size):
+            mask = owner == destination
+            amount = int(mask.sum().item())
+            sends.append(amount)
+            if amount:
+                payload_parts.append(flat_x[mask])
+                meta_parts.append(torch.stack((
+                    torch.full((amount,), float(self.rank), dtype=torch.float32, device=x.device),
+                    token_ids[mask].float(),
+                    positions[mask].float(),
+                    flat_experts[mask].float()), dim=1))
+            else:
+                payload_parts.append(torch.empty((0, x.shape[1]), dtype=x.dtype, device=x.device))
+                meta_parts.append(torch.empty((0, 4), dtype=torch.float32, device=x.device))
+        payload = torch.cat(payload_parts, dim=0)
+        meta = torch.cat(meta_parts, dim=0)
+        counts = torch.tensor(sends, dtype=torch.float32, device=x.device)
+        gathered = [torch.empty_like(counts) for _ in range(self.world_size)]
+        dist.all_gather(gathered, counts, group=self.group)
+        receives = [int(gathered[source][self.rank].item()) for source in range(self.world_size)]
+        for destination in range(self.world_size):
+            self.ep_sends[destination] += sends[destination]
+            self.ep_receives[destination] += receives[destination]
+        self.ep_payload_bytes += sum(sends) * x.shape[1] * x.element_size() * 2
+        self.ep_metadata_bytes += sum(sends) * 4 * 4 * 2
+        self.ep_layer_calls += 1
+        received_meta = exchange(meta, sends, receives, self.group)
+        received = exchange(payload, sends, receives, self.group)
+        received_experts = received_meta[:, 3].long()
+        if received_experts.numel():
+            low = self.rank * self.experts_per_rank
+            high = low + self.experts_per_rank
+            if bool(((received_experts < low) | (received_experts >= high)).any().item()):
+                raise ValueError("received token for a nonlocal expert")
+        executed = torch.empty_like(received)
+        for expert_id in sorted(set(received_experts.tolist())):
+            positions = (received_experts == expert_id).nonzero(as_tuple=False).squeeze(1)
+            self.ep_calls[str(expert_id)] = self.ep_calls.get(str(expert_id), 0) + int(positions.numel())
+            values = received.index_select(0, positions).contiguous()
+            executed.index_copy_(0, positions, self.experts[str(expert_id)](values))
+        returned_meta = exchange(received_meta, receives, sends, self.group)
+        returned = exchange(executed, receives, sends, self.group)
+        expected_slots = count * self.top_k
+        if returned_meta.shape[0] != expected_slots:
+            raise ValueError("expert return count mismatch")
+        return_slots = returned_meta[:, 1].long() * self.top_k + returned_meta[:, 2].long()
+        if return_slots.numel():
+            if bool(((return_slots < 0) | (return_slots >= expected_slots)).any().item()):
+                raise ValueError("invalid returned token/slot metadata")
+            if torch.unique(return_slots).numel() != expected_slots:
+                raise ValueError("duplicate returned token/slot metadata")
+            if not torch.equal(returned_meta[:, 0].long(), torch.full_like(return_slots, self.rank)):
+                raise ValueError("returned token to a different source rank")
+        flat_output = torch.empty_like(flat_x)
+        if return_slots.numel():
+            flat_output.index_copy_(0, return_slots, returned)
+        if not count:
+            return x.new_empty(x.shape)
+        outputs = flat_output.view(count, self.top_k, x.shape[1])
+        shared = self.shared_expert(x) * self.shared_expert_gate(x).sigmoid()
+        return (outputs * weights.unsqueeze(-1)).sum(dim=1) + shared
+
+
+class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
+    mlp_cls = ExpertParallelSparseMLP
+
+    @classmethod
+    def from_pretrained_ep(cls, directory, device, dtype, rank, world_size=2, group=None):
+        from pathlib import Path
+        import json
+        import re
+        from safetensors import safe_open
+
+        root = Path(directory).resolve()
+        config = cls.config_cls.from_dict(json.loads((root / "config.json").read_text(encoding="utf-8")))
+        model = cls(config, device="meta", dtype=dtype, mlp_kwargs={
+            "rank": rank, "world_size": world_size, "group": group,
+        })
+        model.to_empty(device=device)
+        params = dict(model.named_parameters())
+        if any(parameter.device.type == "meta" for parameter in params.values()):
+            raise ValueError("EP model still has meta parameters after materialization")
+        index = root / "model.safetensors.index.json"
+        weight_map = json.loads(index.read_text(encoding="utf-8"))["weight_map"]
+        filenames = sorted(set(weight_map.values()))
+        paths = [(root / name).resolve() for name in filenames]
+        if any(not path.is_relative_to(root) for path in paths):
+            raise ValueError("checkpoint index points outside the model directory")
+        first = rank * (config.num_experts // world_size)
+        last = first + (config.num_experts // world_size)
+        expert_pattern = re.compile(r"^model\.layers\.\d+\.mlp\.experts\.(\d+)\.")
+        loaded, skipped = set(), 0
+        with torch.no_grad():
+            for path in paths:
+                with safe_open(path, framework="pt", device="cpu") as shard:
+                    for name in shard.keys():
+                        match = expert_pattern.match(name)
+                        if name not in params:
+                            if match and not first <= int(match.group(1)) < last:
+                                skipped += 1
+                                continue
+                            raise ValueError(f"unexpected checkpoint parameter: {name}")
+                        if name in loaded:
+                            raise ValueError(f"duplicate checkpoint parameter: {name}")
+                        if weight_map.get(name) is None or (root / weight_map[name]).resolve() != path:
+                            raise ValueError(f"parameter is in the wrong shard: {name}")
+                        value = shard.get_tensor(name)
+                        if value.shape != params[name].shape:
+                            raise ValueError(f"shape mismatch for {name}: {tuple(value.shape)}")
+                        params[name].copy_(value)
+                        loaded.add(name)
+        if loaded != set(params):
+            raise ValueError(f"missing checkpoint parameters: {sorted(set(params) - loaded)}")
+        model.eval()
+        info = {
+            "rank": rank,
+            "world_size": world_size,
+            "local_expert_ids": list(range(first, last)),
+            "experts_per_layer": {
+                str(layer): len(model.model.layers[layer].mlp.local_expert_ids)
+                for layer in range(config.num_hidden_layers)
+            },
+            "weight_bytes": sum(p.numel() * p.element_size() for p in params.values()),
+            "expert_weight_bytes": sum(
+                p.numel() * p.element_size()
+                for name, p in params.items() if ".mlp.experts." in name
+            ),
+            "skipped_nonlocal_expert_tensors": skipped,
+            "loaded_tensor_count": len(loaded),
+        }
+        return model, info
+
+    def reset_ep_stats(self):
+        for layer in self.model.layers:
+            mlp = layer.mlp
+            mlp.ep_calls = {}
+            mlp.ep_sends = [0] * mlp.world_size
+            mlp.ep_receives = [0] * mlp.world_size
+            mlp.ep_payload_bytes = 0
+            mlp.ep_metadata_bytes = 0
+            mlp.ep_layer_calls = 0
+
+    def ep_stats(self):
+        calls, sends, receives = {}, [0] * 2, [0] * 2
+        payload_bytes = metadata_bytes = layer_calls = 0
+        for layer in self.model.layers:
+            mlp = layer.mlp
+            for expert, count in mlp.ep_calls.items():
+                calls[expert] = calls.get(expert, 0) + count
+            for index in range(2):
+                sends[index] += mlp.ep_sends[index]
+                receives[index] += mlp.ep_receives[index]
+            payload_bytes += mlp.ep_payload_bytes
+            metadata_bytes += mlp.ep_metadata_bytes
+            layer_calls += mlp.ep_layer_calls
+        return {"expert_calls": calls, "sends": sends, "receives": receives,
+                "payload_bytes": payload_bytes, "metadata_bytes": metadata_bytes,
+                "layer_calls": layer_calls}
+
+    @torch.inference_mode()
+    def sync_empty(self):
+        weight = next(self.parameters())
+        x = torch.empty((0, self.config.hidden_size), device=weight.device, dtype=weight.dtype)
+        for layer in self.model.layers:
+            layer.mlp(x)

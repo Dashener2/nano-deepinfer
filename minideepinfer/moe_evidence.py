@@ -22,7 +22,7 @@ def evidence(devices, *files):
     files = (*files, 'moe_evidence.py', 'moe_eplb.py')
     info = dict(command=sys.orig_argv, commit=os.getenv('EP_COMMIT'), python=platform.python_version(),
                 torch=torch.__version__, processes=len(devices), devices=list(devices),
-                source_sha256={f: hashlib.sha256(Path(__file__).with_name(f).read_bytes()).hexdigest()
+                source_sha256={f: hashlib.sha256((Path(__file__).parent / f).read_bytes()).hexdigest()
                                for f in files})
     if devices[0].startswith('npu'):
         import torch_npu

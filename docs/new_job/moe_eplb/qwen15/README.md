@@ -22,3 +22,7 @@ modelscope download --model Qwen/Qwen1.5-MoE-A2.7B --local_dir "$MODEL"
 33 项 CPU 回归全部通过。BF16 固定前缀的整段与分块 Prefill 加四步 Decode 均通过原容差。所有参考、增量缓存与完整重算比较的最大绝对误差均为 0。[整段 logits](whole.json) · [分块 logits](chunked.json)
 
 两条提示独立、混批、分块混批生成的 token ID 一致，实际出现同轮 Prefill 和 Decode。各次运行结束后可用 KV 槽位均为 128/128。峰值分配 28,664,446,464 字节。单次短样本整段混批和分块混批分别为 30.29 与 27.98 输出 token/s，计时包含调度和同步，不含模型加载。[生成、轮次与原始计时](batch.json)
+
+## MOE-030 双卡真实专家并行
+
+在单卡提交 `c4033a1` 之上完成两 rank HCCL EP：每 rank 只加载 30 个路由专家，复用现有 `all_to_all_single` 交换，完成真实层输入、逐层输出、固定前缀 logits、混批/分块、单侧先结束、空 rank 和超时清理验收。完整复现命令、性能数据和范围限制见 [EP_REPORT.md](EP_REPORT.md)，原始结果见 [ep.json](ep.json) 与 [ep_reference.json](ep_reference.json)。完整 CPU 回归在 Transformers 5.12.1 环境下为 376 项通过、2 项跳过。
