@@ -1,0 +1,494 @@
+can not use command: npu-smi info
+test_callback_error_keeps_waiting_request_and_buffers_on_failed_drain (test_arrivals.ArrivalTests.test_callback_error_keeps_waiting_request_and_buffers_on_failed_drain) ... ok
+test_fifo_waiting_head_prevents_smaller_request_from_overtaking (test_arrivals.ArrivalTests.test_fifo_waiting_head_prevents_smaller_request_from_overtaking) ... ok
+test_initial_requests_can_queue_instead_of_requiring_total_capacity (test_arrivals.ArrivalTests.test_initial_requests_can_queue_instead_of_requiring_total_capacity) ... ok
+test_invalid_arrival_can_be_caught_without_damaging_existing_progress (test_arrivals.ArrivalTests.test_invalid_arrival_can_be_caught_without_damaging_existing_progress) ... ok
+test_mixed_pack_handles_prefill_first_and_rejects_invalid_overrides (test_arrivals.ArrivalTests.test_mixed_pack_handles_prefill_first_and_rejects_invalid_overrides) ... ok
+test_submit_in_tail_callback_extends_beyond_initial_round_count (test_arrivals.ArrivalTests.test_submit_in_tail_callback_extends_beyond_initial_round_count) ... ok
+test_unknown_decode_remap_is_rejected_before_index_select (test_arrivals.ArrivalTests.test_unknown_decode_remap_is_rejected_before_index_select) ... ok
+test_wait_then_mixed_prefill_reuses_eos_slots_without_old_linear_state (test_arrivals.ArrivalTests.test_wait_then_mixed_prefill_reuses_eos_slots_without_old_linear_state) ... ok
+test_waiting_cancellation_never_allocates_and_id_cannot_be_reused (test_arrivals.ArrivalTests.test_waiting_cancellation_never_allocates_and_id_cannot_be_reused) ... ok
+test_admission_and_first_execution_are_separate_events (test_arrivals_time.ArrivalTimeTests.test_admission_and_first_execution_are_separate_events) ... ok
+test_admission_reasons (test_arrivals_time.ArrivalTimeTests.test_admission_reasons) ... ok
+test_arrival_during_a_step_keeps_its_scheduled_timestamp (test_arrivals_time.ArrivalTimeTests.test_arrival_during_a_step_keeps_its_scheduled_timestamp) ... ok
+test_backfill_label_reaches_the_engine (test_arrivals_time.ArrivalTimeTests.test_backfill_label_reaches_the_engine) ... ok
+test_output_comparison_is_not_run_without_fifo (test_arrivals_time.ArrivalTimeTests.test_output_comparison_is_not_run_without_fifo) ... ok
+test_percentile_interpolates (test_arrivals_time.ArrivalTimeTests.test_percentile_interpolates) ... ok
+test_permanent_rejection (test_arrivals_time.ArrivalTimeTests.test_permanent_rejection) ... ok
+test_same_workload_can_run_under_two_policies (test_arrivals_time.ArrivalTimeTests.test_same_workload_can_run_under_two_policies) ... ok
+test_batch_failure_or_malformed_results_do_not_partially_commit (test_batch_engine.BatchEngineTests.test_batch_failure_or_malformed_results_do_not_partially_commit) ... ok
+test_cache_pressure_and_fifo_head_keep_existing_decodes_running (test_batch_engine.BatchEngineTests.test_cache_pressure_and_fifo_head_keep_existing_decodes_running) ... ok
+test_cancel_partial_prompt_and_reuse_dirty_slots (test_batch_engine.BatchEngineTests.test_cancel_partial_prompt_and_reuse_dirty_slots) ... ok
+test_cancellation_and_eos_release_only_their_request (test_batch_engine.BatchEngineTests.test_cancellation_and_eos_release_only_their_request) ... ok
+test_changing_membership_mixed_prefill_decode_and_reuse (test_batch_engine.BatchEngineTests.test_changing_membership_mixed_prefill_decode_and_reuse) ... ok
+test_decode_budget_is_reserved_while_long_prompt_is_split (test_batch_engine.BatchEngineTests.test_decode_budget_is_reserved_while_long_prompt_is_split) ... ok
+test_generated_streams_match_full_history_and_conserve_slots (test_batch_engine.BatchEngineTests.test_generated_streams_match_full_history_and_conserve_slots) ... ok
+test_invalid_configuration_and_request_leave_no_pending_work (test_batch_engine.BatchEngineTests.test_invalid_configuration_and_request_leave_no_pending_work) ... ok
+test_partial_prefill_cannot_be_mistaken_for_a_sample (test_batch_engine.BatchEngineTests.test_partial_prefill_cannot_be_mistaken_for_a_sample) ... ok
+test_partial_prefill_commits_cache_progress_without_emitting_tokens (test_batch_engine.BatchEngineTests.test_partial_prefill_commits_cache_progress_without_emitting_tokens) ... ok
+test_token_budget_limits_admission_without_starving_decodes (test_batch_engine.BatchEngineTests.test_token_budget_limits_admission_without_starving_decodes) ... ok
+test_aliases_unwritten_prefixes_and_live_restarts_are_rejected_before_execution (test_batch_model.BatchModelTests.test_aliases_unwritten_prefixes_and_live_restarts_are_rejected_before_execution) ... ok
+test_chunked_mixed_batch_greedy_matches_full_recompute_and_reclaims_state (test_batch_model.BatchModelTests.test_chunked_mixed_batch_greedy_matches_full_recompute_and_reclaims_state) ... ok
+test_chunked_prompt_matches_reference_and_rejects_premature_decode (test_batch_model.BatchModelTests.test_chunked_prompt_matches_reference_and_rejects_premature_decode) ... ok
+test_dynamic_engine_greedy_outputs_match_independent_full_recomputation (test_batch_model.BatchModelTests.test_dynamic_engine_greedy_outputs_match_independent_full_recomputation) ... ok
+test_hf_packed_cache_adapter_matches_independent_sequences (test_batch_model.BatchModelTests.test_hf_packed_cache_adapter_matches_independent_sequences) ... ok
+test_mixed_phases_reordering_and_dirty_slot_reuse_match_reference (test_batch_model.BatchModelTests.test_mixed_phases_reordering_and_dirty_slot_reuse_match_reference) ... ok
+test_model_failure_aborts_batch_without_leaking_prefix_metadata (test_batch_model.BatchModelTests.test_model_failure_aborts_batch_without_leaking_prefix_metadata) ... ok
+test_other_requests_and_future_tokens_cannot_change_a_causal_prefix (test_batch_model.BatchModelTests.test_other_requests_and_future_tokens_cannot_change_a_causal_prefix) ... ok
+test_verification_cli_checks_whole_and_chunked_prefill_against_reference (test_batch_model.BatchModelTests.test_verification_cli_checks_whole_and_chunked_prefill_against_reference) ... ok
+test_candidate_prefill_cap_splits_more (test_bench_002c.Bench002CTests.test_candidate_prefill_cap_splits_more) ... ok
+test_chunked_split_and_disabled_wait (test_bench_002c.Bench002CTests.test_chunked_split_and_disabled_wait) ... ok
+test_prefill_cap_compatibility_is_explicit (test_bench_002c.Bench002CTests.test_prefill_cap_compatibility_is_explicit) ... ok
+test_relaxed_budget_no_split (test_bench_002c.Bench002CTests.test_relaxed_budget_no_split) ... ok
+test_deduplicate_blocked_rounds (test_benchmark_metrics.BenchmarkMetricTests.test_deduplicate_blocked_rounds) ... ok
+test_missing_and_thresholds (test_benchmark_metrics.BenchmarkMetricTests.test_missing_and_thresholds) ... ok
+test_slo_counts_only_successful_completed_requests (test_benchmark_metrics.BenchmarkMetricTests.test_slo_counts_only_successful_completed_requests) ... ok
+test_unified_summary_uses_all_repetitions_and_empty_values (test_benchmark_metrics.BenchmarkMetricTests.test_unified_summary_uses_all_repetitions_and_empty_values) ... ok
+test_repetition_limit_rejects_costly_or_empty_runs (test_benchmark_pipeline.CommitMetricsTests.test_repetition_limit_rejects_costly_or_empty_runs) ... ok
+test_shared_arrival_token_latency_and_drain_have_distinct_endpoints (test_benchmark_pipeline.CommitMetricsTests.test_shared_arrival_token_latency_and_drain_have_distinct_endpoints) ... ok
+test_admission_comparison_reuses_benchmark_and_preserves_actual_work (test_benchmark_pipeline.PipelineBenchmarkTests.test_admission_comparison_reuses_benchmark_and_preserves_actual_work) ... ok
+test_all_workloads_match_outputs_work_and_cleanup_in_both_pair_orders (test_benchmark_pipeline.PipelineBenchmarkTests.test_all_workloads_match_outputs_work_and_cleanup_in_both_pair_orders) ... ok
+test_first_bad_trial_is_preserved_and_stops_further_trials (test_benchmark_pipeline.PipelineBenchmarkTests.test_first_bad_trial_is_preserved_and_stops_further_trials) ... ok
+test_arrival_mixes_decode_with_a_later_prefill_chunk (test_benchmark_schedule.ScheduleBenchmarkTests.test_arrival_mixes_decode_with_a_later_prefill_chunk) ... ok
+test_invalid_workload_and_budget_are_rejected (test_benchmark_schedule.ScheduleBenchmarkTests.test_invalid_workload_and_budget_are_rejected) ... ok
+test_late_request_has_nonzero_first_token_round (test_benchmark_schedule.ScheduleBenchmarkTests.test_late_request_has_nonzero_first_token_round) ... ok
+test_output_comparison_reports_the_first_divergence (test_benchmark_schedule.ScheduleBenchmarkTests.test_output_comparison_reports_the_first_divergence) ... ok
+test_all_partial_batches_advance_until_one_final_sample (test_chunk_pipeline.ChunkPipelineTests.test_all_partial_batches_advance_until_one_final_sample) ... ok
+test_cancel_partial_prompt_preserves_zero_outputs_and_reclaims_after_last_use (test_chunk_pipeline.ChunkPipelineTests.test_cancel_partial_prompt_preserves_zero_outputs_and_reclaims_after_last_use) ... ok
+test_chunks_arrivals_and_decode_priority_match_full_recompute_trajectory (test_chunk_pipeline.ChunkPipelineTests.test_chunks_arrivals_and_decode_priority_match_full_recompute_trajectory) ... ok
+test_invalid_partial_sentinel_is_rejected_before_cpu_progress_commit (test_chunk_pipeline.ChunkPipelineTests.test_invalid_partial_sentinel_is_rejected_before_cpu_progress_commit) ... ok
+test_partial_host_error_and_failed_drain_keep_progress_and_last_use (test_chunk_pipeline.ChunkPipelineTests.test_partial_host_error_and_failed_drain_keep_progress_and_last_use) ... ok
+test_partial_sample_cannot_be_used_as_a_decode_source (test_chunk_pipeline.ChunkPipelineTests.test_partial_sample_cannot_be_used_as_a_decode_source) ... ok
+test_partial_sentinel_and_sampler_indices_are_prepared_before_forward (test_chunk_pipeline.ChunkPipelineTests.test_partial_sentinel_and_sampler_indices_are_prepared_before_forward) ... ok
+test_whole_prompt_and_invalid_budget_rejected_before_execution (test_chunk_pipeline.ChunkPipelineTests.test_whole_prompt_and_invalid_budget_rejected_before_execution) ... ok
+test_an_occupied_runner_is_rejected_without_clearing_its_state (test_decode_pipeline.DecodePipelineTests.test_an_occupied_runner_is_rejected_without_clearing_its_state) ... ok
+test_device_input_override_rejects_wrong_shapes_and_prefill (test_decode_pipeline.DecodePipelineTests.test_device_input_override_rejects_wrong_shapes_and_prefill) ... ok
+test_failed_drain_keeps_both_rounds_and_prevents_runner_reuse (test_decode_pipeline.DecodePipelineTests.test_failed_drain_keeps_both_rounds_and_prevents_runner_reuse) ... ok
+test_forward_error_keeps_buffers_until_drain_and_then_cleans (test_decode_pipeline.DecodePipelineTests.test_forward_error_keeps_buffers_until_drain_and_then_cleans) ... ok
+test_host_callback_failure_drains_a_later_forward_before_reuse (test_decode_pipeline.DecodePipelineTests.test_host_callback_failure_drains_a_later_forward_before_reuse) ... ok
+test_invalid_fixed_workload_is_rejected_before_any_submission (test_decode_pipeline.DecodePipelineTests.test_invalid_fixed_workload_is_rejected_before_any_submission) ... ok
+test_next_forward_does_not_read_or_upload_a_previous_host_token (test_decode_pipeline.DecodePipelineTests.test_next_forward_does_not_read_or_upload_a_previous_host_token) ... ok
+test_one_token_tail_and_reusing_the_same_runner (test_decode_pipeline.DecodePipelineTests.test_one_token_tail_and_reusing_the_same_runner) ... ok
+test_reordered_device_continuation_matches_synchronous_greedy_and_logits (test_decode_pipeline.DecodePipelineTests.test_reordered_device_continuation_matches_synchronous_greedy_and_logits) ... ok
+test_abort_discards_existing_prefixes_and_preserves_waiting_requests (test_deferred_engine.DeferredEngineTests.test_abort_discards_existing_prefixes_and_preserves_waiting_requests) ... ok
+test_bad_results_fail_whole_batch_and_leave_waiting_work_intact (test_deferred_engine.DeferredEngineTests.test_bad_results_fail_whole_batch_and_leave_waiting_work_intact) ... ok
+test_cancel_in_flight_holds_slots_then_new_request_reuses_them (test_deferred_engine.DeferredEngineTests.test_cancel_in_flight_holds_slots_then_new_request_reuses_them) ... ok
+test_cancel_waiting_and_partial_request_during_a_batch (test_deferred_engine.DeferredEngineTests.test_cancel_waiting_and_partial_request_during_a_batch) ... ok
+test_default_synchronous_engine_rejects_split_launch (test_deferred_engine.DeferredEngineTests.test_default_synchronous_engine_rejects_split_launch) ... ok
+test_eos_releases_only_after_its_result_and_cancelled_eos_stays_cancelled (test_deferred_engine.DeferredEngineTests.test_eos_releases_only_after_its_result_and_cancelled_eos_stays_cancelled) ... ok
+test_generated_arrivals_and_midflight_cancels_match_full_history (test_deferred_engine.DeferredEngineTests.test_generated_arrivals_and_midflight_cancels_match_full_history) ... ok
+test_launch_failure_with_safe_or_failed_drain (test_deferred_engine.DeferredEngineTests.test_launch_failure_with_safe_or_failed_drain) ... ok
+test_progress_only_commits_on_finish_and_pending_blocks_another_launch (test_deferred_engine.DeferredEngineTests.test_progress_only_commits_on_finish_and_pending_blocks_another_launch) ... ok
+test_wait_and_drain_failure_keep_slots_until_explicit_successful_abort (test_deferred_engine.DeferredEngineTests.test_wait_and_drain_failure_keep_slots_until_explicit_successful_abort) ... ok
+test_cancel_drops_one_output_and_reclaims_only_after_commit (test_deferred_runner.DeferredRunnerTests.test_cancel_drops_one_output_and_reclaims_only_after_commit) ... ok
+test_close_abandons_the_whole_batch_and_is_idempotent (test_deferred_runner.DeferredRunnerTests.test_close_abandons_the_whole_batch_and_is_idempotent) ... ok
+test_engine_invalid_device_results_do_not_commit_any_request (test_deferred_runner.DeferredRunnerTests.test_engine_invalid_device_results_do_not_commit_any_request) ... ok
+test_engine_lifecycle_matches_sync_with_real_hybrid_cache (test_deferred_runner.DeferredRunnerTests.test_engine_lifecycle_matches_sync_with_real_hybrid_cache) ... ok
+test_engine_retains_failed_launch_and_wait_until_safe_abort (test_deferred_runner.DeferredRunnerTests.test_engine_retains_failed_launch_and_wait_until_safe_abort) ... ok
+test_error_after_cache_writes_drains_then_clears_only_this_batch (test_deferred_runner.DeferredRunnerTests.test_error_after_cache_writes_drains_then_clears_only_this_batch) ... ok
+test_failed_drain_keeps_buffers_and_blocks_reuse (test_deferred_runner.DeferredRunnerTests.test_failed_drain_keeps_buffers_and_blocks_reuse) ... ok
+test_index_upload_failure_keeps_existing_prefix_before_any_model_write (test_deferred_runner.DeferredRunnerTests.test_index_upload_failure_keeps_existing_prefix_before_any_model_write) ... ok
+test_invalid_plan_does_not_destroy_an_existing_prefix (test_deferred_runner.DeferredRunnerTests.test_invalid_plan_does_not_destroy_an_existing_prefix) ... ok
+test_mixed_chunks_decode_and_reordering_match_synchronous_runner (test_deferred_runner.DeferredRunnerTests.test_mixed_chunks_decode_and_reordering_match_synchronous_runner) ... ok
+test_partial_prefill_and_prefixes_commit_only_on_result (test_deferred_runner.DeferredRunnerTests.test_partial_prefill_and_prefixes_commit_only_on_result) ... ok
+test_sampler_index_upload_precedes_forward_and_partial_batches_skip_it (test_deferred_runner.DeferredRunnerTests.test_sampler_index_upload_precedes_forward_and_partial_batches_skip_it) ... ok
+test_text_preparation_orders_match_with_real_model_and_hybrid_cache (test_deferred_runner.DeferredRunnerTests.test_text_preparation_orders_match_with_real_model_and_hybrid_cache) ... ok
+test_wait_error_keeps_ownership_and_invalid_results_never_partially_commit (test_deferred_runner.DeferredRunnerTests.test_wait_error_keeps_ownership_and_invalid_results_never_partially_commit) ... ok
+test_cached_history_matches_full_recomputation (test_engine.EngineTests.test_cached_history_matches_full_recomputation) ... ok
+test_cancel_waiting_and_running_then_reuse (test_engine.EngineTests.test_cancel_waiting_and_running_then_reuse) ... ok
+test_eos_stops_at_prefill_or_decode (test_engine.EngineTests.test_eos_stops_at_prefill_or_decode) ... ok
+test_invalid_requests_do_not_block_the_queue (test_engine.EngineTests.test_invalid_requests_do_not_block_the_queue) ... ok
+test_invalid_runner_output_fails_without_committing (test_engine.EngineTests.test_invalid_runner_output_fails_without_committing) ... ok
+test_prefill_then_decode_and_fifo (test_engine.EngineTests.test_prefill_then_decode_and_fifo) ... ok
+test_runner_error_releases_slots_and_preserves_waiting_request (test_engine.EngineTests.test_runner_error_releases_slots_and_preserves_waiting_request) ... ok
+test_ownership_capacity_and_reuse (test_engine.SlotPoolTests.test_ownership_capacity_and_reuse) ... ok
+test_budget_reject_and_abort_do_not_change_active_placement (test_eplb_control.EPLBControlTests.test_budget_reject_and_abort_do_not_change_active_placement) ... ok
+test_commit_waits_for_inflight_batches_and_preserves_old_version (test_eplb_control.EPLBControlTests.test_commit_waits_for_inflight_batches_and_preserves_old_version) ... ok
+test_idle_prepare_returns_committed_version (test_eplb_control.EPLBControlTests.test_idle_prepare_returns_committed_version) ... ok
+test_invalid_duplicate_batches_and_unknown_end_are_rejected (test_eplb_control.EPLBControlTests.test_invalid_duplicate_batches_and_unknown_end_are_rejected) ... ok
+test_invalid_expert_sets_leave_state_untouched (test_eplb_control.EPLBControlTests.test_invalid_expert_sets_leave_state_untouched) ... ok
+test_versions_cannot_be_edited_through_aliases (test_eplb_control.EPLBControlTests.test_versions_cannot_be_edited_through_aliases) ... ok
+test_changed_or_failed_report_is_rejected (test_evidence.EvidenceTests.test_changed_or_failed_report_is_rejected) ... ok
+test_changed_source_is_rejected (test_evidence.EvidenceTests.test_changed_source_is_rejected) ... ok
+test_immutable_history_does_not_certify_changed_working_source (test_evidence.EvidenceTests.test_immutable_history_does_not_certify_changed_working_source) ... ok
+test_matching_source_accepts_checkout_line_endings (test_evidence.EvidenceTests.test_matching_source_accepts_checkout_line_endings) ... ok
+test_moving_revision_names_are_rejected (test_evidence.EvidenceTests.test_moving_revision_names_are_rejected) ... ok
+test_round_robin_deferred_completes_and_cleans (test_fair_deferred.FairDeferredTests.test_round_robin_deferred_completes_and_cleans) ... ok
+test_every_round_robin_step_matches_full_prefix_logits (test_fair_logits.FairLogitsTests.test_every_round_robin_step_matches_full_prefix_logits) ... ok
+test_admit_first_separates_admission_from_share (test_fair_schedule.FairScheduleTests.test_admit_first_separates_admission_from_share) ... ok
+test_backfill_uses_unused_budget_without_duplicate_steps (test_fair_schedule.FairScheduleTests.test_backfill_uses_unused_budget_without_duplicate_steps) ... ok
+test_cancellation_eos_and_capacity_with_round_robin (test_fair_schedule.FairScheduleTests.test_cancellation_eos_and_capacity_with_round_robin) ... ok
+test_decode_still_gets_one_token_before_round_robin_prefills (test_fair_schedule.FairScheduleTests.test_decode_still_gets_one_token_before_round_robin_prefills) ... ok
+test_fair_admits_a_waiting_request_before_the_running_long_prefill (test_fair_schedule.FairScheduleTests.test_fair_admits_a_waiting_request_before_the_running_long_prefill) ... ok
+test_invalid_policy_and_non_chunked_combinations_are_rejected (test_fair_schedule.FairScheduleTests.test_invalid_policy_and_non_chunked_combinations_are_rejected) ... ok
+test_malformed_round_robin_batch_fails_without_committing (test_fair_schedule.FairScheduleTests.test_malformed_round_robin_batch_fails_without_committing) ... ok
+test_prefill_share_rotates_and_stays_contiguous (test_fair_schedule.FairScheduleTests.test_prefill_share_rotates_and_stays_contiguous) ... ok
+test_fixed_members_keep_identical_plans_work_and_outputs (test_first_result.FirstResultTests.test_fixed_members_keep_identical_plans_work_and_outputs) ... ok
+test_plan_mismatch_is_preserved_before_stopping (test_first_result.FirstResultTests.test_plan_mismatch_is_preserved_before_stopping) ... ok
+test_repetition_limit_is_checked_before_loading (test_first_result.FirstResultTests.test_repetition_limit_is_checked_before_loading) ... ok
+test_admit_first_effective_and_plan (test_generate_policy.GeneratePolicyTests.test_admit_first_effective_and_plan) ... ok
+test_backfill_label_reaches_engine_and_plan (test_generate_policy.GeneratePolicyTests.test_backfill_label_reaches_engine_and_plan) ... ok
+test_batch_paths_accept_policies (test_generate_policy.GeneratePolicyTests.test_batch_paths_accept_policies) ... ok
+test_default_is_fifo (test_generate_policy.GeneratePolicyTests.test_default_is_fifo) ... ok
+test_effective_engine_config_and_plan (test_generate_policy.GeneratePolicyTests.test_effective_engine_config_and_plan) ... ok
+test_unsupported_paths_are_rejected (test_generate_policy.GeneratePolicyTests.test_unsupported_paths_are_rejected) ... usage: python -m unittest [-h] --model MODEL [--device DEVICE]
+                          [--dtype {float32,bfloat16}] [--prompt PROMPT]
+                          [--max-new-tokens MAX_NEW_TOKENS]
+                          [--cache-capacity CACHE_CAPACITY]
+                          [--max-num-seqs MAX_NUM_SEQS]
+                          [--max-batched-tokens MAX_BATCHED_TOKENS] [--raw]
+                          [--thinking] [--chunked-prefill]
+                          [--prefill-policy {fifo,admit_first,round_robin,round_robin_backfill}]
+                          [--deferred | --pipeline | --speculative | --single]
+                          [--draft-model DRAFT_MODEL]
+                          [--draft-width DRAFT_WIDTH]
+                          [--temperature TEMPERATURE] [--seed SEED]
+                          [--top-k TOP_K] [--top-p TOP_P] [--check-greedy]
+                          [--output OUTPUT] [--stream]
+                          [--cancel-after-tokens CANCEL_AFTER_TOKENS]
+                          [--prepare-during-step] [--stagger-prompts]
+                          [--trace-rounds]
+python -m unittest: error: --prefill-policy requires the batch text path; pipeline/single/speculative do not use it
+usage: python -m unittest [-h] --model MODEL [--device DEVICE]
+                          [--dtype {float32,bfloat16}] [--prompt PROMPT]
+                          [--max-new-tokens MAX_NEW_TOKENS]
+                          [--cache-capacity CACHE_CAPACITY]
+                          [--max-num-seqs MAX_NUM_SEQS]
+                          [--max-batched-tokens MAX_BATCHED_TOKENS] [--raw]
+                          [--thinking] [--chunked-prefill]
+                          [--prefill-policy {fifo,admit_first,round_robin,round_robin_backfill}]
+                          [--deferred | --pipeline | --speculative | --single]
+                          [--draft-model DRAFT_MODEL]
+                          [--draft-width DRAFT_WIDTH]
+                          [--temperature TEMPERATURE] [--seed SEED]
+                          [--top-k TOP_K] [--top-p TOP_P] [--check-greedy]
+                          [--output OUTPUT] [--stream]
+                          [--cancel-after-tokens CANCEL_AFTER_TOKENS]
+                          [--prepare-during-step] [--stagger-prompts]
+                          [--trace-rounds]
+python -m unittest: error: --prefill-policy requires the batch text path; pipeline/single/speculative do not use it
+usage: python -m unittest [-h] --model MODEL [--device DEVICE]
+                          [--dtype {float32,bfloat16}] [--prompt PROMPT]
+                          [--max-new-tokens MAX_NEW_TOKENS]
+                          [--cache-capacity CACHE_CAPACITY]
+                          [--max-num-seqs MAX_NUM_SEQS]
+                          [--max-batched-tokens MAX_BATCHED_TOKENS] [--raw]
+                          [--thinking] [--chunked-prefill]
+                          [--prefill-policy {fifo,admit_first,round_robin,round_robin_backfill}]
+                          [--deferred | --pipeline | --speculative | --single]
+                          [--draft-model DRAFT_MODEL]
+                          [--draft-width DRAFT_WIDTH]
+                          [--temperature TEMPERATURE] [--seed SEED]
+                          [--top-k TOP_K] [--top-p TOP_P] [--check-greedy]
+                          [--output OUTPUT] [--stream]
+                          [--cancel-after-tokens CANCEL_AFTER_TOKENS]
+                          [--prepare-during-step] [--stagger-prompts]
+                          [--trace-rounds]
+python -m unittest: error: --prefill-policy requires --chunked-prefill
+ok
+test_group_quantized_cache_roundtrip_and_runner (test_kv_quant.KvQuantTests.test_group_quantized_cache_roundtrip_and_runner) ... ok
+test_quantized_runner_uses_int8_storage_and_still_generates (test_kv_quant.KvQuantTests.test_quantized_runner_uses_int8_storage_and_still_generates) ... ok
+test_roundtrip_error_is_bounded_by_half_a_scale (test_kv_quant.KvQuantTests.test_roundtrip_error_is_bounded_by_half_a_scale) ... ok
+test_evidence (test_longbench_kv.LongBenchTests.test_evidence) ... ok
+test_middle (test_longbench_kv.LongBenchTests.test_middle) ... ok
+test_official (test_longbench_kv.LongBenchTests.test_official) ... skipped 'requires LongBench inputs'
+test_invalid_parameters (test_lookup_draft.LookupDraftTests.test_invalid_parameters) ... ok
+test_longest_match_before_latest_occurrence_and_short_tail (test_lookup_draft.LookupDraftTests.test_longest_match_before_latest_occurrence_and_short_tail) ... ok
+test_no_match_and_zero_width_do_not_invent_candidates (test_lookup_draft.LookupDraftTests.test_no_match_and_zero_width_do_not_invent_candidates) ... ok
+test_proposals_are_always_committed_contiguous_tokens (test_lookup_draft.LookupDraftTests.test_proposals_are_always_committed_contiguous_tokens) ... ok
+test_demo_runs_greedy_baseline_after_lookup (test_lookup_draft.LookupModelTests.test_demo_runs_greedy_baseline_after_lookup) ... ok
+test_lookup_and_abstention_match_greedy_for_both_cache_types (test_lookup_draft.LookupModelTests.test_lookup_and_abstention_match_greedy_for_both_cache_types) ... ok
+test_oversized_draft_still_fails_and_releases_slots (test_lookup_draft.LookupModelTests.test_oversized_draft_still_fails_and_releases_slots) ... ok
+test_cache_matches_full_recomputation_after_dirty_slot_reuse (test_model.ModelTests.test_cache_matches_full_recomputation_after_dirty_slot_reuse) ... ok
+test_causal_prefix_is_unchanged_by_future_tokens (test_model.ModelTests.test_causal_prefix_is_unchanged_by_future_tokens) ... ok
+test_engine_greedy_generation_matches_reference_and_reclaims_slots (test_model.ModelTests.test_engine_greedy_generation_matches_reference_and_reclaims_slots) ... ok
+test_local_safetensors_loading_and_missing_weight_rejection (test_model.ModelTests.test_local_safetensors_loading_and_missing_weight_rejection) ... ok
+test_prefill_and_decode_match_reference_with_noncontiguous_slots (test_model.ModelTests.test_prefill_and_decode_match_reference_with_noncontiguous_slots) ... ok
+test_rejects_unsupported_architecture_options (test_model.ModelTests.test_rejects_unsupported_architecture_options) ... ok
+test_rejects_unwritten_prefix_wrong_request_and_slot_aliasing (test_model.ModelTests.test_rejects_unwritten_prefix_wrong_request_and_slot_aliasing) ... ok
+test_sharded_loading_and_index_path_validation (test_model.ModelTests.test_sharded_loading_and_index_path_validation) ... ok
+test_both_models_align_with_cold_state_and_greedy (test_model_draft.ModelDraftTests.test_both_models_align_with_cold_state_and_greedy) ... ok
+test_draft_or_target_failure_drains_both_caches_before_release (test_model_draft.ModelDraftTests.test_draft_or_target_failure_drains_both_caches_before_release) ... ok
+test_eos_and_commit_callback_cleanup (test_model_draft.ModelDraftTests.test_eos_and_commit_callback_cleanup) ... ok
+test_explicit_rejection_restores_draft_branch (test_model_draft.ModelDraftTests.test_explicit_rejection_restores_draft_branch) ... ok
+test_failed_draft_drain_keeps_slots_owned (test_model_draft.ModelDraftTests.test_failed_draft_drain_keeps_slots_owned) ... ok
+test_invalid_prefix_and_capacity (test_model_draft.ModelDraftTests.test_invalid_prefix_and_capacity) ... ok
+test_observer_failure_or_interrupt_requires_close_but_bad_input_can_retry (test_model_draft.ModelDraftTests.test_observer_failure_or_interrupt_requires_close_but_bad_input_can_retry) ... ok
+test_partial_forward_failure_cannot_reuse_draft_state (test_model_draft.ModelDraftTests.test_partial_forward_failure_cannot_reuse_draft_state) ... ok
+test_single_candidate_acceptance_and_rejection_need_no_snapshot (test_model_draft.ModelDraftTests.test_single_candidate_acceptance_and_rejection_need_no_snapshot) ... ok
+test_width_changes_resolve_old_branch_before_skipping_snapshot (test_model_draft.ModelDraftTests.test_width_changes_resolve_old_branch_before_skipping_snapshot) ... ok
+test_identical_files_and_special_ids_required (test_model_draft.TokenizerContractTests.test_identical_files_and_special_ids_required) ... ok
+test_missing_and_one_sided_optional_files_rejected (test_model_draft.TokenizerContractTests.test_missing_and_one_sided_optional_files_rejected) ... ok
+test_grouped_commits_keep_zero_gaps_and_include_final_cleanup (test_model_draft_demo.CommitMetricsTests.test_grouped_commits_keep_zero_gaps_and_include_final_cleanup) ... ok
+test_checks_and_paired_trials_account_for_both_models (test_model_draft_demo.ModelDraftDemoTests.test_checks_and_paired_trials_account_for_both_models) ... ok
+test_cleanup_failure_after_generation_keeps_observed_target_release (test_model_draft_demo.ModelDraftDemoTests.test_cleanup_failure_after_generation_keeps_observed_target_release) ... ok
+test_different_model_work_stops_comparison_before_warmup (test_model_draft_demo.ModelDraftDemoTests.test_different_model_work_stops_comparison_before_warmup) ... ok
+test_failed_reference_is_saved_and_stops_before_timing (test_model_draft_demo.ModelDraftDemoTests.test_failed_reference_is_saved_and_stops_before_timing) ... ok
+test_forward_failure_records_role_and_attempted_work (test_model_draft_demo.ModelDraftDemoTests.test_forward_failure_records_role_and_attempted_work) ... ok
+test_generation_and_cleanup_errors_both_survive_in_report (test_model_draft_demo.ModelDraftDemoTests.test_generation_and_cleanup_errors_both_survive_in_report) ... ok
+test_interrupt_is_saved_after_draft_cleanup_without_starting_timings (test_model_draft_demo.ModelDraftDemoTests.test_interrupt_is_saved_after_draft_cleanup_without_starting_timings) ... ok
+test_snapshot_comparison_keeps_model_work_and_swaps_order (test_model_draft_demo.ModelDraftDemoTests.test_snapshot_comparison_keeps_model_work_and_swaps_order) ... ok
+test_acceptance_and_single_candidate_snapshot_comparison_remain_observable (test_model_draft_trace.DraftTraceTests.test_acceptance_and_single_candidate_snapshot_comparison_remain_observable) ... ok
+test_natural_rejection_trace_preserves_all_outputs_state_and_model_work (test_model_draft_trace.DraftTraceTests.test_natural_rejection_trace_preserves_all_outputs_state_and_model_work) ... ok
+test_final_output_is_not_described_as_another_pending_input (test_model_draft_trace.TraceInterfaceTests.test_final_output_is_not_described_as_another_pending_input) ... ok
+test_incompatible_modes_fail_before_model_import (test_model_draft_trace.TraceInterfaceTests.test_incompatible_modes_fail_before_model_import) ... ok
+test_eplb_reduces_imbalance_without_changing_outputs (test_moe_eplb.MoeEplbTests.test_eplb_reduces_imbalance_without_changing_outputs) ... ok
+test_grouped_forward_matches_per_token_reference (test_moe_eplb.MoeEplbTests.test_grouped_forward_matches_per_token_reference) ... ok
+test_placement_and_simulation_validation (test_moe_eplb.MoeEplbTests.test_placement_and_simulation_validation) ... ok
+test_scaled_rebalance_balances_and_reports_moves (test_moe_eplb.MoeEplbTests.test_scaled_rebalance_balances_and_reports_moves) ... ok
+test_paired_stats (test_moe_exchange.ExchangeTests.test_paired_stats) ... ok
+test_reverse_order_and_mismatched_metadata (test_moe_exchange.ExchangeTests.test_reverse_order_and_mismatched_metadata) ... ok
+test_faults (test_moe_lifecycle.Lifecycle.test_faults) ... 第 1 轮：['req-0']；输出=[None]；提交前进度不变=True
+第 2 轮：['req-0', 'req-1']；输出=[6, 9]；提交前进度不变=True
+第 3 轮：['req-0', 'req-1']；输出=[None, 9]；提交前进度不变=True
+第 4 轮：['req-1', 'req-2']；输出=[9, 9]；提交前进度不变=True
+第 5 轮：['req-1', 'req-2']；输出=[9, 9]；提交前进度不变=True
+第 6 轮：['req-3']；输出=[9]；提交前进度不变=True
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+ok
+test_empty_rank_and_replica_trace (test_moe_placement.MoEPlacementTests.test_empty_rank_and_replica_trace) ... ok
+test_placement_dispatch_matches_reference_and_wrong_replica_changes_output (test_moe_placement.MoEPlacementTests.test_placement_dispatch_matches_reference_and_wrong_replica_changes_output) ... ok
+test_cancelled_result_waits_for_recorded_last_use (test_npu_events.NpuEventTests.test_cancelled_result_waits_for_recorded_last_use) ... ok
+test_host_buffer_is_unreadable_until_d2h_and_closed_afterwards (test_npu_events.NpuEventTests.test_host_buffer_is_unreadable_until_d2h_and_closed_afterwards) ... ok
+test_record_failure_stays_unrecorded_and_wait_orders_the_stream (test_npu_events.NpuEventTests.test_record_failure_stays_unrecorded_and_wait_orders_the_stream) ... ok
+test_sync_error_propagates_without_reclaiming_and_bad_output_is_rejected (test_npu_events.NpuEventTests.test_sync_error_propagates_without_reclaiming_and_bad_output_is_rejected) ... ok
+test_unrecorded_true_is_not_completion (test_npu_events.NpuEventTests.test_unrecorded_true_is_not_completion) ... ok
+test_export_copies_only_the_computed_prefix (test_pd.PdTests.test_export_copies_only_the_computed_prefix) ... ok
+test_imported_state_matches_local_prefill_and_decode (test_pd.PdTests.test_imported_state_matches_local_prefill_and_decode) ... ok
+test_int8_bytes_and_scales_follow_destination_slots (test_pd_codec.PdCodecTests.test_int8_bytes_and_scales_follow_destination_slots) ... ok
+test_reject_malformed_scale_before_import (test_pd_codec.PdCodecTests.test_reject_malformed_scale_before_import) ... ok
+test_roundtrip_and_malformed_packets (test_pd_codec.PdCodecTests.test_roundtrip_and_malformed_packets) ... ok
+test_report_requires_four_devices (test_pd_colocated.ColocatedShapeTests.test_report_requires_four_devices) ... ok
+test_balances_prefill_requests_and_releases_owner (test_pd_prefill_proxy.RoutedPrefillProxyTests.test_balances_prefill_requests_and_releases_owner) ... ok
+test_failed_prefill_isolated (test_pd_prefill_proxy.RoutedPrefillProxyTests.test_failed_prefill_isolated) ... ok
+test_process_exit_and_fault_order (test_pd_process_matrix.ProcessMatrix.test_process_exit_and_fault_order) ... skipped 'requires two NPUs and PD_MODEL'
+test_failed_process_isolated_and_request_fails_over (test_pd_process_proxy.RoutedDecodeProxyTests.test_failed_process_isolated_and_request_fails_over) ... ok
+test_no_capacity_becomes_reserved_rejection_and_events_are_tagged (test_pd_process_proxy.RoutedDecodeProxyTests.test_no_capacity_becomes_reserved_rejection_and_events_are_tagged) ... ok
+test_routes_and_releases_through_selected_process (test_pd_process_proxy.RoutedDecodeProxyTests.test_routes_and_releases_through_selected_process) ... ok
+test_failed_worker_isolated_and_requests_fail_over (test_pd_router.PDDecodeRouterTests.test_failed_worker_isolated_and_requests_fail_over) ... ok
+test_filters_workers_without_capacity (test_pd_router.PDDecodeRouterTests.test_filters_workers_without_capacity) ... ok
+test_release_restores_capacity_and_is_idempotent (test_pd_router.PDDecodeRouterTests.test_release_restores_capacity_and_is_idempotent) ... ok
+test_routes_to_least_used_healthy_worker (test_pd_router.PDDecodeRouterTests.test_routes_to_least_used_healthy_worker) ... ok
+test_unknown_worker_and_invalid_capacity_are_rejected (test_pd_router.PDDecodeRouterTests.test_unknown_worker_and_invalid_capacity_are_rejected) ... ok
+test_all_expected_cancellations_can_pass_without_output_claims (test_pd_runtime.PdAllCancelledTests.test_all_expected_cancellations_can_pass_without_output_claims) ... ok
+test_decode_runner_failure_marks_request_failed_and_reclaims (test_pd_runtime.PdBoundaryFailureTests.test_decode_runner_failure_marks_request_failed_and_reclaims) ... ok
+test_budget_admission_and_drain_without_double_count (test_pd_runtime.PdBoundaryTests.test_budget_admission_and_drain_without_double_count) ... ok
+test_decode_capacity_and_duplicate_reservations_are_rejected (test_pd_runtime.PdBoundaryTests.test_decode_capacity_and_duplicate_reservations_are_rejected) ... ok
+test_max_new_one_and_first_token_eos (test_pd_runtime.PdBoundaryTests.test_max_new_one_and_first_token_eos) ... ok
+test_cancelled_request_keeps_budget_until_ack_then_next_proceeds (test_pd_runtime.PdCancelBudgetTests.test_cancelled_request_keeps_budget_until_ack_then_next_proceeds) ... ok
+test_cancel_before_arrival_never_submits (test_pd_runtime.PdCancelOrderingTests.test_cancel_before_arrival_never_submits) ... ok
+test_event_table_isolates_cancelling_requests (test_pd_runtime.PdCancelOrderingTests.test_event_table_isolates_cancelling_requests) ... ok
+test_import_failure_with_sync_failure_isolates_resources (test_pd_runtime.PdCancelOrderingTests.test_import_failure_with_sync_failure_isolates_resources) ... ok
+test_copy_failure_after_first_write_does_not_set_prefix (test_pd_runtime.PdPartialImportTests.test_copy_failure_after_first_write_does_not_set_prefix) ... ok
+test_release_gate_keeps_staging_budget_until_ack (test_pd_runtime.PdReleaseBudgetTests.test_release_gate_keeps_staging_budget_until_ack) ... ok
+test_cancel_before_or_during_transfer_cleans_both_sides (test_pd_runtime.PdRuntimeTests.test_cancel_before_or_during_transfer_cleans_both_sides) ... ok
+test_import_rejects_bad_state_and_decodes_on_noncontiguous_slots (test_pd_runtime.PdRuntimeTests.test_import_rejects_bad_state_and_decodes_on_noncontiguous_slots) ... ok
+test_multiple_requests_match_local_reference_and_clean (test_pd_runtime.PdRuntimeTests.test_multiple_requests_match_local_reference_and_clean) ... ok
+test_cancelling_retry_is_blocked (test_pd_runtime.PdUnsafeWorkerTests.test_cancelling_retry_is_blocked) ... ok
+test_unsafe_decode_rejects_later_reserve (test_pd_runtime.PdUnsafeWorkerTests.test_unsafe_decode_rejects_later_reserve) ... ok
+test_unsafe_failure_promotes_worker_health (test_pd_runtime.PdUnsafeWorkerTests.test_unsafe_failure_promotes_worker_health) ... ok
+test_1p3d_filters_full_targets (test_pd_topology.TopologyControllerTests.test_1p3d_filters_full_targets) ... ok
+test_2p1d_balances_prefill_and_single_decode (test_pd_topology.TopologyControllerTests.test_2p1d_balances_prefill_and_single_decode) ... ok
+test_2p2d_routes_capacity_and_failover (test_pd_topology.TopologyControllerTests.test_2p2d_routes_capacity_and_failover) ... ok
+test_4colocated_has_four_prefill_targets (test_pd_topology.TopologyControllerTests.test_4colocated_has_four_prefill_targets) ... ok
+test_all_topologies_pass_control_plane_with_two_devices_blocked_physical (test_pd_topology_matrix.TopologyMatrixTests.test_all_topologies_pass_control_plane_with_two_devices_blocked_physical) ... ok
+test_four_devices_unblocks_topology_preflight (test_pd_topology_matrix.TopologyMatrixTests.test_four_devices_unblocks_topology_preflight) ... ok
+test_waiting_request_reuses_finished_requests_slots_and_matches_whole_prompts (test_pipeline_demo.PipelineDemoTests.test_waiting_request_reuses_finished_requests_slots_and_matches_whole_prompts) ... ok
+test_default_and_existing_deferred_options_keep_their_meaning (test_pipeline_text.GenerationArgumentsTests.test_default_and_existing_deferred_options_keep_their_meaning) ... ok
+test_invalid_pipeline_options_fail_before_model_import_or_loading (test_pipeline_text.GenerationArgumentsTests.test_invalid_pipeline_options_fail_before_model_import_or_loading) ... ok
+test_chat_template_and_eos_apply_to_initial_and_later_prompts (test_pipeline_text.PipelineTextTests.test_chat_template_and_eos_apply_to_initial_and_later_prompts) ... ok
+test_eager_and_staggered_text_paths_match_sync_outputs_and_observe_releases (test_pipeline_text.PipelineTextTests.test_eager_and_staggered_text_paths_match_sync_outputs_and_observe_releases) ... ok
+test_empty_input_does_not_start_a_pipeline (test_pipeline_text.PipelineTextTests.test_empty_input_does_not_start_a_pipeline) ... ok
+test_eos_lookahead_logits_have_an_independent_full_prompt_reference (test_pipeline_text.PipelineTextTests.test_eos_lookahead_logits_have_an_independent_full_prompt_reference) ... ok
+test_main_uses_the_pipeline_and_prints_the_same_final_text (test_pipeline_text.PipelineTextTests.test_main_uses_the_pipeline_and_prints_the_same_final_text) ... ok
+test_tail_callback_submits_every_text_even_when_each_generates_one_token (test_pipeline_text.PipelineTextTests.test_tail_callback_submits_every_text_even_when_each_generates_one_token) ... ok
+test_text_or_observer_failure_drains_before_runner_reuse (test_pipeline_text.PipelineTextTests.test_text_or_observer_failure_drains_before_runner_reuse) ... ok
+test_invalid_position_budget_and_discontinuous_issue_are_rejected (test_planning.PlanningTests.test_invalid_position_budget_and_discontinuous_issue_are_rejected) ... ok
+test_issued_progress_is_separate_from_cpu_commit (test_planning.PlanningTests.test_issued_progress_is_separate_from_cpu_commit) ... ok
+test_partial_final_and_decode_share_one_step_shape (test_planning.PlanningTests.test_partial_final_and_decode_share_one_step_shape) ... ok
+test_decimal_clock_and_union_do_not_double_count_parallel_activity (test_prepare_trace.PrepareTraceTests.test_decimal_clock_and_union_do_not_double_count_parallel_activity) ... ok
+test_duration_rounding_is_limited_to_one_printed_nanosecond (test_prepare_trace.PrepareTraceTests.test_duration_rounding_is_limited_to_one_printed_nanosecond) ... ok
+test_missing_markers_or_wrong_device_clock_are_rejected (test_prepare_trace.PrepareTraceTests.test_missing_markers_or_wrong_device_clock_are_rejected) ... ok
+test_sampler_markers_identify_position_and_reject_ambiguous_ranges (test_prepare_trace.PrepareTraceTests.test_sampler_markers_identify_position_and_reject_ambiguous_ranges) ... ok
+test_zero_overlap_is_a_valid_observation (test_prepare_trace.PrepareTraceTests.test_zero_overlap_is_a_valid_observation) ... ok
+test_actual_counts_and_common_window (test_prof_baseline.BaselineTests.test_actual_counts_and_common_window) ... ok
+test_invalid_delivery (test_prof_baseline.BaselineTests.test_invalid_delivery) ... ok
+test_reference_mismatch (test_prof_baseline.BaselineTests.test_reference_mismatch) ... ok
+test_repetitions (test_prof_baseline.BaselineTests.test_repetitions) ... ok
+test_single_output (test_prof_baseline.BaselineTests.test_single_output) ... ok
+test_synchronous_batch_clock (test_prof_baseline.BaselineTests.test_synchronous_batch_clock) ... ok
+test_archived_series (test_prof_precision_report.PrecisionAuditTests.test_archived_series) ... ok
+test_invalid_evidence (test_prof_precision_report.PrecisionAuditTests.test_invalid_evidence) ... ok
+test_light_mode_is_deterministic_with_fake_clock (test_profiling.ProfilingTests.test_light_mode_is_deterministic_with_fake_clock) ... ok
+test_off_mode_has_no_events_and_preserves_exception (test_profiling.ProfilingTests.test_off_mode_has_no_events_and_preserves_exception) ... ok
+test_write_is_machine_readable_and_timeline_degrades (test_profiling.ProfilingTests.test_write_is_machine_readable_and_timeline_degrades) ... [2026-12-19 08:04:46] [WARNING] [183523] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-19 08:04:46] [WARNING] [183523] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-19 08:04:46] [WARNING] [183523] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-19 08:04:47] [INFO] [184357] profiler.py: Start parsing profiling data in sync mode at: /workspace/deepinfer/nano-final-integration/export_only_prof_dir/npu1-11_183523_20261219080446730_ascend_pt
+|/-[2026-12-19 08:04:49] [INFO] [184366] profiler.py: CANN profiling data parsed in a total time of 0:00:02.022226
+[2026-12-19 08:04:50] [ERROR] [184357] profiler.py: Task [CANNTimelineParser] run failed.
+[2026-12-19 08:04:50] [ERROR] [184357] profiler.py: Task [TraceViewParser] run failed.
+[2026-12-19 08:04:50] [INFO] [184357] profiler.py: All profiling data parsed in a total time of 0:00:02.631936
+ok
+test_cleanup (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_cleanup) ... ok
+test_delivery (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_delivery) ... ok
+test_duplicate (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_duplicate) ... ok
+test_execution (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_execution) ... ok
+test_exit (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_exit) ... ok
+test_missing (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_missing) ... ok
+test_mixed (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_mixed) ... ok
+test_rank1_layer (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_rank1_layer) ... ok
+test_rank1_prefix (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_rank1_prefix) ... ok
+test_skipped (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_skipped) ... ok
+test_three_state_statuses (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_three_state_statuses) ... ok
+test_timeout (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_timeout) ... ok
+test_worker (test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_worker) ... ok
+test_config_rejects_unsupported_layouts (test_qwen2_moe.Qwen2MoeTests.test_config_rejects_unsupported_layouts) ... ok
+test_full_softmax_and_shared_expert (test_qwen2_moe.Qwen2MoeTests.test_full_softmax_and_shared_expert) ... ok
+test_official_index_on_meta_device (test_qwen2_moe.Qwen2MoeTests.test_official_index_on_meta_device) ... ok
+test_sharded_prefill_decode_and_batch_generation (test_qwen2_moe.Qwen2MoeTests.test_sharded_prefill_decode_and_batch_generation) ... Loading weights:   0%|          | 0/35 [00:00<?, ?it/s]Loading weights: 100%|██████████| 35/35 [00:00<00:00, 4902.67it/s]
+ok
+test_nonuniform_and_empty_rank_shards (test_qwen2_moe_ep.ExpertParallelTests.test_nonuniform_and_empty_rank_shards) ... can not use command: npu-smi info
+can not use command: npu-smi info
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+can not use command: npu-smi info
+can not use command: npu-smi info
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+can not use command: npu-smi info
+can not use command: npu-smi info
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+ok
+test_replica_corruption (test_qwen2_moe_ep.ExpertParallelTests.test_replica_corruption) ... ok
+test_replica_mapping_and_rotation (test_qwen2_moe_ep.ExpertParallelTests.test_replica_mapping_and_rotation) ... ok
+test_return_corruption (test_qwen2_moe_ep.ExpertParallelTests.test_return_corruption) ... ok
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+test_bfloat16_chunk_continuation_uses_independent_recurrent_fp32_reference (test_qwen3_5.Qwen35Tests.test_bfloat16_chunk_continuation_uses_independent_recurrent_fp32_reference) ... ok
+test_bfloat16_normalization_and_recurrent_scan_match_pinned_reference (test_qwen3_5.Qwen35Tests.test_bfloat16_normalization_and_recurrent_scan_match_pinned_reference) ... ok
+test_configuration_rejects_unsupported_variants (test_qwen3_5.Qwen35Tests.test_configuration_rejects_unsupported_variants) ... ok
+test_finish_cancel_and_failed_batch_release_both_state_kinds (test_qwen3_5.Qwen35Tests.test_finish_cancel_and_failed_batch_release_both_state_kinds) ... ok
+test_future_and_other_requests_cannot_change_prefix (test_qwen3_5.Qwen35Tests.test_future_and_other_requests_cannot_change_prefix) ... ok
+test_mixed_batch_reorders_states_and_reuses_released_slots (test_qwen3_5.Qwen35Tests.test_mixed_batch_reorders_states_and_reuses_released_slots) ... ok
+test_multimodal_checkpoint_loads_only_text_and_preserves_tied_weights (test_qwen3_5.Qwen35Tests.test_multimodal_checkpoint_loads_only_text_and_preserves_tied_weights) ... ok
+test_reference_adapter_restores_model_after_error_and_rejects_mixed_caches (test_qwen3_5.Qwen35Tests.test_reference_adapter_restores_model_after_error_and_rejects_mixed_caches) ... ok
+test_reference_cache_preserves_residuals_smaller_than_a_bfloat16_ulp (test_qwen3_5.Qwen35Tests.test_reference_cache_preserves_residuals_smaller_than_a_bfloat16_ulp) ... ok
+test_single_engine_reclaims_recurrent_state_on_finish_and_cancel (test_qwen3_5.Qwen35Tests.test_single_engine_reclaims_recurrent_state_on_finish_and_cancel) ... ok
+test_verification_tools_report_explicit_reference_scope_and_source (test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source) ... ok
+test_whole_chunked_and_cached_reference_with_noncontiguous_slots (test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) ... ok
+test_acceptance_bonus_eos_and_empty_draft (test_sampling.ProbabilityTests.test_acceptance_bonus_eos_and_empty_draft) ... ok
+test_invalid_proposals_are_not_silently_used_as_greedy (test_sampling.ProbabilityTests.test_invalid_proposals_are_not_silently_used_as_greedy) ... ok
+test_rejection_uses_residual_not_target_and_stops_at_first_reject (test_sampling.ProbabilityTests.test_rejection_uses_residual_not_target_and_stops_at_first_reject) ... ok
+test_sampled_two_token_joint_distribution_matches_target (test_sampling.ProbabilityTests.test_sampled_two_token_joint_distribution_matches_target) ... ok
+test_temperature_sparse_support_and_invalid_probabilities (test_sampling.ProbabilityTests.test_temperature_sparse_support_and_invalid_probabilities) ... ok
+test_both_caches_match_cold_prefix_after_acceptance_and_rejection (test_sampling.SampledModelTests.test_both_caches_match_cold_prefix_after_acceptance_and_rejection) ... ok
+test_cancellation_and_observer_failure_release_both_pools (test_sampling.SampledModelTests.test_cancellation_and_observer_failure_release_both_pools) ... ok
+test_cold_probability_verifier_covers_stops_and_counts_all_work (test_sampling.SampledModelTests.test_cold_probability_verifier_covers_stops_and_counts_all_work) ... ok
+test_draft_distributions_are_from_their_actual_conditional_prefixes (test_sampling.SampledModelTests.test_draft_distributions_are_from_their_actual_conditional_prefixes) ... ok
+test_sampled_eos_pre_cancel_and_draft_contract (test_sampling.SampledModelTests.test_sampled_eos_pre_cancel_and_draft_contract) ... ok
+test_text_entry_trace_seed_and_no_greedy_certification (test_sampling.SampledModelTests.test_text_entry_trace_seed_and_no_greedy_certification) ... ok
+test_width_zero_matches_independent_full_prefix_temperature_sampling (test_sampling.SampledModelTests.test_width_zero_matches_independent_full_prefix_temperature_sampling) ... ok
+test_bad_settings_fail_before_importing_models_or_loading_weights (test_sampling.SamplingArgumentTests.test_bad_settings_fail_before_importing_models_or_loading_weights) ... ok
+test_invalid_filters_fail_before_weight_loading (test_sampling_filters.FilterArgumentTests.test_invalid_filters_fail_before_weight_loading) ... ok
+test_filtered_cold_probabilities_state_recovery_and_stops (test_sampling_filters.FilterModelTests.test_filtered_cold_probabilities_state_recovery_and_stops) ... ok
+test_text_entry_uses_filters_on_both_models_and_preserves_callbacks (test_sampling_filters.FilterModelTests.test_text_entry_uses_filters_on_both_models_and_preserves_callbacks) ... ok
+test_filter_order_and_renormalization (test_sampling_filters.FilterProbabilityTests.test_filter_order_and_renormalization) ... ok
+test_matches_independent_scalar_filter_and_preserves_logits (test_sampling_filters.FilterProbabilityTests.test_matches_independent_scalar_filter_and_preserves_logits) ... ok
+test_ties_boundaries_tiny_p_and_default_compatibility (test_sampling_filters.FilterProbabilityTests.test_ties_boundaries_tiny_p_and_default_compatibility) ... ok
+test_zero_target_support_rejects_and_residual_has_target_distribution (test_sampling_filters.FilterProbabilityTests.test_zero_target_support_rejects_and_residual_has_target_distribution) ... ok
+test_exact_capacity_one_output_and_runner_reuse_across_budgets (test_scheduler_boundaries.SchedulerBoundaryTests.test_exact_capacity_one_output_and_runner_reuse_across_budgets) ... ok
+test_generated_arrivals_cancellations_and_eos_preserve_oracle_prefixes (test_scheduler_boundaries.SchedulerBoundaryTests.test_generated_arrivals_cancellations_and_eos_preserve_oracle_prefixes) ... ok
+test_sync_chunks_match_whole_prompt_oracle_across_sizes_and_budgets (test_scheduler_boundaries.SchedulerBoundaryTests.test_sync_chunks_match_whole_prompt_oracle_across_sizes_and_budgets) ... ok
+test_invalid_verification_shapes_and_ids_are_rejected (test_speculative.GreedyDecisionTests.test_invalid_verification_shapes_and_ids_are_rejected) ... ok
+test_rejection_bonus_and_stop_boundaries (test_speculative.GreedyDecisionTests.test_rejection_bonus_and_stop_boundaries) ... ok
+test_empty_proposals_match_checkpointed_execution_without_state_copies (test_speculative.HybridSpeculativeTests.test_empty_proposals_match_checkpointed_execution_without_state_copies) ... ok
+test_failed_cache_check_is_saved_before_next_case (test_speculative.HybridSpeculativeTests.test_failed_cache_check_is_saved_before_next_case) ... ok
+test_failed_synchronization_does_not_release_slots (test_speculative.HybridSpeculativeTests.test_failed_synchronization_does_not_release_slots) ... ok
+test_hybrid_eos_length_and_callback_error_cleanup (test_speculative.HybridSpeculativeTests.test_hybrid_eos_length_and_callback_error_cleanup) ... ok
+test_hybrid_rollbacks_match_greedy_and_cold_cache_for_each_commit (test_speculative.HybridSpeculativeTests.test_hybrid_rollbacks_match_greedy_and_cold_cache_for_each_commit) ... ok
+test_snapshot_decision_uses_actual_candidates_and_keeps_rejection_recovery (test_speculative.HybridSpeculativeTests.test_snapshot_decision_uses_actual_candidates_and_keeps_rejection_recovery) ... ok
+test_snapshot_free_decode_failure_and_observer_failure_release_all_state (test_speculative.HybridSpeculativeTests.test_snapshot_free_decode_failure_and_observer_failure_release_all_state) ... ok
+test_snapshot_restores_poisoned_linear_states_and_rejected_storage (test_speculative.HybridSpeculativeTests.test_snapshot_restores_poisoned_linear_states_and_rejected_storage) ... ok
+test_bad_draft_observer_error_and_unsupported_model_rejection (test_speculative.SpeculativeModelTests.test_bad_draft_observer_error_and_unsupported_model_rejection) ... ok
+test_controlled_drafts_match_independent_greedy_across_widths_lengths_and_seeds (test_speculative.SpeculativeModelTests.test_controlled_drafts_match_independent_greedy_across_widths_lengths_and_seeds) ... ok
+test_demo_reports_oracle_cost_and_real_target_work (test_speculative.SpeculativeModelTests.test_demo_reports_oracle_cost_and_real_target_work) ... ok
+test_eos_in_prefill_accepted_draft_and_final_target (test_speculative.SpeculativeModelTests.test_eos_in_prefill_accepted_draft_and_final_target) ... ok
+test_invalid_limits_fail_before_cache_or_forward (test_speculative.SpeculativeModelTests.test_invalid_limits_fail_before_cache_or_forward) ... ok
+test_packed_logits_and_poisoned_rejected_slots_match_cold_full_prefix (test_speculative.SpeculativeModelTests.test_packed_logits_and_poisoned_rejected_slots_match_cold_full_prefix) ... ok
+test_bad_combinations_stop_before_loading (test_speculative_text.SpeculativeArgumentsTests.test_bad_combinations_stop_before_loading) ... ok
+test_tokenizer_mismatch_is_rejected_before_torch_or_checkpoint_loading (test_speculative_text.SpeculativeArgumentsTests.test_tokenizer_mismatch_is_rejected_before_torch_or_checkpoint_loading) ... ok
+test_cancel_after_prefill_never_starts_draft_and_checks_only_the_prefix (test_speculative_text.SpeculativeTextTests.test_cancel_after_prefill_never_starts_draft_and_checks_only_the_prefix) ... ok
+test_cancel_after_rejection_exposes_only_the_rolled_back_valid_cache (test_speculative_text.SpeculativeTextTests.test_cancel_after_rejection_exposes_only_the_rolled_back_valid_cache) ... ok
+test_cancel_keeps_the_entire_accepted_group_and_never_starts_another_round (test_speculative_text.SpeculativeTextTests.test_cancel_keeps_the_entire_accepted_group_and_never_starts_another_round) ... ok
+test_cancel_predicate_error_is_an_error_and_still_cleans_both_caches (test_speculative_text.SpeculativeTextTests.test_cancel_predicate_error_is_an_error_and_still_cleans_both_caches) ... ok
+test_cli_loads_each_model_once_and_saves_actual_text_and_trace (test_speculative_text.SpeculativeTextTests.test_cli_loads_each_model_once_and_saves_actual_text_and_trace) ... ok
+test_commit_error_or_interrupt_still_closes_both_request_caches (test_speculative_text.SpeculativeTextTests.test_commit_error_or_interrupt_still_closes_both_request_caches) ... ok
+test_eos_stops_at_prefill_and_in_later_verification (test_speculative_text.SpeculativeTextTests.test_eos_stops_at_prefill_and_in_later_verification) ... ok
+test_invalid_request_does_not_start_either_model (test_speculative_text.SpeculativeTextTests.test_invalid_request_does_not_start_either_model) ... ok
+test_natural_eos_and_length_completion_win_over_a_simultaneous_cancel (test_speculative_text.SpeculativeTextTests.test_natural_eos_and_length_completion_win_over_a_simultaneous_cancel) ... ok
+test_pre_cancel_has_no_model_work_and_no_empty_greedy_run (test_speculative_text.SpeculativeTextTests.test_pre_cancel_has_no_model_work_and_no_empty_greedy_run) ... ok
+test_raw_chat_and_length_boundaries_match_independent_greedy (test_speculative_text.SpeculativeTextTests.test_raw_chat_and_length_boundaries_match_independent_greedy) ... ok
+test_streamer_failure_flushes_once_and_does_not_write_a_success_report (test_speculative_text.SpeculativeTextTests.test_streamer_failure_flushes_once_and_does_not_write_a_success_report) ... ok
+test_streaming_cli_buffers_a_character_split_across_tokens (test_speculative_text.SpeculativeTextTests.test_streaming_cli_buffers_a_character_split_across_tokens) ... ok
+test_streaming_cli_delivers_text_before_return_and_saves_full_or_cancelled_output (test_speculative_text.SpeculativeTextTests.test_streaming_cli_delivers_text_before_return_and_saves_full_or_cancelled_output) ... ok
+test_trace_and_commit_observer_preserve_the_same_generation_work (test_speculative_text.SpeculativeTextTests.test_trace_and_commit_observer_preserve_the_same_generation_work) ... ok
+test_both_old_and_new_states_hold_a_continuing_request (test_step_state.StepStateTests.test_both_old_and_new_states_hold_a_continuing_request) ... ok
+test_early_and_closed_reads_are_blocked (test_step_state.StepStateTests.test_early_and_closed_reads_are_blocked) ... ok
+test_every_device_and_host_completion_is_required_in_any_order (test_step_state.StepStateTests.test_every_device_and_host_completion_is_required_in_any_order) ... ok
+test_exception_abandons_output_but_waits_for_device_cleanup (test_step_state.StepStateTests.test_exception_abandons_output_but_waits_for_device_cleanup) ... ok
+test_invalid_batches_and_retired_work_are_rejected (test_step_state.StepStateTests.test_invalid_batches_and_retired_work_are_rejected) ... ok
+test_reorder_and_fresh_input_use_request_identity (test_step_state.StepStateTests.test_reorder_and_fresh_input_use_request_identity) ... ok
+test_admission_and_first_result_options_cover_eos_and_capacity_blocking (test_stopping_pipeline.StoppingPipelineTests.test_admission_and_first_result_options_cover_eos_and_capacity_blocking) ... ok
+test_admission_failed_wait_and_drain_retain_owner_and_waiting_request (test_stopping_pipeline.StoppingPipelineTests.test_admission_failed_wait_and_drain_retain_owner_and_waiting_request) ... ok
+test_admission_observer_error_drains_before_runner_reuse (test_stopping_pipeline.StoppingPipelineTests.test_admission_observer_error_drains_before_runner_reuse) ... ok
+test_all_eos_drains_the_unwanted_tail_without_a_third_forward (test_stopping_pipeline.StoppingPipelineTests.test_all_eos_drains_the_unwanted_tail_without_a_third_forward) ... ok
+test_callback_exception_marks_live_requests_failed_and_drains (test_stopping_pipeline.StoppingPipelineTests.test_callback_exception_marks_live_requests_failed_and_drains) ... ok
+test_cancel_before_first_commit_discards_both_pending_outputs (test_stopping_pipeline.StoppingPipelineTests.test_cancel_before_first_commit_discards_both_pending_outputs) ... ok
+test_early_cancel_keeps_survivor_device_token_mapping (test_stopping_pipeline.StoppingPipelineTests.test_early_cancel_keeps_survivor_device_token_mapping) ... ok
+test_early_eos_and_one_token_tail_can_admit_callback_arrival (test_stopping_pipeline.StoppingPipelineTests.test_early_eos_and_one_token_tail_can_admit_callback_arrival) ... ok
+test_early_first_result_is_collected_once_before_second_forward (test_stopping_pipeline.StoppingPipelineTests.test_early_first_result_is_collected_once_before_second_forward) ... ok
+test_early_observer_error_drains_and_runner_remains_reusable (test_stopping_pipeline.StoppingPipelineTests.test_early_observer_error_drains_and_runner_remains_reusable) ... ok
+test_early_partial_chunk_preserves_output_and_next_round_input (test_stopping_pipeline.StoppingPipelineTests.test_early_partial_chunk_preserves_output_and_next_round_input) ... ok
+test_eos_at_length_boundary_and_single_round_have_no_extra_forward (test_stopping_pipeline.StoppingPipelineTests.test_eos_at_length_boundary_and_single_round_have_no_extra_forward) ... ok
+test_eos_keeps_one_later_round_then_releases_and_survivor_matches_sync (test_stopping_pipeline.StoppingPipelineTests.test_eos_keeps_one_later_round_then_releases_and_survivor_matches_sync) ... ok
+test_failed_drain_keeps_retirement_event_and_both_rounds (test_stopping_pipeline.StoppingPipelineTests.test_failed_drain_keeps_retirement_event_and_both_rounds) ... ok
+test_invalid_eos_and_outside_callback_cancellation_are_rejected (test_stopping_pipeline.StoppingPipelineTests.test_invalid_eos_and_outside_callback_cancellation_are_rejected) ... ok
+test_later_cancel_preserves_prior_commit_and_rejects_reentrant_run (test_stopping_pipeline.StoppingPipelineTests.test_later_cancel_preserves_prior_commit_and_rejects_reentrant_run) ... ok
+test_stopped_eos_cannot_be_changed_to_cancelled (test_stopping_pipeline.StoppingPipelineTests.test_stopped_eos_cannot_be_changed_to_cancelled) ... ok
+test_three_requests_shrink_in_two_stages_and_reordered_survivor_matches_sync (test_stopping_pipeline.StoppingPipelineTests.test_three_requests_shrink_in_two_stages_and_reordered_survivor_matches_sync) ... ok
+test_unready_retirement_can_wait_until_final_stream_drain (test_stopping_pipeline.StoppingPipelineTests.test_unready_retirement_can_wait_until_final_stream_drain) ... ok
+test_waiting_admission_collects_length_end_without_exceeding_ownership_limit (test_stopping_pipeline.StoppingPipelineTests.test_waiting_admission_collects_length_end_without_exceeding_ownership_limit) ... ok
+test_invalid_combinations_fail_before_loading (test_target_text.TargetArgumentsTests.test_invalid_combinations_fail_before_loading) ... ok
+test_cancellation_before_prefill_and_after_one_token (test_target_text.TargetTextTests.test_cancellation_before_prefill_and_after_one_token) ... ok
+test_cli_loads_one_model_streams_cancels_and_saves_report (test_target_text.TargetTextTests.test_cli_loads_one_model_streams_cancels_and_saves_report) ... ok
+test_consumer_failure_releases_slots_and_hybrid_state (test_target_text.TargetTextTests.test_consumer_failure_releases_slots_and_hybrid_state) ... ok
+test_default_greedy_matches_engine_and_chat_template (test_target_text.TargetTextTests.test_default_greedy_matches_engine_and_chat_template) ... ok
+test_eos_and_length_take_precedence_over_cancellation (test_target_text.TargetTextTests.test_eos_and_length_take_precedence_over_cancellation) ... ok
+test_invalid_request_does_not_forward (test_target_text.TargetTextTests.test_invalid_request_does_not_forward) ... ok
+test_reusable_verifier_checks_all_three_stops (test_target_text.TargetTextTests.test_reusable_verifier_checks_all_three_stops) ... ok
+test_sampled_outputs_match_independent_full_prefix_and_keep_global_rng (test_target_text.TargetTextTests.test_sampled_outputs_match_independent_full_prefix_and_keep_global_rng) ... ok
+test_bad_new_text_or_admission_does_not_abandon_launched_request (test_text_loop.TextLoopTests.test_bad_new_text_or_admission_does_not_abandon_launched_request) ... ok
+test_chat_template_options_and_split_mode_requirement (test_text_loop.TextLoopTests.test_chat_template_options_and_split_mode_requirement) ... ok
+test_empty_and_one_token_eos_inputs_drain_without_extra_work (test_text_loop.TextLoopTests.test_empty_and_one_token_eos_inputs_drain_without_extra_work) ... ok
+test_finish_failure_retains_device_ownership_even_when_input_preparation_failed (test_text_loop.TextLoopTests.test_finish_failure_retains_device_ownership_even_when_input_preparation_failed) ... ok
+test_lazy_input_can_observe_pending_state_and_cancel_current_request (test_text_loop.TextLoopTests.test_lazy_input_can_observe_pending_state_and_cancel_current_request) ... ok
+test_two_orders_have_same_plans_tokens_and_reclamation (test_text_loop.TextLoopTests.test_two_orders_have_same_plans_tokens_and_reclamation) ... ok
+
+----------------------------------------------------------------------
+Ran 392 tests in 95.344s
+
+OK (skipped=2)

@@ -216,7 +216,7 @@ def run_reference(model_dir, device, output_json, reference_file):
             "transformers": __import__("transformers").__version__,
         },
         "python": platform.python_version(),
-        "peak_allocated": torch.npu.max_memory_allocated(0),
+        "peak_allocated": torch.npu.max_memory_allocated(device),
         "config_sha256": sha256_file(Path(model_dir) / "config.json"),
         "index_sha256": sha256_file(Path(model_dir) / "model.safetensors.index.json"),
     }
