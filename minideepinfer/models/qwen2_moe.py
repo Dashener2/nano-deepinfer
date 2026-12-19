@@ -120,6 +120,7 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.expert_mask_cache = os.getenv("QWEN15_EP_EXPERT_MASK") == "1"
         self.ep_stages_ns = {}
         self.ep_route_counts = {}
+        self.round_robin_state = {}
 
     def _stage_start(self):
         if not self.profile_stage:
@@ -169,7 +170,10 @@ class ExpertParallelSparseMLP(SparseMLP):
             elif self.route_policy == "static_local" and self.rank in targets:
                 destinations.append(self.rank)
             else:
-                destinations.append(targets[(token_id + position) % len(targets)])
+                key = int(expert_id)
+                cursor = self.round_robin_state.get(key, 0)
+                destinations.append(targets[cursor % len(targets)])
+                self.round_robin_state[key] = cursor + 1
         owner = torch.tensor(destinations, dtype=torch.long, device=x.device)
         payload_parts, meta_parts, sends = [], [], []
         pack_started = self._stage_start()
@@ -372,6 +376,7 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
             mlp.ep_layer_calls = 0
             mlp.ep_stages_ns = {}
             mlp.ep_route_counts = {}
+            mlp.round_robin_state = {}
 
     def ep_stats(self):
         calls, sends, receives = {}, [0] * 2, [0] * 2

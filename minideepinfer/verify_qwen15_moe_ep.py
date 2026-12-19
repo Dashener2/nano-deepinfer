@@ -366,7 +366,7 @@ def verify(rank, device):
         model.reset_ep_stats()
         wrapped = ObservedRunner(ModelRunner(model, case["capacity"]))
         engine = BatchEngine(
-            wrapped, case["capacity"], 2, case["budget"], case["chunked"],
+            wrapped, case["capacity"], case.get("max_num_seqs", 2), case["budget"], case["chunked"],
         )
         specs = case_requests(case, rank)
         requests = [engine.submit(reference["prompts"][key], max_new, None)
