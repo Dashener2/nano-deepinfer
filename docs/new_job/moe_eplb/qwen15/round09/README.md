@@ -4,7 +4,9 @@
 
 ## 交付与环境
 
-基线 `9d11eab282aab0a8f10748a96f313f27f47fa11b` 相比 `b93d9e4` 只有 final/README.md 的 70 行新增。目标工作树初始无源码修改，stash 为空。宿主机 `nano-final-integration` 对应容器 `flagos-op-ascend-daizijian` 的 `/workspace/deepinfer/nano-final-integration`。宿主机 `/home/daizijian/shener` 挂载到 `/workspace`。Git linked worktree 指针使用宿主机路径，容器通过 run.sh 指定 Git 目录。`origin` 指向 AkiYangDev/mini-deepinfer，实际跟踪远端 `nano` 指向 Dashener2/nano-deepinfer。两个远端读取成功。每次写入 `nano` 时 Git 都无法取得 GitHub 用户名，远端复查仍为基线，推送和远端文件核验待认证恢复。
+基线 `9d11eab282aab0a8f10748a96f313f27f47fa11b` 相比 `b93d9e4` 只有 final/README.md 的 70 行新增。目标工作树初始无源码修改，stash 为空。宿主机 `nano-final-integration` 对应容器 `flagos-op-ascend-daizijian` 的 `/workspace/deepinfer/nano-final-integration`。宿主机 `/home/daizijian/shener` 挂载到 `/workspace`。Git linked worktree 指针使用宿主机路径，容器通过 run.sh 指定 Git 目录。`origin` 指向 AkiYangDev/mini-deepinfer，实际跟踪远端 `nano` 指向 Dashener2/nano-deepinfer。
+
+认证恢复后，按顺序推送 8 个提交，每次用 `git ls-remote nano refs/heads/feature/qwen15-moe` 核对 SHA。独立克隆 GitHub 上的 `433fe514ada77510400bcc643695475a01981c78`，相对基线的 44 个文件与本地提交逐项 SHA-256 一致，包括 9 个 Python 文件和 26 份可解析的 JSON。[校验清单](verified.sha256) 覆盖该版本除本报告外的 43 个文件，在仓库根执行 `sha256sum -c docs/new_job/moe_eplb/qwen15/round09/verified.sha256` 可复核。
 
 |任务|本地提交|证据|
 |---|---|---|
