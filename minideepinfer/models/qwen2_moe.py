@@ -65,6 +65,8 @@ class SparseMLP(nn.Module):
         ids, order = experts.flatten().sort()
         active, counts = ids.unique_consecutive(return_counts=True)
         plan = torch.stack((active, counts), dim=1).tolist()
+        if hasattr(self, 'benchmark_calls'):
+            self.benchmark_calls.update(dict(plan))
         grouped = x.index_select(0, order // self.top_k)
         routed = torch.empty_like(grouped)
         start = 0
