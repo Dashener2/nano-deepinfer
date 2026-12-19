@@ -11,6 +11,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--device", default="npu:0")
+    parser.add_argument("--reference-device", help="place the Transformers reference on a separate device")
     parser.add_argument("--dtype", choices=("float32", "bfloat16"), default="bfloat16")
     parser.add_argument("--steps", type=int, default=4, help="fixed-token decode steps")
     parser.add_argument("--atol", type=float, default=None)
@@ -46,7 +47,8 @@ def main():
         reference_class = Qwen3_5ForCausalLM
     reference = reference_class.from_pretrained(
         args.model, torch_dtype=dtype, attn_implementation="eager", local_files_only=True
-    ).to(runner.device).eval()
+    ).to(args.reference_device or runner.device).eval()
+    reference_device = next(reference.parameters()).device
     if args.reference_mode == "recurrent-fp32":
         from .reference_qwen3_5 import RecurrentFP32Reference
         reference = RecurrentFP32Reference(reference)
@@ -74,8 +76,8 @@ def main():
             step = Step("fixed", phase, tuple(input_ids), tuple(range(start, length)),
                         tuple(range(start, length)), tuple(range(length)), last_chunk)
             actual = runner.forward_batch((step,))[0] if args.prefill_chunk_size else runner.forward(step)
-            expected = reference(torch.tensor([prefix], device=runner.device), use_cache=False).logits[0]
-            cached_reference = reference(torch.tensor([input_ids], device=runner.device),
+            expected = reference(torch.tensor([prefix], device=reference_device), use_cache=False).logits[0]
+            cached_reference = reference(torch.tensor([input_ids], device=reference_device),
                                          past_key_values=reference_past, use_cache=True)
             reference_past = cached_reference.past_key_values
             full = runner.model(runner.prepare_input(Step(
@@ -108,6 +110,9 @@ def main():
         sources.update({"minideepinfer/" + str(path.relative_to(root)).replace("\\", "/"):
                         hashlib.sha256(path.read_bytes()).hexdigest()
                         for path in (root / "models/qwen3_5.py", root / "hybrid_cache.py")})
+    if getattr(runner.model.config, "model_type", None) == "qwen2_moe":
+        path = root / "models/qwen2_moe.py"
+        sources["minideepinfer/models/qwen2_moe.py"] = hashlib.sha256(path.read_bytes()).hexdigest()
     if args.reference_mode == "recurrent-fp32":
         path = root / "reference_qwen3_5.py"
         sources["minideepinfer/reference_qwen3_5.py"] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -115,7 +120,7 @@ def main():
               "atol": atol, "rtol": rtol, "packages": packages, "steps": rows,
               "prompt_ids": prompt, "forced_ids": forced[:args.steps],
               "prefill_chunk_size": args.prefill_chunk_size, "source_sha256": sources,
-              "reference_mode": args.reference_mode}
+              "reference_device": str(reference_device), "reference_mode": args.reference_mode}
     if args.reference_mode == "recurrent-fp32":
         report["reference_scope"] = "HF recurrent equations with FP32 state; not native chunk-path compatibility"
     payload = json.dumps(report, indent=2)

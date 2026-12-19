@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="510" font-family="sans-serif" fill="#182c45">
+<rect width="100%" height="100%" fill="white"/>
+<text x="22" y="30" font-size="20" font-weight="bold">Synchronized stage time (ms) · lower is better</text>
+<text x="22" y="55" font-size="14">Calibration mixed batch, 1 prefill + 1 decode. Larger rank total per stage, one diagnostic run.</text>
+<text x="22" y="82" fill="#68798e" font-weight="bold">■ Original EP</text>
+<text x="22" y="122" font-size="14">router</text>
+<rect x="195" y="100" width="6.280" height="16" fill="#68798e"/>
+<text x="208.280" y="113" font-size="13">7.80</text>
+<text x="22" y="178" font-size="14">pack</text>
+<rect x="195" y="156" width="85.992" height="16" fill="#68798e"/>
+<text x="287.992" y="169" font-size="13">106.81</text>
+<text x="22" y="234" font-size="14">count_exchange</text>
+<rect x="195" y="212" width="31.264" height="16" fill="#68798e"/>
+<text x="233.264" y="225" font-size="13">38.83</text>
+<text x="22" y="290" font-size="14">dispatch</text>
+<rect x="195" y="268" width="18.895" height="16" fill="#68798e"/>
+<text x="220.895" y="281" font-size="13">23.47</text>
+<text x="22" y="346" font-size="14">expert</text>
+<rect x="195" y="324" width="520.000" height="16" fill="#68798e"/>
+<text x="722.000" y="337" font-size="13">645.88</text>
+<text x="22" y="402" font-size="14">return</text>
+<rect x="195" y="380" width="55.185" height="16" fill="#68798e"/>
+<text x="257.185" y="393" font-size="13">68.54</text>
+<text x="22" y="458" font-size="14">combine</text>
+<rect x="195" y="436" width="14.458" height="16" fill="#68798e"/>
+<text x="216.458" y="449" font-size="13">17.96</text>
+<text x="202" y="82" fill="#007b71" font-weight="bold">■ Optimized EP</text>
+<rect x="195" y="120" width="5.856" height="16" fill="#007b71"/>
+<text x="207.856" y="133" font-size="13">7.27</text>
+<rect x="195" y="176" width="14.086" height="16" fill="#007b71"/>
+<text x="216.086" y="189" font-size="13">17.50</text>
+<rect x="195" y="232" width="29.984" height="16" fill="#007b71"/>
+<text x="231.984" y="245" font-size="13">37.24</text>
+<rect x="195" y="288" width="18.885" height="16" fill="#007b71"/>
+<text x="220.885" y="301" font-size="13">23.46</text>
+<rect x="195" y="344" width="111.216" height="16" fill="#007b71"/>
+<text x="313.216" y="357" font-size="13">138.14</text>
+<rect x="195" y="400" width="29.144" height="16" fill="#007b71"/>
+<text x="231.144" y="413" font-size="13">36.20</text>
+<rect x="195" y="456" width="13.432" height="16" fill="#007b71"/>
+<text x="215.432" y="469" font-size="13">16.68</text>
+</svg>

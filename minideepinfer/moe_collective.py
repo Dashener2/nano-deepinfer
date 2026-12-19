@@ -22,6 +22,18 @@ def exchange(tensor, sends, receives, group):
     return output
 
 
+def exchange_rows(meta, values, sends, receives, group):
+    """Protocol 1. Carry four exact float32 fields as opaque row suffixes."""
+    if meta.dtype != torch.float32 or meta.shape != (len(values), 4):
+        raise ValueError('invalid EP metadata layout')
+    if values.dtype not in (torch.float32, torch.bfloat16, torch.float16):
+        raise ValueError('unsupported EP payload')
+    width = values.shape[1]
+    joined = torch.cat((values, meta.contiguous().view(values.dtype)), dim=1)
+    rows = exchange(joined, sends, receives, group)
+    return rows[:, width:].contiguous().view(torch.float32), rows[:, :width].contiguous()
+
+
 def probe(rank, device, group):
     rows = []
     for counts in ([[1, 3], [2, 1]], [[0, 0], [2, 1]], [[1, 0], [3, 0]]):

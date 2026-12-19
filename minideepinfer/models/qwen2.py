@@ -15,6 +15,7 @@ from torch.nn import functional as F
 
 @dataclass(frozen=True)
 class Qwen2Config:
+    model_type = "qwen2"
     vocab_size: int
     hidden_size: int
     intermediate_size: int
@@ -44,8 +45,8 @@ class Qwen2Config:
 
     @classmethod
     def from_dict(cls, data):
-        if data.get("model_type", "qwen2") != "qwen2":
-            raise ValueError("only the Qwen2 architecture is implemented")
+        if data.get("model_type", "qwen2") != cls.model_type:
+            raise ValueError(f"expected a {cls.model_type} checkpoint")
         unsupported = (
             data.get("use_sliding_window", False), data.get("rope_scaling"),
             data.get("tie_word_embeddings", False), data.get("use_mrope", False),
@@ -127,12 +128,15 @@ class MLP(nn.Module):
 
 
 class DecoderLayer(nn.Module):
-    def __init__(self, config, device=None, dtype=None):
+    def __init__(self, config, device=None, dtype=None, *, mlp_cls=MLP, mlp_kwargs=None, layer_index=None):
         super().__init__()
         self.input_layernorm = RMSNorm(config.hidden_size, config.rms_norm_eps, device, dtype)
         self.self_attn = Attention(config, device, dtype)
         self.post_attention_layernorm = RMSNorm(config.hidden_size, config.rms_norm_eps, device, dtype)
-        self.mlp = MLP(config, device, dtype)
+        kwargs = dict(mlp_kwargs or {})
+        if mlp_kwargs is not None:
+            kwargs.setdefault("layer_index", layer_index)
+        self.mlp = mlp_cls(config, device, dtype, **kwargs)
 
     def forward(self, x, inputs, cache, layer, cos, sin):
         x = x + self.self_attn(self.input_layernorm(x), inputs, cache, layer, cos, sin)
@@ -140,19 +144,24 @@ class DecoderLayer(nn.Module):
 
 
 class Qwen2Model(nn.Module):
-    def __init__(self, config, device=None, dtype=None):
+    def __init__(self, config, device=None, dtype=None, *, mlp_cls=MLP, mlp_kwargs=None):
         super().__init__()
         self.embed_tokens = nn.Embedding(config.vocab_size, config.hidden_size, device=device, dtype=dtype)
-        self.layers = nn.ModuleList(DecoderLayer(config, device, dtype) for _ in range(config.num_hidden_layers))
+        self.layers = nn.ModuleList(
+            DecoderLayer(config, device, dtype, mlp_cls=mlp_cls, mlp_kwargs=mlp_kwargs, layer_index=index)
+            for index in range(config.num_hidden_layers))
         self.norm = RMSNorm(config.hidden_size, config.rms_norm_eps, device, dtype)
 
 
 class Qwen2ForCausalLM(nn.Module):
-    def __init__(self, config, device=None, dtype=None):
+    config_cls = Qwen2Config
+    mlp_cls = MLP
+
+    def __init__(self, config, device=None, dtype=None, *, mlp_kwargs=None):
         super().__init__()
         self.config = config
         # Names match the checkpoint; model execution is implemented here.
-        self.model = Qwen2Model(config, device, dtype)
+        self.model = Qwen2Model(config, device, dtype, mlp_cls=self.mlp_cls, mlp_kwargs=mlp_kwargs)
         self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False, device=device, dtype=dtype)
 
     def forward(self, inputs, cache):
@@ -172,7 +181,7 @@ class Qwen2ForCausalLM(nn.Module):
         from safetensors import safe_open
 
         root = Path(directory).resolve()
-        config = Qwen2Config.from_dict(json.loads((root / "config.json").read_text(encoding="utf-8")))
+        config = cls.config_cls.from_dict(json.loads((root / "config.json").read_text(encoding="utf-8")))
         index = root / "model.safetensors.index.json"
         weight_map = json.loads(index.read_text(encoding="utf-8"))["weight_map"] if index.exists() else None
         filenames = sorted(set(weight_map.values())) if weight_map else ["model.safetensors"]

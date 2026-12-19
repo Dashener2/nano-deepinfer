@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "model": "/workspace/models/qwen1.5-moe-a2.7b-base",
+  "device": "npu:0",
+  "dtype": "bfloat16",
+  "prompts": {
+    "capital": [
+      785,
+      6722,
+      315,
+      9625,
+      374
+    ],
+    "fibonacci": [
+      750,
+      75698,
+      1445,
+      1648
+    ],
+    "fox": [
+      785,
+      3974,
+      13876,
+      38835,
+      34208,
+      916,
+      279,
+      15678,
+      5562,
+      13
+    ]
+  },
+  "forced_ids": [
+    12095,
+    13,
+    576,
+    4226
+  ],
+  "expected_sequences": {
+    "capital": [
+      32671,
+      624,
+      59604,
+      198,
+      39572,
+      198
+    ],
+    "fibonacci": [
+      715,
+      262,
+      421,
+      308,
+      621,
+      220
+    ],
+    "fox": [
+      1096,
+      374,
+      264,
+      11652,
+      429,
+      5610
+    ]
+  },
+  "fixed_prefix_steps": {
+    "capital": 5,
+    "fibonacci": 5
+  },
+  "layer_output_layers": {
+    "capital": 24,
+    "fibonacci": 24
+  },
+  "layer0_input_shape": [
+    5,
+    2048
+  ],
+  "layer0_output_shape": [
+    5,
+    2048
+  ],
+  "layer0_input_sha256": "8ccdd5b499bbdc3bd04a7021057205895180dd5873c71072337fff07d09fa4d4",
+  "layer0_output_sha256": "937504a9355c375527c3ccf11d83dbf72c514b5ee0cdd511adfd4cb294b6c598",
+  "reference_file": "/tmp/qwen15_ep_reference.pt",
+  "packages": {
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0",
+    "transformers": "5.12.1"
+  },
+  "python": "3.11.15",
+  "peak_allocated": 28675167744,
+  "config_sha256": "d0b1cd8f35beccb75211c06940da3274ea986363792ab0ececb60d4ec03dd8c6",
+  "index_sha256": "ece1b223efe32f4349d0dfa2a522249ac10bcb89369ed25b222c35175cd90b53"
+}

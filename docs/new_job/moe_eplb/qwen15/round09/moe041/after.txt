@@ -1,0 +1,19 @@
+can not use command: npu-smi info
+test_cleanup (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_cleanup) ... ok
+test_delivery (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_delivery) ... ok
+test_duplicate (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_duplicate) ... ok
+test_execution (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_execution) ... ok
+test_exit (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_exit) ... ok
+test_missing (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_missing) ... ok
+test_mixed (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_mixed) ... ok
+test_rank1_layer (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_rank1_layer) ... ok
+test_rank1_prefix (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_rank1_prefix) ... ok
+test_skipped (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_skipped) ... ok
+test_three_state_statuses (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_three_state_statuses) ... ok
+test_timeout (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_timeout) ... ok
+test_worker (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_worker) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.046s
+
+OK
