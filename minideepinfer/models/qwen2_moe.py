@@ -108,6 +108,8 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.ep_layer_calls = 0
         self.profile_stage = os.getenv("QWEN15_EP_STAGE_TIMING") == "1"
         self.profile_sync = os.getenv("QWEN15_EP_STAGE_SYNC") == "1"
+        self.compact_metadata = os.getenv("QWEN15_EP_COMPACT_METADATA") == "1"
+        self.expert_mask_cache = os.getenv("QWEN15_EP_EXPERT_MASK") == "1"
         self.ep_stages_ns = {}
 
     def _stage_start(self):
@@ -146,17 +148,29 @@ class ExpertParallelSparseMLP(SparseMLP):
         positions = slots % self.top_k
         payload_parts, meta_parts, sends = [], [], []
         pack_started = self._stage_start()
+        if self.compact_metadata and count:
+            order = torch.argsort(owner, stable=True)
+            flat_x = flat_x.index_select(0, order)
+            flat_experts = flat_experts.index_select(0, order)
+            token_ids = token_ids.index_select(0, order)
+            positions = positions.index_select(0, order)
+            owner = owner.index_select(0, order)
         for destination in range(self.world_size):
             mask = owner == destination
             amount = int(mask.sum().item())
             sends.append(amount)
             if amount:
                 payload_parts.append(flat_x[mask])
-                meta_parts.append(torch.stack((
-                    torch.full((amount,), float(self.rank), dtype=torch.float32, device=x.device),
-                    token_ids[mask].float(),
-                    positions[mask].float(),
-                    flat_experts[mask].float()), dim=1))
+                if self.compact_metadata:
+                    meta_parts.append(torch.stack((
+                        token_ids[mask].float(), positions[mask].float(),
+                        flat_experts[mask].float(),
+                        torch.full((amount,), float(self.rank), dtype=torch.float32, device=x.device)), dim=1))
+                else:
+                    meta_parts.append(torch.stack((
+                        torch.full((amount,), float(self.rank), dtype=torch.float32, device=x.device),
+                        token_ids[mask].float(), positions[mask].float(),
+                        flat_experts[mask].float()), dim=1))
             else:
                 payload_parts.append(torch.empty((0, x.shape[1]), dtype=x.dtype, device=x.device))
                 meta_parts.append(torch.empty((0, 4), dtype=torch.float32, device=x.device))
@@ -179,7 +193,12 @@ class ExpertParallelSparseMLP(SparseMLP):
         received_meta = exchange(meta, sends, receives, self.group)
         received = exchange(payload, sends, receives, self.group)
         self._stage_end("dispatch", dispatch_started)
-        received_experts = received_meta[:, 3].long()
+        if self.compact_metadata:
+            received_experts = received_meta[:, 2].long()
+            received_source = received_meta[:, 3].long()
+        else:
+            received_experts = received_meta[:, 3].long()
+            received_source = received_meta[:, 0].long()
         if received_experts.numel():
             low = self.rank * self.experts_per_rank
             high = low + self.experts_per_rank
@@ -187,8 +206,12 @@ class ExpertParallelSparseMLP(SparseMLP):
                 raise ValueError("received token for a nonlocal expert")
         executed = torch.empty_like(received)
         expert_started = self._stage_start()
+        expert_positions = {}
+        if self.expert_mask_cache:
+            for expert_id in sorted(set(received_experts.tolist())):
+                expert_positions[expert_id] = (received_experts == expert_id).nonzero(as_tuple=False).squeeze(1)
         for expert_id in sorted(set(received_experts.tolist())):
-            positions = (received_experts == expert_id).nonzero(as_tuple=False).squeeze(1)
+            positions = expert_positions.get(expert_id) if self.expert_mask_cache else (received_experts == expert_id).nonzero(as_tuple=False).squeeze(1)
             self.ep_calls[str(expert_id)] = self.ep_calls.get(str(expert_id), 0) + int(positions.numel())
             values = received.index_select(0, positions).contiguous()
             executed.index_copy_(0, positions, self.experts[str(expert_id)](values))
@@ -200,13 +223,21 @@ class ExpertParallelSparseMLP(SparseMLP):
         expected_slots = count * self.top_k
         if returned_meta.shape[0] != expected_slots:
             raise ValueError("expert return count mismatch")
-        return_slots = returned_meta[:, 1].long() * self.top_k + returned_meta[:, 2].long()
+        if self.compact_metadata:
+            return_source = returned_meta[:, 3].long()
+            return_token = returned_meta[:, 0].long()
+            return_position = returned_meta[:, 1].long()
+        else:
+            return_source = returned_meta[:, 0].long()
+            return_token = returned_meta[:, 1].long()
+            return_position = returned_meta[:, 2].long()
+        return_slots = return_token * self.top_k + return_position
         if return_slots.numel():
             if bool(((return_slots < 0) | (return_slots >= expected_slots)).any().item()):
                 raise ValueError("invalid returned token/slot metadata")
             if torch.unique(return_slots).numel() != expected_slots:
                 raise ValueError("duplicate returned token/slot metadata")
-            if not torch.equal(returned_meta[:, 0].long(), torch.full_like(return_slots, self.rank)):
+            if not torch.equal(return_source, torch.full_like(return_slots, self.rank)):
                 raise ValueError("returned token to a different source rank")
         combine_started = self._stage_start()
         flat_output = torch.empty_like(flat_x)
