@@ -144,6 +144,49 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.split_sources = True
         self.replicated = [e for e in sorted(self.expert_targets) if len(self.expert_targets[e]) > 1]
         self.replica_hits = Counter()
+        self.vector = os.getenv('QWEN15_EP_VECTOR') == '1'
+        self.hits = Counter()
+        self.route_tables = {}
+
+    def device_destinations(self, ids):
+        key = (ids.device, self.route_policy)
+        if key not in self.route_tables:
+            targets = [self.expert_targets[i] for i in range(len(self.expert_targets))]
+            local = self.route_policy == 'static_local'
+            primary = [self.rank if local and self.rank in t else t[0] for t in targets]
+            self.route_tables[key] = torch.tensor(primary, dtype=torch.int32, device=ids.device)
+        owner = self.route_tables[key].index_select(0, ids)
+        totals = []
+        if self.route_policy == 'round_robin':
+            for expert in self.replicated:
+                targets = self.expert_targets[expert]
+                mask = ids == expert
+                cursor = self.round_robin_state.get(expert, 0)
+                ordinal = mask.cumsum(0, dtype=torch.int32) + cursor - 1
+                count = mask.sum(dtype=torch.int32)
+                self.round_robin_state[expert] = (count + cursor) % len(targets)
+                totals.append(count)
+                for j, target in enumerate(targets[1:], 1):
+                    owner = owner.masked_fill(mask & (ordinal % len(targets) == j), target)
+        return owner, totals
+
+    def device_pack(self, x, ids):
+        owner, totals = self.device_destinations(ids)
+        # Include the original slot as the tie-breaker, even on unstable sorts.
+        slots = torch.arange(ids.numel(), device=x.device, dtype=torch.int32)
+        if ids.numel() * self.world_size > 2**24:
+            raise ValueError('dispatch key exceeds exact float32 index range')
+        order = (owner * ids.numel() + slots).float().argsort()
+        token = order // self.top_k
+        payload = x.index_select(0, token)
+        source = torch.full_like(order, self.rank)
+        fields = (token, order % self.top_k, ids.index_select(0, order))
+        meta = torch.stack((*fields, source) if self.compact_metadata else (source, *fields), dim=1).float()
+        counts = torch.stack([(owner == r).sum(dtype=torch.int32) for r in range(self.world_size)] + totals).float()
+        self.hits['vector'] += 1
+        if hasattr(self, 'audit_dispatch'):
+            self.audit_dispatch(ids, owner, counts, order)
+        return payload, meta, counts
 
     def destination(self, expert):
         targets = self.expert_targets[expert]
@@ -174,23 +217,8 @@ class ExpertParallelSparseMLP(SparseMLP):
             torch.npu.synchronize(self.gate.weight.device)
         self.ep_stages_ns[name] = self.ep_stages_ns.get(name, 0) + time.perf_counter_ns() - started
 
-    def forward(self, x):
-        from ..moe_collective import exchange
-
-        total_started = self._stage_start()
-        route_started = self._stage_start()
+    def legacy_pack(self, x, flat_experts):
         count = x.size(0)
-        if count:
-            experts, weights = self.route(x)
-        else:
-            experts = torch.empty((0, self.top_k), dtype=torch.long, device=x.device)
-            weights = torch.empty((0, self.top_k), dtype=x.dtype, device=x.device)
-        self._stage_end("router", route_started)
-        flat_experts = experts.reshape(-1)
-        if os.getenv("QWEN15_EP_ROUTE_ANALYSIS") == "1":
-            for expert_id in flat_experts.detach().cpu().tolist():
-                key = str(int(expert_id))
-                self.ep_route_counts[key] = self.ep_route_counts.get(key, 0) + 1
         flat_x = x.repeat_interleave(self.top_k, dim=0)
         slots = torch.arange(count * self.top_k, device=x.device)
         token_ids = slots // self.top_k
@@ -199,7 +227,6 @@ class ExpertParallelSparseMLP(SparseMLP):
         destinations = [self.destination(e) for e in expert_values]
         owner = torch.tensor(destinations, dtype=torch.long, device=x.device)
         payload_parts, meta_parts, sends = [], [], []
-        pack_started = self._stage_start()
         if self.compact_metadata and count:
             order = torch.argsort(owner, stable=True)
             flat_x = flat_x.index_select(0, order)
@@ -228,12 +255,38 @@ class ExpertParallelSparseMLP(SparseMLP):
                 meta_parts.append(torch.empty((0, 4), dtype=torch.float32, device=x.device))
         payload = torch.cat(payload_parts, dim=0)
         meta = torch.cat(meta_parts, dim=0)
+        return payload, meta, sends, expert_values
+
+    def forward(self, x):
+        from ..moe_collective import exchange
+
+        total_started = self._stage_start()
+        route_started = self._stage_start()
+        count = x.size(0)
+        if count:
+            experts, weights = self.route(x)
+        else:
+            experts = torch.empty((0, self.top_k), dtype=torch.long, device=x.device)
+            weights = torch.empty((0, self.top_k), dtype=x.dtype, device=x.device)
+        self._stage_end("router", route_started)
+        flat_experts = experts.reshape(-1)
+        if os.getenv("QWEN15_EP_ROUTE_ANALYSIS") == "1":
+            for expert_id in flat_experts.detach().cpu().tolist():
+                key = str(int(expert_id))
+                self.ep_route_counts[key] = self.ep_route_counts.get(key, 0) + 1
+        pack_started = self._stage_start()
+        if self.vector:
+            payload, meta, counts = self.device_pack(x, flat_experts)
+            sends = list(map(int, counts[:self.world_size].tolist()))
+        else:
+            payload, meta, sends, expert_values = self.legacy_pack(x, flat_experts)
         self._stage_end("pack", pack_started)
         count_started = self._stage_start()
         # A rotating expert may receive only part of the source's logical batch.
         # Include its original row count so padding preserves the GEMM shape.
         rotating = self.replicated if self.route_policy == 'round_robin' else []
-        counts = torch.tensor(sends + [expert_values.count(e) for e in rotating], dtype=torch.float32, device=x.device)
+        if not self.vector:
+            counts = torch.tensor(sends + [expert_values.count(e) for e in rotating], dtype=torch.float32, device=x.device)
         gathered = [torch.empty_like(counts) for _ in range(self.world_size)]
         dist.all_gather(gathered, counts, group=self.group)
         receives = [int(gathered[source][self.rank].item()) for source in range(self.world_size)]
@@ -315,7 +368,7 @@ class ExpertParallelSparseMLP(SparseMLP):
             if not torch.equal(return_source, torch.full_like(return_slots, self.rank)):
                 raise ValueError("returned token to a different source rank")
         combine_started = self._stage_start()
-        flat_output = torch.empty_like(flat_x)
+        flat_output = torch.empty_like(payload)
         if return_slots.numel():
             flat_output.index_copy_(0, return_slots, returned)
         if not count:
@@ -435,6 +488,7 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
             mlp.ep_route_counts = {}
             mlp.round_robin_state = {}
             mlp.replica_hits.clear()
+            mlp.hits.clear()
 
     def ep_stats(self):
         calls, sends, receives = {}, [0] * 2, [0] * 2
