@@ -189,6 +189,10 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.hits['vector'] += 1
         if hasattr(self, 'audit_dispatch'):
             self.audit_dispatch(ids, owner, counts, order)
+        if self.replicated and os.getenv('QWEN15_EP_AUDIT_HITS') == '1':
+            for expert,rank in zip(ids.tolist(),owner.tolist()):
+                if expert in self.replicated:
+                    self.replica_hits[f'{expert}/{rank}'] += 1
         return payload, meta, counts
 
     def destination(self, expert):

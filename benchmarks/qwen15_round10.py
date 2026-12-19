@@ -201,6 +201,7 @@ def worker(rank, device):
         from benchmarks.qwen15_replicas import worker as verify
         _,flags,policy = label.split('_',2)
         os.environ['REPLICA_POLICY'] = policy
+        os.environ['QWEN15_EP_AUDIT_HITS'] = '1'
         for flag,key in [('v','VECTOR'),('s','SEGMENTS'),('g','GMM'),('c','WIRE')]:
             os.environ['QWEN15_EP_'+key] = str(int(flag in flags))
         return verify(rank,device)
@@ -233,6 +234,17 @@ if __name__ == '__main__':
         a,b = result['ranks']
         if not label.endswith('_fixed'):
             check_weights(a['weights'],b['weights'])
+            for rank in [a,b]:
+                for case in rank['cases']:
+                    assert any(case['hits'])
+                    for layer in case['hits']:
+                        for k,n in layer.items():
+                            expert,dest = map(int,k.split('/'))
+                            if label.endswith('static_local'):
+                                assert dest == rank['rank']
+                            else:
+                                other = layer.get(f'{expert}/{1-dest}',0)
+                                assert n-other in ((0,1) if dest==expert//30 else (0,-1))
         result['passed'] = all(c['passed'] for r in (a,b) for c in r['cases'])
         save(task,label,result)
         for r in (a,b):
