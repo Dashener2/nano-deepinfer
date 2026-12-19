@@ -283,8 +283,8 @@ def verify(rank, device):
     }
 
     if benchmark_mode:
-        result["layer_case"] = {"passed": True, "skipped": True, "reason": "MOE-031 generation-only benchmark"}
-        result["fixed_prefix"] = {"passed": True, "skipped": True, "reason": "MOE-031 generation-only benchmark"}
+        result["layer_case"] = {"passed": False, "skipped": True, "status": "SKIPPED", "reason": "MOE-031 generation-only benchmark"}
+        result["fixed_prefix"] = {"passed": False, "skipped": True, "status": "SKIPPED", "reason": "MOE-031 generation-only benchmark"}
     else:
         # One real MoE layer, using the real hidden input captured from the
         # single-device full-model prefill of the capital prompt.
@@ -415,6 +415,7 @@ def verify(rank, device):
                 finish_reason=request.finish_reason,
             ))
         result["cases"][case["name"]] = {
+            "status": "PASS" if match and engine.cache.free_count == case["capacity"] and len(wrapped.runner._prefixes) == 0 else "FAIL",
             "rank_requests": specs,
             "requests": expected_rows,
             "all_match": match,
@@ -444,6 +445,12 @@ def verify(rank, device):
     result["peak_allocated"] = torch.npu.max_memory_allocated()
     result["current_allocated"] = torch.npu.memory_allocated()
     return result
+
+
+def status_from_result(row):
+    if row.get("skipped"):
+        return "SKIPPED"
+    return "PASS" if row.get("passed") else "FAIL"
 
 
 def summarize(report, devices, reference_path):
@@ -508,9 +515,10 @@ def summarize(report, devices, reference_path):
             for stage, value in rank_stages.items():
                 stage_ms_total[stage] = stage_ms_total.get(stage, 0) + value
 
+        case_status = "PASS" if all(row["all_match"] for row in rows) and synchronized and total_calls == expected_calls and remote_observed else "FAIL"
         cases[name] = {
-            "passed": (all(row["all_match"] for row in rows) and synchronized
-                       and total_calls == expected_calls and remote_observed),
+            "status": case_status,
+            "passed": case_status == "PASS",
             "synchronized_layer_order": synchronized,
             "global_work_preserved": total_calls == expected_calls,
             "input_tokens_processed": input_tokens,
@@ -571,7 +579,14 @@ def summarize(report, devices, reference_path):
         }
     layer_rows = [ranks[rank]["layer_case"] for rank in range(2)]
     fixed_rows = [ranks[rank]["fixed_prefix"] for rank in range(2)]
+    layer_status = status_from_result(layer_rows[0]) if layer_rows else "FAIL"
+    fixed_status = status_from_result(fixed_rows[0]) if fixed_rows else "FAIL"
+    case_statuses = {name: row["status"] for name, row in cases.items()}
+    complete_pass = layer_status == "PASS" and fixed_status == "PASS" and all(value == "PASS" for value in case_statuses.values())
+    complete_skipped = layer_status == "SKIPPED" or fixed_status == "SKIPPED"
+    top_status = "PASS" if complete_pass else ("PASS_WITH_SKIPPED" if complete_skipped and all(value == "PASS" for value in case_statuses.values()) else "FAIL")
     result = {
+        "status": top_status,
         "scope": "two-rank real-weight Qwen1.5-MoE EP; layer0 MLP, fixed-prefix logits and BatchEngine generation",
         "backend": "hccl",
         "tp": 1,
@@ -589,21 +604,22 @@ def summarize(report, devices, reference_path):
             for rank in range(2)
         },
         "layer0": {
-            "passed": all(row["passed"] for row in layer_rows),
+            "status": layer_status,
+            "passed": layer_status == "PASS",
             "skipped": all(row.get("skipped", False) for row in layer_rows),
             "rank_rows": layer_rows,
         },
         "fixed_prefix": {
-            "passed": all(row["passed"] for row in fixed_rows),
+            "status": fixed_status,
+            "passed": fixed_status == "PASS",
             "skipped": all(row.get("skipped", False) for row in fixed_rows),
             "rank_rows": fixed_rows,
         },
         "cases": cases,
-        "all_passed": (
-            all(row["passed"] for row in layer_rows)
-            and all(row["passed"] for row in fixed_rows)
-            and all(row["passed"] for row in cases.values())
-        ),
+        "all_passed": complete_pass,
+        "all_cases_passed": all(value == "PASS" for value in case_statuses.values()),
+        "layer_status": layer_status,
+        "fixed_prefix_status": fixed_status,
         "peak_allocated": [ranks[rank]["peak_allocated"] for rank in range(2)],
         "timing_scope": "perf_counter wall time includes scheduling, HCCL communication and per-round NPU synchronize; profiler is off and timing is not mixed with traces",
         "profiling": "not enabled for timed EP cases",
@@ -665,8 +681,9 @@ def main(argv=None):
     ep_report["config_sha256"] = sha256_file(Path(args.model) / "config.json")
     ep_report["index_sha256"] = sha256_file(Path(args.model) / "model.safetensors.index.json")
     ep_report["watchdog_cleanup_passed"] = bool(watchdog.get("timeout_detected"))
-    ep_report["passed"] = bool(ep_report["all_passed"] and report["execution_passed"]
-                               and ep_report["watchdog_cleanup_passed"])
+    ep_report["command_ok"] = bool(ep_report["all_cases_passed"] and report["execution_passed"]
+                                   and ep_report["watchdog_cleanup_passed"])
+    ep_report["passed"] = ep_report["status"] == "PASS"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(ep_report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({
@@ -675,7 +692,7 @@ def main(argv=None):
         "cases": {key: row["passed"] for key, row in ep_report["cases"].items()},
         "watchdog": ep_report["watchdog_timeout"],
     }, ensure_ascii=False))
-    return 0 if ep_report["passed"] else 1
+    return 0 if ep_report["command_ok"] else 1
 
 
 if __name__ == "__main__":
