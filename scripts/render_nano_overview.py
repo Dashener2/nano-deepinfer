@@ -1,4 +1,5 @@
 """Rebuild the GitHub overview figures from archived trials (stdlib only)."""
+import csv
 import json
 from html import escape
 from pathlib import Path
@@ -42,7 +43,7 @@ class Figure:
 
 
 def architecture():
-    f = Figure('Request scheduling, two-rank expert parallelism and measurement', 710)
+    f = Figure('Request scheduling, two-rank expert parallelism and measurement', 828)
     f.text(28, 39, 'Nano-DeepInfer', 25, INK, 700)
     f.text(1050, 37, 'ASCEND 910C   /   REQUEST LIFECYCLE', 16, GRAY, 700, 'end')
     for i, (name, line1, line2) in enumerate([
@@ -61,7 +62,7 @@ def architecture():
     f.arrow('M932 194 V232 H408 V204', 'M401 206 l7 -12 7 12Z')
     f.box(568, 213, 220, 36, '#f3f7fa')
     f.text(678, 238, 'Next decoding step', 19, TEAL, 700, 'middle')
-    f.box(28, 263, 1024, 289)
+    f.box(28, 263, 1024, 406)
     f.text(48, 300, 'Inside ModelRunner   /   Qwen1.5-MoE', 23, INK, 700)
     f.text(1030, 299, '24 LAYERS   ·   TOP 4 OF 60', 16, GRAY, 700, 'end')
     for x, rank, experts, color, tint in [
@@ -76,15 +77,26 @@ def architecture():
     for y, label, color in [(385, 'Dispatch tokens', TEAL), (451, 'Return outputs', BLUE)]:
         f.text(540, y, label, 18, GRAY, 400, 'middle')
         f.arrow(f'M392 {y+17} H688', f'M394 {y+10} l-12 7 12 7Z M686 {y+10} l12 7 -12 7Z', color)
-    f.text(540, 526, 'Each rank combines the returned top-4 outputs with its local shared expert.', 19, INK, 400, 'middle')
+    for i, (title, detail) in enumerate([
+        ('01   Route on device', 'Map top-4 slots to ranks'),
+        ('02   Group once', 'Sort by source and expert'),
+        ('03   Project and combine', 'Grouped GEMM or fallback'),
+    ]):
+        x = 48 + i * 336
+        f.box(x, 507, 312, 85, '#edf3f8')
+        f.text(x+15, 540, title, 20, INK, 700)
+        f.text(x+15, 571, detail, 18, GRAY)
+        if i:
+            f.arrow(f'M{x-24} 549 h15', f'M{x-11} 542 l10 7 -10 7Z')
+    f.text(540, 633, 'Each rank combines the returned top-4 outputs with its local shared expert.', 19, INK, 400, 'middle')
     for x, header, label, sub in [
         (28, '01   /   BENCHMARK', 'Profiler off', 'Delivery timestamps → TTFT, ITL, tokens/s'),
         (552, '02   /   PROFILING', 'Separate trace run', 'Host stages + device tasks → hotspots'),
     ]:
-        f.box(x, 572, 500, 113, INK)
-        f.text(x+18, 601, header, 16, '#80e2d2', 700)
-        f.text(x+18, 634, label, 22, 'white', 700)
-        f.text(x+18, 663, sub, 19, '#d8e7f2')
+        f.box(x, 689, 500, 113, INK)
+        f.text(x+18, 718, header, 16, '#80e2d2', 700)
+        f.text(x+18, 751, label, 22, 'white', 700)
+        f.text(x+18, 780, sub, 19, '#d8e7f2')
     f.save('architecture')
 
 
@@ -145,53 +157,49 @@ def performance():
 
 def moe_comparison():
     root = RUN/'moe_eplb/qwen15'
-    baseline = root/'round07/moe031'
-    ep = read(root/'ep.json')
-    ranks = [row['model_info'] for row in ep['rank_models'].values()]
-    assert len(ranks) == 2 and ep['passed']
-    ids = [row['local_expert_ids'] for row in ranks]
-    assert sorted(ids[0] + ids[1]) == list(range(ep['model']['num_experts']))
-    replicated = {row['weight_bytes'] - row['expert_weight_bytes'] for row in ranks}
-    assert len(replicated) == 1
-    full = replicated.pop() + sum(row['expert_weight_bytes'] for row in ranks)
-    per_device = max(row['weight_bytes'] for row in ranks)
-    total = sum(row['weight_bytes'] for row in ranks)
-    trials = read(baseline/'single.json')['measured']
-    cases = read(baseline/'ep.json')['cases']
-    f = Figure('Qwen1.5-MoE BF16 weight storage and archived global throughput', 446)
-    f.text(28, 40, 'Qwen1.5-MoE-A2.7B   /   BF16', 25, INK, 700)
-    f.text(1052, 38, 'ONE NPU   vs   TWO-RANK EP', 16, GRAY, 700, 'end')
-    for x, title in [(28, 'Weight storage   /   GB'), (552, 'Global throughput   /   output tok/s')]:
-        f.box(x, 65, 500, 305)
-        f.text(x+18, 101, title, 22, INK, 700)
-    f.text(46, 132, 'Decimal GB  ·  weights only', 17, GRAY)
-    f.text(570, 132, 'Single NPU median of 3  ·  EP single observation', 17, GRAY)
-    for i, (label, value) in enumerate([('Single NPU', full), ('EP per NPU', per_device), ('EP total', total)]):
-        y = 163 + 53*i
-        f.text(46, y+18, label, 18, INK, 700)
-        f.box(180, y, round(250*value/total, 2), 22, TEAL if i == 0 else BLUE, 3)
-        f.text(506, y+18, f'{value/1e9:.2f}', 18, INK, 700, 'end')
-    f.text(46, 340, f'{1-per_device/full:.1%} less per NPU with expert sharding', 19, BLUE, 700)
-    rows = []
-    for key, label in [('single_request', '1 request'), ('uniform_batch', '4 uniform'),
-                       ('nonuniform_batch', '4 mixed')]:
-        single = [r for r in trials if r['name'] == key]
-        case = cases[key]
-        assert len(single) == 3 and case['passed']
-        assert all(r['output_tokens'] == case['output_tokens'] for r in single)
-        rows.append((label, median(r['output_tokens']/r['seconds'] for r in single),
-                     case['output_tokens']/max(case['seconds'])))
-    scale = max(max(a, b) for _, a, b in rows)
-    for i, (label, a, b) in enumerate(rows):
-        y = 155 + 70*i
-        f.text(570, y+29, label, 18, INK, 700)
-        for j, value in enumerate((a, b)):
-            f.box(690, y+25*j, round(265*value/scale, 2), 17, (TEAL, BLUE)[j], 3)
-            f.text(1030, y+15+25*j, f'{value:.2f}', 17, INK, 700, 'end')
-    for x, color, label in [(28, TEAL, 'Single NPU'), (183, BLUE, 'Two-rank EP')]:
-        f.box(x, 398, 18, 18, color, 3)
-        f.text(x+28, 414, label, 18, INK, 700)
-    f.text(1052, 414, 'MOE-030 weights   /   MOE-031 short runs, fixed expert placement', 17, GRAY, 400, 'end')
+    directory = root/'round10/moe050'
+    with (directory/'summary.csv').open(encoding='utf-8', newline='') as stream:
+        rows = {(r['mode'], r['scenario']): r for r in csv.DictReader(stream)
+                if r['mode'] in ('overall', 'reference')}
+    scenarios = [('single', 'Single', '1 × 64 / 8'), ('uniform', 'Uniform', '4 × 64 / 8'),
+                 ('uneven', 'Mixed', '32–128 / 8'), ('prefill', 'Prefill', '128–160 / 2'),
+                 ('decode', 'Decode', '4 × 16 / 24')]
+    f = Figure('Qwen1.5-MoE paired throughput on two Ascend NPUs', 626)
+    f.text(28, 41, 'Qwen1.5-MoE-A2.7B   /   BF16', 25, INK, 700)
+    f.text(1052, 39, 'FREE GENERATION   ·   FIXED SHARDS', 16, GRAY, 700, 'end')
+    f.box(28, 66, 680, 445)
+    f.box(724, 66, 328, 445)
+    f.text(48, 103, 'Two-NPU throughput', 23, INK, 700)
+    f.text(686, 102, 'OUTPUT TOKENS / SECOND', 16, GRAY, 700, 'end')
+    for x, color, name in [(48, BLUE, 'Original EP'), (213, TEAL, 'Optimized EP')]:
+        f.box(x, 122, 16, 16, color, 3)
+        f.text(x+24, 136, name, 17, GRAY)
+    f.text(686, 136, 'Paired ratio', 17, GRAY, 400, 'end')
+    f.text(744, 103, 'Versus one NPU', 23, INK, 700)
+    f.text(744, 136, 'Optimized EP  ·  separate trials', 17, GRAY)
+    f.box(862, 157, 2, 335, '#b4c5d4', 0)
+    for i, (key, label, shape) in enumerate(scenarios):
+        a, b = rows['overall', key], rows['reference', key]
+        assert a['a'] == 'base' and b['a'] == 'single'
+        assert all(r['b'] == 'fixed' and int(r['n']) == 5 for r in (a, b))
+        y = 165 + i*69
+        f.text(48, y+18, label, 19, INK, 700)
+        f.text(48, y+42, shape, 16, GRAY)
+        for j, col in enumerate(('a_tok_s', 'b_tok_s')):
+            value = float(a[col])
+            width = round(10 * value, 2)
+            f.box(182, y+j*25, width, 17, (BLUE, TEAL)[j], 3)
+            f.text(190+width, y+15+j*25, f'{value:.2f}', 17, INK, 700)
+        ratio = float(a['median_ratio'])
+        f.text(686, y+30, f'{ratio:.2f}×', 22, TEAL, 700, 'end')
+        delta = float(b['median_ratio']) - 1
+        dx = round(delta * 386, 2)
+        color = TEAL if delta >= 0 else '#9a531f'
+        f.box(863+min(dx, 0), y+12, abs(dx), 21, color, 3)
+        f.text(1034, y+30, f'{delta:+.1%}', 19, color, 700, 'end')
+    f.text(30, 548, 'Input / output tokens per request. Each row uses five alternating pairs after two warm-ups.', 18, INK)
+    f.text(30, 578, 'Rates are medians. Ratios and changes are medians of within-pair comparisons.', 17, GRAY)
+    f.text(30, 605, 'Uniform and Decode had prediction differences across batch shapes in the one-NPU comparison.', 17, GRAY)
     f.save('moe')
 
 

@@ -6,22 +6,28 @@
 
 [Quick start](#quick-start) · [Expert parallelism](#expert-parallelism) · [Scheduling](#how-much-prefill-fits-in-a-step) · [Profiling](#from-request-to-device-kernel) · [Experiments](docs/new_job/README.md) · [Dense validation](docs/new_job/final_validation/final_report.md) · [Origins](#origins)
 
-Nano-DeepInfer is an inference engine for Ascend 910C. It builds on [DeepInfer](https://github.com/deepseek-ai/DeepInfer)'s execution model and runs two pretrained checkpoints through the same scheduler and model runner.
+Nano-DeepInfer runs pretrained dense and mixture-of-experts models on Ascend NPUs. The engine follows [DeepInfer](https://github.com/deepseek-ai/DeepInfer)'s execution model. A shared scheduler and model runner handle request admission, KV state, prefill and decode.
 
-| Model | Question | Observed trade-off |
+| Workload | Result | Comparison |
 | --- | --- | --- |
-| Qwen3.5-0.8B | How much prefill work fits between decode steps? | A 64-token prefill cap cut resident p95 inter-token latency by **41.5%** on a synthetic mixed workload. Total throughput fell 2.8%. |
-| Qwen1.5-MoE-A2.7B | What does sharding experts across two NPUs save? | Each NPU held **43.5% fewer weight bytes**. The two-rank runs delivered fewer tokens per second in all three short comparisons. |
+| Qwen1.5-MoE-A2.7B · BF16 | **2.05–2.43×** output throughput across five short workloads | Optimized vs original two-NPU expert parallelism (EP). All 25 pairs produced identical sequences. |
+| Qwen3.5-0.8B · FP32 | **41.5% lower** resident p95 inter-token latency | Cap prefill at 64 tokens per step on a synthetic mixed workload. Total throughput fell 2.8%. |
 
 ## Expert parallelism
 
-Each of the 24 layers routes a token to four of 60 experts. With fixed placement, rank 0 owns experts 0–29 and rank 1 owns 30–59. Both ranks keep attention and the gated shared expert. Each rank manages its own requests and KV cache. [HCCL All-to-All](minideepinfer/models/qwen2_moe.py) sends tokens to the expert owners and returns their outputs for weighted combination.
+![Original and optimized two-NPU throughput for five workloads. A separate single-NPU comparison shows gains for mixed and prefill-heavy batches.](docs/assets/nano-moe.svg)
 
-![Each NPU holds 16.17 GB of weights. The two NPUs together hold 32.35 GB. The archived short runs favor the single NPU.](docs/assets/nano-moe.svg)
+On a batch of four 64-token prompts generating eight tokens each, median throughput rose from **13.93 to 33.90 output tokens/s**. The two versions alternated on the same NPUs with fixed expert placement. After two warm-up pairs, the optimized path won all five measured pairs in each workload. Each ratio is the median of within-pair ratios. The [raw runs](docs/new_job/moe_eplb/qwen15/round10/moe050/overall.json) and [trial summary](docs/new_job/moe_eplb/qwen15/round10/moe050/summary.csv) separate free generation from forced replay.
 
-The [weight inventory](docs/new_job/moe_eplb/qwen15/ep.json) gives 28.63 GB on one NPU and 16.17 GB per rank with EP. Replication brings the total to 32.35 GB. These figures cover BF16 weights only. The throughput chart uses the [median of three single-device runs](docs/new_job/moe_eplb/qwen15/round07/moe031/single.json) and [one archived EP run](docs/new_job/moe_eplb/qwen15/round07/moe031/ep.json) per workload. The samples are too limited to estimate a stable speedup.
+**What changed inside each layer?** The router selects four of 60 experts. Each rank owns 30 experts per layer, its own requests and KV cache, and a copy of attention and the shared expert. [HCCL All-to-All](minideepinfer/models/qwen2_moe.py) dispatches tokens and returns expert outputs. Sharding cuts [BF16 weight storage](docs/new_job/moe_eplb/qwen15/EP_REPORT.md) from 28.63 GB to 16.17 GB per NPU (**43.5% less**). Together the NPUs hold 32.35 GB.
 
-**Correctness scope.** In [MOE-030](docs/new_job/moe_eplb/qwen15/EP_REPORT.md), both fixed prefixes matched the single-device logits exactly. A rank with no local requests still processed 374 remote expert calls. On a later 32-request workload, four sequences diverged from the reference in both [fixed sharding](docs/new_job/moe_eplb/qwen15/round08/moe038/fixed-1.json) and [fixed routing with replicas](docs/new_job/moe_eplb/qwen15/round08/moe038/replica-fixed.json). Both runs produced the same outputs. The cause remains open. The replica policies are experimental.
+1. **Route on the NPU.** Look up expert destinations on device and pack tokens in stable order.
+2. **Group once.** Sort by source rank and expert, then slice contiguous rows. In the [four-step trace](docs/new_job/moe_eplb/qwen15/round10/moe050/events.csv), the two ranks recorded 2,983 → 0 calls to `aten::nonzero` and 8,048 → 1,694 to `aten::item`. These are API counts.
+3. **Batch the projections.** Use [grouped matrix multiplication](docs/new_job/moe_eplb/qwen15/round10/moe048/README.md) for gate, up and down projections on validated shapes. Other shapes fall back to per-expert execution.
+
+**When does EP beat one NPU?** In a [separate comparison](docs/new_job/moe_eplb/qwen15/round10/moe050/reference-corrected.json), optimized EP led by 12.9% on mixed-length prompts and 21.1% on prefill-heavy input. One NPU was faster in the other three cases. Across the uniform and decode-heavy batches, three requests diverged when batch shapes changed. Preserving the [source batch shape](docs/new_job/moe_eplb/qwen15/round09/moe043/README.md) restored agreement. Both models shared device 0 during this comparison, which limits peak-memory comparisons.
+
+[Final validation and reproduction](docs/new_job/moe_eplb/qwen15/round10/README.md) · [Per-stage timings](docs/new_job/moe_eplb/qwen15/round10/moe050/stages.svg) · [Replica policies](docs/new_job/moe_eplb/qwen15/round10/moe050/policies.json)
 
 ## Qwen3.5-0.8B results
 
@@ -102,6 +108,14 @@ Use the original Base checkpoint with its eight local safetensors shards. See th
 python -B -m minideepinfer.generate --model /path/to/Qwen1.5-MoE-A2.7B \
   --device npu:0 --dtype bfloat16 --raw --prompt 'The capital of France is' \
   --max-new-tokens 16
+```
+
+The original EP path remains the default. For the optimized configuration, set these variables for both ranks before the [two-rank run](docs/new_job/moe_eplb/qwen15/EP_REPORT.md). Use a fresh output directory to preserve the archive. The [paired benchmarks](benchmarks/qwen15_final10.py) select their own flags.
+
+```bash
+export QWEN15_EP_VECTOR=1
+export QWEN15_EP_SEGMENTS=1
+export QWEN15_EP_GMM=1
 ```
 
 ### Offline checks

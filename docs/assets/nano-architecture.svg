@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="710" viewBox="0 0 1080 710" role="img" aria-label="Request scheduling, two-rank expert parallelism and measurement">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="828" viewBox="0 0 1080 828" role="img" aria-label="Request scheduling, two-rank expert parallelism and measurement">
 <rect width="100%" height="100%" rx="16" fill="#f3f7fa"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="28" y="39" font-size="25" font-weight="700" text-anchor="start" fill="#132d42">Nano-DeepInfer</text>
@@ -25,7 +25,7 @@
 <path d="M932 194 V232 H408 V204" fill="none" stroke="#007b70" stroke-width="3"/><path d="M401 206 l7 -12 7 12Z" fill="#007b70"/>
 <rect x="568" y="213" width="220" height="36" rx="10" fill="#f3f7fa"/>
 <text x="678" y="238" font-size="19" font-weight="700" text-anchor="middle" fill="#007b70">Next decoding step</text>
-<rect x="28" y="263" width="1024" height="289" rx="10" fill="white"/>
+<rect x="28" y="263" width="1024" height="406" rx="10" fill="white"/>
 <text x="48" y="300" font-size="23" font-weight="700" text-anchor="start" fill="#132d42">Inside ModelRunner   /   Qwen1.5-MoE</text>
 <text x="1030" y="299" font-size="16" font-weight="700" text-anchor="end" fill="#486079">24 LAYERS   ·   TOP 4 OF 60</text>
 <rect x="48" y="322" width="314" height="165" rx="10" fill="#e1f4ee"/>
@@ -43,13 +43,24 @@
 <path d="M392 402 H688" fill="none" stroke="#007b70" stroke-width="3"/><path d="M394 395 l-12 7 12 7Z M686 395 l12 7 -12 7Z" fill="#007b70"/>
 <text x="540" y="451" font-size="18" font-weight="400" text-anchor="middle" fill="#486079">Return outputs</text>
 <path d="M392 468 H688" fill="none" stroke="#365fb5" stroke-width="3"/><path d="M394 461 l-12 7 12 7Z M686 461 l12 7 -12 7Z" fill="#365fb5"/>
-<text x="540" y="526" font-size="19" font-weight="400" text-anchor="middle" fill="#132d42">Each rank combines the returned top-4 outputs with its local shared expert.</text>
-<rect x="28" y="572" width="500" height="113" rx="10" fill="#132d42"/>
-<text x="46" y="601" font-size="16" font-weight="700" text-anchor="start" fill="#80e2d2">01   /   BENCHMARK</text>
-<text x="46" y="634" font-size="22" font-weight="700" text-anchor="start" fill="white">Profiler off</text>
-<text x="46" y="663" font-size="19" font-weight="400" text-anchor="start" fill="#d8e7f2">Delivery timestamps → TTFT, ITL, tokens/s</text>
-<rect x="552" y="572" width="500" height="113" rx="10" fill="#132d42"/>
-<text x="570" y="601" font-size="16" font-weight="700" text-anchor="start" fill="#80e2d2">02   /   PROFILING</text>
-<text x="570" y="634" font-size="22" font-weight="700" text-anchor="start" fill="white">Separate trace run</text>
-<text x="570" y="663" font-size="19" font-weight="400" text-anchor="start" fill="#d8e7f2">Host stages + device tasks → hotspots</text>
+<rect x="48" y="507" width="312" height="85" rx="10" fill="#edf3f8"/>
+<text x="63" y="540" font-size="20" font-weight="700" text-anchor="start" fill="#132d42">01   Route on device</text>
+<text x="63" y="571" font-size="18" font-weight="400" text-anchor="start" fill="#486079">Map top-4 slots to ranks</text>
+<rect x="384" y="507" width="312" height="85" rx="10" fill="#edf3f8"/>
+<text x="399" y="540" font-size="20" font-weight="700" text-anchor="start" fill="#132d42">02   Group once</text>
+<text x="399" y="571" font-size="18" font-weight="400" text-anchor="start" fill="#486079">Sort by source and expert</text>
+<path d="M360 549 h15" fill="none" stroke="#007b70" stroke-width="3"/><path d="M373 542 l10 7 -10 7Z" fill="#007b70"/>
+<rect x="720" y="507" width="312" height="85" rx="10" fill="#edf3f8"/>
+<text x="735" y="540" font-size="20" font-weight="700" text-anchor="start" fill="#132d42">03   Project and combine</text>
+<text x="735" y="571" font-size="18" font-weight="400" text-anchor="start" fill="#486079">Grouped GEMM or fallback</text>
+<path d="M696 549 h15" fill="none" stroke="#007b70" stroke-width="3"/><path d="M709 542 l10 7 -10 7Z" fill="#007b70"/>
+<text x="540" y="633" font-size="19" font-weight="400" text-anchor="middle" fill="#132d42">Each rank combines the returned top-4 outputs with its local shared expert.</text>
+<rect x="28" y="689" width="500" height="113" rx="10" fill="#132d42"/>
+<text x="46" y="718" font-size="16" font-weight="700" text-anchor="start" fill="#80e2d2">01   /   BENCHMARK</text>
+<text x="46" y="751" font-size="22" font-weight="700" text-anchor="start" fill="white">Profiler off</text>
+<text x="46" y="780" font-size="19" font-weight="400" text-anchor="start" fill="#d8e7f2">Delivery timestamps → TTFT, ITL, tokens/s</text>
+<rect x="552" y="689" width="500" height="113" rx="10" fill="#132d42"/>
+<text x="570" y="718" font-size="16" font-weight="700" text-anchor="start" fill="#80e2d2">02   /   PROFILING</text>
+<text x="570" y="751" font-size="22" font-weight="700" text-anchor="start" fill="white">Separate trace run</text>
+<text x="570" y="780" font-size="19" font-weight="400" text-anchor="start" fill="#d8e7f2">Host stages + device tasks → hotspots</text>
 </g></svg>

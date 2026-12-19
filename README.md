@@ -6,22 +6,28 @@
 
 [快速开始](#快速开始) · [专家并行](#双卡专家并行) · [调度实验](#每轮应该给-prefill-多少预算) · [性能分析](#从请求追到设备算子) · [实验档案](docs/new_job/README.md) · [Dense 验收](docs/new_job/final_validation/final_report.md) · [代码来源](#代码来源)
 
-Nano-DeepInfer 是面向昇腾 910C 的推理引擎，参照 [DeepInfer](https://github.com/deepseek-ai/DeepInfer) 的执行架构，用同一套调度器和模型执行接口运行两种预训练模型。
+Nano-DeepInfer 参照 [DeepInfer](https://github.com/deepseek-ai/DeepInfer) 的执行架构，在昇腾 NPU 上运行 Dense 和 MoE 预训练模型。两种模型共用调度器和模型执行接口，处理请求准入、KV 状态、Prefill 与 Decode。
 
-| 模型 | 研究问题 | 实测取舍 |
+| 实验 | 结果 | 对照条件 |
 | --- | --- | --- |
-| Qwen3.5-0.8B | 两次 Decode 之间可以插入多少 Prefill 工作？ | 在合成混合负载下，每轮 Prefill 上限设为 64 个 token，常驻请求 P95 ITL **缩短 41.5%**，总吞吐下降 2.8%。 |
-| Qwen1.5-MoE-A2.7B | 把专家分到两张 NPU 上能节省多少空间？ | **每卡权重占用降低 43.5%**。三组短负载中，双卡全局吞吐均低于单卡。 |
+| Qwen1.5-MoE-A2.7B · BF16 | 五种短负载的输出吞吐达到原来的 **2.05～2.43 倍** | 同两张 NPU 上对比优化前后的专家并行（EP）实现，25 对实验的生成序列全部一致。 |
+| Qwen3.5-0.8B · FP32 | 常驻请求的 P95 Token 间隔（ITL）**缩短 41.5%** | 合成混合负载下，每轮 Prefill 上限设为 64 个 Token，总吞吐下降 2.8%。 |
 
 ## 双卡专家并行
 
-模型共 24 层，每层从 60 个路由专家中为每个 token 选择 4 个。固定分片时，Rank 0 持有专家 0～29，Rank 1 持有专家 30～59。两侧各自保留 Attention 和门控共享专家，独立管理请求与 KV Cache。引擎通过 [HCCL All-to-All](minideepinfer/models/qwen2_moe.py) 将 token 发往专家所在设备，再将结果送回原设备加权合并。
+![五种负载下原始双卡与优化双卡的吞吐对比。独立的单卡对照中，双卡在非均匀混批和 Prefill 密集场景更快。](docs/assets/nano-moe.svg)
 
-![双卡每卡权重占用 16.17 GB，两卡合计 32.35 GB。三组短负载中单卡吞吐均较高。](docs/assets/nano-moe.svg)
+四条请求各输入 64 个 Token、生成 8 个 Token 时，全局吞吐中位数从 **13.93 增至 33.90 Token/s**。实验固定专家分片，在同两张卡上交替运行两个版本。每种负载预热 2 对、正式测量 5 对，优化版 25 对全部更快。加速比先逐对计算，再取中位数。[原始记录](docs/new_job/moe_eplb/qwen15/round10/moe050/overall.json)与[统计表](docs/new_job/moe_eplb/qwen15/round10/moe050/summary.csv)区分自由生成和固定前缀回放。
 
-[权重清单](docs/new_job/moe_eplb/qwen15/ep.json)显示，单卡完整权重占 28.63 GB，分片后每卡占 16.17 GB。由于部分参数需要复制，两卡合计占 32.35 GB。这里只统计 BF16 权重。吞吐图按场景对照[单卡 3 次中位数](docs/new_job/moe_eplb/qwen15/round07/moe031/single.json)和[双卡 1 次记录](docs/new_job/moe_eplb/qwen15/round07/moe031/ep.json)，样本量不足以估算稳定的加速比。
+**每层如何执行？** 路由器从 60 个专家中为每个 Token 选出 4 个。每个 Rank 持有 30 个路由专家，独立管理本地请求与 KV Cache，各自保留 Attention 和共享专家。引擎用 [HCCL All-to-All](minideepinfer/models/qwen2_moe.py) 派发 Token，并将专家输出送回原设备。[BF16 权重占用](docs/new_job/moe_eplb/qwen15/EP_REPORT.md)从单卡 28.63 GB 降到每卡 16.17 GB，**每卡减少 43.5%**，两卡合计 32.35 GB。
 
-**正确性范围**　在 [MOE-030](docs/new_job/moe_eplb/qwen15/EP_REPORT.md) 的两个固定前缀上，双卡与单卡 logits 完全一致。没有本地请求的 Rank 仍完成了 374 次远程专家调用。后续扩大到 32 个请求时，[固定分片](docs/new_job/moe_eplb/qwen15/round08/moe038/fixed-1.json)和[加载副本后固定路由](docs/new_job/moe_eplb/qwen15/round08/moe038/replica-fixed.json)生成的序列彼此相同，但均有 4 条与单卡参考分叉。原因待定位，副本策略仍处于实验阶段。
+1. **设备侧路由**　在 NPU 上查表确定目标 Rank，按稳定顺序打包 Token。
+2. **一次分组，连续切片**　按来源 Rank 与专家排序，减少逐专家扫描。[四步采集窗口](docs/new_job/moe_eplb/qwen15/round10/moe050/events.csv)内，两卡合计 `aten::nonzero` 调用从 2,983 次降至 0，`aten::item` 从 8,048 次降至 1,694 次。这里统计的是 API 调用次数。
+3. **分组矩阵乘**　对已验证的形状使用 [Grouped MatMul](docs/new_job/moe_eplb/qwen15/round10/moe048/README.md) 执行 gate、up 和 down 投影，其余形状回退到逐专家计算。
+
+**什么时候双卡比单卡快？** [独立单卡对照](docs/new_job/moe_eplb/qwen15/round10/moe050/reference-corrected.json)中，优化双卡在非均匀混批和 Prefill 密集场景分别快 12.9% 和 21.1%，其余三组单卡更快。均匀混批和 Decode 密集场景有 3 条请求随批次形状改变而分叉，保持[相同来源批次形状](docs/new_job/moe_eplb/qwen15/round09/moe043/README.md)后输出一致。此组实验中单卡模型和 EP 分片共驻设备 0，峰值显存受共驻影响。
+
+[最终验收与复现](docs/new_job/moe_eplb/qwen15/round10/README.md) · [分阶段耗时](docs/new_job/moe_eplb/qwen15/round10/moe050/stages.svg) · [副本策略对照](docs/new_job/moe_eplb/qwen15/round10/moe050/policies.json)
 
 ## Qwen3.5-0.8B 实验结果
 
@@ -102,6 +108,14 @@ python -B -m benchmarks.public_bench --model "$MODEL_DIR" \
 python -B -m minideepinfer.generate --model /path/to/Qwen1.5-MoE-A2.7B \
   --device npu:0 --dtype bfloat16 --raw --prompt 'The capital of France is' \
   --max-new-tokens 16
+```
+
+原始 EP 路径仍为默认值。复测优化组合时，在[双卡验收](docs/new_job/moe_eplb/qwen15/EP_REPORT.md)的两个进程中设置以下变量，另选输出目录保留原始记录。[配对实验脚本](benchmarks/qwen15_final10.py)会自行切换配置。
+
+```bash
+export QWEN15_EP_VECTOR=1
+export QWEN15_EP_SEGMENTS=1
+export QWEN15_EP_GMM=1
 ```
 
 ### 离线复核
