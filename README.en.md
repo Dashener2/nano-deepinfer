@@ -4,11 +4,26 @@
 
 **LLM inference and performance analysis on Ascend 910C** · Python 3.10+ · PyTorch · CANN · [Apache-2.0](LICENSE)
 
-[Quick start](#quick-start) · [Scheduling](#how-much-prefill-fits-in-a-step) · [Profiling](#from-request-to-device-kernel) · [Experiments](docs/new_job/README.md) · [Final validation](docs/new_job/final_validation/final_report.md) · [Origins](#origins)
+[Quick start](#quick-start) · [Expert parallelism](#expert-parallelism) · [Scheduling](#how-much-prefill-fits-in-a-step) · [Profiling](#from-request-to-device-kernel) · [Experiments](docs/new_job/README.md) · [Dense validation](docs/new_job/final_validation/final_report.md) · [Origins](#origins)
 
-When long prompts arrive during generation, how much work should the engine admit before delivering the next token? Nano-DeepInfer explores that question with Qwen3.5-0.8B weights, a scheduler based on [DeepInfer](https://github.com/deepseek-ai/DeepInfer)'s execution model, reproducible trace replay and separate CPU/NPU profiling runs.
+Nano-DeepInfer is an inference engine for Ascend 910C. It builds on [DeepInfer](https://github.com/deepseek-ai/DeepInfer)'s execution model and runs two pretrained checkpoints through the same scheduler and model runner.
 
-## Results
+| Model | Question | Observed trade-off |
+| --- | --- | --- |
+| Qwen3.5-0.8B | How much prefill work fits between decode steps? | A 64-token prefill cap cut resident p95 inter-token latency by **41.5%** on a synthetic mixed workload. Total throughput fell 2.8%. |
+| Qwen1.5-MoE-A2.7B | What does sharding experts across two NPUs save? | Each NPU held **43.5% fewer weight bytes**. The two-rank runs delivered fewer tokens per second in all three short comparisons. |
+
+## Expert parallelism
+
+Each of the 24 layers routes a token to four of 60 experts. With fixed placement, rank 0 owns experts 0–29 and rank 1 owns 30–59. Both ranks keep attention and the gated shared expert. Each rank manages its own requests and KV cache. [HCCL All-to-All](minideepinfer/models/qwen2_moe.py) sends tokens to the expert owners and returns their outputs for weighted combination.
+
+![Each NPU holds 16.17 GB of weights. The two NPUs together hold 32.35 GB. The archived short runs favor the single NPU.](docs/assets/nano-moe.svg)
+
+The [weight inventory](docs/new_job/moe_eplb/qwen15/ep.json) gives 28.63 GB on one NPU and 16.17 GB per rank with EP. Replication brings the total to 32.35 GB. These figures cover BF16 weights only. The throughput chart uses the [median of three single-device runs](docs/new_job/moe_eplb/qwen15/round07/moe031/single.json) and [one archived EP run](docs/new_job/moe_eplb/qwen15/round07/moe031/ep.json) per workload. The samples are too limited to estimate a stable speedup.
+
+**Correctness scope.** In [MOE-030](docs/new_job/moe_eplb/qwen15/EP_REPORT.md), both fixed prefixes matched the single-device logits exactly. A rank with no local requests still processed 374 remote expert calls. On a later 32-request workload, four sequences diverged from the reference in both [fixed sharding](docs/new_job/moe_eplb/qwen15/round08/moe038/fixed-1.json) and [fixed routing with replicas](docs/new_job/moe_eplb/qwen15/round08/moe038/replica-fixed.json). Both runs produced the same outputs. The cause remains open. The replica policies are experimental.
+
+## Qwen3.5-0.8B results
 
 ![Latency, throughput and memory across scheduling, batching, KV formats and model precision](docs/assets/nano-performance.svg)
 
@@ -43,7 +58,7 @@ In the high-load Code window, round robin required 909 forward calls versus FIFO
 
 ## From request to device kernel
 
-![The scheduler plans a batch, the runner generates tokens, and unfinished requests return to the scheduler. Benchmark and profiling runs are separate.](docs/assets/nano-architecture.svg)
+![Request lifecycle, two-rank HCCL dispatch and return, separate benchmark and profiling runs](docs/assets/nano-architecture.svg)
 
 - The [scheduler](minideepinfer/batch_engine.py) records admission decisions so that a full cache can be distinguished from a request actually waiting for KV space, concurrency or budget.
 - [Replay](minideepinfer/benchmark_arrivals_time.py) and [metrics](benchmarks/metrics.py) track scheduled arrivals, deliveries and final status. SLO goodput counts successful completions meeting both latency thresholds per second.
@@ -79,6 +94,16 @@ python -B -m benchmarks.public_bench --model "$MODEL_DIR" \
 
 Steady decode spans the first to last token delivery. Replay also includes arrivals, queueing and drain time. Both measurements describe offline engine behavior. HTTP latency requires a separate serving benchmark.
 
+### Single-device MoE generation
+
+Use the original Base checkpoint with its eight local safetensors shards. See the [two-rank commands](docs/new_job/moe_eplb/qwen15/EP_REPORT.md) for HCCL validation.
+
+```bash
+python -B -m minideepinfer.generate --model /path/to/Qwen1.5-MoE-A2.7B \
+  --device npu:0 --dtype bfloat16 --raw --prompt 'The capital of France is' \
+  --max-new-tokens 16
+```
+
 ### Offline checks
 
 Run from the root of a full clone. Generating the two overview figures requires only the Python standard library. Precision checks also verify source hashes against historical Git commits.
@@ -93,7 +118,7 @@ python -m unittest tests.test_prof_precision_report
 ## More experiments
 
 - [LongBench v1 subset](docs/new_job/public_benchmarks/bench-004/BENCH-004-report.md) covers 80 English and Chinese retrieval and QA samples across three cache formats. CPU quality results include truncation and evidence loss. Device performance is reported separately.
-- [Prefill/decode disaggregation](docs/new_job/pd_disaggregation/README.md) covers process handoff, cancellation and admission rejection. [MoE and EPLB](docs/new_job/moe_eplb/README.md) use synthetic routing and HCCL communication experiments without a full large-scale MoE checkpoint.
+- [Prefill/decode disaggregation](docs/new_job/pd_disaggregation/PROCESS_1P1D.md) transfers KV and recurrent state through host memory. The tests cover process handoff, cancellation and capacity rejection. [Early MoE experiments](docs/new_job/moe_eplb/README.md) use synthetic routing to study placement.
 
 ## Origins
 
