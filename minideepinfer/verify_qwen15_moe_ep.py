@@ -254,6 +254,15 @@ def verify(rank, device):
         model_dir, device, torch.bfloat16, rank, 2, dist.group.WORLD,
     )
     load_seconds = time.perf_counter() - started
+    profiler = None
+    trace_path = None
+    if os.getenv("QWEN15_EP_PROFILE") == "timeline":
+        import torch_npu.profiler as profiler_api
+        trace_path = Path(os.getenv("QWEN15_EP_TRACE", f"/tmp/qwen15-ep-trace-{rank}.json").format(rank=rank))
+        profiler = profiler_api.profile(
+            activities=[profiler_api.ProfilerActivity.CPU, profiler_api.ProfilerActivity.NPU],
+            record_shapes=False, profile_memory=False, with_stack=False)
+        profiler.__enter__()
 
     benchmark_mode = os.getenv("QWEN15_EP_BENCHMARK") == "1"
     result = {
@@ -420,6 +429,14 @@ def verify(rank, device):
         model.reset_ep_stats()
 
     torch.npu.synchronize(device)
+    if profiler is not None:
+        profiler.__exit__(None, None, None)
+        profiler.export_chrome_trace(str(trace_path))
+        result["profiler"] = {
+            "mode": "timeline", "path": str(trace_path),
+            "bytes": trace_path.stat().st_size,
+            "sha256": hashlib.sha256(trace_path.read_bytes()).hexdigest(),
+        }
     result["peak_allocated"] = torch.npu.max_memory_allocated()
     result["current_allocated"] = torch.npu.memory_allocated()
     return result
@@ -478,6 +495,15 @@ def summarize(report, devices, reference_path):
         ttft = [times[0] for times in delivery.values() if times]
         itl = [b - a for times in delivery.values() for a, b in zip(times, times[1:])]
 
+        stage_ms_by_rank = [
+            {stage: value / 1e6 for stage, value in row["stats"].get("stages_ns", {}).items()}
+            for row in rows
+        ]
+        stage_ms_total = {}
+        for rank_stages in stage_ms_by_rank:
+            for stage, value in rank_stages.items():
+                stage_ms_total[stage] = stage_ms_total.get(stage, 0) + value
+
         cases[name] = {
             "passed": (all(row["all_match"] for row in rows) and synchronized
                        and total_calls == expected_calls and remote_observed),
@@ -501,6 +527,8 @@ def summarize(report, devices, reference_path):
                 {"rank": rank, "requests": rows[rank]["requests"]}
                 for rank in range(2)
             ],
+            "stage_ms_by_rank": stage_ms_by_rank,
+            "stage_ms_total": stage_ms_total,
             "communication": [
                 {"rank": rank, "sends": rows[rank]["stats"]["sends"],
                  "receives": rows[rank]["stats"]["receives"],
@@ -543,6 +571,7 @@ def summarize(report, devices, reference_path):
                 "load_seconds": ranks[rank]["load_seconds"],
                 "peak_allocated": ranks[rank]["peak_allocated"],
                 "current_allocated": ranks[rank]["current_allocated"],
+                "profiler": ranks[rank].get("profiler"),
             }
             for rank in range(2)
         },
@@ -587,6 +616,8 @@ def main(argv=None):
     ep.add_argument("--timeout", type=float, default=900)
     ep.add_argument("--cases", type=Path)
     ep.add_argument("--benchmark", action="store_true")
+    ep.add_argument("--stage-timing", action="store_true")
+    ep.add_argument("--stage-sync", action="store_true")
     args = parser.parse_args(argv)
     if args.mode == "reference":
         summary = run_reference(args.model, args.device, args.output, args.reference_file)
@@ -600,6 +631,10 @@ def main(argv=None):
         os.environ["QWEN15_EP_CASES"] = str(args.cases.resolve())
     if args.benchmark:
         os.environ["QWEN15_EP_BENCHMARK"] = "1"
+    if args.stage_timing:
+        os.environ["QWEN15_EP_STAGE_TIMING"] = "1"
+    if args.stage_sync:
+        os.environ["QWEN15_EP_STAGE_SYNC"] = "1"
     os.environ["QWEN15_EP_REFERENCE"] = str(Path(args.reference_file).resolve())
     report = launch(devices, experiment=verify, timeout=args.timeout)
     ep_report = summarize(report, devices, args.reference_file)

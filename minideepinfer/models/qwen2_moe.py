@@ -1,6 +1,8 @@
 """Single-device Qwen1.5-MoE with the original per-expert safetensors layout."""
 
 from dataclasses import dataclass, replace
+import os
+import time
 
 import torch
 import torch.distributed as dist
@@ -104,16 +106,38 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.ep_payload_bytes = 0
         self.ep_metadata_bytes = 0
         self.ep_layer_calls = 0
+        self.profile_stage = os.getenv("QWEN15_EP_STAGE_TIMING") == "1"
+        self.profile_sync = os.getenv("QWEN15_EP_STAGE_SYNC") == "1"
+        self.ep_stages_ns = {}
+
+    def _stage_start(self):
+        if not self.profile_stage:
+            return None
+        npu = getattr(torch, "npu", None)
+        if self.profile_sync and npu is not None:
+            if npu.is_available() and self.gate.weight.device.type == "npu":
+                npu.synchronize(self.gate.weight.device)
+        return time.perf_counter_ns()
+
+    def _stage_end(self, name, started):
+        if started is None:
+            return
+        if self.profile_sync and hasattr(torch, "npu") and torch.npu.is_available() and self.gate.weight.device.type == "npu":
+            torch.npu.synchronize(self.gate.weight.device)
+        self.ep_stages_ns[name] = self.ep_stages_ns.get(name, 0) + time.perf_counter_ns() - started
 
     def forward(self, x):
         from ..moe_collective import exchange
 
+        total_started = self._stage_start()
+        route_started = self._stage_start()
         count = x.size(0)
         if count:
             experts, weights = self.route(x)
         else:
             experts = torch.empty((0, self.top_k), dtype=torch.long, device=x.device)
             weights = torch.empty((0, self.top_k), dtype=x.dtype, device=x.device)
+        self._stage_end("router", route_started)
         flat_experts = experts.reshape(-1)
         flat_x = x.repeat_interleave(self.top_k, dim=0)
         owner = flat_experts // self.experts_per_rank
@@ -121,6 +145,7 @@ class ExpertParallelSparseMLP(SparseMLP):
         token_ids = slots // self.top_k
         positions = slots % self.top_k
         payload_parts, meta_parts, sends = [], [], []
+        pack_started = self._stage_start()
         for destination in range(self.world_size):
             mask = owner == destination
             amount = int(mask.sum().item())
@@ -137,18 +162,23 @@ class ExpertParallelSparseMLP(SparseMLP):
                 meta_parts.append(torch.empty((0, 4), dtype=torch.float32, device=x.device))
         payload = torch.cat(payload_parts, dim=0)
         meta = torch.cat(meta_parts, dim=0)
+        self._stage_end("pack", pack_started)
+        count_started = self._stage_start()
         counts = torch.tensor(sends, dtype=torch.float32, device=x.device)
         gathered = [torch.empty_like(counts) for _ in range(self.world_size)]
         dist.all_gather(gathered, counts, group=self.group)
         receives = [int(gathered[source][self.rank].item()) for source in range(self.world_size)]
+        self._stage_end("count_exchange", count_started)
         for destination in range(self.world_size):
             self.ep_sends[destination] += sends[destination]
             self.ep_receives[destination] += receives[destination]
         self.ep_payload_bytes += sum(sends) * x.shape[1] * x.element_size() * 2
         self.ep_metadata_bytes += sum(sends) * 4 * 4 * 2
         self.ep_layer_calls += 1
+        dispatch_started = self._stage_start()
         received_meta = exchange(meta, sends, receives, self.group)
         received = exchange(payload, sends, receives, self.group)
+        self._stage_end("dispatch", dispatch_started)
         received_experts = received_meta[:, 3].long()
         if received_experts.numel():
             low = self.rank * self.experts_per_rank
@@ -156,13 +186,17 @@ class ExpertParallelSparseMLP(SparseMLP):
             if bool(((received_experts < low) | (received_experts >= high)).any().item()):
                 raise ValueError("received token for a nonlocal expert")
         executed = torch.empty_like(received)
+        expert_started = self._stage_start()
         for expert_id in sorted(set(received_experts.tolist())):
             positions = (received_experts == expert_id).nonzero(as_tuple=False).squeeze(1)
             self.ep_calls[str(expert_id)] = self.ep_calls.get(str(expert_id), 0) + int(positions.numel())
             values = received.index_select(0, positions).contiguous()
             executed.index_copy_(0, positions, self.experts[str(expert_id)](values))
+        self._stage_end("expert", expert_started)
+        return_started = self._stage_start()
         returned_meta = exchange(received_meta, receives, sends, self.group)
         returned = exchange(executed, receives, sends, self.group)
+        self._stage_end("return", return_started)
         expected_slots = count * self.top_k
         if returned_meta.shape[0] != expected_slots:
             raise ValueError("expert return count mismatch")
@@ -174,14 +208,20 @@ class ExpertParallelSparseMLP(SparseMLP):
                 raise ValueError("duplicate returned token/slot metadata")
             if not torch.equal(returned_meta[:, 0].long(), torch.full_like(return_slots, self.rank)):
                 raise ValueError("returned token to a different source rank")
+        combine_started = self._stage_start()
         flat_output = torch.empty_like(flat_x)
         if return_slots.numel():
             flat_output.index_copy_(0, return_slots, returned)
         if not count:
+            self._stage_end("combine", combine_started)
+            self._stage_end("total", total_started)
             return x.new_empty(x.shape)
         outputs = flat_output.view(count, self.top_k, x.shape[1])
         shared = self.shared_expert(x) * self.shared_expert_gate(x).sigmoid()
-        return (outputs * weights.unsqueeze(-1)).sum(dim=1) + shared
+        result = (outputs * weights.unsqueeze(-1)).sum(dim=1) + shared
+        self._stage_end("combine", combine_started)
+        self._stage_end("total", total_started)
+        return result
 
 
 class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
@@ -262,10 +302,12 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
             mlp.ep_payload_bytes = 0
             mlp.ep_metadata_bytes = 0
             mlp.ep_layer_calls = 0
+            mlp.ep_stages_ns = {}
 
     def ep_stats(self):
         calls, sends, receives = {}, [0] * 2, [0] * 2
         payload_bytes = metadata_bytes = layer_calls = 0
+        stages_ns = {}
         for layer in self.model.layers:
             mlp = layer.mlp
             for expert, count in mlp.ep_calls.items():
@@ -276,9 +318,11 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
             payload_bytes += mlp.ep_payload_bytes
             metadata_bytes += mlp.ep_metadata_bytes
             layer_calls += mlp.ep_layer_calls
+            for stage, value in mlp.ep_stages_ns.items():
+                stages_ns[stage] = stages_ns.get(stage, 0) + value
         return {"expert_calls": calls, "sends": sends, "receives": receives,
                 "payload_bytes": payload_bytes, "metadata_bytes": metadata_bytes,
-                "layer_calls": layer_calls}
+                "layer_calls": layer_calls, "stages_ns": stages_ns}
 
     @torch.inference_mode()
     def sync_empty(self):
