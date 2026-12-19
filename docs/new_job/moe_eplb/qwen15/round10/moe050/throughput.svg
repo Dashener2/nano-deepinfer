@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="510" font-family="sans-serif" fill="#182c45">
+<rect width="100%" height="100%" fill="white"/>
+<text x="22" y="30" font-size="20" font-weight="bold">Global output tokens/s · higher is better</text>
+<text x="22" y="55" font-size="14">Median of 5 alternating pairs per workload. _forced uses identical prefixes. Profiler off.</text>
+<text x="22" y="82" fill="#68798e" font-weight="bold">■ Original EP</text>
+<text x="22" y="122" font-size="14">single</text>
+<rect x="195" y="100" width="66.269" height="16" fill="#68798e"/>
+<text x="268.269" y="113" font-size="13">4.92</text>
+<text x="22" y="178" font-size="14">uniform</text>
+<rect x="195" y="156" width="187.402" height="16" fill="#68798e"/>
+<text x="389.402" y="169" font-size="13">13.93</text>
+<text x="22" y="234" font-size="14">uneven</text>
+<rect x="195" y="212" width="186.915" height="16" fill="#68798e"/>
+<text x="388.915" y="225" font-size="13">13.89</text>
+<text x="22" y="290" font-size="14">prefill</text>
+<rect x="195" y="268" width="109.547" height="16" fill="#68798e"/>
+<text x="311.547" y="281" font-size="13">8.14</text>
+<text x="22" y="346" font-size="14">decode</text>
+<rect x="195" y="324" width="205.799" height="16" fill="#68798e"/>
+<text x="407.799" y="337" font-size="13">15.29</text>
+<text x="22" y="402" font-size="14">uniform_forced</text>
+<rect x="195" y="380" width="187.561" height="16" fill="#68798e"/>
+<text x="389.561" y="393" font-size="13">13.94</text>
+<text x="22" y="458" font-size="14">decode_forced</text>
+<rect x="195" y="436" width="217.648" height="16" fill="#68798e"/>
+<text x="419.648" y="449" font-size="13">16.17</text>
+<text x="202" y="82" fill="#007b71" font-weight="bold">■ Optimized EP</text>
+<rect x="195" y="120" width="132.944" height="16" fill="#007b71"/>
+<text x="334.944" y="133" font-size="13">9.88</text>
+<rect x="195" y="176" width="456.166" height="16" fill="#007b71"/>
+<text x="658.166" y="189" font-size="13">33.90</text>
+<rect x="195" y="232" width="456.006" height="16" fill="#007b71"/>
+<text x="658.006" y="245" font-size="13">33.89</text>
+<rect x="195" y="288" width="246.128" height="16" fill="#007b71"/>
+<text x="448.128" y="301" font-size="13">18.29</text>
+<rect x="195" y="344" width="451.633" height="16" fill="#007b71"/>
+<text x="653.633" y="357" font-size="13">33.56</text>
+<rect x="195" y="400" width="470.427" height="16" fill="#007b71"/>
+<text x="672.427" y="413" font-size="13">34.96</text>
+<rect x="195" y="456" width="520.000" height="16" fill="#007b71"/>
+<text x="722.000" y="469" font-size="13">38.64</text>
+</svg>
