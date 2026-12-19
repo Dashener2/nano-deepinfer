@@ -16,6 +16,14 @@ def layer(policy='fixed', rank=0, replicated=True):
 
 
 class RouteTest(unittest.TestCase):
+    def test_profile_switches(self):
+        from benchmarks.qwen15_round10 import switches
+        for label in ('original','baseline','base'):
+            self.assertEqual(switches(label),'')
+        self.assertEqual(switches('vsg'),'vsg')
+        with self.assertRaises(ValueError):
+            switches('optimized')
+
     def test_control_cannot_mutate_trial(self):
         from benchmarks.qwen15_final10 import freeze_counts
         from collections import Counter

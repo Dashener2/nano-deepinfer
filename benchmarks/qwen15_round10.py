@@ -101,7 +101,8 @@ def run_profile(model, rank, label):
                     trial = measure(model,rank,'ep',case,0)
             else:
                 trial = measure(model,rank,'ep',case,0)
-            part[name] = dict(trial=trial, stages=rows, stage_ns=model.ep_stats()['stages_ns'])
+            hits = sum((m.hits for m in modules(model)), Counter())
+            part[name] = dict(trial=trial, stages=rows, stage_ns=model.ep_stats()['stages_ns'],hits=hits)
         if mode == 'timeline':
             path = Path(f'/tmp/round10-{label}-rank{rank}.json')
             prof.__exit__(None,None,None)
@@ -110,7 +111,16 @@ def run_profile(model, rank, label):
     return result
 
 
+def switches(flags):
+    if flags in ('base','baseline','original'):
+        return ''
+    if set(flags)-set('vsgc'):
+        raise ValueError(f'unknown EP flags {flags}')
+    return flags
+
+
 def configure(model, flags, policy='fixed'):
+    flags = switches(flags)
     # Paired trials can switch protocols without reloading weights.
     wire = int('c' in flags)
     token = torch.tensor([wire], dtype=torch.float32, device=next(model.parameters()).device)
@@ -121,7 +131,7 @@ def configure(model, flags, policy='fixed'):
     for m in modules(model):
         m.wire = bool(wire)
         m.vector = 'v' in flags
-        m.grouped = 's' in flags and flags != 'base'
+        m.grouped = 's' in flags
         m.gmm = 'g' in flags
         m.route_policy = policy
 
@@ -211,7 +221,7 @@ def worker(rank, device):
         return dict(info=info,audit=audit(model,rank))
     if '-' in label:
         return dict(info=info,trials=trials(model,rank,label.split('-'),workloads()))
-    configure(model,label if label!='baseline' else '')
+    configure(model,label.removeprefix('final_'))
     return dict(info=info, profile=run_profile(model, rank, label))
 
 
