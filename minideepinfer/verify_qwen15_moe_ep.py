@@ -245,6 +245,9 @@ def verify(rank, device):
     torch.npu.conv.allow_hf32 = False
     model_dir = os.environ["QWEN15_EP_MODEL"]
     reference_file = os.environ["QWEN15_EP_REFERENCE"]
+    placement_path = os.getenv("QWEN15_EP_PLACEMENT")
+    placement = json.loads(Path(placement_path).read_text())["placement"] if placement_path else None
+    route_policy = os.getenv("QWEN15_EP_ROUTE_POLICY", "fixed")
     from transformers import AutoTokenizer
 
     reference = torch.load(reference_file, map_location="cpu", weights_only=False)
@@ -252,6 +255,7 @@ def verify(rank, device):
     started = time.perf_counter()
     model, model_info = Qwen2MoeEPForCausalLM.from_pretrained_ep(
         model_dir, device, torch.bfloat16, rank, 2, dist.group.WORLD,
+        placement=placement, route_policy=route_policy,
     )
     load_seconds = time.perf_counter() - started
     profiler = None
@@ -627,6 +631,8 @@ def main(argv=None):
     ep.add_argument("--benchmark", action="store_true")
     ep.add_argument("--stage-timing", action="store_true")
     ep.add_argument("--stage-sync", action="store_true")
+    ep.add_argument("--placement", type=Path)
+    ep.add_argument("--route-policy", choices=("fixed", "round_robin", "static_local"), default="fixed")
     args = parser.parse_args(argv)
     if args.mode == "reference":
         summary = run_reference(args.model, args.device, args.output, args.reference_file)
@@ -638,6 +644,9 @@ def main(argv=None):
     os.environ["QWEN15_EP_MODEL"] = str(Path(args.model).resolve())
     if args.cases:
         os.environ["QWEN15_EP_CASES"] = str(args.cases.resolve())
+    if args.placement:
+        os.environ["QWEN15_EP_PLACEMENT"] = str(args.placement.resolve())
+    os.environ["QWEN15_EP_ROUTE_POLICY"] = args.route_policy
     if args.benchmark:
         os.environ["QWEN15_EP_BENCHMARK"] = "1"
     if args.stage_timing:

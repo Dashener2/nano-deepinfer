@@ -128,12 +128,15 @@ class MLP(nn.Module):
 
 
 class DecoderLayer(nn.Module):
-    def __init__(self, config, device=None, dtype=None, *, mlp_cls=MLP, mlp_kwargs=None):
+    def __init__(self, config, device=None, dtype=None, *, mlp_cls=MLP, mlp_kwargs=None, layer_index=None):
         super().__init__()
         self.input_layernorm = RMSNorm(config.hidden_size, config.rms_norm_eps, device, dtype)
         self.self_attn = Attention(config, device, dtype)
         self.post_attention_layernorm = RMSNorm(config.hidden_size, config.rms_norm_eps, device, dtype)
-        self.mlp = mlp_cls(config, device, dtype, **(mlp_kwargs or {}))
+        kwargs = dict(mlp_kwargs or {})
+        if mlp_kwargs is not None:
+            kwargs.setdefault("layer_index", layer_index)
+        self.mlp = mlp_cls(config, device, dtype, **kwargs)
 
     def forward(self, x, inputs, cache, layer, cos, sin):
         x = x + self.self_attn(self.input_layernorm(x), inputs, cache, layer, cos, sin)
@@ -144,8 +147,9 @@ class Qwen2Model(nn.Module):
     def __init__(self, config, device=None, dtype=None, *, mlp_cls=MLP, mlp_kwargs=None):
         super().__init__()
         self.embed_tokens = nn.Embedding(config.vocab_size, config.hidden_size, device=device, dtype=dtype)
-        self.layers = nn.ModuleList(DecoderLayer(config, device, dtype, mlp_cls=mlp_cls, mlp_kwargs=mlp_kwargs)
-                                    for _ in range(config.num_hidden_layers))
+        self.layers = nn.ModuleList(
+            DecoderLayer(config, device, dtype, mlp_cls=mlp_cls, mlp_kwargs=mlp_kwargs, layer_index=index)
+            for index in range(config.num_hidden_layers))
         self.norm = RMSNorm(config.hidden_size, config.rms_norm_eps, device, dtype)
 
 

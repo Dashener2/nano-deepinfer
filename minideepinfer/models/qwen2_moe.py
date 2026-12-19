@@ -80,7 +80,7 @@ class Qwen2MoeForCausalLM(Qwen2ForCausalLM):
 
 
 class ExpertParallelSparseMLP(SparseMLP):
-    def __init__(self, config, device=None, dtype=None, *, rank, world_size, group=None):
+    def __init__(self, config, device=None, dtype=None, *, rank, world_size, group=None, layer_index=None, placement=None, route_policy="fixed"):
         if world_size < 1 or not 0 <= rank < world_size or config.num_experts % world_size:
             raise ValueError("routed experts must divide across EP ranks")
         nn.Module.__init__(self)
@@ -89,9 +89,17 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.rank = rank
         self.world_size = world_size
         self.group = group
+        self.layer_index = layer_index
+        self.route_policy = route_policy
         self.experts_per_rank = config.num_experts // world_size
-        first = rank * self.experts_per_rank
-        self.local_expert_ids = tuple(range(first, first + self.experts_per_rank))
+        layer_placement = (placement or {}).get(str(layer_index), ({} if placement else None))
+        if layer_placement is None:
+            layer_placement = {str(expert): (expert // self.experts_per_rank,)
+                              for expert in range(config.num_experts)}
+        self.expert_targets = {int(expert): tuple(int(rank) for rank in ranks)
+                              for expert, ranks in layer_placement.items()}
+        self.local_expert_ids = tuple(expert for expert, ranks in self.expert_targets.items()
+                                      if rank in ranks)
         self.gate = nn.Linear(config.hidden_size, config.num_experts, bias=False, device=device, dtype=dtype)
         expert = replace(config, intermediate_size=config.moe_intermediate_size)
         shared = replace(config, intermediate_size=config.shared_expert_intermediate_size)
@@ -147,10 +155,22 @@ class ExpertParallelSparseMLP(SparseMLP):
                 key = str(int(expert_id))
                 self.ep_route_counts[key] = self.ep_route_counts.get(key, 0) + 1
         flat_x = x.repeat_interleave(self.top_k, dim=0)
-        owner = flat_experts // self.experts_per_rank
         slots = torch.arange(count * self.top_k, device=x.device)
         token_ids = slots // self.top_k
         positions = slots % self.top_k
+        expert_values = flat_experts.detach().cpu().tolist()
+        token_values = token_ids.detach().cpu().tolist()
+        position_values = positions.detach().cpu().tolist()
+        destinations = []
+        for expert_id, token_id, position in zip(expert_values, token_values, position_values):
+            targets = self.expert_targets[int(expert_id)]
+            if len(targets) == 1 or self.route_policy == "fixed":
+                destinations.append(targets[0])
+            elif self.route_policy == "static_local" and self.rank in targets:
+                destinations.append(self.rank)
+            else:
+                destinations.append(targets[(token_id + position) % len(targets)])
+        owner = torch.tensor(destinations, dtype=torch.long, device=x.device)
         payload_parts, meta_parts, sends = [], [], []
         pack_started = self._stage_start()
         if self.compact_metadata and count:
@@ -205,10 +225,9 @@ class ExpertParallelSparseMLP(SparseMLP):
             received_experts = received_meta[:, 3].long()
             received_source = received_meta[:, 0].long()
         if received_experts.numel():
-            low = self.rank * self.experts_per_rank
-            high = low + self.experts_per_rank
-            if bool(((received_experts < low) | (received_experts >= high)).any().item()):
-                raise ValueError("received token for a nonlocal expert")
+            if any(self.rank not in self.expert_targets.get(int(expert), ())
+                   for expert in set(received_experts.tolist())):
+                raise ValueError(f"received token for a nonlocal expert rank={self.rank} layer={self.layer_index} experts={sorted(set(received_experts.tolist()))} local={self.local_expert_ids} targets={self.expert_targets}")
         executed = torch.empty_like(received)
         expert_started = self._stage_start()
         expert_positions = {}
@@ -264,7 +283,7 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
     mlp_cls = ExpertParallelSparseMLP
 
     @classmethod
-    def from_pretrained_ep(cls, directory, device, dtype, rank, world_size=2, group=None):
+    def from_pretrained_ep(cls, directory, device, dtype, rank, world_size=2, group=None, placement=None, route_policy="fixed"):
         from pathlib import Path
         import json
         import re
@@ -274,6 +293,7 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
         config = cls.config_cls.from_dict(json.loads((root / "config.json").read_text(encoding="utf-8")))
         model = cls(config, device="meta", dtype=dtype, mlp_kwargs={
             "rank": rank, "world_size": world_size, "group": group,
+            "placement": placement, "route_policy": route_policy,
         })
         model.to_empty(device=device)
         params = dict(model.named_parameters())
@@ -285,9 +305,16 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
         paths = [(root / name).resolve() for name in filenames]
         if any(not path.is_relative_to(root) for path in paths):
             raise ValueError("checkpoint index points outside the model directory")
-        first = rank * (config.num_experts // world_size)
-        last = first + (config.num_experts // world_size)
-        expert_pattern = re.compile(r"^model\.layers\.\d+\.mlp\.experts\.(\d+)\.")
+        expert_pattern = re.compile(r"^model\.layers\.(\d+)\.mlp\.experts\.(\d+)\.")
+        def is_local_expert(name):
+            match = expert_pattern.match(name)
+            if not match:
+                return False
+            layer, expert = match.groups()
+            layer_placement = (placement or {}).get(str(layer))
+            if layer_placement is None:
+                return rank == int(expert) // (config.num_experts // world_size)
+            return rank in tuple(int(item) for item in layer_placement.get(str(expert), ()))
         loaded, skipped = set(), 0
         with torch.no_grad():
             for path in paths:
@@ -295,7 +322,7 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
                     for name in shard.keys():
                         match = expert_pattern.match(name)
                         if name not in params:
-                            if match and not first <= int(match.group(1)) < last:
+                            if match and not is_local_expert(name):
                                 skipped += 1
                                 continue
                             raise ValueError(f"unexpected checkpoint parameter: {name}")
@@ -314,9 +341,14 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
         info = {
             "rank": rank,
             "world_size": world_size,
-            "local_expert_ids": list(range(first, last)),
+            "local_expert_ids": sorted({expert for layer in model.model.layers
+                                       for expert in layer.mlp.local_expert_ids}),
             "experts_per_layer": {
                 str(layer): len(model.model.layers[layer].mlp.local_expert_ids)
+                for layer in range(config.num_hidden_layers)
+            },
+            "expert_ids_per_layer": {
+                str(layer): list(model.model.layers[layer].mlp.local_expert_ids)
                 for layer in range(config.num_hidden_layers)
             },
             "weight_bytes": sum(p.numel() * p.element_size() for p in params.values()),
