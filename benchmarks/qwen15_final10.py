@@ -33,6 +33,13 @@ def order_for(mode,pair):
     return options if pair%2==0 else options[::-1]
 
 
+def freeze_counts(trial):
+    # The next untimed split control reuses the same model and its Counters.
+    if trial is not None:
+        trial['calls'] = [dict(layer) for layer in trial['calls']]
+    return trial
+
+
 def split_control(single, case):
     out = {}
     for source in [0,1]:
@@ -68,7 +75,7 @@ def worker(rank,device):
             for label in order:
                 dist.barrier()
                 if label=='single':
-                    runs[label] = measure(single,rank,'single',case,info['weight_bytes'])
+                    runs[label] = freeze_counts(measure(single,rank,'single',case,info['weight_bytes']))
                 else:
                     configure(ep,'' if label=='base' else 'vsg','fixed' if label=='base' else label)
                     trial = measure(ep,rank,'ep',case,weight)
@@ -137,7 +144,8 @@ if __name__=='__main__':
     mode = os.environ['FINAL10'] = sys.argv[1]
     report = launch(DEVICES,experiment=worker,timeout=2400)
     report.update(meta=provenance(cases()),profiler=False)
-    save('moe050',mode,report)
+    filename = 'reference-corrected' if mode=='reference' else mode
+    save('moe050',filename,report)
     summary(report,mode)
-    save('moe050',mode,report)
+    save('moe050',filename,report)
     sys.exit(int(not report['ep_consistent']))
