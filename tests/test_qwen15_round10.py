@@ -16,6 +16,14 @@ def layer(policy='fixed', rank=0, replicated=True):
 
 
 class RouteTest(unittest.TestCase):
+    def test_balanced_pairs_and_forced_predictions(self):
+        from benchmarks.qwen15_final10 import order_for, predictions, differences
+        orders = [order_for('policies',p) for p in range(6)]
+        self.assertEqual(len(set(orders)),6)
+        self.assertEqual(sum(o.index('fixed')<o.index('round_robin') for o in orders),3)
+        rows = [dict(outputs={'0':[1,2]},predictions=[[1],[3]]),dict(outputs={},predictions=[])]
+        self.assertEqual(differences(predictions(rows),rows[0]['outputs']),{'0':2})
+
     def test_wire_roundtrip(self):
         from unittest.mock import patch
         from minideepinfer.moe_collective import exchange_rows
