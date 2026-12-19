@@ -147,6 +147,7 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.vector = os.getenv('QWEN15_EP_VECTOR') == '1'
         self.grouped = os.getenv('QWEN15_EP_SEGMENTS') == '1'
         self.gmm = os.getenv('QWEN15_EP_GMM') == '1'
+        self.wire = os.getenv('QWEN15_EP_WIRE') == '1'
         self.hits = Counter()
         self.route_tables = {}
 
@@ -310,8 +311,16 @@ class ExpertParallelSparseMLP(SparseMLP):
         meta = torch.cat(meta_parts, dim=0)
         return payload, meta, sends, expert_values
 
+    def transfer(self, meta, payload, sends, receives):
+        from ..moe_collective import exchange, exchange_rows
+        if self.wire:
+            self.hits['wire'] += 1
+            return exchange_rows(meta,payload,sends,receives,self.group)
+        return exchange(meta,sends,receives,self.group), exchange(payload,sends,receives,self.group)
+
     def forward(self, x):
-        from ..moe_collective import exchange
+        if x.size(0)*self.top_k > 2**24:
+            raise ValueError('dispatch slot exceeds float32 exact range')
 
         total_started = self._stage_start()
         route_started = self._stage_start()
@@ -360,8 +369,7 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.ep_metadata_bytes += sum(sends) * 4 * 4 * 2
         self.ep_layer_calls += 1
         dispatch_started = self._stage_start()
-        received_meta = exchange(meta, sends, receives, self.group)
-        received = exchange(payload, sends, receives, self.group)
+        received_meta, received = self.transfer(meta,payload,sends,receives)
         self._stage_end("dispatch", dispatch_started)
         if self.compact_metadata:
             received_experts = received_meta[:, 2].long()
@@ -414,11 +422,9 @@ class ExpertParallelSparseMLP(SparseMLP):
 
     def combine(self, x, experts, weights, payload, meta, received_meta, executed,
                 receives, sends, total_started):
-        from ..moe_collective import exchange
         count = len(x)
         return_started = self._stage_start()
-        returned_meta = exchange(received_meta, receives, sends, self.group)
-        returned = exchange(executed, receives, sends, self.group)
+        returned_meta, returned = self.transfer(received_meta,executed,receives,sends)
         self._stage_end("return", return_started)
         expected_slots = count * self.top_k
         if returned_meta.shape[0] != expected_slots:
@@ -471,7 +477,9 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
 
         root = Path(directory).resolve()
         config = cls.config_cls.from_dict(json.loads((root / "config.json").read_text(encoding="utf-8")))
-        identity = hashlib.sha256(json.dumps([route_policy, placement], sort_keys=True).encode()).digest()
+        protocol = int(os.getenv('QWEN15_EP_WIRE') == '1')
+        identity = hashlib.sha256(json.dumps([route_policy, placement, protocol,
+            os.getenv('QWEN15_EP_COMPACT_METADATA') == '1'], sort_keys=True).encode()).digest()
         if dist.is_initialized():
             digest = torch.tensor(list(identity), dtype=torch.float32, device=device)
             peers = [torch.empty_like(digest) for _ in range(world_size)]
@@ -526,7 +534,7 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
             raise ValueError(f"missing checkpoint parameters: {sorted(set(params) - loaded)}")
         model.eval()
         info = {
-            'mapping_sha256': identity.hex(), 'policy': route_policy,
+            'mapping_sha256': identity.hex(), 'policy': route_policy, 'wire_version': protocol,
             "rank": rank,
             "world_size": world_size,
             "local_expert_ids": sorted({expert for layer in model.model.layers

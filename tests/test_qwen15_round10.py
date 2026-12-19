@@ -16,6 +16,18 @@ def layer(policy='fixed', rank=0, replicated=True):
 
 
 class RouteTest(unittest.TestCase):
+    def test_wire_roundtrip(self):
+        from unittest.mock import patch
+        from minideepinfer.moe_collective import exchange_rows
+        for n in (0,1,7):
+            values = torch.randn(n,32,dtype=torch.bfloat16)
+            meta = torch.tensor([[1.,65535.,3.,59.]]).repeat(n,1)
+            with patch('minideepinfer.moe_collective.exchange',side_effect=lambda x,*args:x.clone()):
+                a,b = exchange_rows(meta,values,[n,0],[n,0],None)
+                self.assertTrue(torch.equal(a,meta) and torch.equal(b,values))
+                with self.assertRaises(ValueError):
+                    exchange_rows(meta[:,:3],values,[],[],None)
+
     def test_grouped_matmul_guard(self):
         m = layer()
         self.assertTrue(m.gmm_eligible([1,2,3,4,5,6,7,64]))

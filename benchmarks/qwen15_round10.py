@@ -111,7 +111,15 @@ def run_profile(model, rank, label):
 
 
 def configure(model, flags, policy='fixed'):
+    # Paired trials can switch protocols without reloading weights.
+    wire = int('c' in flags)
+    token = torch.tensor([wire], dtype=torch.float32, device=next(model.parameters()).device)
+    peers = [torch.empty_like(token) for _ in DEVICES]
+    torch.distributed.all_gather(peers,token)
+    if not torch.equal(peers[0],peers[1]):
+        raise ValueError('EP protocol disagreement')
     for m in modules(model):
+        m.wire = bool(wire)
         m.vector = 'v' in flags
         m.grouped = 's' in flags and flags != 'base'
         m.gmm = 'g' in flags
