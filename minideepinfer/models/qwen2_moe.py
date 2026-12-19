@@ -111,6 +111,7 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.compact_metadata = os.getenv("QWEN15_EP_COMPACT_METADATA") == "1"
         self.expert_mask_cache = os.getenv("QWEN15_EP_EXPERT_MASK") == "1"
         self.ep_stages_ns = {}
+        self.ep_route_counts = {}
 
     def _stage_start(self):
         if not self.profile_stage:
@@ -141,6 +142,10 @@ class ExpertParallelSparseMLP(SparseMLP):
             weights = torch.empty((0, self.top_k), dtype=x.dtype, device=x.device)
         self._stage_end("router", route_started)
         flat_experts = experts.reshape(-1)
+        if os.getenv("QWEN15_EP_ROUTE_ANALYSIS") == "1":
+            for expert_id in flat_experts.detach().cpu().tolist():
+                key = str(int(expert_id))
+                self.ep_route_counts[key] = self.ep_route_counts.get(key, 0) + 1
         flat_x = x.repeat_interleave(self.top_k, dim=0)
         owner = flat_experts // self.experts_per_rank
         slots = torch.arange(count * self.top_k, device=x.device)
@@ -334,12 +339,15 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
             mlp.ep_metadata_bytes = 0
             mlp.ep_layer_calls = 0
             mlp.ep_stages_ns = {}
+            mlp.ep_route_counts = {}
 
     def ep_stats(self):
         calls, sends, receives = {}, [0] * 2, [0] * 2
         payload_bytes = metadata_bytes = layer_calls = 0
         stages_ns = {}
-        for layer in self.model.layers:
+        route_counts = {}
+        route_counts_by_layer = {}
+        for layer_index, layer in enumerate(self.model.layers):
             mlp = layer.mlp
             for expert, count in mlp.ep_calls.items():
                 calls[expert] = calls.get(expert, 0) + count
@@ -351,7 +359,11 @@ class Qwen2MoeEPForCausalLM(Qwen2MoeForCausalLM):
             layer_calls += mlp.ep_layer_calls
             for stage, value in mlp.ep_stages_ns.items():
                 stages_ns[stage] = stages_ns.get(stage, 0) + value
-        return {"expert_calls": calls, "sends": sends, "receives": receives,
+            route_counts_by_layer[str(layer_index)] = dict(mlp.ep_route_counts)
+            for expert, count in mlp.ep_route_counts.items():
+                route_counts[expert] = route_counts.get(expert, 0) + count
+        return {"expert_calls": calls, "route_counts": route_counts,
+                "route_counts_by_layer": route_counts_by_layer, "sends": sends, "receives": receives,
                 "payload_bytes": payload_bytes, "metadata_bytes": metadata_bytes,
                 "layer_calls": layer_calls, "stages_ns": stages_ns}
 

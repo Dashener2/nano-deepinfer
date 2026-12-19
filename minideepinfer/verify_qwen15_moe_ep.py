@@ -546,6 +546,15 @@ def summarize(report, devices, reference_path):
                 "max_experts": sorted(combined_calls, key=combined_calls.get, reverse=True)[:5],
             },
             "expert_calls_by_rank": [row["stats"]["expert_calls"] for row in rows],
+            "route_counts_by_rank_layer": [row["stats"].get("route_counts_by_layer", {}) for row in rows],
+            "route_counts_by_layer": {
+                layer: {expert: sum(stats.get(layer, {}).get(expert, 0) for stats in
+                                    [row["stats"].get("route_counts_by_layer", {}) for row in rows])
+                        for expert in {expert for row in rows
+                                       for expert in row["stats"].get("route_counts_by_layer", {}).get(layer, {})}}
+                for layer in {layer for row in rows
+                              for layer in row["stats"].get("route_counts_by_layer", {})}
+            },
             "peak_allocated": [row["peak_allocated"] for row in rows],
             "peak_allocated_delta_from_weights": [
                 rows[rank]["peak_allocated"] - weight_bytes[rank] for rank in range(2)
