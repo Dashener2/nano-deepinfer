@@ -1,0 +1,230 @@
+can not use command: npu-smi info
+test_cleanup (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_cleanup) ... FAIL
+test_delivery (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_delivery) ... FAIL
+test_duplicate (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_duplicate) ... FAIL
+test_execution (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_execution) ... FAIL
+test_exit (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_exit) ... FAIL
+test_missing (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_missing) ... ERROR
+test_mixed (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_mixed) ... FAIL
+test_rank1_layer (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_rank1_layer) ... FAIL
+test_rank1_prefix (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_rank1_prefix) ... FAIL
+test_skipped (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_skipped) ... FAIL
+test_three_state_statuses (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_three_state_statuses) ... ok
+test_timeout (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_timeout) ... ERROR
+test_worker (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_worker) ... ERROR
+
+======================================================================
+ERROR: test_missing (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 69, in test_missing
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 38, in check_cli
+    code = ep.main(['ep', '--model', tmp, '--reference-file', 'ref', '--output', str(path)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deepinfer/nano-final-integration/minideepinfer/verify_qwen15_moe_ep.py", line 674, in main
+    ep_report = summarize(report, devices, args.reference_file)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deepinfer/nano-final-integration/minideepinfer/verify_qwen15_moe_ep.py", line 459, in summarize
+    raise ValueError("missing EP rank result")
+ValueError: missing EP rank result
+
+======================================================================
+ERROR: test_timeout (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_timeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 93, in test_timeout
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 38, in check_cli
+    code = ep.main(['ep', '--model', tmp, '--reference-file', 'ref', '--output', str(path)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deepinfer/nano-final-integration/minideepinfer/verify_qwen15_moe_ep.py", line 678, in main
+    watchdog = launch(devices, mode="stall", timeout=args.timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.15/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.15/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.15/lib/python3.11/unittest/mock.py", line 1187, in _execute_mock_call
+    raise result
+TimeoutError: cleanup
+
+======================================================================
+ERROR: test_worker (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 77, in test_worker
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 38, in check_cli
+    code = ep.main(['ep', '--model', tmp, '--reference-file', 'ref', '--output', str(path)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deepinfer/nano-final-integration/minideepinfer/verify_qwen15_moe_ep.py", line 673, in main
+    report = launch(devices, experiment=verify, timeout=args.timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.15/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.15/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.15/lib/python3.11/unittest/mock.py", line 1187, in _execute_mock_call
+    raise result
+RuntimeError: worker died
+
+======================================================================
+FAIL: test_cleanup (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 89, in test_cleanup
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 41, in check_cli
+    self.assertEqual((code, data['status'], data['passed'], data['command_ok']),
+AssertionError: Tuples differ: (0, 'PASS', True, True) != (1, 'FAIL', False, False)
+
+First differing element 0:
+0
+1
+
+- (0, 'PASS', True, True)
++ (1, 'FAIL', False, False)
+
+======================================================================
+FAIL: test_delivery (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_delivery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 47, in test_delivery
+    self.assertEqual((case['ttft_p50'], case['itl_p50'], case['itl_p95']), (7, 4, 5.8))
+AssertionError: Tuples differ: (10, 2, 5.6) != (7, 4, 5.8)
+
+First differing element 0:
+10
+7
+
+- (10, 2, 5.6)
++ (7, 4, 5.8)
+
+======================================================================
+FAIL: test_duplicate (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 73, in test_duplicate
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 41, in check_cli
+    self.assertEqual((code, data['status'], data['passed'], data['command_ok']),
+AssertionError: Tuples differ: (0, 'PASS', True, True) != (1, 'FAIL', False, False)
+
+First differing element 0:
+0
+1
+
+- (0, 'PASS', True, True)
++ (1, 'FAIL', False, False)
+
+======================================================================
+FAIL: test_execution (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 85, in test_execution
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 41, in check_cli
+    self.assertEqual((code, data['status'], data['passed'], data['command_ok']),
+AssertionError: Tuples differ: (1, 'PASS', True, False) != (1, 'FAIL', False, False)
+
+First differing element 1:
+'PASS'
+'FAIL'
+
+- (1, 'PASS', True, False)
++ (1, 'FAIL', False, False)
+
+======================================================================
+FAIL: test_exit (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 81, in test_exit
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 41, in check_cli
+    self.assertEqual((code, data['status'], data['passed'], data['command_ok']),
+AssertionError: Tuples differ: (0, 'PASS', True, True) != (1, 'FAIL', False, False)
+
+First differing element 0:
+0
+1
+
+- (0, 'PASS', True, True)
++ (1, 'FAIL', False, False)
+
+======================================================================
+FAIL: test_mixed (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_mixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 59, in test_mixed
+    self.check_cli(benchmark=True)
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 41, in check_cli
+    self.assertEqual((code, data['status'], data['passed'], data['command_ok']),
+AssertionError: Tuples differ: (0, 'PASS', True, True) != (1, 'FAIL', False, False)
+
+First differing element 0:
+0
+1
+
+- (0, 'PASS', True, True)
++ (1, 'FAIL', False, False)
+
+======================================================================
+FAIL: test_rank1_layer (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_rank1_layer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 51, in test_rank1_layer
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 41, in check_cli
+    self.assertEqual((code, data['status'], data['passed'], data['command_ok']),
+AssertionError: Tuples differ: (0, 'PASS', True, True) != (1, 'FAIL', False, False)
+
+First differing element 0:
+0
+1
+
+- (0, 'PASS', True, True)
++ (1, 'FAIL', False, False)
+
+======================================================================
+FAIL: test_rank1_prefix (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_rank1_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 55, in test_rank1_prefix
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 41, in check_cli
+    self.assertEqual((code, data['status'], data['passed'], data['command_ok']),
+AssertionError: Tuples differ: (0, 'PASS', True, True) != (1, 'FAIL', False, False)
+
+First differing element 0:
+0
+1
+
+- (0, 'PASS', True, True)
++ (1, 'FAIL', False, False)
+
+======================================================================
+FAIL: test_skipped (tests.test_qwen15_moe_ep_status.Qwen15EpStatusTests.test_skipped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 65, in test_skipped
+    self.check_cli()
+  File "/workspace/deepinfer/nano-final-integration/tests/test_qwen15_moe_ep_status.py", line 41, in check_cli
+    self.assertEqual((code, data['status'], data['passed'], data['command_ok']),
+AssertionError: Tuples differ: (0, 'PASS_WITH_SKIPPED', False, True) != (1, 'FAIL', False, False)
+
+First differing element 0:
+0
+1
+
+- (0, 'PASS_WITH_SKIPPED', False, True)
++ (1, 'FAIL', False, False)
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.049s
+
+FAILED (failures=9, errors=3)

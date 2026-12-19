@@ -448,14 +448,21 @@ def verify(rank, device):
 
 
 def status_from_result(row):
+    if row.get('status') == 'FAIL':
+        return 'FAIL'
     if row.get("skipped"):
         return "SKIPPED"
-    return "PASS" if row.get("passed") else "FAIL"
+    return 'PASS' if row.get('passed') is True and row.get('status', 'PASS') == 'PASS' else 'FAIL'
+
+
+def joint_status(rows):
+    states = {status_from_result(row) for row in rows}
+    return states.pop() if len(rows) == 2 and len(states) == 1 else 'FAIL'
 
 
 def summarize(report, devices, reference_path):
     ranks = {row["rank"]: row for row in report["ranks"]}
-    if set(ranks) != {0, 1}:
+    if set(ranks) != {0, 1} or len(report['ranks']) != 2:
         raise ValueError("missing EP rank result")
     cases = {}
     for case in active_cases():
@@ -498,11 +505,11 @@ def summarize(report, devices, reference_path):
         )
         weight_bytes = [ranks[rank]["model_info"]["weight_bytes"] for rank in range(2)]
         delivery = {}
-        for rank_row in rows:
+        for rank, rank_row in enumerate(rows):
             for round_row in rank_row["rounds"]:
                 for output in round_row["outputs"]:
                     if output["token_id"] is not None:
-                        delivery.setdefault(output["request_id"], []).append(round_row["elapsed_ms"])
+                        delivery.setdefault((rank, output["request_id"]), []).append(round_row["elapsed_ms"])
         ttft = [times[0] for times in delivery.values() if times]
         itl = [b - a for times in delivery.values() for a, b in zip(times, times[1:])]
 
@@ -515,7 +522,8 @@ def summarize(report, devices, reference_path):
             for stage, value in rank_stages.items():
                 stage_ms_total[stage] = stage_ms_total.get(stage, 0) + value
 
-        case_status = "PASS" if all(row["all_match"] for row in rows) and synchronized and total_calls == expected_calls and remote_observed else "FAIL"
+        case_status = 'PASS' if (all(row['all_match'] and row['status'] == 'PASS' for row in rows)
+                                 and synchronized and total_calls == expected_calls and remote_observed) else 'FAIL'
         cases[name] = {
             "status": case_status,
             "passed": case_status == "PASS",
@@ -579,12 +587,15 @@ def summarize(report, devices, reference_path):
         }
     layer_rows = [ranks[rank]["layer_case"] for rank in range(2)]
     fixed_rows = [ranks[rank]["fixed_prefix"] for rank in range(2)]
-    layer_status = status_from_result(layer_rows[0]) if layer_rows else "FAIL"
-    fixed_status = status_from_result(fixed_rows[0]) if fixed_rows else "FAIL"
+    layer_status = joint_status(layer_rows)
+    fixed_status = joint_status(fixed_rows)
     case_statuses = {name: row["status"] for name, row in cases.items()}
-    complete_pass = layer_status == "PASS" and fixed_status == "PASS" and all(value == "PASS" for value in case_statuses.values())
-    complete_skipped = layer_status == "SKIPPED" or fixed_status == "SKIPPED"
-    top_status = "PASS" if complete_pass else ("PASS_WITH_SKIPPED" if complete_skipped and all(value == "PASS" for value in case_statuses.values()) else "FAIL")
+    execution = report.get('execution_passed') is True and report.get('exitcodes') == [0, 0]
+    cases_ok = bool(cases) and all(value == 'PASS' for value in case_statuses.values())
+    complete_pass = execution and cases_ok and layer_status == fixed_status == 'PASS'
+    skipped = (os.getenv('QWEN15_EP_BENCHMARK') == '1' and execution and cases_ok
+               and layer_status == fixed_status == 'SKIPPED')
+    top_status = 'PASS' if complete_pass else ('PASS_WITH_SKIPPED' if skipped else 'FAIL')
     result = {
         "status": top_status,
         "scope": "two-rank real-weight Qwen1.5-MoE EP; layer0 MLP, fixed-prefix logits and BatchEngine generation",
@@ -617,14 +628,14 @@ def summarize(report, devices, reference_path):
         },
         "cases": cases,
         "all_passed": complete_pass,
-        "all_cases_passed": all(value == "PASS" for value in case_statuses.values()),
+        "all_cases_passed": cases_ok,
         "layer_status": layer_status,
         "fixed_prefix_status": fixed_status,
         "peak_allocated": [ranks[rank]["peak_allocated"] for rank in range(2)],
         "timing_scope": "perf_counter wall time includes scheduling, HCCL communication and per-round NPU synchronize; profiler is off and timing is not mixed with traces",
         "profiling": "not enabled for timed EP cases",
         "reference_file": str(reference_path),
-        "execution_passed": bool(report.get("execution_passed")),
+        "execution_passed": execution, "exitcodes": report.get('exitcodes'),
     }
     return result
 
@@ -663,27 +674,39 @@ def main(argv=None):
     if args.placement:
         os.environ["QWEN15_EP_PLACEMENT"] = str(args.placement.resolve())
     os.environ["QWEN15_EP_ROUTE_POLICY"] = args.route_policy
-    if args.benchmark:
-        os.environ["QWEN15_EP_BENCHMARK"] = "1"
+    os.environ['QWEN15_EP_BENCHMARK'] = str(int(args.benchmark))
     if args.stage_timing:
         os.environ["QWEN15_EP_STAGE_TIMING"] = "1"
     if args.stage_sync:
         os.environ["QWEN15_EP_STAGE_SYNC"] = "1"
     os.environ["QWEN15_EP_REFERENCE"] = str(Path(args.reference_file).resolve())
-    report = launch(devices, experiment=verify, timeout=args.timeout)
-    ep_report = summarize(report, devices, args.reference_file)
+    report = {}
+    try:
+        report = launch(devices, experiment=verify, timeout=args.timeout)
+        ep_report = summarize(report, devices, args.reference_file)
+    except Exception as exc:
+        ep_report = dict(status='FAIL', execution_passed=False, error=repr(exc), worker_report=report,
+                         all_cases_passed=False, cases={}, layer0=dict(passed=False, status='FAIL'),
+                         fixed_prefix=dict(passed=False, status='FAIL'))
     ep_report.update(evidence(devices, "verify_qwen15_moe_ep.py", "models/qwen2_moe.py",
                               "models/qwen2.py", "model_runner.py", "batch_engine.py",
                               "moe_collective.py"))
-    watchdog = launch(devices, mode="stall", timeout=args.timeout)
+    try:
+        watchdog = launch(devices, mode='stall', timeout=args.timeout)
+    except Exception as exc:
+        watchdog = dict(error=repr(exc))
     ep_report["watchdog_timeout"] = watchdog
     ep_report["model_dir"] = str(Path(args.model).resolve())
     ep_report["config_sha256"] = sha256_file(Path(args.model) / "config.json")
     ep_report["index_sha256"] = sha256_file(Path(args.model) / "model.safetensors.index.json")
-    ep_report["watchdog_cleanup_passed"] = bool(watchdog.get("timeout_detected"))
-    ep_report["command_ok"] = bool(ep_report["all_cases_passed"] and report["execution_passed"]
-                                   and ep_report["watchdog_cleanup_passed"])
+    codes = watchdog.get('exitcodes') or []
+    ep_report['watchdog_cleanup_passed'] = (watchdog.get('timeout_detected') is True
+        and len(codes) == 2 and all(code in (-15, -9) for code in codes))
+    if not ep_report['watchdog_cleanup_passed']:
+        ep_report['status'] = 'FAIL'
+    ep_report['command_ok'] = ep_report['status'] in ('PASS', 'PASS_WITH_SKIPPED')
     ep_report["passed"] = ep_report["status"] == "PASS"
+    ep_report['all_passed'] = ep_report['passed']
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(ep_report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({
