@@ -114,6 +114,7 @@ def configure(model, flags, policy='fixed'):
     for m in modules(model):
         m.vector = 'v' in flags
         m.grouped = 's' in flags and flags != 'base'
+        m.gmm = 'g' in flags
         m.route_policy = policy
 
 
@@ -188,6 +189,13 @@ def summarize(result, cases):
 def worker(rank, device):
     setup(device)
     label = os.environ['R10_LABEL']
+    if label.startswith('verify_'):
+        from benchmarks.qwen15_replicas import worker as verify
+        _,flags,policy = label.split('_',2)
+        os.environ['REPLICA_POLICY'] = policy
+        for flag,key in [('v','VECTOR'),('s','SEGMENTS'),('g','GMM'),('c','WIRE')]:
+            os.environ['QWEN15_EP_'+key] = str(int(flag in flags))
+        return verify(rank,device)
     placement = json.loads((ROOT.parent/'moe044/placement.json').read_text())['placement'] if label=='audit' else None
     model, info = Qwen2MoeEPForCausalLM.from_pretrained_ep(MODEL, device, torch.bfloat16, rank,placement=placement)
     if label=='audit':
@@ -212,7 +220,17 @@ if __name__ == '__main__':
     cases = workloads() if '-' in label else calibration()
     result['meta'] = provenance(cases)
     save(task,label,result)
-    if '-' in label:
+    if label.startswith('verify_'):
+        from benchmarks.qwen15_replicas import check_weights
+        a,b = result['ranks']
+        if not label.endswith('_fixed'):
+            check_weights(a['weights'],b['weights'])
+        result['passed'] = all(c['passed'] for r in (a,b) for c in r['cases'])
+        save(task,label,result)
+        for r in (a,b):
+            print(r['rank'], [(c['passed'], [x[:3] for x in c['mismatch'] if x][:1]) for c in r['cases']])
+        sys.exit(int(not result['passed']))
+    elif '-' in label:
         summarize(result,cases)
         save(task,label,result)
     elif label=='audit':

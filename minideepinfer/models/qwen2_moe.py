@@ -146,6 +146,7 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.replica_hits = Counter()
         self.vector = os.getenv('QWEN15_EP_VECTOR') == '1'
         self.grouped = os.getenv('QWEN15_EP_SEGMENTS') == '1'
+        self.gmm = os.getenv('QWEN15_EP_GMM') == '1'
         self.hits = Counter()
         self.route_tables = {}
 
@@ -202,6 +203,23 @@ class ExpertParallelSparseMLP(SparseMLP):
             self.replica_hits[f'{expert}/{dest}'] += 1
         return dest
 
+    @staticmethod
+    def gmm_eligible(sizes):
+        return 8 <= len(sizes) <= 128 and all(0 < n <= 64 for n in sizes)
+
+    def run_groups(self, parts, layers):
+        if self.gmm and parts[0].device.type == 'npu' and parts[0].dtype == torch.bfloat16 and self.gmm_eligible([len(x) for x in parts]):
+            import torch_npu
+            def mm(xs, name):
+                weights = [getattr(e,name).weight.t() for e in layers]
+                self.hits['gmm'] += 1
+                return torch_npu.npu_grouped_matmul(xs, weights, split_item=0, group_type=-1)
+            gate, up = mm(parts,'gate_proj'), mm(parts,'up_proj')
+            return mm([nn.functional.silu(a)*b for a,b in zip(gate,up)], 'down_proj')
+        if self.gmm:
+            self.hits['fallback_shape_or_device'] += 1
+        return [expert(x) for expert,x in zip(layers,parts)]
+
     def segments(self, received, expert_ids, sources, original_sizes):
         self.hits['segments'] += 1
         if not len(received):
@@ -216,7 +234,7 @@ class ExpertParallelSparseMLP(SparseMLP):
             raise ValueError('invalid received source/expert')
         groups = [(key//width,key%width,n) for key,n in enumerate(counts.tolist()) if n]
         packed = received.index_select(0,order)
-        parts = []
+        parts, layers = [], []
         for (src,e,n), part in zip(groups,packed.split([g[2] for g in groups])):
             if str(e) not in self.experts:
                 raise ValueError('received nonlocal expert')
@@ -228,7 +246,10 @@ class ExpertParallelSparseMLP(SparseMLP):
             self.hits['rows'] += n
             self.hits['padding'] += size-n
             padded = nn.functional.pad(part,(0,0,0,size-n)) if size>n else part
-            parts.append(self.experts[str(e)](padded)[:n])
+            parts.append(padded)
+            layers.append(self.experts[str(e)])
+        values = self.run_groups(parts,layers)
+        parts = [v[:n] if len(v)>n else v for v,(_,_,n) in zip(values,groups)]
         out = torch.empty_like(received)
         out.index_copy_(0,order,torch.cat(parts))
         return out
@@ -309,7 +330,7 @@ class ExpertParallelSparseMLP(SparseMLP):
         pack_started = self._stage_start()
         if self.vector:
             payload, meta, counts = self.device_pack(x, flat_experts)
-            if not self.grouped:
+            if not (self.grouped or self.gmm):
                 sends = list(map(int, counts[:self.world_size].tolist()))
         else:
             payload, meta, sends, expert_values = self.legacy_pack(x, flat_experts)
@@ -322,7 +343,7 @@ class ExpertParallelSparseMLP(SparseMLP):
             counts = torch.tensor(sends + [expert_values.count(e) for e in rotating], dtype=torch.float32, device=x.device)
         gathered = [torch.empty_like(counts) for _ in range(self.world_size)]
         dist.all_gather(gathered, counts, group=self.group)
-        if self.grouped:
+        if self.grouped or self.gmm:
             matrix = torch.stack(gathered).int().tolist()
             sends = matrix[self.rank][:self.world_size]
             receives = [row[self.rank] for row in matrix]
@@ -349,7 +370,7 @@ class ExpertParallelSparseMLP(SparseMLP):
             received_experts = received_meta[:, 3].long()
             received_source = received_meta[:, 0].long()
         expert_started = self._stage_start()
-        if self.grouped:
+        if self.grouped or self.gmm:
             executed = self.segments(received, received_experts, received_source, original_sizes)
         else:
             executed = self.legacy_experts(received, received_experts, received_source, original_sizes)

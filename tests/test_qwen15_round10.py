@@ -16,6 +16,16 @@ def layer(policy='fixed', rank=0, replicated=True):
 
 
 class RouteTest(unittest.TestCase):
+    def test_grouped_matmul_guard(self):
+        m = layer()
+        self.assertTrue(m.gmm_eligible([1,2,3,4,5,6,7,64]))
+        for sizes in ([], [1]*7, [1]*129, [0]*8, [256]+[1]*8):
+            self.assertFalse(m.gmm_eligible(sizes))
+        m.gmm = True
+        x = torch.randn(4,32)
+        self.assertTrue(torch.equal(m.run_groups([x],[m.experts['0']])[0],m.experts['0'](x)))
+        self.assertEqual(m.hits['fallback_shape_or_device'],1)
+
     def test_scatter_and_padding(self):
         m = layer('round_robin')
         ids = torch.tensor([2,0,1,0,2,0,1])
