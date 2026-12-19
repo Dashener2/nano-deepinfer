@@ -1,7 +1,6 @@
 import unittest
 import torch
 from minideepinfer.models.qwen2_moe import ExpertParallelSparseMLP
-from types import SimpleNamespace
 
 
 def layer(policy='fixed', rank=0, replicated=True):
@@ -17,6 +16,23 @@ def layer(policy='fixed', rank=0, replicated=True):
 
 
 class RouteTest(unittest.TestCase):
+    def test_scatter_and_padding(self):
+        m = layer('round_robin')
+        ids = torch.tensor([2,0,1,0,2,0,1])
+        src = torch.tensor([0,0,0,0,1,1,1])
+        x = torch.randn(7,32)
+        sizes = {0:[4,3]}
+        ref = m.legacy_experts(x,ids,src,sizes)
+        m.ep_calls.clear()
+        self.assertTrue(torch.equal(m.segments(x,ids,src,sizes),ref))
+        self.assertEqual(m.hits['padding'],4)
+        self.assertEqual(m.hits['groups'],6)
+        self.assertEqual(m.segments(x[:0],ids[:0],src[:0],{}).shape,(0,32))
+        with self.assertRaises(ValueError):
+            m.segments(x,ids,src,{0:[1,3]})
+        with self.assertRaises(ValueError):
+            m.segments(x,ids+3,src,{})
+
     def test_device_pack(self):
         for policy in ('fixed','static_local','round_robin'):
             for rank in [0,1]:

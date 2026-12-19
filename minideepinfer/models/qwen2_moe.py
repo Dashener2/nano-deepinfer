@@ -145,6 +145,7 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.replicated = [e for e in sorted(self.expert_targets) if len(self.expert_targets[e]) > 1]
         self.replica_hits = Counter()
         self.vector = os.getenv('QWEN15_EP_VECTOR') == '1'
+        self.grouped = os.getenv('QWEN15_EP_SEGMENTS') == '1'
         self.hits = Counter()
         self.route_tables = {}
 
@@ -200,6 +201,37 @@ class ExpertParallelSparseMLP(SparseMLP):
                 self.round_robin_state[expert] = cursor + 1
             self.replica_hits[f'{expert}/{dest}'] += 1
         return dest
+
+    def segments(self, received, expert_ids, sources, original_sizes):
+        self.hits['segments'] += 1
+        if not len(received):
+            return received
+        # A single host copy supplies all boundaries. Sort on the composite
+        # key so no GEMM includes rows from different source ranks.
+        width = len(self.expert_targets)
+        keys = sources * width + expert_ids
+        order = keys.float().argsort(stable=True)
+        counts = torch.bincount(keys.cpu(), minlength=width*self.world_size)
+        if counts.numel() != width*self.world_size:
+            raise ValueError('invalid received source/expert')
+        groups = [(key//width,key%width,n) for key,n in enumerate(counts.tolist()) if n]
+        packed = received.index_select(0,order)
+        parts = []
+        for (src,e,n), part in zip(groups,packed.split([g[2] for g in groups])):
+            if str(e) not in self.experts:
+                raise ValueError('received nonlocal expert')
+            size = original_sizes[e][src] if e in original_sizes else n
+            if size < n:
+                raise ValueError('invalid source expert count')
+            self.ep_calls[str(e)] = self.ep_calls.get(str(e),0) + n
+            self.hits['groups'] += 1
+            self.hits['rows'] += n
+            self.hits['padding'] += size-n
+            padded = nn.functional.pad(part,(0,0,0,size-n)) if size>n else part
+            parts.append(self.experts[str(e)](padded)[:n])
+        out = torch.empty_like(received)
+        out.index_copy_(0,order,torch.cat(parts))
+        return out
 
     def _stage_start(self):
         if not self.profile_stage:
@@ -277,7 +309,8 @@ class ExpertParallelSparseMLP(SparseMLP):
         pack_started = self._stage_start()
         if self.vector:
             payload, meta, counts = self.device_pack(x, flat_experts)
-            sends = list(map(int, counts[:self.world_size].tolist()))
+            if not self.grouped:
+                sends = list(map(int, counts[:self.world_size].tolist()))
         else:
             payload, meta, sends, expert_values = self.legacy_pack(x, flat_experts)
         self._stage_end("pack", pack_started)
@@ -289,9 +322,15 @@ class ExpertParallelSparseMLP(SparseMLP):
             counts = torch.tensor(sends + [expert_values.count(e) for e in rotating], dtype=torch.float32, device=x.device)
         gathered = [torch.empty_like(counts) for _ in range(self.world_size)]
         dist.all_gather(gathered, counts, group=self.group)
-        receives = [int(gathered[source][self.rank].item()) for source in range(self.world_size)]
-        original_sizes = {e: [int(row[self.world_size+j].item()) for row in gathered]
-                          for j,e in enumerate(rotating)}
+        if self.grouped:
+            matrix = torch.stack(gathered).int().tolist()
+            sends = matrix[self.rank][:self.world_size]
+            receives = [row[self.rank] for row in matrix]
+            original_sizes = {e:[row[self.world_size+j] for row in matrix] for j,e in enumerate(rotating)}
+        else:
+            receives = [int(gathered[source][self.rank].item()) for source in range(self.world_size)]
+            original_sizes = {e: [int(row[self.world_size+j].item()) for row in gathered]
+                              for j,e in enumerate(rotating)}
         self._stage_end("count_exchange", count_started)
         for destination in range(self.world_size):
             self.ep_sends[destination] += sends[destination]
@@ -309,12 +348,21 @@ class ExpertParallelSparseMLP(SparseMLP):
         else:
             received_experts = received_meta[:, 3].long()
             received_source = received_meta[:, 0].long()
+        expert_started = self._stage_start()
+        if self.grouped:
+            executed = self.segments(received, received_experts, received_source, original_sizes)
+        else:
+            executed = self.legacy_experts(received, received_experts, received_source, original_sizes)
+        self._stage_end('expert', expert_started)
+        return self.combine(x, experts, weights, payload, meta, received_meta, executed,
+                            receives, sends, total_started)
+
+    def legacy_experts(self, received, received_experts, received_source, original_sizes):
         if received_experts.numel():
             if any(self.rank not in self.expert_targets.get(int(expert), ())
                    for expert in set(received_experts.tolist())):
                 raise ValueError(f"received token for a nonlocal expert rank={self.rank} layer={self.layer_index} experts={sorted(set(received_experts.tolist()))} local={self.local_expert_ids} targets={self.expert_targets}")
         executed = torch.empty_like(received)
-        expert_started = self._stage_start()
         expert_positions = {}
         if self.expert_mask_cache:
             for expert_id in sorted(set(received_experts.tolist())):
@@ -341,7 +389,12 @@ class ExpertParallelSparseMLP(SparseMLP):
             else:
                 output = expert(values)
             executed.index_copy_(0, positions, output)
-        self._stage_end("expert", expert_started)
+        return executed
+
+    def combine(self, x, experts, weights, payload, meta, received_meta, executed,
+                receives, sends, total_started):
+        from ..moe_collective import exchange
+        count = len(x)
         return_started = self._stage_start()
         returned_meta = exchange(received_meta, receives, sends, self.group)
         returned = exchange(executed, receives, sends, self.group)

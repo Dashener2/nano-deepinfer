@@ -113,6 +113,7 @@ def run_profile(model, rank, label):
 def configure(model, flags, policy='fixed'):
     for m in modules(model):
         m.vector = 'v' in flags
+        m.grouped = 's' in flags and flags != 'base'
         m.route_policy = policy
 
 
