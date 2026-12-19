@@ -70,6 +70,8 @@ class SparseMLP(nn.Module):
             routed[start:end] = self.experts[expert_id](grouped[start:end])
             start = end
         outputs = routed.index_select(0, order.argsort()).view(x.size(0), self.top_k, x.size(1))
+        if hasattr(self, 'observe_routes'):
+            self.observe_routes(experts, weights, outputs)
         shared = self.shared_expert(x) * self.shared_expert_gate(x).sigmoid()
         return (outputs * weights.unsqueeze(-1)).sum(dim=1) + shared
 
@@ -121,6 +123,9 @@ class ExpertParallelSparseMLP(SparseMLP):
         self.ep_stages_ns = {}
         self.ep_route_counts = {}
         self.round_robin_state = {}
+        # Preserve the source batch's GEMM shape. Pooling sources can change
+        # BF16 rounding and flip greedy predictions at near ties.
+        self.split_sources = True
 
     def _stage_start(self):
         if not self.profile_stage:
@@ -242,7 +247,17 @@ class ExpertParallelSparseMLP(SparseMLP):
             positions = expert_positions.get(expert_id) if self.expert_mask_cache else (received_experts == expert_id).nonzero(as_tuple=False).squeeze(1)
             self.ep_calls[str(expert_id)] = self.ep_calls.get(str(expert_id), 0) + int(positions.numel())
             values = received.index_select(0, positions).contiguous()
-            executed.index_copy_(0, positions, self.experts[str(expert_id)](values))
+            expert = self.experts[str(expert_id)]
+            if self.split_sources:
+                sources = received_source.index_select(0, positions)
+                sizes = [int((sources == r).sum()) for r in range(self.world_size)]
+                parts = [expert(part) for part in values.split(sizes) if len(part)]
+                output = torch.cat(parts)
+                if hasattr(self, 'check_shape'):
+                    self.check_shape(expert_id, expert, values, output, sizes)
+            else:
+                output = expert(values)
+            executed.index_copy_(0, positions, output)
         self._stage_end("expert", expert_started)
         return_started = self._stage_start()
         returned_meta = exchange(received_meta, receives, sends, self.group)
@@ -276,6 +291,8 @@ class ExpertParallelSparseMLP(SparseMLP):
             self._stage_end("total", total_started)
             return x.new_empty(x.shape)
         outputs = flat_output.view(count, self.top_k, x.shape[1])
+        if hasattr(self, 'observe_routes'):
+            self.observe_routes(experts, weights, outputs)
         shared = self.shared_expert(x) * self.shared_expert_gate(x).sigmoid()
         result = (outputs * weights.unsqueeze(-1)).sum(dim=1) + shared
         self._stage_end("combine", combine_started)
