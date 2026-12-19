@@ -1,6 +1,7 @@
 """Frozen round10 tests. Keep all round09 records read-only."""
 from collections import Counter
 import itertools
+import gc
 import json
 import os
 import sys
@@ -23,6 +24,8 @@ def cases():
     for name,value in frozen.items():
         assert cases[name]['ids']==value['ids']
         cases[name+'_forced'] = value
+    if os.getenv('R10_REPLAY_ONLY') == '1':
+        return {k:v for k,v in cases.items() if 'prefix' in v}
     return cases
 
 
@@ -73,6 +76,10 @@ def worker(rank,device):
             order = order_for(mode,pair)
             runs = {}
             for label in order:
+                # The round09 teacher-forcing closure holds a bound method on
+                # the runner. Reclaim its KV cache before resetting peak stats.
+                if 'prefix' in case:
+                    gc.collect()
                 dist.barrier()
                 if label=='single':
                     runs[label] = freeze_counts(measure(single,rank,'single',case,info['weight_bytes']))
@@ -142,9 +149,12 @@ def summary(report,mode):
 
 if __name__=='__main__':
     mode = os.environ['FINAL10'] = sys.argv[1]
+    os.environ['R10_REPLAY_ONLY'] = str(int('--replay' in sys.argv))
     report = launch(DEVICES,experiment=worker,timeout=2400)
     report.update(meta=provenance(cases()),profiler=False)
     filename = 'reference-corrected' if mode=='reference' else mode
+    if '--replay' in sys.argv:
+        filename = mode+'-replay'
     save('moe050',filename,report)
     summary(report,mode)
     save('moe050',filename,report)
