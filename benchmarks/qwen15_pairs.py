@@ -28,9 +28,16 @@ CASES = {
 
 def manifest():
     prompts = load('holdout')
-    return {name: dict(ids=[prompts[i][:n] for i,n in specs], output=steps,
+    cases = {name: dict(ids=[prompts[i][:n] for i,n in specs], output=steps,
                        ranks=[i%2 for i in range(len(specs))], budget=1024, capacity=2048)
             for name,(specs,steps) in CASES.items()}
+    if os.getenv('PAIR_FORCED') == '1':
+        raw = json.loads((OUT/'fixed.json').read_text())
+        cases = {k:cases[k] for k in ('uniform','decode')}
+        for row in raw['ranks'][0]['data']:
+            if row['pair'] == 0 and row['name'] in cases:
+                cases[row['name']]['prefix'] = row['single']['outputs']
+    return cases
 
 
 def measure(model, rank, mode, case, inactive):
@@ -50,6 +57,13 @@ def measure(model, rank, mode, case, inactive):
     requests = {i:engine.submit(ids, case['output'], None) for i,ids in enumerate(case['ids'])
                 if not ep or case['ranks'][i] == rank}
     timestamps = []
+    predictions = []
+    if 'prefix' in case:
+        generate = runner.run_batch
+        def replay(plan):
+            predictions.append(generate(plan))
+            return tuple(case['prefix'][str(i)][len(predictions)-1] for i in requests)
+        runner.run_batch = replay
     torch.npu.synchronize()
     if ep:
         dist.barrier()
@@ -68,7 +82,7 @@ def measure(model, rank, mode, case, inactive):
     assert engine.cache.free_count == capacity and not runner._prefixes
     raw = torch.npu.max_memory_allocated()
     calls = [layer.mlp.ep_calls if ep else layer.mlp.benchmark_calls for layer in model.model.layers]
-    return dict(rank=rank, seconds=end-start, start=start, end=end, elapsed_ms=timestamps,
+    return dict(rank=rank, seconds=end-start, start=start, end=end, elapsed_ms=timestamps, predictions=predictions,
                 outputs={i:list(r.output_ids) for i,r in requests.items()}, peak_allocated=raw,
                 inactive_weight_bytes=inactive, estimated_active_peak=raw-inactive,
                 calls=calls, sends=model.ep_stats()['sends'] if ep else [0,0],
@@ -135,20 +149,45 @@ def summarize(report, policy):
                     for k,v in single['outputs'].items() if actual[k]!=v}
         summary.append(dict(name=a['name'], pair=a['pair'], mismatch=mismatch,
                             single=stats([single],case,policy), ep=stats(ep,case,policy)))
-    for name in CASES:
+    for name in report['manifest']:
         rows = [r for r in summary if r['name']==name and r['pair']>=0]
         assert len(rows)==5
         print(name,rows[0]['mismatch'],*[statistics.median(r[m]['tok_s'] for r in rows) for m in ['single','ep']])
     return summary
 
 
+def shape_control():
+    setup('npu:1')
+    model = ModelRunner.from_pretrained(MODEL, 'npu:1', torch.bfloat16, 2048).model
+    output = {}
+    for name,case in manifest().items():
+        output[name] = {}
+        for rank in [0,1]:
+            runner = ModelRunner(model, 1024)
+            engine = BatchEngine(runner, 1024, 2, 512, False)
+            requests = {str(i):engine.submit(ids,case['output'],None) for i,ids in enumerate(case['ids'])
+                        if case['ranks'][i]==rank}
+            list(engine.run())
+            output[name].update({k:list(r.output_ids) for k,r in requests.items()})
+    for policy in ['fixed','round_robin','static_local']:
+        raw = json.loads((OUT/f'{policy}.json').read_text())
+        for a,b in zip(*(r['data'] for r in raw['ranks'])):
+            assert output[a['name']] == {**a['ep']['outputs'], **b['ep']['outputs']}
+    (OUT/'shape-control.json').write_text(json.dumps(output))
+
+
 if __name__ == '__main__':
     policy = os.environ['PAIR_POLICY'] = sys.argv[1]
+    if policy == 'control':
+        shape_control()
+        sys.exit(0)
+    forced = '--forced' in sys.argv
+    os.environ['PAIR_FORCED'] = str(int(forced))
     assert json.loads((VALIDATION/f'{policy}.json').read_text())['passed']
     OUT.mkdir(exist_ok=True)
     report = launch(['npu:0','npu:1'], experiment=worker, timeout=1800)
     report.update(manifest=manifest(), profiler=False, source_sha256=sha(open(__file__,'rb').read()))
-    path = OUT/f'{policy}.json'
+    path = OUT/(policy+('-forced' if forced else '')+'.json')
     path.write_text(json.dumps(report))
     report['summary'] = summarize(report,policy)
     path.write_text(json.dumps(report))
