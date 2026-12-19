@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 AVAILABLE = importlib.util.find_spec("torch") is not None
 if AVAILABLE:
@@ -44,6 +45,64 @@ def _worker(rank, root, store, output, counts):
 
 @unittest.skipUnless(AVAILABLE, "requires torch")
 class ExpertParallelTests(unittest.TestCase):
+    def test_replica_mapping_and_rotation(self):
+        from minideepinfer.models.qwen2_moe import ExpertParallelSparseMLP
+        with tempfile.TemporaryDirectory() as directory:
+            config = self._checkpoint(Path(directory)).config
+        primary = {str(i): [i//3] for i in range(6)}
+        def layer(mapping, policy='round_robin'):
+            return ExpertParallelSparseMLP(config, rank=1, world_size=2, layer_index=0,
+                placement={'0': mapping}, route_policy=policy)
+        for invalid in [[], [1,0], [0,0], [0,2], [0,False]]:
+            with self.assertRaises(ValueError):
+                layer({**primary, '0':invalid})
+        with self.assertRaises(ValueError):
+            layer({})
+        mapping = {**primary, '0':[0,1], '2':[0,1]}
+        a,b = layer(mapping), layer(mapping)
+        self.assertEqual([a.destination(e) for e in [0,2,0,0,2]], [0,0,1,0,1])
+        self.assertEqual(b.destination(0), 0)
+        self.assertEqual(layer(mapping, 'fixed').destination(0), 0)
+        self.assertEqual(layer(mapping, 'static_local').destination(0), 1)
+
+    def test_replica_corruption(self):
+        from benchmarks.qwen15_replicas import weights, check_weights
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._checkpoint(root)
+            mapping = {'0': {str(i): [i//3] for i in range(6)}}
+            mapping['0']['0'] = [0,1]
+            a,b = [Qwen2MoeEPForCausalLM.from_pretrained_ep(root, 'cpu', torch.float32,
+                    rank, placement=mapping)[0] for rank in [0,1]]
+            check_weights(weights(a,mapping), weights(b,mapping))
+            with torch.no_grad():
+                b.model.layers[0].mlp.experts['0'].up_proj.weight[0,0] += 1
+            with self.assertRaises(ValueError):
+                check_weights(weights(a,mapping), weights(b,mapping))
+
+    def test_return_corruption(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._checkpoint(root)
+            model,_ = Qwen2MoeEPForCausalLM.from_pretrained_ep(root, 'cpu', torch.float32, 0, 1)
+        for fault in ['duplicate', 'missing', 'expert', 'source']:
+            calls = []
+            def exchange(tensor, *args):
+                calls.append(1)
+                out = tensor.clone()
+                if len(calls) == 3:
+                    if fault == 'duplicate':
+                        out[1] = out[0]
+                    elif fault == 'missing':
+                        return out[:-1]
+                    else:
+                        out[0, 3 if fault == 'expert' else 0] += 1
+                return out
+            with patch('minideepinfer.moe_collective.exchange', exchange), \
+                 patch.object(dist, 'all_gather', lambda rows, x, **kw: rows[0].copy_(x)), \
+                 self.assertRaisesRegex(ValueError, 'return'):
+                model.model.layers[0].mlp(torch.randn(4,32))
+
     def _checkpoint(self, root):
         data = dict(
             model_type="qwen2_moe", vocab_size=97, hidden_size=32, intermediate_size=48,
