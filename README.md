@@ -4,11 +4,26 @@
 
 **面向 Ascend 910C 的大模型推理与性能分析项目** · Python 3.10+ · PyTorch · CANN · [Apache-2.0](LICENSE)
 
-[快速开始](#快速开始) · [调度实验](#每轮应该给-prefill-多少预算) · [性能分析](#从请求追到设备算子) · [实验档案](docs/new_job/README.md) · [最终验收](docs/new_job/final_validation/final_report.md) · [代码来源](#代码来源)
+[快速开始](#快速开始) · [专家并行](#双卡专家并行) · [调度实验](#每轮应该给-prefill-多少预算) · [性能分析](#从请求追到设备算子) · [实验档案](docs/new_job/README.md) · [Dense 验收](docs/new_job/final_validation/final_report.md) · [代码来源](#代码来源)
 
-本项目参照 [DeepInfer](https://github.com/deepseek-ai/DeepInfer) 的执行设计，在已有推理引擎上扩展了混合调度、轨迹回放、性能采集和 KV 量化评测。项目用 Qwen3.5-0.8B 真实权重研究一个具体问题：**当长提示词进入正在生成文本的批次时，怎样减少已有请求的停顿，又能让新请求尽快收到第一个 token？**
+Nano-DeepInfer 是面向昇腾 910C 的推理引擎，参照 [DeepInfer](https://github.com/deepseek-ai/DeepInfer) 的执行架构，用同一套调度器和模型执行接口运行两种预训练模型。
 
-## 实验结果
+| 模型 | 研究问题 | 实测取舍 |
+| --- | --- | --- |
+| Qwen3.5-0.8B | 两次 Decode 之间可以插入多少 Prefill 工作？ | 在合成混合负载下，每轮 Prefill 上限设为 64 个 token，常驻请求 P95 ITL **缩短 41.5%**，总吞吐下降 2.8%。 |
+| Qwen1.5-MoE-A2.7B | 把专家分到两张 NPU 上能节省多少空间？ | **每卡权重占用降低 43.5%**。三组短负载中，双卡全局吞吐均低于单卡。 |
+
+## 双卡专家并行
+
+模型共 24 层，每层从 60 个路由专家中为每个 token 选择 4 个。固定分片时，Rank 0 持有专家 0～29，Rank 1 持有专家 30～59。两侧各自保留 Attention 和门控共享专家，独立管理请求与 KV Cache。引擎通过 [HCCL All-to-All](minideepinfer/models/qwen2_moe.py) 将 token 发往专家所在设备，再将结果送回原设备加权合并。
+
+![双卡每卡权重占用 16.17 GB，两卡合计 32.35 GB。三组短负载中单卡吞吐均较高。](docs/assets/nano-moe.svg)
+
+[权重清单](docs/new_job/moe_eplb/qwen15/ep.json)显示，单卡完整权重占 28.63 GB，分片后每卡占 16.17 GB。由于部分参数需要复制，两卡合计占 32.35 GB。这里只统计 BF16 权重。吞吐图按场景对照[单卡 3 次中位数](docs/new_job/moe_eplb/qwen15/round07/moe031/single.json)和[双卡 1 次记录](docs/new_job/moe_eplb/qwen15/round07/moe031/ep.json)，样本量不足以估算稳定的加速比。
+
+**正确性范围**　在 [MOE-030](docs/new_job/moe_eplb/qwen15/EP_REPORT.md) 的两个固定前缀上，双卡与单卡 logits 完全一致。没有本地请求的 Rank 仍完成了 374 次远程专家调用。后续扩大到 32 个请求时，[固定分片](docs/new_job/moe_eplb/qwen15/round08/moe038/fixed-1.json)和[加载副本后固定路由](docs/new_job/moe_eplb/qwen15/round08/moe038/replica-fixed.json)生成的序列彼此相同，但均有 4 条与单卡参考分叉。原因待定位，副本策略仍处于实验阶段。
+
+## Qwen3.5-0.8B 实验结果
 
 ![调度、批量、缓存格式及计算精度的延迟、吞吐与内存对照](docs/assets/nano-performance.svg)
 
@@ -43,7 +58,7 @@ ITL 是相邻两次 token 交付之间的时间，表中 P95 取整段生成的�
 
 ## 从请求追到设备算子
 
-![单设备执行架构：调度器生成批次，模型执行后提交输出，未结束请求进入下一轮。计时和时间线采集分开运行。](docs/assets/nano-architecture.svg)
+![请求调度与回收、双卡专家派发与返回、独立计时与性能采集](docs/assets/nano-architecture.svg)
 
 - [调度器](minideepinfer/batch_engine.py)记录准入决策，区分并发已满、KV 不足和预算不足。仅看轮末空闲槽位无法判断哪个请求被阻塞。
 - [时间回放](minideepinfer/benchmark_arrivals_time.py)与[指标计算](benchmarks/metrics.py)将计划到达、实际交付及终态联系起来。达标吞吐只统计在指定延迟门槛内成功完成的请求。
@@ -79,6 +94,16 @@ python -B -m benchmarks.public_bench --model "$MODEL_DIR" \
 
 单请求稳态 Decode 只计首个到最后一个 token 的交付窗口。混合回放包含到达、排队和排空。两者分母不同，均为离线引擎测量，不能外推 HTTP 服务延迟。
 
+### MoE 单卡生成
+
+使用 Base 模型原始权重目录，包含 8 个 safetensors 分片和分词器。双卡 HCCL 验证见[复现命令](docs/new_job/moe_eplb/qwen15/EP_REPORT.md)。
+
+```bash
+python -B -m minideepinfer.generate --model /path/to/Qwen1.5-MoE-A2.7B \
+  --device npu:0 --dtype bfloat16 --raw --prompt 'The capital of France is' \
+  --max-new-tokens 16
+```
+
 ### 离线复核
 
 使用完整 Git 历史克隆，在仓库根目录运行。图表脚本只依赖 Python 标准库，精度报告还会核对历史提交中的源码哈希。
@@ -93,7 +118,7 @@ python -m unittest tests.test_prof_precision_report
 ## 更多实验
 
 - [LongBench v1 子集](docs/new_job/public_benchmarks/bench-004/BENCH-004-report.md)覆盖中英文检索和问答，80 个样本、三种缓存格式。CPU 质量评测和 NPU 性能实验分别报告，保留截断与证据丢失统计。
-- [Prefill/Decode 分离](docs/new_job/pd_disaggregation/README.md)验证进程间交接、取消和容量拒绝。[MoE / EPLB](docs/new_job/moe_eplb/README.md)包含合成路由与 HCCL 通信实验，未加载完整大规模 MoE 权重。
+- [PD 分离](docs/new_job/pd_disaggregation/PROCESS_1P1D.md)通过主机中转 KV 和递推状态，验证进程间交接、请求取消与容量拒绝。[早期 MoE 实验](docs/new_job/moe_eplb/README.md)使用合成路由研究专家放置。
 
 ## 代码来源
 

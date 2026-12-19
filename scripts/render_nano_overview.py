@@ -42,13 +42,13 @@ class Figure:
 
 
 def architecture():
-    f = Figure('Nano-DeepInfer execution and measurement paths', 404)
+    f = Figure('Request scheduling, two-rank expert parallelism and measurement', 710)
     f.text(28, 39, 'Nano-DeepInfer', 25, INK, 700)
-    f.text(1050, 37, 'SINGLE DEVICE   /   ASCEND 910C', 16, GRAY, 700, 'end')
+    f.text(1050, 37, 'ASCEND 910C   /   REQUEST LIFECYCLE', 16, GRAY, 700, 'end')
     for i, (name, line1, line2) in enumerate([
         ('Workload', 'Fixed token IDs', 'Azure trace replay'),
         ('BatchEngine', 'Admission & KV slots', 'Prefill / Decode plan'),
-        ('ModelRunner', 'Qwen3.5 forward', 'Sampling & readback'),
+        ('ModelRunner', 'Dense or MoE forward', 'Sampling & readback'),
         ('Commit', 'Deliver output tokens', 'Finish & free slots'),
     ]):
         x = 28 + i * 262
@@ -61,14 +61,30 @@ def architecture():
     f.arrow('M932 194 V232 H408 V204', 'M401 206 l7 -12 7 12Z')
     f.box(568, 213, 220, 36, '#f3f7fa')
     f.text(678, 238, 'Next decoding step', 19, TEAL, 700, 'middle')
+    f.box(28, 263, 1024, 289)
+    f.text(48, 300, 'Inside ModelRunner   /   Qwen1.5-MoE', 23, INK, 700)
+    f.text(1030, 299, '24 LAYERS   ·   TOP 4 OF 60', 16, GRAY, 700, 'end')
+    for x, rank, experts, color, tint in [
+        (48, 0, '00–29', TEAL, '#e1f4ee'), (718, 1, '30–59', BLUE, '#e9effc')
+    ]:
+        f.box(x, 322, 314, 165, tint)
+        f.text(x+17, 355, f'Rank {rank}   /   NPU {rank}', 21, color, 700)
+        f.text(x+17, 390, 'Local requests + KV cache', 18)
+        f.text(x+17, 424, 'Attention + shared expert', 18)
+        f.text(x+17, 460, f'Routed experts {experts}', 19, color, 700)
+    f.text(540, 352, 'HCCL All-to-All', 21, INK, 700, 'middle')
+    for y, label, color in [(385, 'Dispatch tokens', TEAL), (451, 'Return outputs', BLUE)]:
+        f.text(540, y, label, 18, GRAY, 400, 'middle')
+        f.arrow(f'M392 {y+17} H688', f'M394 {y+10} l-12 7 12 7Z M686 {y+10} l12 7 -12 7Z', color)
+    f.text(540, 526, 'Each rank combines the returned top-4 outputs with its local shared expert.', 19, INK, 400, 'middle')
     for x, header, label, sub in [
         (28, '01   /   BENCHMARK', 'Profiler off', 'Delivery timestamps → TTFT, ITL, tokens/s'),
         (552, '02   /   PROFILING', 'Separate trace run', 'Host stages + device tasks → hotspots'),
     ]:
-        f.box(x, 267, 500, 113, INK)
-        f.text(x+18, 296, header, 16, '#80e2d2', 700)
-        f.text(x+18, 329, label, 22, 'white', 700)
-        f.text(x+18, 358, sub, 19, '#d8e7f2')
+        f.box(x, 572, 500, 113, INK)
+        f.text(x+18, 601, header, 16, '#80e2d2', 700)
+        f.text(x+18, 634, label, 22, 'white', 700)
+        f.text(x+18, 663, sub, 19, '#d8e7f2')
     f.save('architecture')
 
 
@@ -127,6 +143,59 @@ def performance():
     f.save('performance')
 
 
+def moe_comparison():
+    root = RUN/'moe_eplb/qwen15'
+    baseline = root/'round07/moe031'
+    ep = read(root/'ep.json')
+    ranks = [row['model_info'] for row in ep['rank_models'].values()]
+    assert len(ranks) == 2 and ep['passed']
+    ids = [row['local_expert_ids'] for row in ranks]
+    assert sorted(ids[0] + ids[1]) == list(range(ep['model']['num_experts']))
+    replicated = {row['weight_bytes'] - row['expert_weight_bytes'] for row in ranks}
+    assert len(replicated) == 1
+    full = replicated.pop() + sum(row['expert_weight_bytes'] for row in ranks)
+    per_device = max(row['weight_bytes'] for row in ranks)
+    total = sum(row['weight_bytes'] for row in ranks)
+    trials = read(baseline/'single.json')['measured']
+    cases = read(baseline/'ep.json')['cases']
+    f = Figure('Qwen1.5-MoE BF16 weight storage and archived global throughput', 446)
+    f.text(28, 40, 'Qwen1.5-MoE-A2.7B   /   BF16', 25, INK, 700)
+    f.text(1052, 38, 'ONE NPU   vs   TWO-RANK EP', 16, GRAY, 700, 'end')
+    for x, title in [(28, 'Weight storage   /   GB'), (552, 'Global throughput   /   output tok/s')]:
+        f.box(x, 65, 500, 305)
+        f.text(x+18, 101, title, 22, INK, 700)
+    f.text(46, 132, 'Decimal GB  ·  weights only', 17, GRAY)
+    f.text(570, 132, 'Single NPU median of 3  ·  EP single observation', 17, GRAY)
+    for i, (label, value) in enumerate([('Single NPU', full), ('EP per NPU', per_device), ('EP total', total)]):
+        y = 163 + 53*i
+        f.text(46, y+18, label, 18, INK, 700)
+        f.box(180, y, round(250*value/total, 2), 22, TEAL if i == 0 else BLUE, 3)
+        f.text(506, y+18, f'{value/1e9:.2f}', 18, INK, 700, 'end')
+    f.text(46, 340, f'{1-per_device/full:.1%} less per NPU with expert sharding', 19, BLUE, 700)
+    rows = []
+    for key, label in [('single_request', '1 request'), ('uniform_batch', '4 uniform'),
+                       ('nonuniform_batch', '4 mixed')]:
+        single = [r for r in trials if r['name'] == key]
+        case = cases[key]
+        assert len(single) == 3 and case['passed']
+        assert all(r['output_tokens'] == case['output_tokens'] for r in single)
+        rows.append((label, median(r['output_tokens']/r['seconds'] for r in single),
+                     case['output_tokens']/max(case['seconds'])))
+    scale = max(max(a, b) for _, a, b in rows)
+    for i, (label, a, b) in enumerate(rows):
+        y = 155 + 70*i
+        f.text(570, y+29, label, 18, INK, 700)
+        for j, value in enumerate((a, b)):
+            f.box(690, y+25*j, round(265*value/scale, 2), 17, (TEAL, BLUE)[j], 3)
+            f.text(1030, y+15+25*j, f'{value:.2f}', 17, INK, 700, 'end')
+    for x, color, label in [(28, TEAL, 'Single NPU'), (183, BLUE, 'Two-rank EP')]:
+        f.box(x, 398, 18, 18, color, 3)
+        f.text(x+28, 414, label, 18, INK, 700)
+    f.text(1052, 414, 'MOE-030 weights   /   MOE-031 short runs, fixed expert placement', 17, GRAY, 400, 'end')
+    f.save('moe')
+
+
 if __name__ == '__main__':
     architecture()
     performance()
+    moe_comparison()
