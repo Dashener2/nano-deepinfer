@@ -16,7 +16,8 @@ def fixed_tokens(length, seed=2026):
 
 def drive_round(runner, workload, *, capacity=512, max_num_seqs=3,
                 token_budget=128, chunked_prefill=True, clock=time.perf_counter_ns,
-                prefill_token_limit=None):
+                prefill_token_limit=None, prefill_policy='fifo', prefill_backfill=False,
+                decision_observer=None, admission_observer=None):
     """Inject fixed requests at logical rounds; no wall-clock arrival is implied."""
     from minideepinfer.batch_engine import BatchEngine
     from minideepinfer.engine import Status
@@ -37,7 +38,9 @@ def drive_round(runner, workload, *, capacity=512, max_num_seqs=3,
                    for rec in records.values())
 
     engine = BatchEngine(runner, capacity, max_num_seqs, token_budget, chunked_prefill,
-                         prefill_policy='fifo', prefill_token_limit=prefill_token_limit)
+                         prefill_policy=prefill_policy, prefill_backfill=prefill_backfill,
+                         prefill_token_limit=prefill_token_limit,
+                         decision_observer=decision_observer, admission_observer=admission_observer)
     runner.run_batch = capture
     try:
         while pending or active():

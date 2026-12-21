@@ -5,6 +5,7 @@ Request metadata and validation are shared with the first lesson's Engine.
 """
 
 from collections import deque
+import time
 from typing import Iterator, Protocol
 
 from .engine import Request, Status, Step, StepOutput, validate_request
@@ -66,8 +67,8 @@ class BatchEngine:
             raise ValueError("chunked_prefill must be a boolean")
         if type(deferred) is not bool:
             raise ValueError("deferred must be a boolean")
-        if prefill_policy not in ("fifo", "admit_first", "round_robin"):
-            raise ValueError("prefill_policy must be fifo, admit_first or round_robin")
+        if prefill_policy not in ("fifo", "admit_first", "round_robin", "deadline"):
+            raise ValueError("prefill_policy must be fifo, admit_first, round_robin or deadline")
         if prefill_policy != "fifo" and not chunked_prefill:
             raise ValueError("non-fifo prefill policies require chunked_prefill")
         if type(prefill_backfill) is not bool:
@@ -76,8 +77,8 @@ class BatchEngine:
             raise ValueError("prefill_token_limit must be a positive integer or None")
         if prefill_token_limit is not None and not chunked_prefill:
             raise ValueError("prefill_token_limit requires chunked_prefill=True")
-        if prefill_token_limit is not None and prefill_policy != "fifo":
-            raise ValueError("prefill_token_limit currently supports fifo only")
+        if prefill_token_limit is not None and prefill_policy not in ("fifo", "deadline"):
+            raise ValueError("prefill_token_limit currently supports fifo and deadline")
         if prefill_token_limit is not None and prefill_token_limit > budget:
             raise ValueError("prefill_token_limit must not exceed token budget")
         if prefill_backfill and prefill_policy != "round_robin":
@@ -99,6 +100,13 @@ class BatchEngine:
         self.decision_observer = decision_observer
         self.prefill_token_limit = prefill_token_limit
         self._prefill_cursor = 0
+        self._prefill_wait_rounds: dict[str, int] = {}
+        self._deadline_ns = None
+        self._last_step_end_ns = None
+        self._deadline_safety_ms = 2.0
+        self._deadline_decode_ms = 32.0
+        self._deadline_prefill_ms_per_token = 31.0
+        self._deadline_max_wait_rounds = 4
         self._plans: tuple[Step, ...] = ()
         self._pending: BatchResult | None = None
 
@@ -130,6 +138,8 @@ class BatchEngine:
         return True
 
     def _schedule(self) -> tuple[Step, ...]:
+        if self.prefill_policy == "deadline":
+            return self._schedule_deadline()
         if self.prefill_policy == "round_robin":
             return self._schedule_round_robin()
         if self.prefill_policy == "admit_first":
@@ -155,6 +165,45 @@ class BatchEngine:
             plan = self._plan(request, self._running[request.request_id], prefill_budget)
             plans.append(plan)
             prefill_budget -= len(plan.input_ids)
+        return tuple(plans)
+
+    def _schedule_deadline(self) -> tuple[Step, ...]:
+        """Decode-first budget with a bounded prefill wait.
+
+        The prediction is deliberately conservative and only uses previous
+        measured constants. A forced one-token prefill is recorded when the
+        fairness bound expires, so a deadline miss remains visible.
+        """
+        plans = self._decode_plans()
+        budget = self.max_num_batched_tokens - len(plans)
+        prefill_ids = [request_id for request_id in self._running
+                       if self._requests[request_id].num_cached_tokens < len(self._requests[request_id].prompt_ids)]
+        prefill_ids = self._admit_waiting(prefill_ids, budget)
+        if not prefill_ids or budget <= 0:
+            return tuple(plans)
+        now = time.monotonic_ns()
+        if self._last_step_end_ns is None:
+            remaining_ms = 50.0
+        else:
+            remaining_ms = 50.0 - (now - self._last_step_end_ns) / 1e6
+        allowed = int(max(0, (remaining_ms - self._deadline_safety_ms - self._deadline_decode_ms)
+                          / self._deadline_prefill_ms_per_token))
+        allowed = min(allowed, self.prefill_token_limit or budget)
+        waited = max(self._prefill_wait_rounds.get(request_id, 0) for request_id in prefill_ids)
+        forced = allowed < 1 and waited >= self._deadline_max_wait_rounds
+        amount = min(budget, allowed if allowed else (1 if forced else 0))
+        if amount:
+            request = self._requests[prefill_ids[0]]
+            plans.append(self._plan(request, self._running[request.request_id], amount))
+            self._prefill_wait_rounds[request.request_id] = 0
+            reason = 'forced_fairness' if forced else 'deadline_fit'
+        else:
+            for request_id in prefill_ids:
+                self._prefill_wait_rounds[request_id] = self._prefill_wait_rounds.get(request_id, 0) + 1
+            reason = 'deadline_wait'
+        self._decision('deadline', 0, amount, dict(reason=reason, remaining_ms=remaining_ms,
+                        predicted_ms=self._deadline_decode_ms + amount*self._deadline_prefill_ms_per_token,
+                        waited=waited, active_decodes=len(plans)))
         return tuple(plans)
 
     def _admit_one(self, budget):
@@ -383,6 +432,7 @@ class BatchEngine:
             outputs.append(StepOutput(plan.request_id, plan.phase, token,
                                       request.num_cached_tokens, request.finish_reason))
         self._release_cancelled()
+        self._last_step_end_ns = time.monotonic_ns()
         return tuple(outputs)
 
     def _fail(self, plans, error):

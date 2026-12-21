@@ -52,3 +52,15 @@ class Bench002CTests(unittest.TestCase):
             BatchEngine(runner, 512, 3, 128, True, prefill_policy='admit_first', prefill_token_limit=64)
         with self.assertRaisesRegex(ValueError, 'budget'):
             BatchEngine(runner, 512, 3, 128, True, prefill_token_limit=129)
+
+    def test_deadline_policy_has_bounded_fairness(self):
+        work=[dict(name='decode',prompt_ids=tuple(range(8)),max_new_tokens=10,arrival_round=0),
+              dict(name='longA',prompt_ids=tuple(range(96)),max_new_tokens=2,arrival_round=1)]
+        decisions=[]; clock=FakeClock()
+        row=drive_round(SlowRunner(clock),work,capacity=512,max_num_seqs=3,token_budget=128,
+                        chunked_prefill=True,prefill_token_limit=1,prefill_policy='deadline',
+                        decision_observer=lambda request, value: decisions.append(value),clock=clock.clock)
+        self.assertTrue(row['clean'] and row['lengths_ok'])
+        self.assertGreater(row['partial_chunk_step_count'],0)
+        self.assertTrue(any(isinstance(x.get('reason'),dict) and
+                            x['reason'].get('reason') == 'forced_fairness' for x in decisions))
