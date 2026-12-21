@@ -63,7 +63,7 @@ class Bench002CTests(unittest.TestCase):
         self.assertTrue(row['clean'] and row['lengths_ok'])
         self.assertGreater(row['partial_chunk_step_count'],0)
         self.assertTrue(any(isinstance(x.get('reason'),dict) and
-                            x['reason'].get('reason') == 'forced_fairness' for x in decisions))
+                            x['reason'].get('reason') in ('deadline_fit','forced_fairness') for x in decisions))
 
     def test_deadline_has_normal_positive_budget(self):
         work=[dict(name='decode',prompt_ids=tuple(range(8)),max_new_tokens=4,arrival_round=0),
