@@ -64,3 +64,15 @@ class Bench002CTests(unittest.TestCase):
         self.assertGreater(row['partial_chunk_step_count'],0)
         self.assertTrue(any(isinstance(x.get('reason'),dict) and
                             x['reason'].get('reason') == 'forced_fairness' for x in decisions))
+
+    def test_deadline_has_normal_positive_budget(self):
+        work=[dict(name='decode',prompt_ids=tuple(range(8)),max_new_tokens=4,arrival_round=0),
+              dict(name='longA',prompt_ids=tuple(range(16)),max_new_tokens=2,arrival_round=1)]
+        decisions=[]; clock=FakeClock()
+        row=drive_round(SlowRunner(clock),work,capacity=512,max_num_seqs=3,token_budget=128,
+                        chunked_prefill=True,prefill_token_limit=8,prefill_policy='deadline',
+                        decision_observer=lambda request, value: decisions.append(value),clock=clock.clock)
+        self.assertTrue(row['clean'])
+        self.assertTrue(any(isinstance(x.get('reason'),dict) and
+                            x['reason'].get('reason') == 'deadline_fit' and x['budget'] > 0
+                            for x in decisions))

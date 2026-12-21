@@ -186,7 +186,10 @@ class BatchEngine:
             remaining_ms = 50.0
         else:
             remaining_ms = 50.0 - (now - self._last_step_end_ns) / 1e6
-        allowed = int(max(0, (remaining_ms - self._deadline_safety_ms - self._deadline_decode_ms)
+        # Decode is already scheduled in this same round. Do not subtract its
+        # cost again. The remaining deadline is budget for the additional
+        # Prefill work, with only the safety margin reserved.
+        allowed = int(max(0, (remaining_ms - self._deadline_safety_ms)
                           / self._deadline_prefill_ms_per_token))
         allowed = min(allowed, self.prefill_token_limit or budget)
         waited = max(self._prefill_wait_rounds.get(request_id, 0) for request_id in prefill_ids)
