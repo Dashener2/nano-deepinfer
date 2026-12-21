@@ -73,6 +73,7 @@ def main():
     parser.add_argument('--groups', type=int, default=3)
     parser.add_argument('--scan', action='store_true')
     parser.add_argument('--deadline', action='store_true')
+    parser.add_argument('--mode', choices=('A', 'cap64', 'cap1', 'deadline'))
     args = parser.parse_args()
     import torch
     from minideepinfer.model_runner import ModelRunner
@@ -87,8 +88,14 @@ def main():
         configs += [('chunked', 128, True, None)]
     else:
         configs = [('A', 128, False, None), ('cap64', 128, True, 64), ('chunked', 128, True, None)]
-    if args.deadline:
+    if args.deadline or args.mode == 'deadline':
         configs = [('deadline', 128, True, 1)]
+    elif args.mode == 'A':
+        configs = [('A', 128, False, None)]
+    elif args.mode == 'cap64':
+        configs = [('cap64', 128, True, 64)]
+    elif args.mode == 'cap1':
+        configs = [('cap1', 128, True, 1)]
     report = dict(bench='BENCH-002D', device=args.device, dtype='float32', greedy=True,
                   eos_disabled=True, capacity=512, max_num_seqs=3, token_budget=128,
                   groups=args.groups, workload=workload(args.groups),
