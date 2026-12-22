@@ -1,0 +1,14 @@
+can not use command: npu-smi info
+can not use command: npu-smi info
+test_hand_matrix_and_rounding (tests.test_quant_reference.QuantReferenceTests.test_hand_matrix_and_rounding) ... ok
+test_integer_crosscheck (tests.test_quant_reference.QuantReferenceTests.test_integer_crosscheck) ... ok
+test_non_contiguous_matches_contiguous (tests.test_quant_reference.QuantReferenceTests.test_non_contiguous_matches_contiguous) ... ok
+test_wrong_axis_and_invalid_inputs (tests.test_quant_reference.QuantReferenceTests.test_wrong_axis_and_invalid_inputs) ... ok
+test_zero_row_tiny_and_saturation_policy (tests.test_quant_reference.QuantReferenceTests.test_zero_row_tiny_and_saturation_policy) ... ok
+test_corruption_copies_rejected (tests.test_quant_verify.QuantVerifyTests.test_corruption_copies_rejected) ... ok
+test_raw_results_recompute (tests.test_quant_verify.QuantVerifyTests.test_raw_results_recompute) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.654s
+
+OK

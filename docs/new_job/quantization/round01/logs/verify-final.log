@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "quant001": {
+    "support": {
+      "npu_dynamic_quant": "PASS",
+      "npu_quant_matmul_w8a8": "PASS",
+      "npu_weight_quant_batchmatmul_w8a16": "PASS",
+      "explicit_dequant_bf16_gemm": "PASS",
+      "wrong_layout_or_scale_controls": "EXPECTED_REJECTION"
+    },
+    "successful_runs": 32,
+    "total_runs": 36,
+    "rejected_controls": 4,
+    "axis_ratio": 170.446875
+  },
+  "quant003_cells": 33,
+  "numeric_pass_all": false,
+  "quant004": {
+    "hand_ok": true,
+    "edge_cases": 10,
+    "npu_samples": 6,
+    "all_npu_pass": true
+  }
+}

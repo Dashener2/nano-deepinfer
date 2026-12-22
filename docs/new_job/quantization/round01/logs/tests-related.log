@@ -1,0 +1,175 @@
+can not use command: npu-smi info
+can not use command: npu-smi info
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+test_bfloat16_chunk_continuation_uses_independent_recurrent_fp32_reference (tests.test_qwen3_5.Qwen35Tests.test_bfloat16_chunk_continuation_uses_independent_recurrent_fp32_reference) ... ERROR
+test_bfloat16_normalization_and_recurrent_scan_match_pinned_reference (tests.test_qwen3_5.Qwen35Tests.test_bfloat16_normalization_and_recurrent_scan_match_pinned_reference) ... ok
+test_configuration_rejects_unsupported_variants (tests.test_qwen3_5.Qwen35Tests.test_configuration_rejects_unsupported_variants) ... ok
+test_finish_cancel_and_failed_batch_release_both_state_kinds (tests.test_qwen3_5.Qwen35Tests.test_finish_cancel_and_failed_batch_release_both_state_kinds) ... ok
+test_future_and_other_requests_cannot_change_prefix (tests.test_qwen3_5.Qwen35Tests.test_future_and_other_requests_cannot_change_prefix) ... ok
+test_gdn_real_paths_reorder_cancel_reuse_and_replay (tests.test_qwen3_5.Qwen35Tests.test_gdn_real_paths_reorder_cancel_reuse_and_replay) ... ok
+test_mixed_batch_reorders_states_and_reuses_released_slots (tests.test_qwen3_5.Qwen35Tests.test_mixed_batch_reorders_states_and_reuses_released_slots) ... ok
+test_multimodal_checkpoint_loads_only_text_and_preserves_tied_weights (tests.test_qwen3_5.Qwen35Tests.test_multimodal_checkpoint_loads_only_text_and_preserves_tied_weights) ... ok
+test_reference_adapter_restores_model_after_error_and_rejects_mixed_caches (tests.test_qwen3_5.Qwen35Tests.test_reference_adapter_restores_model_after_error_and_rejects_mixed_caches) ... ERROR
+test_reference_cache_preserves_residuals_smaller_than_a_bfloat16_ulp (tests.test_qwen3_5.Qwen35Tests.test_reference_cache_preserves_residuals_smaller_than_a_bfloat16_ulp) ... ok
+test_single_engine_reclaims_recurrent_state_on_finish_and_cancel (tests.test_qwen3_5.Qwen35Tests.test_single_engine_reclaims_recurrent_state_on_finish_and_cancel) ... ok
+test_verification_tools_report_explicit_reference_scope_and_source (tests.test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source) ... 
+  test_verification_tools_report_explicit_reference_scope_and_source (tests.test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source) (tool='minideepinfer.verify') ... ERROR
+test_verification_tools_report_explicit_reference_scope_and_source (tests.test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source) ... ERROR
+test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) ... 
+  test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=4) ... FAIL
+  test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=5) ... FAIL
+  test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=6) ... FAIL
+  test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=7) ... FAIL
+  test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=8) ... FAIL
+test_cache_matches_full_recomputation_after_dirty_slot_reuse (tests.test_model.ModelTests.test_cache_matches_full_recomputation_after_dirty_slot_reuse) ... ok
+test_causal_prefix_is_unchanged_by_future_tokens (tests.test_model.ModelTests.test_causal_prefix_is_unchanged_by_future_tokens) ... ok
+test_engine_greedy_generation_matches_reference_and_reclaims_slots (tests.test_model.ModelTests.test_engine_greedy_generation_matches_reference_and_reclaims_slots) ... ok
+test_local_safetensors_loading_and_missing_weight_rejection (tests.test_model.ModelTests.test_local_safetensors_loading_and_missing_weight_rejection) ... ok
+test_prefill_and_decode_match_reference_with_noncontiguous_slots (tests.test_model.ModelTests.test_prefill_and_decode_match_reference_with_noncontiguous_slots) ... ok
+test_rejects_unsupported_architecture_options (tests.test_model.ModelTests.test_rejects_unsupported_architecture_options) ... ok
+test_rejects_unwritten_prefix_wrong_request_and_slot_aliasing (tests.test_model.ModelTests.test_rejects_unwritten_prefix_wrong_request_and_slot_aliasing) ... ok
+test_sharded_loading_and_index_path_validation (tests.test_model.ModelTests.test_sharded_loading_and_index_path_validation) ... ok
+test_aliases_unwritten_prefixes_and_live_restarts_are_rejected_before_execution (tests.test_batch_model.BatchModelTests.test_aliases_unwritten_prefixes_and_live_restarts_are_rejected_before_execution) ... ok
+test_chunked_mixed_batch_greedy_matches_full_recompute_and_reclaims_state (tests.test_batch_model.BatchModelTests.test_chunked_mixed_batch_greedy_matches_full_recompute_and_reclaims_state) ... ok
+test_chunked_prompt_matches_reference_and_rejects_premature_decode (tests.test_batch_model.BatchModelTests.test_chunked_prompt_matches_reference_and_rejects_premature_decode) ... ok
+test_dynamic_engine_greedy_outputs_match_independent_full_recomputation (tests.test_batch_model.BatchModelTests.test_dynamic_engine_greedy_outputs_match_independent_full_recomputation) ... ok
+test_hf_packed_cache_adapter_matches_independent_sequences (tests.test_batch_model.BatchModelTests.test_hf_packed_cache_adapter_matches_independent_sequences) ... ok
+test_mixed_phases_reordering_and_dirty_slot_reuse_match_reference (tests.test_batch_model.BatchModelTests.test_mixed_phases_reordering_and_dirty_slot_reuse_match_reference) ... ok
+test_model_failure_aborts_batch_without_leaking_prefix_metadata (tests.test_batch_model.BatchModelTests.test_model_failure_aborts_batch_without_leaking_prefix_metadata) ... ok
+test_other_requests_and_future_tokens_cannot_change_a_causal_prefix (tests.test_batch_model.BatchModelTests.test_other_requests_and_future_tokens_cannot_change_a_causal_prefix) ... ok
+test_verification_cli_checks_whole_and_chunked_prefill_against_reference (tests.test_batch_model.BatchModelTests.test_verification_cli_checks_whole_and_chunked_prefill_against_reference) ... ok
+test_admission_and_first_execution_are_separate_events (tests.test_arrivals_time.ArrivalTimeTests.test_admission_and_first_execution_are_separate_events) ... ok
+test_admission_reasons (tests.test_arrivals_time.ArrivalTimeTests.test_admission_reasons) ... ok
+test_arrival_during_a_step_keeps_its_scheduled_timestamp (tests.test_arrivals_time.ArrivalTimeTests.test_arrival_during_a_step_keeps_its_scheduled_timestamp) ... ok
+test_backfill_label_reaches_the_engine (tests.test_arrivals_time.ArrivalTimeTests.test_backfill_label_reaches_the_engine) ... ok
+test_output_comparison_is_not_run_without_fifo (tests.test_arrivals_time.ArrivalTimeTests.test_output_comparison_is_not_run_without_fifo) ... ok
+test_percentile_interpolates (tests.test_arrivals_time.ArrivalTimeTests.test_percentile_interpolates) ... ok
+test_permanent_rejection (tests.test_arrivals_time.ArrivalTimeTests.test_permanent_rejection) ... ok
+test_same_workload_can_run_under_two_policies (tests.test_arrivals_time.ArrivalTimeTests.test_same_workload_can_run_under_two_policies) ... ok
+
+======================================================================
+ERROR: test_bfloat16_chunk_continuation_uses_independent_recurrent_fp32_reference (tests.test_qwen3_5.Qwen35Tests.test_bfloat16_chunk_continuation_uses_independent_recurrent_fp32_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-quant-001/tests/test_qwen3_5.py", line 173, in test_bfloat16_chunk_continuation_uses_independent_recurrent_fp32_reference
+    reference = RecurrentFP32Reference(model)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deepinfer/nano-quant-001/minideepinfer/reference_qwen3_5.py", line 37, in __init__
+    raise ValueError("recurrent-fp32 reference requires Transformers 5.12.1")
+ValueError: recurrent-fp32 reference requires Transformers 5.12.1
+
+======================================================================
+ERROR: test_reference_adapter_restores_model_after_error_and_rejects_mixed_caches (tests.test_qwen3_5.Qwen35Tests.test_reference_adapter_restores_model_after_error_and_rejects_mixed_caches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-quant-001/tests/test_qwen3_5.py", line 219, in test_reference_adapter_restores_model_after_error_and_rejects_mixed_caches
+    reference = RecurrentFP32Reference(self.reference)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deepinfer/nano-quant-001/minideepinfer/reference_qwen3_5.py", line 37, in __init__
+    raise ValueError("recurrent-fp32 reference requires Transformers 5.12.1")
+ValueError: recurrent-fp32 reference requires Transformers 5.12.1
+
+======================================================================
+ERROR: test_verification_tools_report_explicit_reference_scope_and_source (tests.test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source) (tool='minideepinfer.verify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-quant-001/tests/test_qwen3_5.py", line 251, in test_verification_tools_report_explicit_reference_scope_and_source
+    tool.main()
+  File "/workspace/deepinfer/nano-quant-001/minideepinfer/verify.py", line 54, in main
+    reference = RecurrentFP32Reference(reference)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deepinfer/nano-quant-001/minideepinfer/reference_qwen3_5.py", line 37, in __init__
+    raise ValueError("recurrent-fp32 reference requires Transformers 5.12.1")
+ValueError: recurrent-fp32 reference requires Transformers 5.12.1
+
+======================================================================
+ERROR: test_verification_tools_report_explicit_reference_scope_and_source (tests.test_qwen3_5.Qwen35Tests.test_verification_tools_report_explicit_reference_scope_and_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-quant-001/tests/test_qwen3_5.py", line 252, in test_verification_tools_report_explicit_reference_scope_and_source
+    report = json.loads(output.getvalue())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.15/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.15/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.15/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-quant-001/tests/test_qwen3_5.py", line 78, in test_whole_chunked_and_cached_reference_with_noncontiguous_slots
+    torch.testing.assert_close(actual, ref.logits[0], atol=3e-6, rtol=3e-5)
+  File "/usr/local/python3.11.15/lib/python3.11/site-packages/torch/testing/_comparison.py", line 1600, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 194 / 194 (100.0%)
+Greatest absolute difference: 0.023897353559732437 at index (1, 48) (up to 3e-06 allowed)
+Greatest relative difference: 2.8917758464813232 at index (1, 32) (up to 3e-05 allowed)
+
+======================================================================
+FAIL: test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-quant-001/tests/test_qwen3_5.py", line 78, in test_whole_chunked_and_cached_reference_with_noncontiguous_slots
+    torch.testing.assert_close(actual, ref.logits[0], atol=3e-6, rtol=3e-5)
+  File "/usr/local/python3.11.15/lib/python3.11/site-packages/torch/testing/_comparison.py", line 1600, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 97 / 97 (100.0%)
+Greatest absolute difference: 0.014582589268684387 at index (0, 22) (up to 3e-06 allowed)
+Greatest relative difference: 2.058023452758789 at index (0, 8) (up to 3e-05 allowed)
+
+======================================================================
+FAIL: test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-quant-001/tests/test_qwen3_5.py", line 78, in test_whole_chunked_and_cached_reference_with_noncontiguous_slots
+    torch.testing.assert_close(actual, ref.logits[0], atol=3e-6, rtol=3e-5)
+  File "/usr/local/python3.11.15/lib/python3.11/site-packages/torch/testing/_comparison.py", line 1600, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 96 / 97 (99.0%)
+Greatest absolute difference: 0.0022507458925247192 at index (0, 33) (up to 3e-06 allowed)
+Greatest relative difference: 1.1745262145996094 at index (0, 47) (up to 3e-05 allowed)
+
+======================================================================
+FAIL: test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-quant-001/tests/test_qwen3_5.py", line 78, in test_whole_chunked_and_cached_reference_with_noncontiguous_slots
+    torch.testing.assert_close(actual, ref.logits[0], atol=3e-6, rtol=3e-5)
+  File "/usr/local/python3.11.15/lib/python3.11/site-packages/torch/testing/_comparison.py", line 1600, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 97 / 97 (100.0%)
+Greatest absolute difference: 0.005900442600250244 at index (0, 48) (up to 3e-06 allowed)
+Greatest relative difference: 82.5987548828125 at index (0, 12) (up to 3e-05 allowed)
+
+======================================================================
+FAIL: test_whole_chunked_and_cached_reference_with_noncontiguous_slots (tests.test_qwen3_5.Qwen35Tests.test_whole_chunked_and_cached_reference_with_noncontiguous_slots) (size=2, length=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-quant-001/tests/test_qwen3_5.py", line 78, in test_whole_chunked_and_cached_reference_with_noncontiguous_slots
+    torch.testing.assert_close(actual, ref.logits[0], atol=3e-6, rtol=3e-5)
+  File "/usr/local/python3.11.15/lib/python3.11/site-packages/torch/testing/_comparison.py", line 1600, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 96 / 97 (99.0%)
+Greatest absolute difference: 0.003281842917203903 at index (0, 48) (up to 3e-06 allowed)
+Greatest relative difference: 0.38540422916412354 at index (0, 93) (up to 3e-05 allowed)
+
+----------------------------------------------------------------------
+Ran 38 tests in 2.488s
+
+FAILED (failures=5, errors=4)
