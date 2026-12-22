@@ -1,0 +1,7134 @@
+{
+  "pure1": {
+    "G0/OFF": {
+      "trials": [
+        {
+          "p95": 47.219063299999995,
+          "throughput": 21.52114430654773,
+          "worst_request_p95": 47.219063299999995,
+          "full_rate": 21.330841162992783,
+          "max_itl": 94.551323,
+          "over50": 1,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 46.53903299999999,
+          "throughput": 21.88124450224971,
+          "worst_request_p95": 46.53903299999999,
+          "full_rate": 21.68152767718457,
+          "max_itl": 47.676183,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 45.986315350000005,
+          "throughput": 21.9277277900561,
+          "worst_request_p95": 45.986315350000005,
+          "full_rate": 21.723507462181388,
+          "max_itl": 47.232665,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 45.80976585,
+          "throughput": 21.96330865045574,
+          "worst_request_p95": 45.80976585,
+          "full_rate": 21.761059083132466,
+          "max_itl": 47.464084,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 45.72637585,
+          "throughput": 21.989694397782312,
+          "worst_request_p95": 45.72637585,
+          "full_rate": 21.786969592244965,
+          "max_itl": 45.878701,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        }
+      ],
+      "pass50": 5,
+      "worst": 47.219063299999995,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "p95": 45.986315350000005,
+      "throughput": 21.9277277900561,
+      "goodput": 0.0
+    },
+    "G1/OFF": {
+      "trials": [
+        {
+          "p95": 46.10795315,
+          "throughput": 22.020370970177623,
+          "worst_request_p95": 46.10795315,
+          "full_rate": 21.81443408010104,
+          "max_itl": 47.378961,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 45.70737535000001,
+          "throughput": 22.078472949262792,
+          "worst_request_p95": 45.70737535000001,
+          "full_rate": 21.86673642258752,
+          "max_itl": 47.248195,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 45.66055514999999,
+          "throughput": 22.1173485212926,
+          "worst_request_p95": 45.66055514999999,
+          "full_rate": 21.895640428628706,
+          "max_itl": 46.942613,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 45.65189655,
+          "throughput": 22.119671989720455,
+          "worst_request_p95": 45.65189655,
+          "full_rate": 21.912195475651057,
+          "max_itl": 46.811778,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 46.128282000000006,
+          "throughput": 22.13258281800329,
+          "worst_request_p95": 46.128282000000006,
+          "full_rate": 21.922323258638844,
+          "max_itl": 46.87343,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        }
+      ],
+      "pass50": 5,
+      "worst": 46.128282000000006,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": 0.7083850869996078,
+            "low": -0.8789372490800806,
+            "high": 2.3530965511549984,
+            "wins": 4,
+            "changes": [
+              2.3530965511549984,
+              1.7870110236282377,
+              0.7083850869996078,
+              0.34461931221593245,
+              -0.8789372490800806
+            ]
+          },
+          "throughput": {
+            "median": 0.864753215891767,
+            "low": 0.6497972078929326,
+            "high": 2.3197031557379066,
+            "wins": 5,
+            "changes": [
+              2.3197031557379066,
+              0.9013584533219987,
+              0.864753215891767,
+              0.7119297996181828,
+              0.6497972078929326
+            ]
+          }
+        }
+      },
+      "p95": 45.70737535000001,
+      "throughput": 22.1173485212926,
+      "goodput": 0.0
+    }
+  },
+  "pure2": {
+    "G0/OFF": {
+      "trials": [
+        {
+          "p95": 63.865333,
+          "throughput": 31.557822123700003,
+          "worst_request_p95": 63.865333,
+          "full_rate": 31.1489683734947,
+          "max_itl": 65.520368,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 60.939966,
+          "throughput": 33.05739892873506,
+          "worst_request_p95": 60.939966,
+          "full_rate": 32.61114575536669,
+          "max_itl": 63.139543,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 60.795343499999994,
+          "throughput": 32.974923072325375,
+          "worst_request_p95": 60.795343499999994,
+          "full_rate": 32.51740073586983,
+          "max_itl": 62.965746,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 61.33059715,
+          "throughput": 32.86152732647312,
+          "worst_request_p95": 61.33059715,
+          "full_rate": 32.41767069764085,
+          "max_itl": 63.347961,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 61.088415000000005,
+          "throughput": 32.85627189347998,
+          "worst_request_p95": 61.088415000000005,
+          "full_rate": 32.411762865011546,
+          "max_itl": 62.991498,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        }
+      ],
+      "pass50": 0,
+      "worst": 63.865333,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "p95": 61.088415000000005,
+      "throughput": 32.86152732647312,
+      "goodput": 0.0
+    },
+    "G1/OFF": {
+      "trials": [
+        {
+          "p95": 47.57597485,
+          "throughput": 43.69084796574335,
+          "worst_request_p95": 47.57597485,
+          "full_rate": 42.660351583502404,
+          "max_itl": 50.014936,
+          "over50": 1,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 45.94923335,
+          "throughput": 43.69820930480487,
+          "worst_request_p95": 45.94923335,
+          "full_rate": 42.712352184069104,
+          "max_itl": 46.238785,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 46.117244,
+          "throughput": 43.517993063306704,
+          "worst_request_p95": 46.117244,
+          "full_rate": 42.53956685283705,
+          "max_itl": 46.144681,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 46.22710025000001,
+          "throughput": 43.52969972647243,
+          "worst_request_p95": 46.22710025000001,
+          "full_rate": 42.55580816312282,
+          "max_itl": 46.547517,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 46.3099917,
+          "throughput": 43.40657848800429,
+          "worst_request_p95": 46.3099917,
+          "full_rate": 42.42887280878126,
+          "max_itl": 46.472695,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        }
+      ],
+      "pass50": 5,
+      "worst": 47.57597485,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": 24.599181184315068,
+            "low": 24.143460099045242,
+            "high": 25.505790676766683,
+            "wins": 5,
+            "changes": [
+              25.505790676766683,
+              24.599181184315068,
+              24.143460099045242,
+              24.626365308429076,
+              24.191859127463044
+            ]
+          },
+          "throughput": {
+            "median": 32.188891809090016,
+            "low": 31.972993440672305,
+            "high": 38.446968217529246,
+            "wins": 5,
+            "changes": [
+              38.446968217529246,
+              32.188891809090016,
+              31.972993440672305,
+              32.464018771900086,
+              32.110479937372105
+            ]
+          }
+        }
+      },
+      "p95": 46.22710025000001,
+      "throughput": 43.52969972647243,
+      "goodput": 0.0
+    }
+  },
+  "pure3": {
+    "G0/OFF": {
+      "trials": [
+        {
+          "p95": 76.988303,
+          "throughput": 39.367394091824984,
+          "worst_request_p95": 76.988303,
+          "full_rate": 38.730389185968306,
+          "max_itl": 77.078443,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 77.08393435,
+          "throughput": 39.06577231478798,
+          "worst_request_p95": 77.08393435,
+          "full_rate": 38.440225881059646,
+          "max_itl": 79.028381,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 77.381123,
+          "throughput": 38.9372268636049,
+          "worst_request_p95": 77.381123,
+          "full_rate": 38.31999730841911,
+          "max_itl": 77.589202,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 76.68629619999999,
+          "throughput": 39.29867057859771,
+          "worst_request_p95": 76.68629619999999,
+          "full_rate": 38.673759665041835,
+          "max_itl": 79.420756,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 76.95268254999999,
+          "throughput": 39.13241794017662,
+          "worst_request_p95": 76.95268254999999,
+          "full_rate": 38.51271754091438,
+          "max_itl": 79.124324,
+          "over50": 64,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "disabled": 1170
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        }
+      ],
+      "pass50": 0,
+      "worst": 77.381123,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "p95": 76.988303,
+      "throughput": 39.13241794017662,
+      "goodput": 0.0
+    },
+    "G1/OFF": {
+      "trials": [
+        {
+          "p95": 46.5975875,
+          "throughput": 64.59694199900095,
+          "worst_request_p95": 46.5975875,
+          "full_rate": 62.312988057731175,
+          "max_itl": 48.033867,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 46.7149492,
+          "throughput": 64.50775867369829,
+          "worst_request_p95": 46.7149492,
+          "full_rate": 62.2072191708812,
+          "max_itl": 48.837669,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 46.973948199999995,
+          "throughput": 64.20289430760538,
+          "worst_request_p95": 46.973948199999995,
+          "full_rate": 61.92100272227306,
+          "max_itl": 48.060438,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 46.8131815,
+          "throughput": 64.35515399965455,
+          "worst_request_p95": 46.8131815,
+          "full_rate": 62.07233670042368,
+          "max_itl": 47.133061,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        },
+        {
+          "p95": 46.588545350000004,
+          "throughput": 64.67653651386713,
+          "worst_request_p95": 46.588545350000004,
+          "full_rate": 62.372414128271075,
+          "max_itl": 46.909642,
+          "over50": 0,
+          "over100": 0,
+          "new_ttft_max": null,
+          "successes": 0,
+          "success_rate": null,
+          "goodput": 0.0,
+          "waits": {
+            "decode0": 0,
+            "decode1": 0,
+            "decode2": 0
+          },
+          "paths": {
+            "multi": 18,
+            "batched": 1152
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 0
+        }
+      ],
+      "pass50": 5,
+      "worst": 46.973948199999995,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": 39.39729517711106,
+            "low": 38.95495829149197,
+            "high": 39.47445821737362,
+            "wins": 5,
+            "changes": [
+              39.47445821737362,
+              39.39729517711106,
+              39.29533925218429,
+              38.95495829149197,
+              39.458191961366516
+            ]
+          },
+          "throughput": {
+            "median": 64.8882046287087,
+            "low": 63.75911208228695,
+            "high": 65.2761058944553,
+            "wins": 5,
+            "changes": [
+              64.08742180985539,
+              65.12602938936266,
+              64.8882046287087,
+              63.75911208228695,
+              65.2761058944553
+            ]
+          }
+        }
+      },
+      "p95": 46.7149492,
+      "throughput": 64.50775867369829,
+      "goodput": 0.0
+    }
+  },
+  "calibration": {
+    "G0/OFF": {
+      "trials": [
+        {
+          "p95": 420.3601696,
+          "throughput": 18.89345754949501,
+          "worst_request_p95": 420.3601696,
+          "full_rate": 18.89345754949501,
+          "max_itl": 421.144916,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 826.759298,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2881902874655689,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 420.9164961,
+          "throughput": 18.82664960979058,
+          "worst_request_p95": 420.9164961,
+          "full_rate": 18.82664960979058,
+          "max_itl": 424.084085,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 830.629593,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2836352006675396,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 420.6073281,
+          "throughput": 18.92515027109112,
+          "worst_request_p95": 420.6073281,
+          "full_rate": 18.92515027109112,
+          "max_itl": 420.94918,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 827.288333,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2903511548471218,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 420.9164961,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 20.86188433126518,
+            "low": 20.628024414216593,
+            "high": 20.91890996072897,
+            "wins": 3,
+            "changes": [
+              20.91890996072897,
+              20.628024414216593,
+              20.86188433126518
+            ]
+          },
+          "throughput": {
+            "median": 1.1898182189164608,
+            "low": 0.1437286334187382,
+            "high": 1.2257942145115885,
+            "wins": 3,
+            "changes": [
+              1.2257942145115885,
+              0.1437286334187382,
+              1.1898182189164608
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 20.86188433126518,
+            "low": 20.628024414216593,
+            "high": 20.91890996072897,
+            "wins": 3,
+            "changes": [
+              20.91890996072897,
+              20.628024414216593,
+              20.86188433126518
+            ]
+          },
+          "throughput": {
+            "median": 1.1898182189164608,
+            "low": 0.1437286334187382,
+            "high": 1.2257942145115885,
+            "wins": 3,
+            "changes": [
+              1.2257942145115885,
+              0.1437286334187382,
+              1.1898182189164608
+            ]
+          }
+        }
+      },
+      "p95": 420.6073281,
+      "throughput": 18.89345754949501,
+      "goodput": 1.2881902874655689
+    },
+    "G0/FIFO": {
+      "trials": [
+        {
+          "p95": 531.5558617,
+          "throughput": 18.664667139540676,
+          "worst_request_p95": 531.5558617,
+          "full_rate": 18.664667139540676,
+          "max_itl": 537.835305,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 848.0666650000001,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2725909413323189,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 530.3087052999999,
+          "throughput": 18.799629159711536,
+          "worst_request_p95": 530.3087052999999,
+          "full_rate": 18.799629159711536,
+          "max_itl": 531.559132,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 839.455939,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2817928972530592,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 531.4851441000001,
+          "throughput": 18.702623054572545,
+          "worst_request_p95": 531.4851441000001,
+          "full_rate": 18.702623054572545,
+          "max_itl": 534.370726,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 843.760104,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2751788446299461,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 531.5558617,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "p95": 531.4851441000001,
+      "throughput": 18.702623054572545,
+      "goodput": 1.2751788446299461
+    },
+    "G0/cap1": {
+      "trials": [
+        {
+          "p95": 60.890696899999995,
+          "throughput": 3.18393188667426,
+          "worst_request_p95": 61.2287585,
+          "full_rate": 3.18393188667426,
+          "max_itl": 63.025498,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 26107.580184000002,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 6,
+            "g0B": 102,
+            "g1A": 188,
+            "g1B": 284,
+            "g2A": 370,
+            "g2B": 466
+          },
+          "paths": {
+            "disabled": 10638
+          },
+          "mixed_budgets": {},
+          "tail_calls": 544,
+          "tail_ms": 24911.468435000003,
+          "early_prompt": 39
+        },
+        {
+          "p95": 60.6893689,
+          "throughput": 3.1821300400131607,
+          "worst_request_p95": 61.353957300000005,
+          "full_rate": 3.1821300400131607,
+          "max_itl": 62.126561,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 26140.736369,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 6,
+            "g0B": 102,
+            "g1A": 188,
+            "g1B": 284,
+            "g2A": 370,
+            "g2B": 466
+          },
+          "paths": {
+            "disabled": 10638
+          },
+          "mixed_budgets": {},
+          "tail_calls": 544,
+          "tail_ms": 24944.224823999997,
+          "early_prompt": 39
+        },
+        {
+          "p95": 61.6919454,
+          "throughput": 3.1594613304595645,
+          "worst_request_p95": 61.715949800000004,
+          "full_rate": 3.1594613304595645,
+          "max_itl": 64.489707,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 26317.455222999997,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 6,
+            "g0B": 102,
+            "g1A": 188,
+            "g1B": 284,
+            "g2A": 370,
+            "g2B": 466
+          },
+          "paths": {
+            "disabled": 10638
+          },
+          "mixed_budgets": {},
+          "tail_calls": 544,
+          "tail_ms": 25104.580120000002,
+          "early_prompt": 39
+        }
+      ],
+      "pass50": 0,
+      "worst": 61.6919454,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 88.54481696330807,
+            "low": 88.39253625715783,
+            "high": 88.55584147620817,
+            "wins": 3,
+            "changes": [
+              88.54481696330807,
+              88.55584147620817,
+              88.39253625715783
+            ]
+          },
+          "throughput": {
+            "median": -83.07344249729877,
+            "low": -83.10685447041014,
+            "high": -82.94139476010707,
+            "wins": 0,
+            "changes": [
+              -82.94139476010707,
+              -83.07344249729877,
+              -83.10685447041014
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 88.54481696330807,
+            "low": 88.39253625715783,
+            "high": 88.55584147620817,
+            "wins": 3,
+            "changes": [
+              88.54481696330807,
+              88.55584147620817,
+              88.39253625715783
+            ]
+          },
+          "throughput": {
+            "median": -83.07344249729877,
+            "low": -83.10685447041014,
+            "high": -82.94139476010707,
+            "wins": 0,
+            "changes": [
+              -82.94139476010707,
+              -83.07344249729877,
+              -83.10685447041014
+            ]
+          }
+        }
+      },
+      "p95": 60.890696899999995,
+      "throughput": 3.1821300400131607,
+      "goodput": 0.0
+    },
+    "G0/cap2": {
+      "trials": [
+        {
+          "p95": 69.06530409999999,
+          "throughput": 5.391768461814357,
+          "worst_request_p95": 69.1555152,
+          "full_rate": 5.391768461814357,
+          "max_itl": 69.166545,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 14587.199222,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 2,
+            "g0B": 50,
+            "g1A": 88,
+            "g1B": 136,
+            "g2A": 174,
+            "g2B": 222
+          },
+          "paths": {
+            "disabled": 5382
+          },
+          "mixed_budgets": {},
+          "tail_calls": 256,
+          "tail_ms": 13461.80314,
+          "early_prompt": 78
+        },
+        {
+          "p95": 66.22583080000001,
+          "throughput": 5.526543015157274,
+          "worst_request_p95": 66.3217885,
+          "full_rate": 5.526543015157274,
+          "max_itl": 67.883183,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 14232.386386,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 2,
+            "g0B": 50,
+            "g1A": 88,
+            "g1B": 136,
+            "g2A": 174,
+            "g2B": 222
+          },
+          "paths": {
+            "disabled": 5382
+          },
+          "mixed_budgets": {},
+          "tail_calls": 256,
+          "tail_ms": 13167.72565,
+          "early_prompt": 78
+        },
+        {
+          "p95": 65.2884276,
+          "throughput": 5.5595354370943735,
+          "worst_request_p95": 68.090132,
+          "full_rate": 5.5595354370943735,
+          "max_itl": 66.140103,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 14140.952981999999,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 2,
+            "g0B": 50,
+            "g1A": 88,
+            "g1B": 136,
+            "g2A": 174,
+            "g2B": 222
+          },
+          "paths": {
+            "disabled": 5382
+          },
+          "mixed_budgets": {},
+          "tail_calls": 256,
+          "tail_ms": 13091.066792000001,
+          "early_prompt": 78
+        }
+      ],
+      "pass50": 0,
+      "worst": 69.06530409999999,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 87.51183411885809,
+            "low": 87.00695278213692,
+            "high": 87.71585088976337,
+            "wins": 3,
+            "changes": [
+              87.00695278213692,
+              87.51183411885809,
+              87.71585088976337
+            ]
+          },
+          "throughput": {
+            "median": -70.60291472663243,
+            "low": -71.11243173261838,
+            "high": -70.2740336429165,
+            "wins": 0,
+            "changes": [
+              -71.11243173261838,
+              -70.60291472663243,
+              -70.2740336429165
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 87.51183411885809,
+            "low": 87.00695278213692,
+            "high": 87.71585088976337,
+            "wins": 3,
+            "changes": [
+              87.00695278213692,
+              87.51183411885809,
+              87.71585088976337
+            ]
+          },
+          "throughput": {
+            "median": -70.60291472663243,
+            "low": -71.11243173261838,
+            "high": -70.2740336429165,
+            "wins": 0,
+            "changes": [
+              -71.11243173261838,
+              -70.60291472663243,
+              -70.2740336429165
+            ]
+          }
+        }
+      },
+      "p95": 66.22583080000001,
+      "throughput": 5.526543015157274,
+      "goodput": 0.0
+    },
+    "G0/cap4": {
+      "trials": [
+        {
+          "p95": 88.3474785,
+          "throughput": 9.012051984456233,
+          "worst_request_p95": 89.0824699,
+          "full_rate": 9.012051984456233,
+          "max_itl": 89.353138,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 7887.275362999999,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.10240968164154811,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 24,
+            "g1A": 38,
+            "g1B": 62,
+            "g2A": 76,
+            "g2B": 100
+          },
+          "paths": {
+            "disabled": 2754
+          },
+          "mixed_budgets": {},
+          "tail_calls": 112,
+          "tail_ms": 6718.429092,
+          "early_prompt": 156
+        },
+        {
+          "p95": 88.6807693,
+          "throughput": 9.029372944196473,
+          "worst_request_p95": 89.4170713,
+          "full_rate": 9.029372944196473,
+          "max_itl": 89.711572,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 7864.007246000001,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.10260651072950536,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 24,
+            "g1A": 38,
+            "g1B": 62,
+            "g2A": 76,
+            "g2B": 100
+          },
+          "paths": {
+            "disabled": 2754
+          },
+          "mixed_budgets": {},
+          "tail_calls": 112,
+          "tail_ms": 6684.287758,
+          "early_prompt": 156
+        },
+        {
+          "p95": 87.98351980000001,
+          "throughput": 9.008226943113238,
+          "worst_request_p95": 88.9214531,
+          "full_rate": 9.008226943113238,
+          "max_itl": 89.233145,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 7895.039715000001,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.10236621526265044,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 24,
+            "g1A": 38,
+            "g1B": 62,
+            "g2A": 76,
+            "g2B": 100
+          },
+          "paths": {
+            "disabled": 2754
+          },
+          "mixed_budgets": {},
+          "tail_calls": 112,
+          "tail_ms": 6729.039237,
+          "early_prompt": 156
+        }
+      ],
+      "pass50": 0,
+      "worst": 88.6807693,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 83.37945550681151,
+            "low": 83.27751960061968,
+            "high": 83.44572359609627,
+            "wins": 3,
+            "changes": [
+              83.37945550681151,
+              83.27751960061968,
+              83.44572359609627
+            ]
+          },
+          "throughput": {
+            "median": -51.834419606126616,
+            "low": -51.970473100890565,
+            "high": -51.715978018357454,
+            "wins": 0,
+            "changes": [
+              -51.715978018357454,
+              -51.970473100890565,
+              -51.834419606126616
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 83.37945550681151,
+            "low": 83.27751960061968,
+            "high": 83.44572359609627,
+            "wins": 3,
+            "changes": [
+              83.37945550681151,
+              83.27751960061968,
+              83.44572359609627
+            ]
+          },
+          "throughput": {
+            "median": -51.834419606126616,
+            "low": -51.970473100890565,
+            "high": -51.715978018357454,
+            "wins": 0,
+            "changes": [
+              -51.715978018357454,
+              -51.970473100890565,
+              -51.834419606126616
+            ]
+          }
+        }
+      },
+      "p95": 88.3474785,
+      "throughput": 9.012051984456233,
+      "goodput": 0.10240968164154811
+    },
+    "G0/cap8": {
+      "trials": [
+        {
+          "p95": 104.2181,
+          "throughput": 13.011853895008638,
+          "worst_request_p95": 105.9134362,
+          "full_rate": 13.011853895008638,
+          "max_itl": 106.706326,
+          "over50": 38,
+          "over100": 16,
+          "new_ttft_max": 4468.256045,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.1478619760796436,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 12,
+            "g1A": 14,
+            "g1B": 26,
+            "g2A": 28,
+            "g2B": 40
+          },
+          "paths": {
+            "disabled": 1458
+          },
+          "mixed_budgets": {},
+          "tail_calls": 41,
+          "tail_ms": 3061.981894,
+          "early_prompt": 304
+        },
+        {
+          "p95": 104.248007,
+          "throughput": 13.068913625619361,
+          "worst_request_p95": 104.76767530000001,
+          "full_rate": 13.068913625619361,
+          "max_itl": 105.130213,
+          "over50": 38,
+          "over100": 16,
+          "new_ttft_max": 4448.541789999999,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.14851038210931092,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 12,
+            "g1A": 14,
+            "g1B": 26,
+            "g2A": 28,
+            "g2B": 40
+          },
+          "paths": {
+            "disabled": 1458
+          },
+          "mixed_budgets": {},
+          "tail_calls": 41,
+          "tail_ms": 3045.097904,
+          "early_prompt": 304
+        },
+        {
+          "p95": 104.3288446,
+          "throughput": 13.0173391050071,
+          "worst_request_p95": 104.6008196,
+          "full_rate": 13.0173391050071,
+          "max_itl": 104.734577,
+          "over50": 38,
+          "over100": 16,
+          "new_ttft_max": 4461.816772,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.14792430801144432,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 12,
+            "g1A": 14,
+            "g1B": 26,
+            "g2A": 28,
+            "g2B": 40
+          },
+          "paths": {
+            "disabled": 1458
+          },
+          "mixed_budgets": {},
+          "tail_calls": 41,
+          "tail_ms": 3055.518621,
+          "early_prompt": 304
+        }
+      ],
+      "pass50": 0,
+      "worst": 104.3288446,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 80.37031782390322,
+            "low": 80.34201476269826,
+            "high": 80.39376338232938,
+            "wins": 3,
+            "changes": [
+              80.39376338232938,
+              80.34201476269826,
+              80.37031782390322
+            ]
+          },
+          "throughput": {
+            "median": -30.398323983626817,
+            "low": -30.483130733096374,
+            "high": -30.2861722755113,
+            "wins": 0,
+            "changes": [
+              -30.2861722755113,
+              -30.483130733096374,
+              -30.398323983626817
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 80.37031782390322,
+            "low": 80.34201476269826,
+            "high": 80.39376338232938,
+            "wins": 3,
+            "changes": [
+              80.39376338232938,
+              80.34201476269826,
+              80.37031782390322
+            ]
+          },
+          "throughput": {
+            "median": -30.398323983626817,
+            "low": -30.483130733096374,
+            "high": -30.2861722755113,
+            "wins": 0,
+            "changes": [
+              -30.2861722755113,
+              -30.483130733096374,
+              -30.398323983626817
+            ]
+          }
+        }
+      },
+      "p95": 104.248007,
+      "throughput": 13.0173391050071,
+      "goodput": 0.14792430801144432
+    },
+    "G0/cap16": {
+      "trials": [
+        {
+          "p95": 132.9754726,
+          "throughput": 16.7092770795925,
+          "worst_request_p95": 134.36029680000001,
+          "full_rate": 16.7092770795925,
+          "max_itl": 135.126981,
+          "over50": 38,
+          "over100": 36,
+          "new_ttft_max": 2319.063372,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9493907431586648,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "disabled": 846
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 335.6561839999995,
+          "early_prompt": 576
+        },
+        {
+          "p95": 132.69144630000002,
+          "throughput": 16.80386965452864,
+          "worst_request_p95": 132.9616652,
+          "full_rate": 16.80386965452864,
+          "max_itl": 133.092728,
+          "over50": 38,
+          "over100": 36,
+          "new_ttft_max": 2310.3945329999997,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9547653212800363,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "disabled": 846
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 327.509317,
+          "early_prompt": 576
+        },
+        {
+          "p95": 133.0713886,
+          "throughput": 16.688721703727598,
+          "worst_request_p95": 136.360682,
+          "full_rate": 16.688721703727598,
+          "max_itl": 137.708381,
+          "over50": 38,
+          "over100": 36,
+          "new_ttft_max": 2332.5542899999996,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9482228240754317,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "disabled": 846
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 332.52281700000003,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 133.0713886,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 74.97845217816376,
+            "low": 74.96235029761013,
+            "high": 74.98372566625015,
+            "wins": 3,
+            "changes": [
+              74.98372566625015,
+              74.97845217816376,
+              74.96235029761013
+            ]
+          },
+          "throughput": {
+            "median": -10.615951454297301,
+            "low": -10.768015507603224,
+            "high": -10.476426101410219,
+            "wins": 0,
+            "changes": [
+              -10.476426101410219,
+              -10.615951454297301,
+              -10.768015507603224
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 74.97845217816376,
+            "low": 74.96235029761013,
+            "high": 74.98372566625015,
+            "wins": 3,
+            "changes": [
+              74.98372566625015,
+              74.97845217816376,
+              74.96235029761013
+            ]
+          },
+          "throughput": {
+            "median": -10.615951454297301,
+            "low": -10.768015507603224,
+            "high": -10.476426101410219,
+            "wins": 0,
+            "changes": [
+              -10.476426101410219,
+              -10.615951454297301,
+              -10.768015507603224
+            ]
+          }
+        }
+      },
+      "p95": 132.9754726,
+      "throughput": 16.7092770795925,
+      "goodput": 0.9493907431586648
+    },
+    "G0/cap64": {
+      "trials": [
+        {
+          "p95": 530.9117348999999,
+          "throughput": 13.34429448441882,
+          "worst_request_p95": 530.9117348999999,
+          "full_rate": 13.34429448441882,
+          "max_itl": 531.397875,
+          "over50": 30,
+          "over100": 9,
+          "new_ttft_max": 1505.6151299999992,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 0.9098382603012831,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 525.1869438,
+          "throughput": 13.367356276890682,
+          "worst_request_p95": 525.1869438,
+          "full_rate": 13.367356276890682,
+          "max_itl": 527.5369,
+          "over50": 31,
+          "over100": 9,
+          "new_ttft_max": 1502.37608,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 0.9114106552425465,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 528.7161560000001,
+          "throughput": 13.325430666486527,
+          "worst_request_p95": 528.7161560000001,
+          "full_rate": 13.325430666486527,
+          "max_itl": 534.923888,
+          "over50": 30,
+          "over100": 9,
+          "new_ttft_max": 1512.929695,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 0.9085520908968087,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 530.9117348999999,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 0.5209906863321456,
+            "low": 0.12117763087778899,
+            "high": 0.9658075473421679,
+            "wins": 3,
+            "changes": [
+              0.12117763087778899,
+              0.9658075473421679,
+              0.5209906863321456
+            ]
+          },
+          "throughput": {
+            "median": -28.75100659621841,
+            "low": -28.895638507925803,
+            "high": -28.505049757093005,
+            "wins": 0,
+            "changes": [
+              -28.505049757093005,
+              -28.895638507925803,
+              -28.75100659621841
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 0.5209906863321456,
+            "low": 0.12117763087778899,
+            "high": 0.9658075473421679,
+            "wins": 3,
+            "changes": [
+              0.12117763087778899,
+              0.9658075473421679,
+              0.5209906863321456
+            ]
+          },
+          "throughput": {
+            "median": -28.75100659621841,
+            "low": -28.895638507925803,
+            "high": -28.505049757093005,
+            "wins": 0,
+            "changes": [
+              -28.505049757093005,
+              -28.895638507925803,
+              -28.75100659621841
+            ]
+          }
+        }
+      },
+      "p95": 528.7161560000001,
+      "throughput": 13.34429448441882,
+      "goodput": 0.9098382603012831
+    },
+    "G0/Deadline": {
+      "trials": [
+        {
+          "p95": 60.7426311,
+          "throughput": 12.584959693561814,
+          "worst_request_p95": 79.8532553,
+          "full_rate": 12.584959693561814,
+          "max_itl": 61.046068,
+          "over50": 15,
+          "over100": 0,
+          "new_ttft_max": 5541.979655,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "1": 22,
+            "0": 44
+          },
+          "tail_calls": 40,
+          "tail_ms": 4945.580313,
+          "early_prompt": 15
+        },
+        {
+          "p95": 60.9773363,
+          "throughput": 12.51463631335792,
+          "worst_request_p95": 80.1901973,
+          "full_rate": 12.51463631335792,
+          "max_itl": 61.737936,
+          "over50": 15,
+          "over100": 0,
+          "new_ttft_max": 5572.609798,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "1": 22,
+            "0": 44
+          },
+          "tail_calls": 40,
+          "tail_ms": 4968.36555,
+          "early_prompt": 15
+        },
+        {
+          "p95": 61.310171499999996,
+          "throughput": 12.457771134041511,
+          "worst_request_p95": 80.37664600000001,
+          "full_rate": 12.457771134041511,
+          "max_itl": 62.000471,
+          "over50": 15,
+          "over100": 0,
+          "new_ttft_max": 5596.728741999999,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "1": 22,
+            "0": 44
+          },
+          "tail_calls": 40,
+          "tail_ms": 4989.107393,
+          "early_prompt": 15
+        }
+      ],
+      "pass50": 0,
+      "worst": 61.310171499999996,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 88.50153963331516,
+            "low": 88.464367785139,
+            "high": 88.57267213539224,
+            "wins": 3,
+            "changes": [
+              88.57267213539224,
+              88.50153963331516,
+              88.464367785139
+            ]
+          },
+          "throughput": {
+            "median": -33.39024639650346,
+            "low": -33.4314724666093,
+            "high": -32.57335049441701,
+            "wins": 0,
+            "changes": [
+              -32.57335049441701,
+              -33.4314724666093,
+              -33.39024639650346
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 88.50153963331516,
+            "low": 88.464367785139,
+            "high": 88.57267213539224,
+            "wins": 3,
+            "changes": [
+              88.57267213539224,
+              88.50153963331516,
+              88.464367785139
+            ]
+          },
+          "throughput": {
+            "median": -33.39024639650346,
+            "low": -33.4314724666093,
+            "high": -32.57335049441701,
+            "wins": 0,
+            "changes": [
+              -32.57335049441701,
+              -33.4314724666093,
+              -33.39024639650346
+            ]
+          }
+        }
+      },
+      "p95": 60.9773363,
+      "throughput": 12.51463631335792,
+      "goodput": 0.0
+    },
+    "G1/OFF": {
+      "trials": [
+        {
+          "p95": 419.9028757,
+          "throughput": 21.628374946189094,
+          "worst_request_p95": 419.9028757,
+          "full_rate": 21.628374946189094,
+          "max_itl": 421.543003,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 826.997687,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4746619281492566,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 421.0669021,
+          "throughput": 21.58836343759226,
+          "worst_request_p95": 421.0669021,
+          "full_rate": 21.58836343759226,
+          "max_itl": 421.881177,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 831.0351089999999,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4719338707449268,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 421.91643120000003,
+          "throughput": 21.53795071550428,
+          "worst_request_p95": 421.91643120000003,
+          "full_rate": 21.53795071550428,
+          "max_itl": 422.788343,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 830.6911089999999,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4684966396934738,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 421.91643120000003,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.035732978249503056,
+            "low": -0.31124115357514803,
+            "high": 0.10878621074760231,
+            "wins": 1,
+            "changes": [
+              0.10878621074760231,
+              -0.035732978249503056,
+              -0.31124115357514803
+            ]
+          },
+          "throughput": {
+            "median": 14.475473266496852,
+            "low": 13.805969342311176,
+            "high": 14.669173140426883,
+            "wins": 3,
+            "changes": [
+              14.475473266496852,
+              14.669173140426883,
+              13.805969342311176
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 20.615573947140177,
+            "low": 20.599662443444323,
+            "high": 21.00493928200059,
+            "wins": 3,
+            "changes": [
+              21.00493928200059,
+              20.599662443444323,
+              20.615573947140177
+            ]
+          },
+          "throughput": {
+            "median": 15.160053499760483,
+            "low": 14.833985575934182,
+            "high": 15.878706994832337,
+            "wins": 3,
+            "changes": [
+              15.878706994832337,
+              14.833985575934182,
+              15.160053499760483
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 20.667165867056923,
+            "low": 20.66260600500256,
+            "high": 20.89840995322536,
+            "wins": 3,
+            "changes": [
+              20.89840995322536,
+              20.66260600500256,
+              20.667165867056923
+            ]
+          },
+          "throughput": {
+            "median": 0.9994796166777675,
+            "low": 0.9421293296924427,
+            "high": 1.2095934619357207,
+            "wins": 3,
+            "changes": [
+              1.2095934619357207,
+              0.9421293296924427,
+              0.9994796166777675
+            ]
+          }
+        }
+      },
+      "p95": 421.0669021,
+      "throughput": 21.58836343759226,
+      "goodput": 1.4719338707449268
+    },
+    "G1/FIFO": {
+      "trials": [
+        {
+          "p95": 530.8399938000001,
+          "throughput": 21.369886199892097,
+          "worst_request_p95": 530.8399938000001,
+          "full_rate": 21.369886199892097,
+          "max_itl": 533.319553,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 842.2565820000002,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4570376954471884,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 530.7294340000001,
+          "throughput": 21.386871448967913,
+          "worst_request_p95": 530.7294340000001,
+          "full_rate": 21.386871448967913,
+          "max_itl": 532.723989,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 841.613456,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4581957806114487,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 531.8307808,
+          "throughput": 21.324813550769797,
+          "worst_request_p95": 531.8307808,
+          "full_rate": 21.324813550769797,
+          "max_itl": 534.848995,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 844.4517019999998,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4539645602797588,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 531.8307808,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.06503224103944216,
+            "low": -0.07933656298590996,
+            "high": 0.1346740675026048,
+            "wins": 1,
+            "changes": [
+              0.1346740675026048,
+              -0.07933656298590996,
+              -0.06503224103944216
+            ]
+          },
+          "throughput": {
+            "median": 14.020442418937385,
+            "low": 13.762198537410274,
+            "high": 14.493797505879314,
+            "wins": 3,
+            "changes": [
+              14.493797505879314,
+              13.762198537410274,
+              14.020442418937385
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": -0.06503224103944216,
+            "low": -0.07933656298590996,
+            "high": 0.1346740675026048,
+            "wins": 1,
+            "changes": [
+              0.1346740675026048,
+              -0.07933656298590996,
+              -0.06503224103944216
+            ]
+          },
+          "throughput": {
+            "median": 14.020442418937385,
+            "low": 13.762198537410274,
+            "high": 14.493797505879314,
+            "wins": 3,
+            "changes": [
+              14.493797505879314,
+              13.762198537410274,
+              14.020442418937385
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "p95": 530.8399938000001,
+      "throughput": 21.369886199892097,
+      "goodput": 1.4570376954471884
+    },
+    "G1/cap1": {
+      "trials": [
+        {
+          "p95": 46.3788456,
+          "throughput": 3.302052917627116,
+          "worst_request_p95": 57.96520379999999,
+          "full_rate": 3.302052917627116,
+          "max_itl": 61.810489,
+          "over50": 1,
+          "over100": 0,
+          "new_ttft_max": 25319.324487,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 6,
+            "g0B": 102,
+            "g1A": 188,
+            "g1B": 284,
+            "g2A": 370,
+            "g2B": 466
+          },
+          "paths": {
+            "cold": 126,
+            "batched": 10512
+          },
+          "mixed_budgets": {},
+          "tail_calls": 544,
+          "tail_ms": 24476.918498,
+          "early_prompt": 39
+        },
+        {
+          "p95": 46.1734921,
+          "throughput": 3.270820127819858,
+          "worst_request_p95": 60.259427399999986,
+          "full_rate": 3.270820127819858,
+          "max_itl": 61.675684,
+          "over50": 1,
+          "over100": 0,
+          "new_ttft_max": 25573.887906,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 6,
+            "g0B": 102,
+            "g1A": 188,
+            "g1B": 284,
+            "g2A": 370,
+            "g2B": 466
+          },
+          "paths": {
+            "cold": 126,
+            "batched": 10512
+          },
+          "mixed_budgets": {},
+          "tail_calls": 544,
+          "tail_ms": 24734.585703999997,
+          "early_prompt": 39
+        },
+        {
+          "p95": 47.267677899999995,
+          "throughput": 3.3310769877066653,
+          "worst_request_p95": 56.929837599999985,
+          "full_rate": 3.3310769877066653,
+          "max_itl": 62.029052,
+          "over50": 1,
+          "over100": 0,
+          "new_ttft_max": 25082.971328,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 6,
+            "g0B": 102,
+            "g1A": 188,
+            "g1B": 284,
+            "g2A": 370,
+            "g2B": 466
+          },
+          "paths": {
+            "cold": 126,
+            "batched": 10512
+          },
+          "mixed_budgets": {},
+          "tail_calls": 544,
+          "tail_ms": 24232.790206,
+          "early_prompt": 39
+        }
+      ],
+      "pass50": 3,
+      "worst": 47.267677899999995,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": 23.832624750267883,
+            "low": 23.381119539148145,
+            "high": 23.918318913347612,
+            "wins": 3,
+            "changes": [
+              23.832624750267883,
+              23.918318913347612,
+              23.381119539148145
+            ]
+          },
+          "throughput": {
+            "median": 3.70991073795357,
+            "low": 2.7871295858899137,
+            "high": 5.431801161565031,
+            "wins": 3,
+            "changes": [
+              3.70991073795357,
+              2.7871295858899137,
+              5.431801161565031
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 91.2748877508992,
+            "low": 91.10649123033502,
+            "high": 91.29309180887776,
+            "wins": 3,
+            "changes": [
+              91.2748877508992,
+              91.29309180887776,
+              91.10649123033502
+            ]
+          },
+          "throughput": {
+            "median": -82.30853573256717,
+            "low": -82.60167740526832,
+            "high": -82.18925239530901,
+            "wins": 0,
+            "changes": [
+              -82.30853573256717,
+              -82.60167740526832,
+              -82.18925239530901
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 91.26312144117126,
+            "low": 91.11227111960346,
+            "high": 91.29999409454273,
+            "wins": 3,
+            "changes": [
+              91.26312144117126,
+              91.29999409454273,
+              91.11227111960346
+            ]
+          },
+          "throughput": {
+            "median": -84.54810247120648,
+            "low": -84.7064114280366,
+            "high": -84.3793382775606,
+            "wins": 0,
+            "changes": [
+              -84.54810247120648,
+              -84.7064114280366,
+              -84.3793382775606
+            ]
+          }
+        }
+      },
+      "p95": 46.3788456,
+      "throughput": 3.302052917627116,
+      "goodput": 0.0
+    },
+    "G1/cap2": {
+      "trials": [
+        {
+          "p95": 65.98281100000001,
+          "throughput": 5.478215333356425,
+          "worst_request_p95": 68.37702300000001,
+          "full_rate": 5.478215333356425,
+          "max_itl": 66.718146,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 14365.344148,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 2,
+            "g0B": 50,
+            "g1A": 88,
+            "g1B": 136,
+            "g2A": 174,
+            "g2B": 222
+          },
+          "paths": {
+            "multi": 5256,
+            "batched": 126
+          },
+          "mixed_budgets": {},
+          "tail_calls": 256,
+          "tail_ms": 13299.102128,
+          "early_prompt": 78
+        },
+        {
+          "p95": 66.3355727,
+          "throughput": 5.50246662992127,
+          "worst_request_p95": 66.3355727,
+          "full_rate": 5.50246662992127,
+          "max_itl": 66.548389,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 14295.913643,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 2,
+            "g0B": 50,
+            "g1A": 88,
+            "g1B": 136,
+            "g2A": 174,
+            "g2B": 222
+          },
+          "paths": {
+            "multi": 5256,
+            "batched": 126
+          },
+          "mixed_budgets": {},
+          "tail_calls": 256,
+          "tail_ms": 13239.854783,
+          "early_prompt": 78
+        },
+        {
+          "p95": 65.7487071,
+          "throughput": 5.490542715184144,
+          "worst_request_p95": 67.4145585,
+          "full_rate": 5.490542715184144,
+          "max_itl": 66.380647,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 14332.138955,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 2,
+            "g0B": 50,
+            "g1A": 88,
+            "g1B": 136,
+            "g2A": 174,
+            "g2B": 222
+          },
+          "paths": {
+            "multi": 5256,
+            "batched": 126
+          },
+          "mixed_budgets": {},
+          "tail_calls": 256,
+          "tail_ms": 13270.30417,
+          "early_prompt": 78
+        }
+      ],
+      "pass50": 0,
+      "worst": 66.3355727,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.16570860444380386,
+            "low": -0.704994004174786,
+            "high": 4.463157210655034,
+            "wins": 1,
+            "changes": [
+              4.463157210655034,
+              -0.16570860444380386,
+              -0.704994004174786
+            ]
+          },
+          "throughput": {
+            "median": -0.4356500106842742,
+            "low": -1.2409799827858836,
+            "high": 1.603312014495839,
+            "wins": 1,
+            "changes": [
+              1.603312014495839,
+              -0.4356500106842742,
+              -1.2409799827858836
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 87.58685290592479,
+            "low": 87.49114015345583,
+            "high": 87.62924837507231,
+            "wins": 3,
+            "changes": [
+              87.58685290592479,
+              87.49114015345583,
+              87.62924837507231
+            ]
+          },
+          "throughput": {
+            "median": -70.64927387989177,
+            "low": -70.73098313176673,
+            "high": -70.64292693509759,
+            "wins": 0,
+            "changes": [
+              -70.64927387989177,
+              -70.73098313176673,
+              -70.64292693509759
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 87.57011307161235,
+            "low": 87.50105638572893,
+            "high": 87.63728812365875,
+            "wins": 3,
+            "changes": [
+              87.57011307161235,
+              87.50105638572893,
+              87.63728812365875
+            ]
+          },
+          "throughput": {
+            "median": -74.27175525391392,
+            "low": -74.36478939516259,
+            "high": -74.2527984963979,
+            "wins": 0,
+            "changes": [
+              -74.36478939516259,
+              -74.27175525391392,
+              -74.2527984963979
+            ]
+          }
+        }
+      },
+      "p95": 65.98281100000001,
+      "throughput": 5.490542715184144,
+      "goodput": 0.0
+    },
+    "G1/cap4": {
+      "trials": [
+        {
+          "p95": 89.4990615,
+          "throughput": 8.93753354395988,
+          "worst_request_p95": 91.3943388,
+          "full_rate": 8.93753354395988,
+          "max_itl": 91.868979,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 7952.492890000001,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.10156288118136228,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 24,
+            "g1A": 38,
+            "g1B": 62,
+            "g2A": 76,
+            "g2B": 100
+          },
+          "paths": {
+            "multi": 2628,
+            "batched": 126
+          },
+          "mixed_budgets": {},
+          "tail_calls": 112,
+          "tail_ms": 6760.287758,
+          "early_prompt": 156
+        },
+        {
+          "p95": 88.7669444,
+          "throughput": 8.97304770788894,
+          "worst_request_p95": 89.40209870000001,
+          "full_rate": 8.97304770788894,
+          "max_itl": 89.635889,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 7928.900359000001,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.10196645122601067,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 24,
+            "g1A": 38,
+            "g1B": 62,
+            "g2A": 76,
+            "g2B": 100
+          },
+          "paths": {
+            "multi": 2628,
+            "batched": 126
+          },
+          "mixed_budgets": {},
+          "tail_calls": 112,
+          "tail_ms": 6745.592277000001,
+          "early_prompt": 156
+        },
+        {
+          "p95": 89.1461351,
+          "throughput": 8.996705913279383,
+          "worst_request_p95": 90.201445,
+          "full_rate": 8.996705913279383,
+          "max_itl": 90.651892,
+          "over50": 39,
+          "over100": 0,
+          "new_ttft_max": 7898.071907,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.10223529446908389,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 24,
+            "g1A": 38,
+            "g1B": 62,
+            "g2A": 76,
+            "g2B": 100
+          },
+          "paths": {
+            "multi": 2628,
+            "batched": 126
+          },
+          "mixed_budgets": {},
+          "tail_calls": 112,
+          "tail_ms": 6706.248151,
+          "early_prompt": 156
+        }
+      ],
+      "pass50": 0,
+      "worst": 89.4990615,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -1.3034701380866265,
+            "low": -1.3214012154125987,
+            "high": -0.09717450658155435,
+            "wins": 0,
+            "changes": [
+              -1.3034701380866265,
+              -0.09717450658155435,
+              -1.3214012154125987
+            ]
+          },
+          "throughput": {
+            "median": -0.6238000872888394,
+            "low": -0.8268753955800623,
+            "high": -0.1278945335925652,
+            "wins": 0,
+            "changes": [
+              -0.8268753955800623,
+              -0.6238000872888394,
+              -0.1278945335925652
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 83.22697518649234,
+            "low": 83.16281167255539,
+            "high": 83.26126961280339,
+            "wins": 3,
+            "changes": [
+              83.16281167255539,
+              83.26126961280339,
+              83.22697518649234
+            ]
+          },
+          "throughput": {
+            "median": -52.11522671612012,
+            "low": -52.27008133161164,
+            "high": -51.896020750523505,
+            "wins": 0,
+            "changes": [
+              -52.11522671612012,
+              -52.27008133161164,
+              -51.896020750523505
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 83.23787597139393,
+            "low": 83.14010576721546,
+            "high": 83.27453901868951,
+            "wins": 3,
+            "changes": [
+              83.14010576721546,
+              83.27453901868951,
+              83.23787597139393
+            ]
+          },
+          "throughput": {
+            "median": -58.04413128259598,
+            "low": -58.17697174257761,
+            "high": -57.811092266480266,
+            "wins": 0,
+            "changes": [
+              -58.17697174257761,
+              -58.04413128259598,
+              -57.811092266480266
+            ]
+          }
+        }
+      },
+      "p95": 89.1461351,
+      "throughput": 8.97304770788894,
+      "goodput": 0.10196645122601067
+    },
+    "G1/cap8": {
+      "trials": [
+        {
+          "p95": 104.8643896,
+          "throughput": 12.969167068609156,
+          "worst_request_p95": 105.0395818,
+          "full_rate": 12.969167068609156,
+          "max_itl": 105.29158,
+          "over50": 38,
+          "over100": 16,
+          "new_ttft_max": 4476.733335999999,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.14737689850692223,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 12,
+            "g1A": 14,
+            "g1B": 26,
+            "g2A": 28,
+            "g2B": 40
+          },
+          "paths": {
+            "multi": 1314,
+            "batched": 144
+          },
+          "mixed_budgets": {},
+          "tail_calls": 41,
+          "tail_ms": 3060.8008660000005,
+          "early_prompt": 304
+        },
+        {
+          "p95": 104.58711310000001,
+          "throughput": 13.00630561096668,
+          "worst_request_p95": 104.63283379999999,
+          "full_rate": 13.00630561096668,
+          "max_itl": 104.954786,
+          "over50": 38,
+          "over100": 16,
+          "new_ttft_max": 4472.583549,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.14779892739734862,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 12,
+            "g1A": 14,
+            "g1B": 26,
+            "g2A": 28,
+            "g2B": 40
+          },
+          "paths": {
+            "multi": 1314,
+            "batched": 144
+          },
+          "mixed_budgets": {},
+          "tail_calls": 41,
+          "tail_ms": 3063.2612459999996,
+          "early_prompt": 304
+        },
+        {
+          "p95": 103.4346828,
+          "throughput": 13.11611341638844,
+          "worst_request_p95": 104.302717,
+          "full_rate": 13.11611341638844,
+          "max_itl": 104.752438,
+          "over50": 38,
+          "over100": 16,
+          "new_ttft_max": 4429.754334,
+          "successes": 1,
+          "success_rate": 0.16666666666666666,
+          "goodput": 0.14904674336805046,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 12,
+            "g1A": 14,
+            "g1B": 26,
+            "g2A": 28,
+            "g2B": 40
+          },
+          "paths": {
+            "multi": 1314,
+            "batched": 144
+          },
+          "mixed_budgets": {},
+          "tail_calls": 41,
+          "tail_ms": 3028.996275,
+          "early_prompt": 304
+        }
+      ],
+      "pass50": 0,
+      "worst": 104.8643896,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.3252878493878564,
+            "low": -0.6201318197126771,
+            "high": 0.8570609627933989,
+            "wins": 1,
+            "changes": [
+              -0.6201318197126771,
+              -0.3252878493878564,
+              0.8570609627933989
+            ]
+          },
+          "throughput": {
+            "median": -0.32806106450254946,
+            "low": -0.4790605894735567,
+            "high": 0.7587903379066674,
+            "wins": 1,
+            "changes": [
+              -0.32806106450254946,
+              -0.4790605894735567,
+              0.7587903379066674
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 80.27806972528685,
+            "low": 80.27217887041505,
+            "high": 80.53855616695496,
+            "wins": 3,
+            "changes": [
+              80.27217887041505,
+              80.27806972528685,
+              80.53855616695496
+            ]
+          },
+          "throughput": {
+            "median": -30.514876200849738,
+            "low": -30.81615865678996,
+            "high": -29.870193190993476,
+            "wins": 0,
+            "changes": [
+              -30.514876200849738,
+              -30.81615865678996,
+              -29.870193190993476
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 80.29370402320669,
+            "low": 80.24557478246282,
+            "high": 80.55120415474832,
+            "wins": 3,
+            "changes": [
+              80.24557478246282,
+              80.29370402320669,
+              80.55120415474832
+            ]
+          },
+          "throughput": {
+            "median": -39.18556231096467,
+            "low": -39.311014821058606,
+            "high": -38.4936548909945,
+            "wins": 0,
+            "changes": [
+              -39.311014821058606,
+              -39.18556231096467,
+              -38.4936548909945
+            ]
+          }
+        }
+      },
+      "p95": 104.58711310000001,
+      "throughput": 13.00630561096668,
+      "goodput": 0.14779892739734862
+    },
+    "G1/cap16": {
+      "trials": [
+        {
+          "p95": 133.761234,
+          "throughput": 16.904403155548163,
+          "worst_request_p95": 133.7893398,
+          "full_rate": 16.904403155548163,
+          "max_itl": 134.196843,
+          "over50": 36,
+          "over100": 36,
+          "new_ttft_max": 2303.6420510000003,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9604774520197821,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "multi": 666,
+            "batched": 180
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 317.56617600000027,
+          "early_prompt": 576
+        },
+        {
+          "p95": 133.2658873,
+          "throughput": 16.98490500190347,
+          "worst_request_p95": 133.4294392,
+          "full_rate": 16.98490500190347,
+          "max_itl": 133.628031,
+          "over50": 36,
+          "over100": 36,
+          "new_ttft_max": 2288.545533,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9650514205626972,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "multi": 666,
+            "batched": 180
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 314.15048899999965,
+          "early_prompt": 576
+        },
+        {
+          "p95": 133.4557757,
+          "throughput": 16.98564201325792,
+          "worst_request_p95": 134.40567399999998,
+          "full_rate": 16.98564201325792,
+          "max_itl": 134.562685,
+          "over50": 36,
+          "over100": 36,
+          "new_ttft_max": 2289.5189100000002,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9650932962078362,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "multi": 666,
+            "batched": 180
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 314.47182299999986,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 133.761234,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.4329148683037465,
+            "low": -0.590907018141329,
+            "high": -0.28885781086678275,
+            "wins": 0,
+            "changes": [
+              -0.590907018141329,
+              -0.4329148683037465,
+              -0.28885781086678275
+            ]
+          },
+          "throughput": {
+            "median": 1.1677709037093864,
+            "low": 1.0773432018739815,
+            "high": 1.7791674808981917,
+            "wins": 3,
+            "changes": [
+              1.1677709037093864,
+              1.0773432018739815,
+              1.7791674808981917
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 74.87013017736331,
+            "low": 74.83590274553453,
+            "high": 74.89002709078731,
+            "wins": 3,
+            "changes": [
+              74.83590274553453,
+              74.87013017736331,
+              74.89002709078731
+            ]
+          },
+          "throughput": {
+            "median": -9.43099585346171,
+            "low": -9.652978483730424,
+            "high": -9.180429056954376,
+            "wins": 0,
+            "changes": [
+              -9.43099585346171,
+              -9.652978483730424,
+              -9.180429056954376
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 74.89005154743312,
+            "low": 74.80196753027693,
+            "high": 74.90634605630558,
+            "wins": 3,
+            "changes": [
+              74.80196753027693,
+              74.89005154743312,
+              74.90634605630558
+            ]
+          },
+          "throughput": {
+            "median": -20.582563735739257,
+            "low": -20.896147984009772,
+            "high": -20.34799285433958,
+            "wins": 0,
+            "changes": [
+              -20.896147984009772,
+              -20.582563735739257,
+              -20.34799285433958
+            ]
+          }
+        }
+      },
+      "p95": 133.4557757,
+      "throughput": 16.98490500190347,
+      "goodput": 0.9650514205626972
+    },
+    "G1/cap64": {
+      "trials": [
+        {
+          "p95": 531.7698995,
+          "throughput": 14.597338592260774,
+          "worst_request_p95": 531.7698995,
+          "full_rate": 14.597338592260774,
+          "max_itl": 533.584734,
+          "over50": 15,
+          "over100": 9,
+          "new_ttft_max": 1508.8735420000003,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 0.9952730858359619,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 180,
+            "batched": 540
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 529.4770007,
+          "throughput": 14.680910105225303,
+          "worst_request_p95": 529.4770007,
+          "full_rate": 14.680910105225303,
+          "max_itl": 530.867125,
+          "over50": 13,
+          "over100": 9,
+          "new_ttft_max": 1505.599119,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.0009711435380888,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 180,
+            "batched": 540
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 528.3691019,
+          "throughput": 14.684025713159382,
+          "worst_request_p95": 528.3691019,
+          "full_rate": 14.684025713159382,
+          "max_itl": 532.063823,
+          "over50": 11,
+          "over100": 9,
+          "new_ttft_max": 1505.59386,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.001183571351776,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 180,
+            "batched": 540
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 531.7698995,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.16163978748024999,
+            "low": -0.8168628239230813,
+            "high": 0.06564091073472111,
+            "wins": 1,
+            "changes": [
+              -0.16163978748024999,
+              -0.8168628239230813,
+              0.06564091073472111
+            ]
+          },
+          "throughput": {
+            "median": 9.82657902674051,
+            "low": 9.390111326642604,
+            "high": 10.195505726428223,
+            "wins": 3,
+            "changes": [
+              9.390111326642604,
+              9.82657902674051,
+              10.195505726428223
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 0.1568340462239748,
+            "low": -0.04026628533742027,
+            "high": 0.5862896140355289,
+            "wins": 2,
+            "changes": [
+              -0.04026628533742027,
+              0.1568340462239748,
+              0.5862896140355289
+            ]
+          },
+          "throughput": {
+            "median": -21.7915943363563,
+            "low": -21.908512234447876,
+            "high": -21.486811393713403,
+            "wins": 0,
+            "changes": [
+              -21.7915943363563,
+              -21.908512234447876,
+              -21.486811393713403
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 0.23598338810055797,
+            "low": -0.175176269847932,
+            "high": 0.6508985611537454,
+            "wins": 2,
+            "changes": [
+              -0.175176269847932,
+              0.23598338810055797,
+              0.6508985611537454
+            ]
+          },
+          "throughput": {
+            "median": -31.355504051838423,
+            "low": -31.69201531670075,
+            "high": -31.141129660056,
+            "wins": 0,
+            "changes": [
+              -31.69201531670075,
+              -31.355504051838423,
+              -31.141129660056
+            ]
+          }
+        }
+      },
+      "p95": 529.4770007,
+      "throughput": 14.680910105225303,
+      "goodput": 1.0009711435380888
+    },
+    "G1/Deadline": {
+      "trials": [
+        {
+          "p95": 47.83318610000002,
+          "throughput": 15.26706049744789,
+          "worst_request_p95": 69.01501999999998,
+          "full_rate": 15.26706049744789,
+          "max_itl": 61.994916,
+          "over50": 2,
+          "over100": 0,
+          "new_ttft_max": 4389.506454,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 29,
+            "g1B": 37,
+            "g2A": 34,
+            "g2B": 38
+          },
+          "paths": {
+            "multi": 108,
+            "batched": 1242,
+            "cold": 90
+          },
+          "mixed_budgets": {
+            "1": 37,
+            "0": 29
+          },
+          "tail_calls": 40,
+          "tail_ms": 3875.0806620000003,
+          "early_prompt": 29
+        },
+        {
+          "p95": 49.47350520000002,
+          "throughput": 13.684577277570181,
+          "worst_request_p95": 58.22079209999999,
+          "full_rate": 13.684577277570181,
+          "max_itl": 61.616861,
+          "over50": 2,
+          "over100": 0,
+          "new_ttft_max": 5066.365246,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 29,
+            "g1B": 36,
+            "g2A": 34,
+            "g2B": 38
+          },
+          "paths": {
+            "multi": 108,
+            "batched": 1260,
+            "cold": 72
+          },
+          "mixed_budgets": {
+            "1": 45,
+            "0": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4554.202615,
+          "early_prompt": 32
+        },
+        {
+          "p95": 49.52857650000002,
+          "throughput": 13.679671141315131,
+          "worst_request_p95": 58.033039599999995,
+          "full_rate": 13.679671141315131,
+          "max_itl": 61.682688,
+          "over50": 2,
+          "over100": 0,
+          "new_ttft_max": 5068.015633000001,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 29,
+            "g1B": 36,
+            "g2A": 34,
+            "g2B": 38
+          },
+          "paths": {
+            "multi": 108,
+            "batched": 1260,
+            "cold": 72
+          },
+          "mixed_budgets": {
+            "1": 45,
+            "0": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4552.907781,
+          "early_prompt": 32
+        }
+      ],
+      "pass50": 3,
+      "worst": 49.52857650000002,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": 19.2163791288693,
+            "low": 18.865748814285244,
+            "high": 21.252693151778836,
+            "wins": 3,
+            "changes": [
+              21.252693151778836,
+              18.865748814285244,
+              19.2163791288693
+            ]
+          },
+          "throughput": {
+            "median": 9.808335649502453,
+            "low": 9.348581412337854,
+            "high": 21.31195386551916,
+            "wins": 3,
+            "changes": [
+              21.31195386551916,
+              9.348581412337854,
+              9.808335649502453
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 90.68109860645868,
+            "low": 90.67081028360407,
+            "high": 91.00128706190505,
+            "wins": 3,
+            "changes": [
+              91.00128706190505,
+              90.67081028360407,
+              90.68109860645868
+            ]
+          },
+          "throughput": {
+            "median": -26.856938187765955,
+            "low": -27.20825947515574,
+            "high": -18.203414058721854,
+            "wins": 0,
+            "changes": [
+              -18.203414058721854,
+              -27.20825947515574,
+              -26.856938187765955
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 90.68715495829383,
+            "low": 90.67820587467172,
+            "high": 90.9891517860989,
+            "wins": 3,
+            "changes": [
+              90.9891517860989,
+              90.67820587467172,
+              90.68715495829383
+            ]
+          },
+          "throughput": {
+            "median": -35.85092264114397,
+            "low": -36.01412291543665,
+            "high": -28.558063647877653,
+            "wins": 0,
+            "changes": [
+              -28.558063647877653,
+              -36.01412291543665,
+              -35.85092264114397
+            ]
+          }
+        }
+      },
+      "p95": 49.47350520000002,
+      "throughput": 13.684577277570181,
+      "goodput": 0.0
+    }
+  },
+  "formal": {
+    "G0/OFF": {
+      "trials": [
+        {
+          "p95": 421.9405514,
+          "throughput": 18.685588710744177,
+          "worst_request_p95": 421.9405514,
+          "full_rate": 18.685588710744177,
+          "max_itl": 423.017933,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 830.518102,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2740174120961938,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 420.64246599999996,
+          "throughput": 18.86299316192512,
+          "worst_request_p95": 420.64246599999996,
+          "full_rate": 18.86299316192512,
+          "max_itl": 422.022842,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 828.769301,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2861131701312583,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 419.29935269999993,
+          "throughput": 18.900679929387035,
+          "worst_request_p95": 419.29935269999993,
+          "full_rate": 18.900679929387035,
+          "max_itl": 419.773152,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 825.7529810000001,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.288682722458207,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 419.59862289999995,
+          "throughput": 18.90614101828263,
+          "worst_request_p95": 419.59862289999995,
+          "full_rate": 18.90614101828263,
+          "max_itl": 420.9693,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 827.374086,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.289055069428361,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 420.5871814,
+          "throughput": 18.848216547769916,
+          "worst_request_p95": 420.5871814,
+          "full_rate": 18.848216547769916,
+          "max_itl": 421.120176,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 827.128516,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2851056737115851,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 421.9405514,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 20.975192220298812,
+            "low": 20.891319157443753,
+            "high": 21.131862783081168,
+            "wins": 5,
+            "changes": [
+              20.975192220298812,
+              20.891319157443753,
+              21.078388673792524,
+              21.131862783081168,
+              20.973774422734714
+            ]
+          },
+          "throughput": {
+            "median": 1.1505334342249762,
+            "low": 0.9239838460265881,
+            "high": 1.2094963522518265,
+            "wins": 5,
+            "changes": [
+              0.9239838460265881,
+              1.1216649741242257,
+              1.1898548472434323,
+              1.2094963522518265,
+              1.1505334342249762
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 20.975192220298812,
+            "low": 20.891319157443753,
+            "high": 21.131862783081168,
+            "wins": 5,
+            "changes": [
+              20.975192220298812,
+              20.891319157443753,
+              21.078388673792524,
+              21.131862783081168,
+              20.973774422734714
+            ]
+          },
+          "throughput": {
+            "median": 1.1505334342249762,
+            "low": 0.9239838460265881,
+            "high": 1.2094963522518265,
+            "wins": 5,
+            "changes": [
+              0.9239838460265881,
+              1.1216649741242257,
+              1.1898548472434323,
+              1.2094963522518265,
+              1.1505334342249762
+            ]
+          }
+        }
+      },
+      "p95": 420.5871814,
+      "throughput": 18.86299316192512,
+      "goodput": 1.2861131701312583,
+      "best_within_5pct": false,
+      "best_within_10pct": false
+    },
+    "G0/FIFO": {
+      "trials": [
+        {
+          "p95": 533.9342964,
+          "throughput": 18.514517559326247,
+          "worst_request_p95": 533.9342964,
+          "full_rate": 18.514517559326247,
+          "max_itl": 535.357495,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 845.4492319999999,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2623534699540624,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 531.7273168,
+          "throughput": 18.65376046443848,
+          "worst_request_p95": 531.7273168,
+          "full_rate": 18.65376046443848,
+          "max_itl": 533.386266,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 843.341727,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2718473043935328,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 531.2858489,
+          "throughput": 18.678433680846336,
+          "worst_request_p95": 531.2858489,
+          "full_rate": 18.678433680846336,
+          "max_itl": 534.025212,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 842.66544,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2735295691486137,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 532.0255273,
+          "throughput": 18.680204624753063,
+          "worst_request_p95": 532.0255273,
+          "full_rate": 18.680204624753063,
+          "max_itl": 532.651626,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 841.596597,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.2736503153240724,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 532.2121591,
+          "throughput": 18.63382812511446,
+          "worst_request_p95": 532.2121591,
+          "full_rate": 18.63382812511446,
+          "max_itl": 533.901277,
+          "over50": 27,
+          "over100": 6,
+          "new_ttft_max": 846.591988,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.270488281257804,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 533.9342964,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "p95": 532.0255273,
+      "throughput": 18.65376046443848,
+      "goodput": 1.2718473043935328,
+      "best_within_5pct": false,
+      "best_within_10pct": false
+    },
+    "G0/cap16": {
+      "trials": [
+        {
+          "p95": 137.1192699,
+          "throughput": 16.39961862522891,
+          "worst_request_p95": 137.3353419,
+          "full_rate": 16.39961862522891,
+          "max_itl": 137.576776,
+          "over50": 38,
+          "over100": 36,
+          "new_ttft_max": 2393.5702300000003,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9317965127970972,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "disabled": 846
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 344.63852399999996,
+          "early_prompt": 576
+        },
+        {
+          "p95": 132.20718639999998,
+          "throughput": 16.779565231938623,
+          "worst_request_p95": 132.29821239999998,
+          "full_rate": 16.779565231938623,
+          "max_itl": 132.536974,
+          "over50": 38,
+          "over100": 36,
+          "new_ttft_max": 2314.7610739999996,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9533843881783308,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "disabled": 846
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 330.23095600000033,
+          "early_prompt": 576
+        },
+        {
+          "p95": 132.5358394,
+          "throughput": 16.76486407335784,
+          "worst_request_p95": 132.5358394,
+          "full_rate": 16.76486407335784,
+          "max_itl": 132.705741,
+          "over50": 38,
+          "over100": 36,
+          "new_ttft_max": 2315.7869859999996,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9525490950771499,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "disabled": 846
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 330.47722500000054,
+          "early_prompt": 576
+        },
+        {
+          "p95": 133.863955,
+          "throughput": 16.64965017235552,
+          "worst_request_p95": 134.54292579999998,
+          "full_rate": 16.64965017235552,
+          "max_itl": 135.240523,
+          "over50": 38,
+          "over100": 36,
+          "new_ttft_max": 2331.164093,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9460028507020183,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "disabled": 846
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 334.99620700000014,
+          "early_prompt": 576
+        },
+        {
+          "p95": 132.7088011,
+          "throughput": 16.679795839420233,
+          "worst_request_p95": 132.8719777,
+          "full_rate": 16.679795839420233,
+          "max_itl": 133.033804,
+          "over50": 38,
+          "over100": 36,
+          "new_ttft_max": 2323.202453,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9477156726943314,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "disabled": 846
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 332.1059610000002,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 137.1192699,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 75.05376066868548,
+            "low": 74.31907430848452,
+            "high": 75.1362809051002,
+            "wins": 5,
+            "changes": [
+              74.31907430848452,
+              75.1362809051002,
+              75.05376066868548,
+              74.83880976926952,
+              75.06468072348858
+            ]
+          },
+          "throughput": {
+            "median": -10.486477993540166,
+            "low": -11.422922186984053,
+            "high": -10.047278327996235,
+            "wins": 0,
+            "changes": [
+              -11.422922186984053,
+              -10.047278327996235,
+              -10.244807675981704,
+              -10.870086774675169,
+              -10.486477993540166
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 75.05376066868548,
+            "low": 74.31907430848452,
+            "high": 75.1362809051002,
+            "wins": 5,
+            "changes": [
+              74.31907430848452,
+              75.1362809051002,
+              75.05376066868548,
+              74.83880976926952,
+              75.06468072348858
+            ]
+          },
+          "throughput": {
+            "median": -10.486477993540166,
+            "low": -11.422922186984053,
+            "high": -10.047278327996235,
+            "wins": 0,
+            "changes": [
+              -11.422922186984053,
+              -10.047278327996235,
+              -10.244807675981704,
+              -10.870086774675169,
+              -10.486477993540166
+            ]
+          }
+        }
+      },
+      "p95": 132.7088011,
+      "throughput": 16.679795839420233,
+      "goodput": 0.9477156726943314,
+      "best_within_5pct": false,
+      "best_within_10pct": false
+    },
+    "G0/Deadline": {
+      "trials": [
+        {
+          "p95": 63.2067365,
+          "throughput": 12.191896361676623,
+          "worst_request_p95": 81.370643,
+          "full_rate": 12.191896361676623,
+          "max_itl": 64.011902,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5722.374078999999,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 5096.590881,
+          "early_prompt": 14
+        },
+        {
+          "p95": 60.7025407,
+          "throughput": 12.55072599470567,
+          "worst_request_p95": 78.5461948,
+          "full_rate": 12.55072599470567,
+          "max_itl": 61.522711,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5571.730467,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4970.277787,
+          "early_prompt": 14
+        },
+        {
+          "p95": 60.8430635,
+          "throughput": 12.551672769246226,
+          "worst_request_p95": 77.92161499999999,
+          "full_rate": 12.551672769246226,
+          "max_itl": 61.395086,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5569.966777,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4965.816948000001,
+          "early_prompt": 14
+        },
+        {
+          "p95": 61.7345063,
+          "throughput": 12.482915171266919,
+          "worst_request_p95": 78.7728482,
+          "full_rate": 12.482915171266919,
+          "max_itl": 61.899027,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5597.525413,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4989.4203959999995,
+          "early_prompt": 14
+        },
+        {
+          "p95": 61.2908824,
+          "throughput": 12.445166483336541,
+          "worst_request_p95": 79.8401136,
+          "full_rate": 12.445166483336541,
+          "max_itl": 62.260191,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5615.480715,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 5008.409389,
+          "early_prompt": 14
+        }
+      ],
+      "pass50": 0,
+      "worst": 63.2067365,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 88.4837500699634,
+            "low": 88.16207594714083,
+            "high": 88.58389652325644,
+            "wins": 5,
+            "changes": [
+              88.16207594714083,
+              88.58389652325644,
+              88.54796083389527,
+              88.39632627906049,
+              88.4837500699634
+            ]
+          },
+          "throughput": {
+            "median": -33.175704324320634,
+            "low": -34.149532535157824,
+            "high": -32.71744848105899,
+            "wins": 0,
+            "changes": [
+              -34.149532535157824,
+              -32.71744848105899,
+              -32.801256338119785,
+              -33.175704324320634,
+              -33.211971261218785
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 88.4837500699634,
+            "low": 88.16207594714083,
+            "high": 88.58389652325644,
+            "wins": 5,
+            "changes": [
+              88.16207594714083,
+              88.58389652325644,
+              88.54796083389527,
+              88.39632627906049,
+              88.4837500699634
+            ]
+          },
+          "throughput": {
+            "median": -33.175704324320634,
+            "low": -34.149532535157824,
+            "high": -32.71744848105899,
+            "wins": 0,
+            "changes": [
+              -34.149532535157824,
+              -32.71744848105899,
+              -32.801256338119785,
+              -33.175704324320634,
+              -33.211971261218785
+            ]
+          }
+        }
+      },
+      "p95": 61.2908824,
+      "throughput": 12.482915171266919,
+      "goodput": 0.0,
+      "best_within_5pct": false,
+      "best_within_10pct": false
+    },
+    "G1/OFF": {
+      "trials": [
+        {
+          "p95": 422.9233409,
+          "throughput": 21.419615047773682,
+          "worst_request_p95": 422.9233409,
+          "full_rate": 21.419615047773682,
+          "max_itl": 424.417659,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 831.419668,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.460428298711842,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 420.5663274,
+          "throughput": 21.59611673510557,
+          "worst_request_p95": 420.5663274,
+          "full_rate": 21.59611673510557,
+          "max_itl": 424.388988,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 827.820414,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.472462504666289,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 419.9309964,
+          "throughput": 21.615451498957626,
+          "worst_request_p95": 419.9309964,
+          "full_rate": 21.615451498957626,
+          "max_itl": 421.896467,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 828.5768039999999,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4737807840198383,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 420.438474,
+          "throughput": 21.591482188345626,
+          "worst_request_p95": 420.438474,
+          "full_rate": 21.591482188345626,
+          "max_itl": 421.817354,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 827.920548,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4721465128417472,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 421.7602105,
+          "throughput": 21.551242744857703,
+          "worst_request_p95": 421.7602105,
+          "full_rate": 21.551242744857703,
+          "max_itl": 422.70093,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 831.170948,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.469402914422116,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 1,
+            "g1A": 0,
+            "g1B": 1,
+            "g2A": 0,
+            "g2B": 1
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 422.9233409,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.20015582849044478,
+            "low": -0.2789027226401286,
+            "high": 0.01810055002862132,
+            "wins": 1,
+            "changes": [
+              -0.23292131954113504,
+              0.01810055002862132,
+              -0.1506426604126032,
+              -0.20015582849044478,
+              -0.2789027226401286
+            ]
+          },
+          "throughput": {
+            "median": 14.363354015373941,
+            "low": 14.203539302209878,
+            "high": 14.63173774908919,
+            "wins": 5,
+            "changes": [
+              14.63173774908919,
+              14.489341907292053,
+              14.363354015373941,
+              14.203539302209878,
+              14.34101836763757
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 20.905638263796654,
+            "low": 20.753368127999984,
+            "high": 20.97400360961966,
+            "wins": 5,
+            "changes": [
+              20.791126595253484,
+              20.905638263796654,
+              20.95949905885024,
+              20.97400360961966,
+              20.753368127999984
+            ]
+          },
+          "throughput": {
+            "median": 15.690916488310336,
+            "low": 15.584826944212594,
+            "high": 15.773528754571476,
+            "wins": 5,
+            "changes": [
+              15.690916488310336,
+              15.773528754571476,
+              15.724111926596041,
+              15.584826944212594,
+              15.656550012990555
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 20.746022919901318,
+            "low": 20.50556432801264,
+            "high": 21.072450439825907,
+            "wins": 5,
+            "changes": [
+              20.50556432801264,
+              21.072450439825907,
+              20.876810129660406,
+              20.746022919901318,
+              20.606702610547266
+            ]
+          },
+          "throughput": {
+            "median": 0.9721719676044183,
+            "low": 0.6589074476263113,
+            "high": 1.272919122454974,
+            "wins": 5,
+            "changes": [
+              0.6589074476263113,
+              1.272919122454974,
+              1.0427621719321545,
+              0.9721719676044183,
+              0.8092380710774227
+            ]
+          }
+        }
+      },
+      "p95": 420.5663274,
+      "throughput": 21.591482188345626,
+      "goodput": 1.4721465128417472,
+      "best_within_5pct": true,
+      "best_within_10pct": false
+    },
+    "G1/FIFO": {
+      "trials": [
+        {
+          "p95": 532.0162818,
+          "throughput": 21.279403473476492,
+          "worst_request_p95": 532.0162818,
+          "full_rate": 21.279403473476492,
+          "max_itl": 536.125997,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 847.89869,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4508684186461245,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 532.8511144,
+          "throughput": 21.32467092114966,
+          "worst_request_p95": 532.8511144,
+          "full_rate": 21.32467092114966,
+          "max_itl": 534.541113,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 844.7010909999999,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4539548355329315,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 530.7306202999999,
+          "throughput": 21.392379854162385,
+          "worst_request_p95": 530.7306202999999,
+          "full_rate": 21.392379854162385,
+          "max_itl": 535.388117,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 843.768534,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.45857135369289,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 530.4951114,
+          "throughput": 21.383596854064866,
+          "worst_request_p95": 530.4951114,
+          "full_rate": 21.383596854064866,
+          "max_itl": 533.510121,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 841.6703900000002,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.45797251277715,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 531.2289883,
+          "throughput": 21.378241872696826,
+          "worst_request_p95": 531.2289883,
+          "full_rate": 21.378241872696826,
+          "max_itl": 533.444949,
+          "over50": 6,
+          "over100": 6,
+          "new_ttft_max": 842.2549240000001,
+          "successes": 6,
+          "success_rate": 1.0,
+          "goodput": 1.4576074004111472,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 0,
+            "g1B": 0,
+            "g2A": 0,
+            "g2B": 0
+          },
+          "paths": {
+            "multi": 126,
+            "batched": 594
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 532.8511144,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": 0.18473287075263523,
+            "low": -0.21134847966117754,
+            "high": 0.3592229629997612,
+            "wins": 4,
+            "changes": [
+              0.3592229629997612,
+              -0.21134847966117754,
+              0.10450656669092062,
+              0.28765835875710355,
+              0.18473287075263523
+            ]
+          },
+          "throughput": {
+            "median": 14.529838099321179,
+            "low": 14.318348634330347,
+            "high": 14.933610369758178,
+            "wins": 5,
+            "changes": [
+              14.933610369758178,
+              14.318348634330347,
+              14.529838099321179,
+              14.47196261292314,
+              14.728126336442248
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 0.18473287075263523,
+            "low": -0.21134847966117754,
+            "high": 0.3592229629997612,
+            "wins": 4,
+            "changes": [
+              0.3592229629997612,
+              -0.21134847966117754,
+              0.10450656669092062,
+              0.28765835875710355,
+              0.18473287075263523
+            ]
+          },
+          "throughput": {
+            "median": 14.529838099321179,
+            "low": 14.318348634330347,
+            "high": 14.933610369758178,
+            "wins": 5,
+            "changes": [
+              14.933610369758178,
+              14.318348634330347,
+              14.529838099321179,
+              14.47196261292314,
+              14.728126336442248
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "p95": 531.2289883,
+      "throughput": 21.378241872696826,
+      "goodput": 1.4576074004111472,
+      "best_within_5pct": false,
+      "best_within_10pct": false
+    },
+    "G1/cap16": {
+      "trials": [
+        {
+          "p95": 133.467403,
+          "throughput": 16.919545267348166,
+          "worst_request_p95": 133.5646297,
+          "full_rate": 16.919545267348166,
+          "max_itl": 134.15968,
+          "over50": 36,
+          "over100": 36,
+          "new_ttft_max": 2298.0234119999996,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9613377992811457,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "multi": 666,
+            "batched": 180
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 318.0833069999999,
+          "early_prompt": 576
+        },
+        {
+          "p95": 134.41498280000002,
+          "throughput": 16.873314335884753,
+          "worst_request_p95": 135.6484688,
+          "full_rate": 16.873314335884753,
+          "max_itl": 135.905039,
+          "over50": 36,
+          "over100": 36,
+          "new_ttft_max": 2311.1414790000003,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9587110418116337,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "multi": 666,
+            "batched": 180
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 317.81968700000016,
+          "early_prompt": 576
+        },
+        {
+          "p95": 133.2923331,
+          "throughput": 16.967181244331627,
+          "worst_request_p95": 133.84215809999998,
+          "full_rate": 16.967181244331627,
+          "max_itl": 134.169639,
+          "over50": 36,
+          "over100": 36,
+          "new_ttft_max": 2292.073973,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9640443888824787,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "multi": 666,
+            "batched": 180
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 315.9147700000003,
+          "early_prompt": 576
+        },
+        {
+          "p95": 133.8211126,
+          "throughput": 16.923381081797913,
+          "worst_request_p95": 134.1085565,
+          "full_rate": 16.923381081797913,
+          "max_itl": 134.818736,
+          "over50": 36,
+          "over100": 36,
+          "new_ttft_max": 2295.4421789999997,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9615557432839723,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "multi": 666,
+            "batched": 180
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 316.0891870000005,
+          "early_prompt": 576
+        },
+        {
+          "p95": 133.80599329999998,
+          "throughput": 16.92765524181999,
+          "worst_request_p95": 133.80599329999998,
+          "full_rate": 16.92765524181999,
+          "max_itl": 134.160339,
+          "over50": 36,
+          "over100": 36,
+          "new_ttft_max": 2297.772142,
+          "successes": 5,
+          "success_rate": 0.8333333333333334,
+          "goodput": 0.9617985932852269,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 6,
+            "g1A": 3,
+            "g1B": 9,
+            "g2A": 6,
+            "g2B": 12
+          },
+          "paths": {
+            "multi": 666,
+            "batched": 180
+          },
+          "mixed_budgets": {},
+          "tail_calls": 7,
+          "tail_ms": 316.47442300000057,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 134.41498280000002,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.5707842523386297,
+            "low": -1.6699518839469407,
+            "high": 2.663277672542519,
+            "wins": 2,
+            "changes": [
+              2.663277672542519,
+              -1.6699518839469407,
+              -0.5707842523386297,
+              0.03200443315753976,
+              -0.8267667184885807
+            ]
+          },
+          "throughput": {
+            "median": 1.4859858285194205,
+            "low": 0.5587099704328802,
+            "high": 3.170358128447015,
+            "wins": 5,
+            "changes": [
+              3.170358128447015,
+              0.5587099704328802,
+              1.2067927904963138,
+              1.644064029026171,
+              1.4859858285194205
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 74.8585238025615,
+            "low": 74.72106875965565,
+            "high": 75.00302866852888,
+            "wins": 5,
+            "changes": [
+              75.00302866852888,
+              74.72106875965565,
+              74.91137146303164,
+              74.84686246557854,
+              74.8585238025615
+            ]
+          },
+          "throughput": {
+            "median": -9.161648485919349,
+            "low": -9.544703503339013,
+            "high": -8.614711600598268,
+            "wins": 0,
+            "changes": [
+              -8.614711600598268,
+              -9.544703503339013,
+              -9.161648485919349,
+              -9.404733932235354,
+              -9.156319741915553
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 74.8119932746524,
+            "low": 74.77429862702407,
+            "high": 74.91291008079068,
+            "wins": 5,
+            "changes": [
+              74.91291008079068,
+              74.77438271826573,
+              74.88512476919922,
+              74.77429862702407,
+              74.8119932746524
+            ]
+          },
+          "throughput": {
+            "median": -20.818300482234186,
+            "low": -20.874209978312408,
+            "high": -20.488629822554138,
+            "wins": 0,
+            "changes": [
+              -20.488629822554138,
+              -20.874209978312408,
+              -20.68586403195217,
+              -20.858117568836875,
+              -20.818300482234186
+            ]
+          }
+        }
+      },
+      "p95": 133.80599329999998,
+      "throughput": 16.923381081797913,
+      "goodput": 0.9615557432839723,
+      "best_within_5pct": false,
+      "best_within_10pct": true
+    },
+    "G1/Deadline": {
+      "trials": [
+        {
+          "p95": 49.57330590000002,
+          "throughput": 13.63927600363378,
+          "worst_request_p95": 58.06461919999999,
+          "full_rate": 13.63927600363378,
+          "max_itl": 62.434318,
+          "over50": 2,
+          "over100": 0,
+          "new_ttft_max": 5071.953442,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 29,
+            "g1B": 36,
+            "g2A": 34,
+            "g2B": 38
+          },
+          "paths": {
+            "multi": 108,
+            "batched": 1260,
+            "cold": 72
+          },
+          "mixed_budgets": {
+            "1": 45,
+            "0": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4558.678173,
+          "early_prompt": 32
+        },
+        {
+          "p95": 50.34315440000002,
+          "throughput": 13.63493766274923,
+          "worst_request_p95": 58.175690999999986,
+          "full_rate": 13.63493766274923,
+          "max_itl": 62.393997,
+          "over50": 2,
+          "over100": 0,
+          "new_ttft_max": 5075.270785000001,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 29,
+            "g1B": 36,
+            "g2A": 34,
+            "g2B": 38
+          },
+          "paths": {
+            "multi": 108,
+            "batched": 1260,
+            "cold": 72
+          },
+          "mixed_budgets": {
+            "1": 45,
+            "0": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4552.818698,
+          "early_prompt": 32
+        },
+        {
+          "p95": 49.87793860000002,
+          "throughput": 13.674663405483212,
+          "worst_request_p95": 58.20917739999999,
+          "full_rate": 13.674663405483212,
+          "max_itl": 61.952238,
+          "over50": 2,
+          "over100": 0,
+          "new_ttft_max": 5061.987041,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 29,
+            "g1B": 36,
+            "g2A": 34,
+            "g2B": 38
+          },
+          "paths": {
+            "multi": 108,
+            "batched": 1260,
+            "cold": 72
+          },
+          "mixed_budgets": {
+            "1": 45,
+            "0": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4544.963512,
+          "early_prompt": 32
+        },
+        {
+          "p95": 49.82056130000002,
+          "throughput": 13.671057008919352,
+          "worst_request_p95": 58.01902829999999,
+          "full_rate": 13.671057008919352,
+          "max_itl": 61.869135,
+          "over50": 2,
+          "over100": 0,
+          "new_ttft_max": 5064.110946,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 29,
+            "g1B": 36,
+            "g2A": 34,
+            "g2B": 38
+          },
+          "paths": {
+            "multi": 108,
+            "batched": 1260,
+            "cold": 72
+          },
+          "mixed_budgets": {
+            "1": 45,
+            "0": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4547.188612,
+          "early_prompt": 32
+        },
+        {
+          "p95": 50.11017380000002,
+          "throughput": 13.628422645218565,
+          "worst_request_p95": 58.47285849999999,
+          "full_rate": 13.628422645218565,
+          "max_itl": 62.082504,
+          "over50": 2,
+          "over100": 0,
+          "new_ttft_max": 5080.807087,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 4,
+            "g1A": 29,
+            "g1B": 36,
+            "g2A": 34,
+            "g2B": 38
+          },
+          "paths": {
+            "multi": 108,
+            "batched": 1260,
+            "cold": 72
+          },
+          "mixed_budgets": {
+            "1": 45,
+            "0": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4562.885392,
+          "early_prompt": 32
+        }
+      ],
+      "pass50": 3,
+      "worst": 50.34315440000002,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": 18.24204214752826,
+            "low": 17.06581994845561,
+            "high": 21.56958475462497,
+            "wins": 5,
+            "changes": [
+              21.56958475462497,
+              17.06581994845561,
+              18.02198027060221,
+              19.298680290895888,
+              18.24204214752826
+            ]
+          },
+          "throughput": {
+            "median": 9.5077567943052,
+            "low": 8.638637067695676,
+            "high": 11.871653096615686,
+            "wins": 5,
+            "changes": [
+              11.871653096615686,
+              8.638637067695676,
+              8.946940036458795,
+              9.51814396998618,
+              9.5077567943052
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 90.61184507299231,
+            "low": 90.53214818772688,
+            "high": 90.71546700891042,
+            "wins": 5,
+            "changes": [
+              90.71546700891042,
+              90.53214818772688,
+              90.61184507299231,
+              90.6356821724633,
+              90.58454923601538
+            ]
+          },
+          "throughput": {
+            "median": -26.81527165498021,
+            "low": -26.905153045452312,
+            "high": -26.331993475231986,
+            "wins": 0,
+            "changes": [
+              -26.331993475231986,
+              -26.905153045452312,
+              -26.789025037437717,
+              -26.81527165498021,
+              -26.861927921024808
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 90.6020235704874,
+            "low": 90.55211614661117,
+            "high": 90.68199459379778,
+            "wins": 5,
+            "changes": [
+              90.68199459379778,
+              90.55211614661117,
+              90.6020235704874,
+              90.60866721871925,
+              90.56712361267051
+            ]
+          },
+          "throughput": {
+            "median": -36.06755167421433,
+            "low": -36.25096616282523,
+            "high": -35.90386111793818,
+            "wins": 0,
+            "changes": [
+              -35.90386111793818,
+              -36.06026694073768,
+              -36.07694188908819,
+              -36.06755167421433,
+              -36.25096616282523
+            ]
+          }
+        }
+      },
+      "p95": 49.87793860000002,
+      "throughput": 13.63927600363378,
+      "goodput": 0.0,
+      "best_within_5pct": false,
+      "best_within_10pct": false
+    }
+  },
+  "wall": {
+    "G0/FIFO": {
+      "trials": [
+        {
+          "p95": 424.41448089999994,
+          "throughput": 18.717514132393173,
+          "worst_request_p95": 424.41448089999994,
+          "full_rate": 18.717514132393173,
+          "max_itl": 532.696699,
+          "over50": 25,
+          "over100": 6,
+          "new_ttft_max": 2490.116346,
+          "successes": 4,
+          "success_rate": 0.6666666666666666,
+          "goodput": 0.8507960969269625,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 7,
+            "g1B": 8,
+            "g2A": 12,
+            "g2B": 13
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 424.527963,
+          "throughput": 18.690299543428647,
+          "worst_request_p95": 424.527963,
+          "full_rate": 18.690299543428647,
+          "max_itl": 532.949139,
+          "over50": 25,
+          "over100": 6,
+          "new_ttft_max": 2495.343686,
+          "successes": 4,
+          "success_rate": 0.6666666666666666,
+          "goodput": 0.8495590701558476,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 7,
+            "g1B": 8,
+            "g2A": 12,
+            "g2B": 13
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 424.4485898,
+          "throughput": 18.69532652801934,
+          "worst_request_p95": 424.4485898,
+          "full_rate": 18.69532652801934,
+          "max_itl": 530.699759,
+          "over50": 25,
+          "over100": 6,
+          "new_ttft_max": 2497.637257,
+          "successes": 4,
+          "success_rate": 0.6666666666666666,
+          "goodput": 0.8497875694554246,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 7,
+            "g1B": 8,
+            "g2A": 12,
+            "g2B": 13
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 425.01388910000003,
+          "throughput": 18.692763796773743,
+          "worst_request_p95": 425.01388910000003,
+          "full_rate": 18.692763796773743,
+          "max_itl": 531.657977,
+          "over50": 25,
+          "over100": 6,
+          "new_ttft_max": 2491.317044,
+          "successes": 4,
+          "success_rate": 0.6666666666666666,
+          "goodput": 0.8496710816715338,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 7,
+            "g1B": 8,
+            "g2A": 12,
+            "g2B": 13
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        },
+        {
+          "p95": 425.3230766,
+          "throughput": 18.662921609857626,
+          "worst_request_p95": 425.3230766,
+          "full_rate": 18.662921609857626,
+          "max_itl": 532.454049,
+          "over50": 25,
+          "over100": 6,
+          "new_ttft_max": 2499.272404,
+          "successes": 4,
+          "success_rate": 0.6666666666666666,
+          "goodput": 0.8483146186298921,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 7,
+            "g1B": 8,
+            "g2A": 12,
+            "g2B": 13
+          },
+          "paths": {
+            "disabled": 720
+          },
+          "mixed_budgets": {},
+          "tail_calls": 0,
+          "tail_ms": 0.0,
+          "early_prompt": 576
+        }
+      ],
+      "pass50": 0,
+      "worst": 425.3230766,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "p95": 424.527963,
+      "throughput": 18.692763796773743,
+      "goodput": 0.8496710816715338
+    },
+    "G0/Deadline": {
+      "trials": [
+        {
+          "p95": 61.246224500000004,
+          "throughput": 12.50843388617193,
+          "worst_request_p95": 79.7681051,
+          "full_rate": 12.50843388617193,
+          "max_itl": 62.201718,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5619.550226,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4980.944035,
+          "early_prompt": 14
+        },
+        {
+          "p95": 61.1231591,
+          "throughput": 12.512048612284453,
+          "worst_request_p95": 78.7837318,
+          "full_rate": 12.512048612284453,
+          "max_itl": 61.538482,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5617.087847,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4985.27509,
+          "early_prompt": 14
+        },
+        {
+          "p95": 60.535983800000004,
+          "throughput": 12.56864277844026,
+          "worst_request_p95": 78.6073936,
+          "full_rate": 12.56864277844026,
+          "max_itl": 61.182998,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5582.259868,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4963.850168,
+          "early_prompt": 14
+        },
+        {
+          "p95": 60.98091410000001,
+          "throughput": 12.515131529994827,
+          "worst_request_p95": 80.4322729,
+          "full_rate": 12.515131529994827,
+          "max_itl": 61.446508,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5616.764554,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4983.273829,
+          "early_prompt": 14
+        },
+        {
+          "p95": 61.0727707,
+          "throughput": 12.508297299059727,
+          "worst_request_p95": 78.73132820000001,
+          "full_rate": 12.508297299059727,
+          "max_itl": 61.539952,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 5619.216462,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 32,
+            "g1B": 40,
+            "g2A": 34,
+            "g2B": 42
+          },
+          "paths": {
+            "disabled": 1440
+          },
+          "mixed_budgets": {
+            "0": 45,
+            "1": 21
+          },
+          "tail_calls": 40,
+          "tail_ms": 4982.141034,
+          "early_prompt": 14
+        }
+      ],
+      "pass50": 0,
+      "worst": 61.246224500000004,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 85.64085184650429,
+            "low": 85.56924250790803,
+            "high": 85.73773473283902,
+            "wins": 5,
+            "changes": [
+              85.56924250790803,
+              85.60208880751632,
+              85.73773473283902,
+              85.65201851894021,
+              85.64085184650429
+            ]
+          },
+          "throughput": {
+            "median": -33.04825511059599,
+            "low": -33.17256876262,
+            "high": -32.77120482702885,
+            "wins": 0,
+            "changes": [
+              -33.17256876262,
+              -33.05592249492019,
+              -32.77120482702885,
+              -33.04825511059599,
+              -32.97781794007574
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 85.64085184650429,
+            "low": 85.56924250790803,
+            "high": 85.73773473283902,
+            "wins": 5,
+            "changes": [
+              85.56924250790803,
+              85.60208880751632,
+              85.73773473283902,
+              85.65201851894021,
+              85.64085184650429
+            ]
+          },
+          "throughput": {
+            "median": -33.04825511059599,
+            "low": -33.17256876262,
+            "high": -32.77120482702885,
+            "wins": 0,
+            "changes": [
+              -33.17256876262,
+              -33.05592249492019,
+              -32.77120482702885,
+              -33.04825511059599,
+              -32.97781794007574
+            ]
+          }
+        }
+      },
+      "p95": 61.0727707,
+      "throughput": 12.512048612284453,
+      "goodput": 0.0
+    }
+  },
+  "stress": {
+    "G0/FIFO": {
+      "trials": [
+        {
+          "p95": 425.1010892,
+          "throughput": 17.288370145856714,
+          "worst_request_p95": 425.1010892,
+          "full_rate": 17.288370145856714,
+          "max_itl": 533.313499,
+          "over50": 38,
+          "over100": 10,
+          "new_ttft_max": 2247.557557,
+          "successes": 10,
+          "success_rate": 0.8333333333333334,
+          "goodput": 1.2712036871953465,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 2,
+            "g1B": 3,
+            "g2A": 4,
+            "g2B": 5,
+            "g3A": 6,
+            "g3B": 7,
+            "g4A": 8,
+            "g4B": 9,
+            "g5A": 8,
+            "g5B": 10
+          },
+          "paths": {
+            "disabled": 900
+          },
+          "mixed_budgets": {},
+          "tail_calls": 10,
+          "tail_ms": 1324.7748259999998,
+          "early_prompt": 960
+        },
+        {
+          "p95": 425.72004100000004,
+          "throughput": 17.197448052120418,
+          "worst_request_p95": 426.4063507,
+          "full_rate": 17.197448052120418,
+          "max_itl": 532.34412,
+          "over50": 38,
+          "over100": 10,
+          "new_ttft_max": 2264.8278310000005,
+          "successes": 10,
+          "success_rate": 0.8333333333333334,
+          "goodput": 1.2645182391265013,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 2,
+            "g1B": 3,
+            "g2A": 4,
+            "g2B": 5,
+            "g3A": 6,
+            "g3B": 7,
+            "g4A": 8,
+            "g4B": 9,
+            "g5A": 8,
+            "g5B": 10
+          },
+          "paths": {
+            "disabled": 900
+          },
+          "mixed_budgets": {},
+          "tail_calls": 10,
+          "tail_ms": 1334.3056580000002,
+          "early_prompt": 960
+        },
+        {
+          "p95": 426.91374340000004,
+          "throughput": 17.16199363251018,
+          "worst_request_p95": 426.91374340000004,
+          "full_rate": 17.16199363251018,
+          "max_itl": 533.202765,
+          "over50": 38,
+          "over100": 10,
+          "new_ttft_max": 2263.4843570000003,
+          "successes": 10,
+          "success_rate": 0.8333333333333334,
+          "goodput": 1.2619112965081014,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 2,
+            "g1B": 3,
+            "g2A": 4,
+            "g2B": 5,
+            "g3A": 6,
+            "g3B": 7,
+            "g4A": 8,
+            "g4B": 9,
+            "g5A": 8,
+            "g5B": 10
+          },
+          "paths": {
+            "disabled": 900
+          },
+          "mixed_budgets": {},
+          "tail_calls": 10,
+          "tail_ms": 1333.8340800000005,
+          "early_prompt": 960
+        },
+        {
+          "p95": 431.795775,
+          "throughput": 16.872987056598756,
+          "worst_request_p95": 431.795775,
+          "full_rate": 16.872987056598756,
+          "max_itl": 540.017948,
+          "over50": 38,
+          "over100": 10,
+          "new_ttft_max": 2299.7586840000004,
+          "successes": 10,
+          "success_rate": 0.8333333333333334,
+          "goodput": 1.2406608129852026,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 2,
+            "g1B": 3,
+            "g2A": 4,
+            "g2B": 5,
+            "g3A": 6,
+            "g3B": 7,
+            "g4A": 8,
+            "g4B": 9,
+            "g5A": 8,
+            "g5B": 10
+          },
+          "paths": {
+            "disabled": 900
+          },
+          "mixed_budgets": {},
+          "tail_calls": 10,
+          "tail_ms": 1356.6977179999994,
+          "early_prompt": 960
+        },
+        {
+          "p95": 430.0129386,
+          "throughput": 16.942214312883458,
+          "worst_request_p95": 430.0129386,
+          "full_rate": 16.942214312883458,
+          "max_itl": 540.289249,
+          "over50": 38,
+          "over100": 10,
+          "new_ttft_max": 2292.5468840000003,
+          "successes": 10,
+          "success_rate": 0.8333333333333334,
+          "goodput": 1.2457510524179012,
+          "waits": {
+            "decode": 0,
+            "g0A": 0,
+            "g0B": 0,
+            "g1A": 2,
+            "g1B": 3,
+            "g2A": 4,
+            "g2B": 5,
+            "g3A": 6,
+            "g3B": 7,
+            "g4A": 8,
+            "g4B": 9,
+            "g5A": 8,
+            "g5B": 10
+          },
+          "paths": {
+            "disabled": 900
+          },
+          "mixed_budgets": {},
+          "tail_calls": 10,
+          "tail_ms": 1351.5383809999994,
+          "early_prompt": 960
+        }
+      ],
+      "pass50": 0,
+      "worst": 431.795775,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "p95": 426.91374340000004,
+      "throughput": 17.16199363251018,
+      "goodput": 1.2619112965081014
+    },
+    "G0/Deadline": {
+      "trials": [
+        {
+          "p95": 60.7444264,
+          "throughput": 11.976367381912173,
+          "worst_request_p95": 78.79953180000001,
+          "full_rate": 11.976367381912173,
+          "max_itl": 60.916986,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 9607.434377,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 36,
+            "g1B": 44,
+            "g2A": 42,
+            "g2B": 50,
+            "g3A": 48,
+            "g3B": 56,
+            "g4A": 54,
+            "g4B": 62,
+            "g5A": 60,
+            "g5B": 68
+          },
+          "paths": {
+            "disabled": 2016
+          },
+          "mixed_budgets": {
+            "0": 65,
+            "1": 29
+          },
+          "tail_calls": 72,
+          "tail_ms": 9318.924219,
+          "early_prompt": 14
+        },
+        {
+          "p95": 61.1214943,
+          "throughput": 11.95501439020467,
+          "worst_request_p95": 78.9536074,
+          "full_rate": 11.95501439020467,
+          "max_itl": 61.669417,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 9613.099454,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 36,
+            "g1B": 44,
+            "g2A": 42,
+            "g2B": 50,
+            "g3A": 48,
+            "g3B": 56,
+            "g4A": 54,
+            "g4B": 62,
+            "g5A": 60,
+            "g5B": 68
+          },
+          "paths": {
+            "disabled": 2016
+          },
+          "mixed_budgets": {
+            "0": 65,
+            "1": 29
+          },
+          "tail_calls": 72,
+          "tail_ms": 9320.208561,
+          "early_prompt": 14
+        },
+        {
+          "p95": 61.7645714,
+          "throughput": 11.897620301936916,
+          "worst_request_p95": 79.46439819999999,
+          "full_rate": 11.897620301936916,
+          "max_itl": 61.960058,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 9655.940344999999,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 36,
+            "g1B": 44,
+            "g2A": 42,
+            "g2B": 50,
+            "g3A": 48,
+            "g3B": 56,
+            "g4A": 54,
+            "g4B": 62,
+            "g5A": 60,
+            "g5B": 68
+          },
+          "paths": {
+            "disabled": 2016
+          },
+          "mixed_budgets": {
+            "0": 65,
+            "1": 29
+          },
+          "tail_calls": 72,
+          "tail_ms": 9361.50235,
+          "early_prompt": 14
+        },
+        {
+          "p95": 61.5606298,
+          "throughput": 11.929341372849104,
+          "worst_request_p95": 79.0198942,
+          "full_rate": 11.929341372849104,
+          "max_itl": 62.025201,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 9624.620067,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 36,
+            "g1B": 44,
+            "g2A": 42,
+            "g2B": 50,
+            "g3A": 48,
+            "g3B": 56,
+            "g4A": 54,
+            "g4B": 62,
+            "g5A": 60,
+            "g5B": 68
+          },
+          "paths": {
+            "disabled": 2016
+          },
+          "mixed_budgets": {
+            "0": 65,
+            "1": 29
+          },
+          "tail_calls": 72,
+          "tail_ms": 9334.055707,
+          "early_prompt": 14
+        },
+        {
+          "p95": 62.393129200000004,
+          "throughput": 11.817176513597605,
+          "worst_request_p95": 79.96895750000002,
+          "full_rate": 11.817176513597605,
+          "max_itl": 63.323493,
+          "over50": 14,
+          "over100": 0,
+          "new_ttft_max": 9711.931653,
+          "successes": 0,
+          "success_rate": 0.0,
+          "goodput": 0.0,
+          "waits": {
+            "decode": 0,
+            "g0A": 4,
+            "g0B": 5,
+            "g1A": 36,
+            "g1B": 44,
+            "g2A": 42,
+            "g2B": 50,
+            "g3A": 48,
+            "g3B": 56,
+            "g4A": 54,
+            "g4B": 62,
+            "g5A": 60,
+            "g5B": 68
+          },
+          "paths": {
+            "disabled": 2016
+          },
+          "mixed_budgets": {
+            "0": 65,
+            "1": 29
+          },
+          "tail_calls": 72,
+          "tail_ms": 9410.614291000002,
+          "early_prompt": 14
+        }
+      ],
+      "pass50": 0,
+      "worst": 62.393129200000004,
+      "paired": {
+        "G0": {
+          "p95": {
+            "median": -0.0,
+            "low": -0.0,
+            "high": -0.0,
+            "wins": 0,
+            "changes": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "throughput": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "wins": 0,
+            "changes": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A": {
+          "p95": {
+            "median": 85.64279610693733,
+            "low": 85.49040654378115,
+            "high": 85.74311436928718,
+            "wins": 5,
+            "changes": [
+              85.71059262296522,
+              85.64279610693733,
+              85.53230661817106,
+              85.74311436928718,
+              85.49040654378115
+            ]
+          },
+          "throughput": {
+            "median": -30.48378832735804,
+            "low": -30.72587363139956,
+            "high": -29.29917309345811,
+            "wins": 0,
+            "changes": [
+              -30.72587363139956,
+              -30.48378832735804,
+              -30.674602515880757,
+              -29.29917309345811,
+              -30.250106064285788
+            ]
+          }
+        },
+        "FIFO": {
+          "p95": {
+            "median": 85.64279610693733,
+            "low": 85.49040654378115,
+            "high": 85.74311436928718,
+            "wins": 5,
+            "changes": [
+              85.71059262296522,
+              85.64279610693733,
+              85.53230661817106,
+              85.74311436928718,
+              85.49040654378115
+            ]
+          },
+          "throughput": {
+            "median": -30.48378832735804,
+            "low": -30.72587363139956,
+            "high": -29.29917309345811,
+            "wins": 0,
+            "changes": [
+              -30.72587363139956,
+              -30.48378832735804,
+              -30.674602515880757,
+              -29.29917309345811,
+              -30.250106064285788
+            ]
+          }
+        }
+      },
+      "p95": 61.5606298,
+      "throughput": 11.929341372849104,
+      "goodput": 0.0
+    }
+  }
+}
