@@ -189,12 +189,36 @@ class BatchEngine:
         # Decode is already scheduled in this same round. Do not subtract its
         # cost again. The remaining deadline is budget for the additional
         # Prefill work, with only the safety margin reserved.
-        allowed = int(max(0, (remaining_ms - self._deadline_safety_ms)
-                          / self._deadline_prefill_ms_per_token))
-        allowed = min(allowed, self.prefill_token_limit or budget)
+        if not plans:
+            # There is no resident Decode to protect. Drain useful Prefill
+            # work using the full valid budget, independent of the historical
+            # cap1 experiment.
+            allowed = budget
+        else:
+            allowed = int(max(0, (remaining_ms - self._deadline_safety_ms)
+                              / self._deadline_prefill_ms_per_token))
+            allowed = min(allowed, self.prefill_token_limit or budget)
         waited = max(self._prefill_wait_rounds.get(request_id, 0) for request_id in prefill_ids)
         forced = allowed < 1 and waited >= self._deadline_max_wait_rounds
         amount = min(budget, allowed if allowed else (1 if forced else 0))
+        if not plans and amount:
+            remaining = amount
+            for request_id in prefill_ids:
+                if remaining <= 0:
+                    break
+                request = self._requests[request_id]
+                unmet = len(request.prompt_ids) - request.num_cached_tokens
+                take = min(unmet, remaining)
+                if take:
+                    plans.append(self._plan(request, self._running[request_id], take))
+                    remaining -= take
+                    self._prefill_wait_rounds[request_id] = 0
+            amount -= remaining
+            reason = 'drain_no_decode'
+            self._decision('deadline', 0, amount, dict(reason=reason, remaining_ms=remaining_ms,
+                            predicted_ms=amount*self._deadline_prefill_ms_per_token,
+                            waited=waited, active_decodes=0))
+            return tuple(plans)
         if amount:
             request = self._requests[prefill_ids[0]]
             plans.append(self._plan(request, self._running[request.request_id], amount))

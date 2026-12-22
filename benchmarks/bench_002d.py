@@ -89,7 +89,7 @@ def main():
     else:
         configs = [('A', 128, False, None), ('cap64', 128, True, 64), ('chunked', 128, True, None)]
     if args.deadline or args.mode == 'deadline':
-        configs = [('deadline', 128, True, 1)]
+        configs = [('deadline', 128, True, None)]
     elif args.mode == 'A':
         configs = [('A', 128, False, None)]
     elif args.mode == 'cap64':
