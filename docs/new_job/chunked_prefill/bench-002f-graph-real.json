@@ -1,0 +1,29 @@
+{
+  "tensor": {
+    "captured": true,
+    "replay_equal": true,
+    "first_changed": true,
+    "replay_ms": 0.7306588813662529,
+    "shape": [
+      128,
+      2048
+    ]
+  },
+  "model": {
+    "captured": true,
+    "submodule": "layers.0.linear_attn.in_proj_qkv",
+    "replay_matches": true,
+    "first_diff": true,
+    "shape": [
+      1,
+      1024
+    ],
+    "output_shape": [
+      1,
+      6144
+    ],
+    "model": "/workspace/round10_models/Qwen3.5-0.8B",
+    "device": "npu:1"
+  },
+  "torch_npu": "2.10.0"
+}

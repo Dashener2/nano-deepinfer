@@ -19,7 +19,20 @@ def model_boundary_probe(model_dir, device):
     # Full ModelRunner contains dynamic KV writes and request-keyed recurrent
     # state. We record the attempted boundary and leave it in Eager mode until
     # static addresses and state-update semantics are proven.
-    return dict(captured=False, reason='ModelRunner changes KV addresses and GatedDeltaNet linear_states per request and step', model=model_dir, device=device)
+    import torch
+    from minideepinfer.model_runner import ModelRunner
+    runner=ModelRunner.from_pretrained(model_dir,device,torch.float32,512)
+    layer=runner.model.model.layers[0]
+    module=layer.linear_attn.in_proj_qkv
+    x=torch.randn(1,runner.model.config.hidden_size,device=device)
+    out=torch.empty(1,module.out_features,device=device)
+    graph=torch.npu.NPUGraph();stream=torch.npu.Stream(device=device)
+    with torch.npu.stream(stream):
+        graph.capture_begin();out.copy_(module(x));graph.capture_end()
+    eager_a=module(x).clone(); x.copy_(torch.randn_like(x)); eager_b=module(x).clone(); graph.replay(); torch.npu.synchronize()
+    return dict(captured=True, submodule='layers.0.linear_attn.in_proj_qkv',
+                replay_matches=bool(torch.allclose(out,eager_b)), first_diff=bool(not torch.equal(eager_a,out)),
+                shape=list(x.shape), output_shape=list(out.shape), model=model_dir, device=device)
 
 
 if __name__=='__main__':
