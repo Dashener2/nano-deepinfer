@@ -354,7 +354,9 @@ class ExpertParallelSparseMLP(SparseMLP):
         rotating = self.replicated if self.route_policy == 'round_robin' else []
         if not self.vector:
             counts = torch.tensor(sends + [expert_values.count(e) for e in rotating], dtype=torch.float32, device=x.device)
-        gathered = [torch.empty_like(counts) for _ in range(self.world_size)]
+        # CPU Gloo writes these tensors on a worker outside inference mode.
+        with torch.inference_mode(torch.is_inference_mode_enabled() and x.device.type != "cpu"):
+            gathered = [torch.empty_like(counts) for _ in range(self.world_size)]
         dist.all_gather(gathered, counts, group=self.group)
         if self.grouped or self.gmm:
             matrix = torch.stack(gathered).int().tolist()

@@ -149,8 +149,22 @@ class GatedDeltaNet(nn.Module):
         z = self.in_proj_z(x).view(-1, c.linear_num_value_heads, c.linear_value_head_dim)
         beta = self.in_proj_b(x).sigmoid().float()
         decay = -self.A_log.float().exp() * F.softplus(self.in_proj_a(x).float() + self.dt_bias)
-        if os.getenv('QWEN35_GDN_BATCHED') == '1' and all(len(step.input_ids) == 1 for step in inputs.steps):
+        if os.getenv("QWEN35_GDN_BATCHED") != "1":
+            path = "disabled"
+        elif any(len(step.input_ids) != 1 for step in inputs.steps):
+            path = "multi"
+        else:
             return self._batched_decode(projected, z, beta, decay, inputs, cache, layer, c)
+        self._record(path, layer)
+        return self._forward_reference(projected, z, beta, decay, inputs, cache, layer, c)
+
+    def _record(self, path, layer):
+        # Optional host-only telemetry. No device reads on the timed path.
+        observer = getattr(self, "path_observer", None)
+        if observer is not None:
+            observer(layer, path)
+
+    def _forward_reference(self, projected, z, beta, decay, inputs, cache, layer, c):
         results, offset = [], 0
         for step in inputs.steps:
             end = offset + len(step.input_ids)
@@ -186,13 +200,13 @@ class GatedDeltaNet(nn.Module):
                 outputs.append((state * q[index, :, :, None]).sum(-2))
             keep = c.linear_conv_kernel_dim - 1
             cache.linear_states[key] = (combined[:, -keep:].clone() if keep else combined[:, :0].clone(), state)
-            results.append(torch.stack(outputs).to(x.dtype))
+            results.append(torch.stack(outputs).to(z.dtype))
             offset = end
         output = torch.cat(results)
         normalized = output.float() * torch.rsqrt(output.float().square().mean(-1, keepdim=True) + c.rms_norm_eps)
-        normalized = self.norm.weight * normalized.to(x.dtype)
-        gated = (normalized * F.silu(z.float())).to(x.dtype)
-        return self.out_proj(gated.reshape(x.shape[0], -1))
+        normalized = self.norm.weight * normalized.to(z.dtype)
+        gated = (normalized * F.silu(z.float())).to(z.dtype)
+        return self.out_proj(gated.reshape(z.shape[0], -1))
 
     def _batched_decode(self, projected, z, beta, decay, inputs, cache, layer, c):
         """Batch independent one-token recurrences without changing state order."""
@@ -204,7 +218,8 @@ class GatedDeltaNet(nn.Module):
             history, state = cache.linear_states.get(key, (None, None))
             if history is None or state is None:
                 # Cold prefill and mixed chunks retain the reference path.
-                return self._forward_reference(x=None, projected=projected, z=z, beta=beta,
+                self._record("cold", layer)
+                return self._forward_reference(projected=projected, z=z, beta=beta,
                                                decay=decay, inputs=inputs, cache=cache, layer=layer, c=c)
             histories.append(history[:, -c.linear_conv_kernel_dim + 1:])
             states.append(state)
@@ -230,39 +245,11 @@ class GatedDeltaNet(nn.Module):
             key = (step.request_id, layer)
             cache.linear_states[key] = (combined[i, :, -c.linear_conv_kernel_dim + 1:].clone(), state[i])
         normalized = output.float() * torch.rsqrt(output.float().square().mean(-1, keepdim=True) + c.rms_norm_eps)
-        normalized = self.norm.weight * normalized.to(x_dtype := x_dtype_of(z))
-        gated = (normalized * F.silu(z.reshape(len(states), -1, c.linear_value_head_dim).float())).to(x_dtype)
-        return self.out_proj(gated.reshape(len(states), -1))
-
-    def _forward_reference(self, x, projected, z, beta, decay, inputs, cache, layer, c):
-        # Re-enter the original body for cold states. This helper is replaced
-        # below by the same scalar recurrence used before the optional branch.
-        results, offset = [], 0
-        kd = c.linear_num_key_heads * c.linear_key_head_dim
-        for step in inputs.steps:
-            end = offset + len(step.input_ids)
-            key = (step.request_id, layer)
-            history, state = cache.linear_states.get(key, (None, None))
-            raw = projected[offset:end].transpose(0, 1)
-            if history is None: history = raw.new_zeros(raw.shape[0], c.linear_conv_kernel_dim - 1)
-            combined = torch.cat((history, raw), -1)
-            mixed = sum(combined[:, i:i + end - offset].float() * self.conv1d.weight[:, 0, i:i + 1].float() for i in range(c.linear_conv_kernel_dim)).to(raw.dtype)
-            mixed = F.silu(mixed.transpose(0, 1))
-            q,k,v=mixed.split((kd,kd,c.linear_num_value_heads*c.linear_value_head_dim),-1)
-            q,k=(t.view(-1,c.linear_num_key_heads,c.linear_key_head_dim) for t in (q,k))
-            q,k=(t*torch.rsqrt(t.square().sum(-1,keepdim=True)+1e-6) for t in (q,k))
-            groups=c.linear_num_value_heads//c.linear_num_key_heads;q,k=(t.repeat_interleave(groups,1).float() for t in (q,k));q=q*(c.linear_key_head_dim**-.5);v=v.view(-1,c.linear_num_value_heads,c.linear_value_head_dim).float()
-            if state is None: state=v.new_zeros(c.linear_num_value_heads,c.linear_key_head_dim,c.linear_value_head_dim)
-            outputs=[]
-            for index in range(end-offset):
-                state=state*decay[offset+index].exp()[:,None,None];prediction=(state*k[index,:,:,None]).sum(-2);correction=(v[index]-prediction)*beta[offset+index,:,None];state=state+k[index,:,:,None]*correction[:,None,:];outputs.append((state*q[index,:,:,None]).sum(-2))
-            keep=c.linear_conv_kernel_dim-1;cache.linear_states[key]=(combined[:,-keep:].clone() if keep else combined[:,:0].clone(),state);results.append(torch.stack(outputs).to(x_dtype_of(z)));offset=end
-        output=torch.cat(results);normalized=output.float()*torch.rsqrt(output.float().square().mean(-1,keepdim=True)+c.rms_norm_eps);normalized=self.norm.weight*normalized.to(x_dtype_of(z));return self.out_proj((normalized*F.silu(z.float())).to(x_dtype_of(z)).reshape(output.shape[0],-1))
-
-
-def x_dtype_of(tensor):
-    return tensor.dtype
-
+        normalized = self.norm.weight * normalized.to(z.dtype)
+        gated = (normalized * F.silu(z.reshape(len(states), -1, c.linear_value_head_dim).float())).to(z.dtype)
+        result = self.out_proj(gated.reshape(len(states), -1))
+        self._record("batched", layer)
+        return result
 
 class DecoderLayer(nn.Module):
     def __init__(self, c, layer, device=None, dtype=None):

@@ -32,7 +32,20 @@ class Lifecycle(unittest.TestCase):
                 if fault == 'timeout':
                     self.assertTrue(row['forced'])
                 for pid in row['pids']:
-                    with self.assertRaises(ProcessLookupError):
-                        os.kill(pid, 0)
+                    if os.name == "nt":
+                        # os.kill(pid, 0) terminates a process on Windows.
+                        import _winapi
+                        try:
+                            handle = _winapi.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+                        except OSError as exc:
+                            self.assertEqual(exc.winerror, 87)  # no such PID
+                        else:
+                            try:
+                                self.assertEqual(_winapi.WaitForSingleObject(handle, 0), 0)
+                            finally:
+                                _winapi.CloseHandle(handle)
+                    else:
+                        with self.assertRaises(ProcessLookupError):
+                            os.kill(pid, 0)
         if os.getenv('EP_FAULT_REPORT'):
             Path(os.environ['EP_FAULT_REPORT']).write_text(json.dumps(rows, indent=2)+'\n')

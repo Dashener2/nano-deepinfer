@@ -84,11 +84,11 @@ def collect(pipes, processes, event, deadline):
                 continue
             if pipe not in ready and proc.sentinel not in ready:
                 continue
-            if not pipe.poll():
-                raise RuntimeError(f'rank {rank} exited before {event}')
             try:
+                if not pipe.poll():
+                    raise RuntimeError(f'rank {rank} exited before {event}')
                 msg = pipe.recv()
-            except EOFError as exc:
+            except (EOFError, BrokenPipeError) as exc:
                 raise RuntimeError(f'rank {rank} exited before {event}') from exc
             if msg['event'] == 'worker_failed':
                 raise RuntimeError(str(msg))

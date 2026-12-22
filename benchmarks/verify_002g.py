@@ -1,21 +1,26 @@
-"""Independent, CPU-only verifier for BENCH-002G raw evidence."""
-import json,sys
+"""Check the frozen 002G archive only. Use verify_002h for execution acceptance."""
+import hashlib
+import json
 from pathlib import Path
-from statistics import median
-ROOT=Path('docs/new_job/chunked_prefill')
-def fail(msg): raise AssertionError(msg)
+
+ROOT = Path("docs/new_job/chunked_prefill")
+# Normalized LF digests from e8ee8ff. The archive lacks delivery timestamps,
+# so even a matching digest cannot establish the original timing claims.
+ARCHIVE = {
+    "matrix-formal.json": "14aef449b800095044242a86f6fff36829ebd928a427f2db255d651c62cdc2d0",
+    "matrix.json": "f60e74eea3be88003bd306323f5d4828f5047d337f086d04e5ca10fe7ef514eb",
+    "check-after2.json": "e4377dade71deaf6a874a8368d5ec623e63e9725e8200b5cc4721f75f1d43c62",
+}
+
+
 def main():
-    pure=json.loads((ROOT/'bench-002f-pure.json').read_text())
-    trials=pure['trials'];assert len(trials)==10
-    for t in trials:
-        assert t['clean'] and t['lengths_ok'] and set(t['outputs'])=={'decode0','decode1','decode2'}
-        assert all(len(t['intervals'][k])==64 for k in ('decode0','decode1','decode2'))
-    matrix_path=ROOT/'bench-002g-matrix-formal.json' if (ROOT/'bench-002g-matrix-formal.json').exists() else ROOT/'bench-002g-matrix.json'
-    matrix=json.loads(matrix_path.read_text())
-    rows=matrix['rows']; assert len(rows) in (54,90)
-    assert {(r['gdn'],r['mode']) for r in rows}=={(g,m) for g in ('G0','G1') for m in ('OFF','FIFO','cap1','cap2','cap4','cap8','cap16','cap64','Deadline')}
-    for r in rows: assert r['clean'] and r['lengths_ok'] and len(r['outputs']['decode'])==40
-    check=json.loads((ROOT/'bench-002g-check-after2.json').read_text()) if (ROOT/'bench-002g-check-after2.json').exists() else None
-    assert check and check['exit_code']==0
-    print(f'PASS pure_trials=10 matrix_rows={len(rows)} drain=4/4')
-if __name__=='__main__':main()
+    for suffix, digest in ARCHIVE.items():
+        raw = (ROOT / ("bench-002g-" + suffix)).read_bytes().replace(b"\r\n", b"\n")
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise ValueError(f"changed 002G archive: {suffix}")
+        json.loads(raw)
+    print("002G archive intact. No timing or execution certification. Run benchmarks.verify_002h.")
+
+
+if __name__ == "__main__":
+    main()

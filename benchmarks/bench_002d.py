@@ -73,7 +73,7 @@ def main():
     parser.add_argument('--groups', type=int, default=3)
     parser.add_argument('--scan', action='store_true')
     parser.add_argument('--deadline', action='store_true')
-    parser.add_argument('--mode', choices=('A', 'cap64', 'cap1', 'deadline'))
+    parser.add_argument('--mode', choices=('A', 'OFF', 'cap64', 'cap1', 'deadline'))
     args = parser.parse_args()
     import torch
     from minideepinfer.model_runner import ModelRunner
@@ -83,15 +83,16 @@ def main():
         torch.npu.synchronize(args.device)
     configs = []
     if args.scan:
-        configs = [('A', 128, False, None), ('off', 128, False, None)]
+        configs = [('A', 128, True, None), ('OFF', 128, False, None)]
         configs += [(f'cap{n}', 128, True, n) for n in (1, 2, 4, 8, 16, 24, 32, 48, 64)]
-        configs += [('chunked', 128, True, None)]
     else:
-        configs = [('A', 128, False, None), ('cap64', 128, True, 64), ('chunked', 128, True, None)]
+        configs = [('A', 128, True, None), ('cap64', 128, True, 64), ('OFF', 128, False, None)]
     if args.deadline or args.mode == 'deadline':
         configs = [('deadline', 128, True, None)]
+    elif args.mode == 'OFF':
+        configs = [('OFF', 128, False, None)]
     elif args.mode == 'A':
-        configs = [('A', 128, False, None)]
+        configs = [('A', 128, True, None)]
     elif args.mode == 'cap64':
         configs = [('cap64', 128, True, 64)]
     elif args.mode == 'cap1':

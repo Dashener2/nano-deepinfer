@@ -57,7 +57,8 @@ class BatchEngine:
     def __init__(self, runner: BatchRunner | DeferredBatchRunner, cache_capacity=128,
                  max_num_seqs=4, max_num_batched_tokens=None, chunked_prefill=False,
                  *, deferred=False, prefill_policy="fifo", prefill_backfill=False,
-                 admission_observer=None, decision_observer=None, prefill_token_limit=None):
+                 admission_observer=None, decision_observer=None, prefill_token_limit=None,
+                 clock_ns=time.monotonic_ns, deadline_costs=None):
         budget = cache_capacity if max_num_batched_tokens is None else max_num_batched_tokens
         if type(max_num_seqs) is not int or max_num_seqs < 1:
             raise ValueError("max_num_seqs must be a positive integer")
@@ -101,11 +102,12 @@ class BatchEngine:
         self.prefill_token_limit = prefill_token_limit
         self._prefill_cursor = 0
         self._prefill_wait_rounds: dict[str, int] = {}
-        self._deadline_ns = None
-        self._last_step_end_ns = None
+        self._clock_ns = clock_ns
+        self._delivered_ns = {}
+        # Keys are (number of decodes, prompt tokens), values are full step ms.
+        # Seed only from completed calibration trials. Never mutate the caller's table.
+        self._costs = dict(deadline_costs or {})
         self._deadline_safety_ms = 2.0
-        self._deadline_decode_ms = 32.0
-        self._deadline_prefill_ms_per_token = 31.0
         self._deadline_max_wait_rounds = 4
         self._plans: tuple[Step, ...] = ()
         self._pending: BatchResult | None = None
@@ -168,69 +170,52 @@ class BatchEngine:
         return tuple(plans)
 
     def _schedule_deadline(self) -> tuple[Step, ...]:
-        """Decode-first budget with a bounded prefill wait.
-
-        The prediction is deliberately conservative and only uses previous
-        measured constants. A forced one-token prefill is recorded when the
-        fairness bound expires, so a deadline miss remains visible.
-        """
+        """Reserve decode service and fit one oldest eligible chunk in the slack."""
+        self._started_ns = self._clock_ns()
         plans = self._decode_plans()
-        budget = self.max_num_batched_tokens - len(plans)
-        prefill_ids = [request_id for request_id in self._running
-                       if self._requests[request_id].num_cached_tokens < len(self._requests[request_id].prompt_ids)]
-        prefill_ids = self._admit_waiting(prefill_ids, budget)
-        if not prefill_ids or budget <= 0:
+        n = len(plans)
+        budget = self.max_num_batched_tokens - n
+        ids = [rid for rid in self._running
+               if self._requests[rid].num_cached_tokens < len(self._requests[rid].prompt_ids)]
+        ids = self._admit_waiting(ids, budget)
+        if not ids:
             return tuple(plans)
-        now = time.monotonic_ns()
-        if self._last_step_end_ns is None:
-            remaining_ms = 50.0
+        waits = self._prefill_wait_rounds
+        ids.sort(key=lambda rid: -waits.get(rid, 0))
+        oldest = waits.get(ids[0], 0)
+        limit = min(budget, self.prefill_token_limit or budget)
+        slack = predicted = None
+        if not n:
+            reason = "drain_no_decode"
+            amount = limit
         else:
-            remaining_ms = 50.0 - (now - self._last_step_end_ns) / 1e6
-        # Decode is already scheduled in this same round. Do not subtract its
-        # cost again. The remaining deadline is budget for the additional
-        # Prefill work, with only the safety margin reserved.
-        if not plans:
-            # There is no resident Decode to protect. Drain useful Prefill
-            # work using the full valid budget, independent of the historical
-            # cap1 experiment.
-            allowed = budget
-        else:
-            allowed = int(max(0, (remaining_ms - self._deadline_safety_ms)
-                              / self._deadline_prefill_ms_per_token))
-            allowed = min(allowed, self.prefill_token_limit or budget)
-        waited = max(self._prefill_wait_rounds.get(request_id, 0) for request_id in prefill_ids)
-        forced = allowed < 1 and waited >= self._deadline_max_wait_rounds
-        amount = min(budget, allowed if allowed else (1 if forced else 0))
-        if not plans and amount:
-            remaining = amount
-            for request_id in prefill_ids:
-                if remaining <= 0:
-                    break
-                request = self._requests[request_id]
-                unmet = len(request.prompt_ids) - request.num_cached_tokens
-                take = min(unmet, remaining)
-                if take:
-                    plans.append(self._plan(request, self._running[request_id], take))
-                    remaining -= take
-                    self._prefill_wait_rounds[request_id] = 0
-            amount -= remaining
-            reason = 'drain_no_decode'
-            self._decision('deadline', 0, amount, dict(reason=reason, remaining_ms=remaining_ms,
-                            predicted_ms=amount*self._deadline_prefill_ms_per_token,
-                            waited=waited, active_decodes=0))
-            return tuple(plans)
-        if amount:
-            request = self._requests[prefill_ids[0]]
-            plans.append(self._plan(request, self._running[request.request_id], amount))
-            self._prefill_wait_rounds[request.request_id] = 0
-            reason = 'forced_fairness' if forced else 'deadline_fit'
-        else:
-            for request_id in prefill_ids:
-                self._prefill_wait_rounds[request_id] = self._prefill_wait_rounds.get(request_id, 0) + 1
-            reason = 'deadline_wait'
-        self._decision('deadline', 0, amount, dict(reason=reason, remaining_ms=remaining_ms,
-                        predicted_ms=self._deadline_decode_ms + amount*self._deadline_prefill_ms_per_token,
-                        waited=waited, active_decodes=len(plans)))
+            due = min(self._delivered_ns[step.request_id] for step in plans) + 50_000_000
+            slack = (due - self._clock_ns()) / 1e6
+            request = self._requests[ids[0]]
+            limit = min(limit, len(request.prompt_ids) - request.num_cached_tokens)
+            # Without calibration, probe a single row. No extrapolation to
+            # unseen larger shapes. A forced probe updates the same estimator.
+            candidates = {k: ms for (active, k), ms in self._costs.items()
+                          if active == n and 0 < k <= limit}
+            candidates.setdefault(1, 47.0)
+            amount = max((k for k, ms in candidates.items()
+                          if k <= limit and ms + self._deadline_safety_ms <= slack), default=0)
+            reason = "deadline_fit" if amount else "deadline_wait"
+            if limit and not amount and oldest >= self._deadline_max_wait_rounds:
+                amount, reason = 1, "forced_fairness"
+            predicted = candidates.get(amount, self._costs.get((n, 0)))
+        remaining = amount
+        for rid in ids:
+            if not remaining:
+                waits[rid] = waits.get(rid, 0) + 1
+                continue
+            plan = self._plan(self._requests[rid], self._running[rid], remaining)
+            plans.append(plan)
+            remaining -= len(plan.input_ids)
+            waits[rid] = 0
+        self._decision("deadline", 0, amount - remaining,
+                       dict(reason=reason, remaining_ms=slack, predicted_ms=predicted,
+                            waited=oldest, active_decodes=n))
         return tuple(plans)
 
     def _admit_one(self, budget):
@@ -459,7 +444,16 @@ class BatchEngine:
             outputs.append(StepOutput(plan.request_id, plan.phase, token,
                                       request.num_cached_tokens, request.finish_reason))
         self._release_cancelled()
-        self._last_step_end_ns = time.monotonic_ns()
+        if self.prefill_policy == "deadline":
+            now = self._clock_ns()
+            for output in outputs:
+                if output.token_id is not None and output.request_id in self._running:
+                    self._delivered_ns[output.request_id] = now
+            n = sum(step.phase == "decode" for step in plans)
+            if n:
+                key = (n, sum(len(step.input_ids) for step in plans if step.phase == "prefill"))
+                measured = (now - self._started_ns) / 1e6
+                self._costs[key] = 0.5 * (self._costs.get(key, measured) + measured)
         return tuple(outputs)
 
     def _fail(self, plans, error):
@@ -491,3 +485,5 @@ class BatchEngine:
         self.runner.release(request_id)
         self.cache.release(request_id)
         self._running.pop(request_id, None)
+        self._prefill_wait_rounds.pop(request_id, None)
+        self._delivered_ns.pop(request_id, None)

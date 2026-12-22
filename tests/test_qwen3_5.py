@@ -101,6 +101,59 @@ class Qwen35Tests(unittest.TestCase):
                                            atol=3e-6, rtol=3e-5)
         self.assertEqual({key[0] for key in runner.cache.linear_states}, {"a", "c"})
 
+    def test_gdn_real_paths_reorder_cancel_reuse_and_replay(self):
+        from benchmarks.bench_002f import gdn_mode
+        from benchmarks.bench_002h import observe, trial
+        from benchmarks.verify_002h import replay
+
+        ref, opt = self.runner(), self.runner()
+        events = {}
+        batches = [
+            # Cold one-row fallback, uneven continuation and mixed states.
+            ("cold", (Step("a", "prefill", (2,), (0,), (0,), (0,), False),)),
+            ("multi", (Step("a", "prefill", (3, 4), (1, 2), (1, 2), (0, 1, 2), False),)),
+            ("cold", (Step("a", "prefill", (5,), (3,), (3,), (0, 1, 2, 3)),
+                      Step("b", "prefill", (6,), (0,), (7,), (7,)))),
+            ("batched", (Step("b", "decode", (7,), (1,), (8,), (7, 8)),
+                         Step("a", "decode", (8,), (4,), (4,), (0, 1, 2, 3, 4)))),
+            ("cold", (Step("a", "decode", (9,), (5,), (5,), tuple(range(6))),
+                      Step("c", "prefill", (10,), (0,), (7,), (7,), False))),
+            ("batched", (Step("a", "decode", (10,), (6,), (6,), tuple(range(7))),
+                         Step("c", "prefill", (11,), (1,), (8,), (7, 8)))),
+        ]
+        with torch.inference_mode(), observe(opt.model, events):
+            for i, (path, batch) in enumerate(batches):
+                if i == 4:
+                    for runner in (ref, opt):
+                        runner.release("b")
+                events.clear()
+                with gdn_mode("G0"):
+                    expected = ref.forward_batch(batch)
+                with gdn_mode("G1"):
+                    actual = opt.forward_batch(batch)
+                self.assertEqual(events, dict.fromkeys(["0", "1", "2"], path))
+                torch.testing.assert_close(actual, expected, atol=3e-6, rtol=3e-5)
+                torch.testing.assert_close(opt.cache.linear_states, ref.cache.linear_states,
+                                           atol=3e-6, rtol=3e-5)
+        for key in ("a", "c"):
+            opt.release(key)
+        with gdn_mode("G1"):
+            engine = BatchEngine(opt, 64, 2, 16, True)
+            a = engine.submit([2, 3], 5)
+            engine.submit([4, 5], 5)
+            engine.step()
+            engine.step()
+            self.assertTrue(engine.cancel(a.request_id))
+            self.assertFalse(any(key[0] == a.request_id for key in opt.cache.linear_states))
+            list(engine.run())
+        # Independent greedy generation, without feeding reference tokens.
+        outputs = []
+        for g in ("G0", "G1"):
+            row = trial(self.model(), "pure3", 0, 0, g, "OFF", {})
+            replay(row, ["0", "1", "2"])
+            outputs.append(row["outputs"])
+        self.assertEqual(*outputs)
+
     def test_bfloat16_normalization_and_recurrent_scan_match_pinned_reference(self):
         reference = ReferenceModel(self.reference_config).eval().to(torch.bfloat16)
         reference.load_state_dict(self.reference.state_dict())

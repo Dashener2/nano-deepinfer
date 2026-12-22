@@ -24,9 +24,12 @@ def _worker(rank, root, store, output, counts):
     import torch.distributed as dist
     from minideepinfer.models.qwen2_moe import Qwen2MoeEPForCausalLM
 
-    dist.init_process_group(
-        "gloo", init_method=Path(store).as_uri(), world_size=2, rank=rank,
-    )
+    # FileStore on Windows can lose non-ASCII characters in absolute paths.
+    # Only this spawned worker changes directory. Checkpoints use absolute paths.
+    import os
+    os.chdir(root)
+    dist.init_process_group("gloo", store=dist.FileStore(store.name, 2),
+                            world_size=2, rank=rank)
     try:
         model, info = Qwen2MoeEPForCausalLM.from_pretrained_ep(
             root, "cpu", torch.float32, rank, 2, dist.group.WORLD,

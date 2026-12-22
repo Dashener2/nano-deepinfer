@@ -17,12 +17,23 @@ def fixed_tokens(length, seed=2026):
 def drive_round(runner, workload, *, capacity=512, max_num_seqs=3,
                 token_budget=128, chunked_prefill=True, clock=time.perf_counter_ns,
                 prefill_token_limit=None, prefill_policy='fifo', prefill_backfill=False,
-                decision_observer=None, admission_observer=None):
+                decision_observer=None, admission_observer=None,
+                deadline_costs=None, sleep=time.sleep, path_events=None):
     """Inject fixed requests at logical rounds; no wall-clock arrival is implied."""
     from minideepinfer.batch_engine import BatchEngine
     from minideepinfer.engine import Status
 
-    pending = sorted(workload, key=lambda row: (row['arrival_round'], row['name']))
+    wall = any('arrival_ms' in row for row in workload)
+    key = 'arrival_ms' if wall else 'arrival_round'
+    pending = sorted(workload, key=lambda row: (row[key], row['name']))
+    decisions = []
+
+    def observe(rid, event):
+        if rid == 'deadline':
+            decisions.append(event)
+        if decision_observer:
+            decision_observer(rid, event)
+
     records, rounds, captured = {}, [], []
     start = None
     round_index = 0
@@ -40,26 +51,36 @@ def drive_round(runner, workload, *, capacity=512, max_num_seqs=3,
     engine = BatchEngine(runner, capacity, max_num_seqs, token_budget, chunked_prefill,
                          prefill_policy=prefill_policy, prefill_backfill=prefill_backfill,
                          prefill_token_limit=prefill_token_limit,
-                         decision_observer=decision_observer, admission_observer=admission_observer)
+                         clock_ns=clock, deadline_costs=deadline_costs,
+                         decision_observer=observe, admission_observer=admission_observer)
     runner.run_batch = capture
     try:
         while pending or active():
             now = clock()
             if start is None:
                 start = now
-            while pending and pending[0]['arrival_round'] <= round_index:
+            due = (now-start)/1e6 if wall else round_index
+            if pending and pending[0][key] > due and not active():
+                if not wall:
+                    raise ValueError('logical arrivals cannot advance without active work')
+                sleep((pending[0][key]-due)/1000)
+                continue
+            while pending and pending[0][key] <= due:
                 entry = pending.pop(0)
-                stamp = clock()
+                stamp = start + round(entry[key]*1e6) if wall else clock()
                 request = engine.submit(entry['prompt_ids'], entry['max_new_tokens'])
                 records[request.request_id] = dict(
                     name=entry['name'], request=request, inject_ns=stamp,
-                    commit_ns=[], finish_ns=None, arrival_round=entry['arrival_round'])
+                    commit_ns=[], finish_ns=None, arrival_round=round_index)
             captured.clear()
+            decisions.clear()
+            if path_events is not None:
+                path_events.clear()
             step_start = clock()
             outputs = engine.step()
             ended = clock()
             if not captured:
-                continue
+                raise RuntimeError('no forward progress with outstanding requests')
             step_start_batch, steps = captured[-1]
             for output in outputs:
                 rec = records[output.request_id]
@@ -68,6 +89,8 @@ def drive_round(runner, workload, *, capacity=512, max_num_seqs=3,
                 if output.finish_reason is not None:
                     rec['finish_ns'] = ended
             rounds.append(dict(
+                decision=decisions[-1] if decisions else None,
+                paths=dict(path_events or {}),
                 round=round_index, start_ms=(step_start-start)/1e6,
                 end_ms=(ended-start)/1e6, wall_ms=(ended-step_start)/1e6,
                 prefill_tokens=sum(len(step.input_ids) for step in steps if step.phase == 'prefill'),
@@ -99,6 +122,8 @@ def drive_round(runner, workload, *, capacity=512, max_num_seqs=3,
         requests[rec['name']] = dict(
             prompt_tokens=len(rec['request'].prompt_ids),
             output_tokens=len(times),
+            inject_ms=(rec['inject_ns']-start)/1e6,
+            delivery_ms=[(t-start)/1e6 for t in times],
             inject_round=rec['arrival_round'],
             first_token_ms=(times[0]-rec['inject_ns'])/1e6 if times else None,
             e2e_ms=(times[-1]-rec['inject_ns'])/1e6 if times else None,
@@ -114,7 +139,7 @@ def drive_round(runner, workload, *, capacity=512, max_num_seqs=3,
                      and len(rec['request'].output_ids) == rec['request'].max_new_tokens
                      for rec in records.values())
     return dict(
-        chunked_prefill=chunked_prefill, prefill_token_limit=prefill_token_limit,
+        prefill_policy=prefill_policy, chunked_prefill=chunked_prefill, prefill_token_limit=prefill_token_limit,
         capacity=capacity, max_num_seqs=max_num_seqs,
         token_budget=token_budget, elapsed_ms=elapsed_ms, forward_calls=len(rounds),
         mixed_rounds=sum(1 for row in rounds if row['prefill_tokens'] and row['decode_tokens']),
