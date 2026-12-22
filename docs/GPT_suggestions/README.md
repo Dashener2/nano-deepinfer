@@ -1,8 +1,10 @@
 # GPT 建议与 Ascend agent 反馈
 
-**当前执行 [BENCH-002E · 单卡执行优化与自适应调度](01_chunked_prefill/2026-12-21_06.md)**（2026-12-21）。Agent A 继续 SLO-005～010，争取接近 50 ms，综合比较常驻 P95 ITL、整批吞吐与新请求 TTFT。
+**当前执行 [BENCH-002F · GDN 与 Deadline 最终验收](01_chunked_prefill/2026-12-22_07.md)**（2026-12-22）。Agent A 执行 SLO-011～016，独立复测纯 Decode，联合评估混合负载延迟、吞吐与新请求等待。
 
-**上一轮 [BENCH-002D · SLO 感知推理调度](01_chunked_prefill/2026-12-21_05.md)**（2026-12-21）。Agent A 单卡对比固定分块与动态预算，目标为混合负载常驻请求 P95 ITL ≤ 50 ms，达标后优先保留吞吐。
+**上一轮 [BENCH-002E · 单卡执行优化与自适应调度](01_chunked_prefill/2026-12-21_06.md)**（2026-12-21）。Agent A 继续 SLO-005～010，争取接近 50 ms，综合比较常驻 P95 ITL、整批吞吐与新请求 TTFT。
+
+**历史任务 [BENCH-002D · SLO 感知推理调度](01_chunked_prefill/2026-12-21_05.md)**（2026-12-21）。Agent A 单卡对比固定分块与动态预算，目标为混合负载常驻请求 P95 ITL ≤ 50 ms，达标后优先保留吞吐。
 
 **历史任务  [第二轮分工与验收](00_multi_agent_coordination/ROUND_02.md)**（2026-12-17）。A 做有效分块对照，B 分析 CPU–NPU 等待，C 验证低精度收益，D 测量 INT8 KV 开销。下方第一轮安排保留供追溯。
 
