@@ -11,7 +11,7 @@ Nano-DeepInfer runs pretrained dense and mixture-of-experts models on Ascend NPU
 | Workload | Result | Comparison |
 | --- | --- | --- |
 | Qwen1.5-MoE-A2.7B · BF16 | **2.05–2.43×** output throughput across five short workloads | Optimized vs original two-NPU expert parallelism (EP). All 25 pairs produced identical sequences. |
-| Qwen3.5-0.8B · FP32 | **41.5% lower** resident p95 inter-token latency | Cap prefill at 64 tokens per step on a synthetic mixed workload. Total throughput fell 2.8%. |
+| Qwen3.5-0.8B · FP32 | **64.9% higher steady decode throughput** at concurrency 3. P95 inter-token latency fell from 76.99 to 46.71 ms. | Per-request vs batched GatedDeltaNet on one NPU. Batched decode stayed below 50 ms p95 in all five trials. |
 
 ## Expert parallelism
 
@@ -33,26 +33,34 @@ On a batch of four 64-token prompts generating eight tokens each, median through
 
 ![Latency, throughput and memory across scheduling, batching, KV formats and model precision](docs/assets/nano-performance.svg)
 
-Each panel is a separate experiment. Bars start at zero and scale to each column's maximum. Batch scaling uses medians of five runs. The other panels use three.
+**With three concurrent requests, steady decode rose from 39.13 to 64.51 tokens/s.** [GatedDeltaNet](minideepinfer/models/qwen3_5.py) stacks independent convolution histories and recurrent states, updates them in a batch and writes each state back to its request. The optional path requires one token per request and warm states throughout the batch. Cold states and longer chunks use the reference path.
+
+Each request had 8 input and 65 output tokens. The three-request rate counts 192 tokens between first and last delivery. Decode and mixed runs report five-trial medians. Percentage changes use the median of paired changes. The separate cache and precision tests use three runs each.
 
 | Experiment | Observation | Trade-off and scope |
 | --- | --- | --- |
-| [Chunked Prefill](docs/new_job/chunked_prefill/bench-002c/README.md) | Capping prefill at 64 tokens per step cut the resident request's p95 inter-token latency by **41.5%**, from 345.0 to 201.8 ms. | Synthetic mixed load. Total output fell from 27.80 to 27.03 tokens/s and new requests waited longer for their first token. |
+| [Batched GDN](docs/new_job/chunked_prefill/bench-002h/summary.json) | Steady decode throughput rose by **0.86%, 32.19% and 64.89%** at concurrency 1, 2 and 3. | Excludes prefill. At concurrency 3, the median paired reduction in p95 ITL was 39.40%. |
 | [INT8 KV cache](docs/new_job/public_benchmarks/bench-004b/README.md) | Per-head quantization reduced total cache storage by **53.5%**, from 68.02 to 31.64 MiB, at 2,048 input tokens. | One request, FP32 compute, forced continuation. Peak process allocation fell only 1.14%. Decode fell from 30.07 to 28.27 tokens/s. |
 | [Synchronous batching](docs/new_job/profiling_optimization/prof-002/README.md) | With 64 input and 65 output tokens per request, increasing the batch from 1 to 3 raised aggregate steady decode from 29.82 to 52.50 tokens/s. | Per-request p95 inter-token latency rose from 33.68 to 57.62 ms. |
 | [Model precision](docs/new_job/profiling_optimization/prof-004/README.md) | BF16 and FP16 each reduced peak process allocation by about 48.5% for one request with 128 input and 65 output tokens. | First-series FP32, BF16 and FP16 decode rates were 30.96, 26.58 and 25.81 tokens/s. Each dtype ran in its own process without interleaving. |
 
 ## How much prefill fits in a step?
 
-Two 96-token prompts arrive while one request is decoding. The step has a budget of 128 tokens. The [per-step records](docs/new_job/chunked_prefill/bench-002c/results/2026-12-17/formal-groups3-candidate.json) show how each policy spends that budget.
+**FIFO remains the default.** [BENCH-002H](docs/new_job/chunked_prefill/bench-002h/) starts with one resident request (8 in, 40 out) and adds two requests (96 in, 8 out each) at steps 2, 12 and 22. Each step allows 128 tokens and up to three requests. G0 runs GDN per request and G1 enables batching. FIFO can chunk prompts to fill the remaining budget. OFF disables chunking. Deadline uses recent delivery times and measured step costs to size each prompt chunk.
 
-| Policy | Decode | Prompt A | Prompt B | Resident p95 ITL |
+| Configuration | Resident p95 ITL | Total tokens/s | Median arrival TTFT | Arrivals meeting both targets |
 | --- | ---: | ---: | ---: | ---: |
-| Whole prompts | 1 | 96 | waits | 274.4 ms |
-| Chunked, fill remaining budget | 1 | 96 | 31 | 345.0 ms |
-| Chunked, cap prefill at 64 | 1 | 64 | waits | 201.8 ms |
+| G0 · FIFO | 532.03 ms | 18.65 | 0.69 s | 30/30 |
+| G1 · FIFO | 531.23 ms | 21.38 | 0.69 s | 30/30 |
+| G1 · OFF | 420.57 ms | 21.59 | 0.62 s | 30/30 |
+| G1 · cap16 | 133.81 ms | 16.92 | 1.50 s | 25/30 |
+| G1 · Deadline | **49.88 ms** | 13.64 | 3.81 s | **0/30** |
 
-Inter-token latency (ITL) measures the time between deliveries. The p95 column covers the resident request's full generation. Capping prefill reduced stalls but raised time to first token (TTFT) for the first A request from 347.4 to 393.5 ms. The cap is optional and applies to FIFO with chunking enabled.
+Each trial uses 39 resident intervals for p95. Throughput includes the time to drain all 88 outputs. The 30 arrivals across five trials must each meet both targets for a hit, time to first token (TTFT) ≤ 2 s and end-to-end latency ≤ 10 s.
+
+**Who waits longer?** Against G0 FIFO, G1 Deadline cut resident p95 by 90.61% and total throughput by 26.82% in paired comparisons. Only three of five trials met the 50 ms resident target. Just 32 of 576 incoming prompt tokens were processed before the resident finished (median). Both intervals above 50 ms in each trial coincided with cold GDN fallback at steps 2 and 6. No new request met both targets, so goodput was zero. Wall-clock and stress tests covered G0 only.
+
+[Step traces](docs/new_job/chunked_prefill/bench-002h/formal.jsonl.gz) · [Seven scenarios](docs/new_job/chunked_prefill/bench-002h/summary.json) · [Run protocol](docs/GPT_suggestions/01_chunked_prefill/2026-12-22_09.md) · [Earlier cap64 study](docs/new_job/chunked_prefill/bench-002c/README.md)
 
 ### Replay with Azure arrival traces
 
@@ -120,9 +128,12 @@ export QWEN15_EP_GMM=1
 
 ### Offline checks
 
-Run from the root of a full clone. Generating the two overview figures requires only the Python standard library. Precision checks also verify source hashes against historical Git commits.
+[CPU regression](docs/GPT_suggestions/01_chunked_prefill/bench-002h-cpu/README.md) ran 410 tests with two optional skips and no failures or errors. The verifier replays 198 records including warmups and checks the archived summary without an NPU.
+
+Run from the root of a full clone. Generating the overview figures requires only the Python standard library. Precision checks also verify source hashes against historical Git commits.
 
 ```bash
+python -B -m benchmarks.verify_002h --revision 0d5e3aefc1dafb62aa50499574355c26bd43b95e
 python scripts/render_nano_overview.py
 python -m unittest tests.test_prof_precision_report
 ```

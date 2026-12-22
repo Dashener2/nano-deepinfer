@@ -11,7 +11,7 @@ Nano-DeepInfer 参照 [DeepInfer](https://github.com/deepseek-ai/DeepInfer) 的�
 | 实验 | 结果 | 对照条件 |
 | --- | --- | --- |
 | Qwen1.5-MoE-A2.7B · BF16 | 五种短负载的输出吞吐达到原来的 **2.05～2.43 倍** | 同两张 NPU 上对比优化前后的专家并行（EP）实现，25 对实验的生成序列全部一致。 |
-| Qwen3.5-0.8B · FP32 | 常驻请求的 P95 Token 间隔（ITL）**缩短 41.5%** | 合成混合负载下，每轮 Prefill 上限设为 64 个 Token，总吞吐下降 2.8%。 |
+| Qwen3.5-0.8B · FP32 | 三并发纯 Decode 吞吐**提升 64.9%**，P95 ITL 从 76.99 降至 46.71 ms | 同一张 NPU 上比较逐请求和批量 GatedDeltaNet。五对交替实验，批量路径 5/5 次 P95 低于 50 ms。 |
 
 ## 双卡专家并行
 
@@ -33,26 +33,34 @@ Nano-DeepInfer 参照 [DeepInfer](https://github.com/deepseek-ai/DeepInfer) 的�
 
 ![调度、批量、缓存格式及计算精度的延迟、吞吐与内存对照](docs/assets/nano-performance.svg)
 
-每组使用独立的实验条件。图中每列从零起算，按该列最大值缩放。批量实验取 5 次中位数，其他三组取 3 次。
+**三条请求同时生成时，吞吐从 39.13 提升至 64.51 tok/s。** [GatedDeltaNet](minideepinfer/models/qwen3_5.py) 将每条请求独立持有的卷积历史和递推状态堆叠更新，再按请求写回。开启批量路径后，只有每条输入均为单 Token 且状态齐全时才会命中。冷启动或长块回退到逐请求计算。
+
+每条请求输入 8、输出 65 个 Token。稳态吞吐按首末交付之间的 192 个新增 Token 计算。图中纯 Decode 与混合负载各取五次中位数，百分比先逐对计算再取中位数。缓存和精度为独立实验，各取三次中位数。
 
 | 实验 | 主要结果 | 代价与适用范围 |
 | --- | --- | --- |
-| [Chunked Prefill 上限](docs/new_job/chunked_prefill/bench-002c/README.md) | 每轮 Prefill 上限设为 64，常驻请求的 P95 token 间隔从 345.0 降至 201.8 ms，**缩短 41.5%** | 合成混合负载，三次中位数。总吞吐从 27.80 降至 27.03 tok/s，新请求首 token 更晚 |
+| [GDN 批量执行](docs/new_job/chunked_prefill/bench-002h/summary.json) | 并发 1、2、3 时稳态吞吐分别提升 **0.86%、32.19%、64.89%** | 纯 Decode 排除 Prefill。三并发 P95 ITL 配对降幅为 39.40%。 |
 | [INT8 KV 缓存](docs/new_job/public_benchmarks/bench-004b/README.md) | 2048 token、并发 1，按头量化使总缓存从 68.02 降至 31.64 MiB，**节省 53.5%** | FP32 计算、固定后续输入。进程峰值 allocated 仅降 1.14%，Decode 从 30.07 降至 28.27 tok/s |
 | [同步批处理](docs/new_job/profiling_optimization/prof-002/README.md) | 输入 64、输出 65，批量从 1 增到 3，稳态总吞吐从 29.82 增到 52.50 tok/s | 单请求 P95 token 间隔由 33.68 增至 57.62 ms |
 | [低精度推理](docs/new_job/profiling_optimization/prof-004/README.md) | 单请求输入 128、输出 65，BF16 和 FP16 的进程峰值 allocated 均比 FP32 低约 48.5% | 首批稳态吞吐 FP32 / BF16 / FP16 分别为 30.96 / 26.58 / 25.81 tok/s。各精度分进程测量，未逐次交替 |
 
 ## 每轮应该给 Prefill 多少预算？
 
-固定每轮总预算 128。一个请求正在逐 token 生成，此时同时加入两个长度为 96 的提示词 A、B。[逐轮记录](docs/new_job/chunked_prefill/bench-002c/results/2026-12-17/formal-groups3-candidate.json)显示，分块策略改变了在这一轮等待计算完成的时间。
+**保留 FIFO 为默认策略。** [BENCH-002H](docs/new_job/chunked_prefill/bench-002h/) 固定一条常驻请求（8 输入、40 输出），在第 2、12、22 轮各注入两条新请求（96 输入、8 输出）。每轮预算 128，最多并发 3。G0 逐请求执行 GDN，G1 开启批量路径。FIFO 允许分块用完剩余预算，OFF 关闭分块。Deadline 依据最近交付时间和已完成轮次的成本选择可容纳的提示块。
 
-| 同一轮的工作 | Decode | A 的 Prefill | B 的 Prefill | 常驻请求 P95 ITL |
+| 配置 | 常驻 P95 ITL | 整批吞吐 tok/s | 新请求 TTFT 中位数 | 新请求达标 |
 | --- | ---: | ---: | ---: | ---: |
-| 整段准入 | 1 | 96 | 等待 | 274.4 ms |
-| 分块，使用剩余预算 | 1 | 96 | 31 | 345.0 ms |
-| 分块，Prefill 上限 64 | 1 | 64 | 等待 | 201.8 ms |
+| G0 · FIFO | 532.03 ms | 18.65 | 0.69 s | 30/30 |
+| G1 · FIFO | 531.23 ms | 21.38 | 0.69 s | 30/30 |
+| G1 · OFF | 420.57 ms | 21.59 | 0.62 s | 30/30 |
+| G1 · cap16 | 133.81 ms | 16.92 | 1.50 s | 25/30 |
+| G1 · Deadline | **49.88 ms** | 13.64 | 3.81 s | **0/30** |
 
-ITL 是相邻两次 token 交付之间的时间，表中 P95 取整段生成的间隔分布。限制每轮 Prefill 可以减少已有请求的停顿，但首组 A 的首 token 延迟（TTFT）从 347.4 增至 393.5 ms。这个上限适合作为延迟敏感场景的候选配置，尚未设为通用默认值。
+每次用 39 个交付间隔算常驻请求 P95，整批吞吐计入排空全部 88 个输出的时间。五次共 30 个新请求，达标要求首 Token 延迟（TTFT）≤ 2 秒且端到端耗时 ≤ 10 秒。
+
+**谁承担了等待时间？** 相对 G0 FIFO，G1 Deadline 的常驻 P95 配对下降 90.61%，整批吞吐下降 26.82%。只有 3/5 次 P95 ≤ 50 ms。常驻请求结束前，576 个新增提示 Token 中仅处理了 32 个（中位数）。每次运行的两个超 50 ms 间隔都对应第 2、6 轮的 GDN 冷状态回退。新请求均未达标，达标吞吐为零。固定墙钟与持续注入只测 G0，不能外推 G1 的表现。
+
+[逐轮数据](docs/new_job/chunked_prefill/bench-002h/formal.jsonl.gz) · [七场景汇总](docs/new_job/chunked_prefill/bench-002h/summary.json) · [复测协议](docs/GPT_suggestions/01_chunked_prefill/2026-12-22_09.md) · [早期 cap64 对照](docs/new_job/chunked_prefill/bench-002c/README.md)
 
 ### 用公开到达轨迹复核调度行为
 
@@ -120,9 +128,12 @@ export QWEN15_EP_GMM=1
 
 ### 离线复核
 
+[CPU 回归](docs/GPT_suggestions/01_chunked_prefill/bench-002h-cpu/README.md)共 410 项，零失败、零错误，跳过 2 项可选测试。复算器无需 NPU，读取含预热的 198 条记录并核对归档汇总。
+
 使用完整 Git 历史克隆，在仓库根目录运行。图表脚本只依赖 Python 标准库，精度报告还会核对历史提交中的源码哈希。
 
 ```bash
+python -B -m benchmarks.verify_002h --revision 0d5e3aefc1dafb62aa50499574355c26bd43b95e
 python scripts/render_nano_overview.py
 python -m unittest tests.test_prof_precision_report
 ```

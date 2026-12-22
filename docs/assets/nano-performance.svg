@@ -1,111 +1,137 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="660" viewBox="0 0 1080 660" role="img" aria-label="Latency, throughput and memory trade-offs on Qwen3.5-0.8B">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="974" viewBox="0 0 1080 974" role="img" aria-label="Qwen3.5 decode throughput, resident latency and new request service">
 <rect width="100%" height="100%" rx="16" fill="#f3f7fa"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="28" y="40" font-size="25" font-weight="700" text-anchor="start" fill="#132d42">Qwen3.5-0.8B   /   Ascend 910C</text>
-<text x="1050" y="38" font-size="16" font-weight="700" text-anchor="end" fill="#486079">MEDIANS   ·   SEPARATE EXPERIMENTS</text>
-<rect x="28" y="65" width="500" height="265" rx="10" fill="white"/>
-<text x="46" y="98" font-size="23" font-weight="700" text-anchor="start" fill="#132d42">01   Prefill scheduling</text>
-<text x="46" y="126" font-size="17" font-weight="400" text-anchor="start" fill="#486079">Resident Decode + 3 prompt pairs  ·  budget 128</text>
-<text x="46" y="204" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">Whole</text>
-<text x="46" y="253" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">Chunked</text>
-<text x="46" y="302" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">Cap 64</text>
-<text x="174" y="164" font-size="16" font-weight="700" text-anchor="start" fill="#007b70">P95 ITL · ms</text>
-<rect x="174" y="184" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="174" y="184" width="65.22" height="22" rx="3" fill="#007b70"/>
-<text x="330" y="202" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">274.4</text>
-<rect x="174" y="233" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="174" y="233" width="82.0" height="22" rx="3" fill="#007b70"/>
-<text x="330" y="251" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">345.0</text>
-<rect x="174" y="282" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="174" y="282" width="47.97" height="22" rx="3" fill="#007b70"/>
-<text x="330" y="300" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">201.8</text>
-<text x="347" y="164" font-size="16" font-weight="700" text-anchor="start" fill="#365fb5">Total · tok/s</text>
-<rect x="347" y="184" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="347" y="184" width="82.0" height="22" rx="3" fill="#365fb5"/>
-<text x="503" y="202" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">27.93</text>
-<rect x="347" y="233" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="347" y="233" width="81.61" height="22" rx="3" fill="#365fb5"/>
-<text x="503" y="251" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">27.80</text>
-<rect x="347" y="282" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="347" y="282" width="79.36" height="22" rx="3" fill="#365fb5"/>
-<text x="503" y="300" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">27.03</text>
-<rect x="552" y="65" width="500" height="265" rx="10" fill="white"/>
-<text x="570" y="98" font-size="23" font-weight="700" text-anchor="start" fill="#132d42">02   Batch scaling</text>
-<text x="570" y="126" font-size="17" font-weight="400" text-anchor="start" fill="#486079">FP32  ·  64 in / 65 out per request</text>
-<text x="570" y="204" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">Batch 1</text>
-<text x="570" y="253" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">Batch 2</text>
-<text x="570" y="302" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">Batch 3</text>
-<text x="698" y="164" font-size="16" font-weight="700" text-anchor="start" fill="#007b70">P95 ITL · ms</text>
-<rect x="698" y="184" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="698" y="184" width="47.92" height="22" rx="3" fill="#007b70"/>
-<text x="854" y="202" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">33.68</text>
-<rect x="698" y="233" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="698" y="233" width="64.62" height="22" rx="3" fill="#007b70"/>
-<text x="854" y="251" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">45.41</text>
-<rect x="698" y="282" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="698" y="282" width="82.0" height="22" rx="3" fill="#007b70"/>
-<text x="854" y="300" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">57.62</text>
-<text x="871" y="164" font-size="16" font-weight="700" text-anchor="start" fill="#365fb5">Decode · tok/s</text>
-<rect x="871" y="184" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="871" y="184" width="46.58" height="22" rx="3" fill="#365fb5"/>
-<text x="1027" y="202" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">29.82</text>
-<rect x="871" y="233" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="871" y="233" width="69.25" height="22" rx="3" fill="#365fb5"/>
-<text x="1027" y="251" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">44.34</text>
-<rect x="871" y="282" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="871" y="282" width="82.0" height="22" rx="3" fill="#365fb5"/>
-<text x="1027" y="300" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">52.50</text>
-<rect x="28" y="346" width="500" height="265" rx="10" fill="white"/>
-<text x="46" y="379" font-size="23" font-weight="700" text-anchor="start" fill="#132d42">03   KV format</text>
-<text x="46" y="407" font-size="17" font-weight="400" text-anchor="start" fill="#486079">FP32 compute  ·  2048 in / 32 forced steps</text>
-<text x="46" y="485" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">FP32</text>
-<text x="46" y="534" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">INT8 head</text>
-<text x="46" y="583" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">INT8 g32</text>
-<text x="174" y="445" font-size="16" font-weight="700" text-anchor="start" fill="#007b70">Cache · MiB</text>
-<rect x="174" y="465" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="174" y="465" width="82.0" height="22" rx="3" fill="#007b70"/>
-<text x="330" y="483" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">68.02</text>
-<rect x="174" y="514" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="174" y="514" width="38.15" height="22" rx="3" fill="#007b70"/>
-<text x="330" y="532" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">31.64</text>
-<rect x="174" y="563" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="174" y="563" width="39.76" height="22" rx="3" fill="#007b70"/>
-<text x="330" y="581" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">32.98</text>
-<text x="347" y="445" font-size="16" font-weight="700" text-anchor="start" fill="#365fb5">Decode · tok/s</text>
-<rect x="347" y="465" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="347" y="465" width="82.0" height="22" rx="3" fill="#365fb5"/>
-<text x="503" y="483" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">30.07</text>
-<rect x="347" y="514" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="347" y="514" width="77.09" height="22" rx="3" fill="#365fb5"/>
-<text x="503" y="532" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">28.27</text>
-<rect x="347" y="563" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="347" y="563" width="76.41" height="22" rx="3" fill="#365fb5"/>
-<text x="503" y="581" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">28.02</text>
-<rect x="552" y="346" width="500" height="265" rx="10" fill="white"/>
-<text x="570" y="379" font-size="23" font-weight="700" text-anchor="start" fill="#132d42">04   Model precision</text>
-<text x="570" y="407" font-size="17" font-weight="400" text-anchor="start" fill="#486079">Single request  ·  128 in / 65 out  ·  first series</text>
-<text x="570" y="485" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">FP32</text>
-<text x="570" y="534" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">BF16</text>
-<text x="570" y="583" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">FP16</text>
-<text x="698" y="445" font-size="16" font-weight="700" text-anchor="start" fill="#007b70">Peak alloc. · MiB</text>
-<rect x="698" y="465" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="698" y="465" width="82.0" height="22" rx="3" fill="#007b70"/>
-<text x="854" y="483" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">3042.7</text>
-<rect x="698" y="514" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="698" y="514" width="42.23" height="22" rx="3" fill="#007b70"/>
-<text x="854" y="532" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">1567.0</text>
-<rect x="698" y="563" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="698" y="563" width="42.23" height="22" rx="3" fill="#007b70"/>
-<text x="854" y="581" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">1567.0</text>
-<text x="871" y="445" font-size="16" font-weight="700" text-anchor="start" fill="#365fb5">Decode · tok/s</text>
-<rect x="871" y="465" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="871" y="465" width="82.0" height="22" rx="3" fill="#365fb5"/>
-<text x="1027" y="483" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">30.96</text>
-<rect x="871" y="514" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="871" y="514" width="70.4" height="22" rx="3" fill="#365fb5"/>
-<text x="1027" y="532" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">26.58</text>
-<rect x="871" y="563" width="82" height="22" rx="3" fill="#eaf0f5"/>
-<rect x="871" y="563" width="68.35" height="22" rx="3" fill="#365fb5"/>
-<text x="1027" y="581" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">25.81</text>
-<text x="28" y="642" font-size="17" font-weight="400" text-anchor="start" fill="#486079">Each column starts at zero and scales to its own maximum.  Batch scaling: 5 runs per row.  Others: 3.</text>
+<text x="1050" y="38" font-size="16" font-weight="700" text-anchor="end" fill="#486079">BENCH-002H   ·   FP32   ·   FIVE PAIRS</text>
+<rect x="28" y="65" width="500" height="244" rx="10" fill="white"/>
+<text x="46" y="100" font-size="22" font-weight="700" text-anchor="start" fill="#132d42">Steady decode throughput</text>
+<text x="506" y="100" font-size="18" font-weight="700" text-anchor="end" fill="#486079">tok/s</text>
+<text x="46" y="130" font-size="16" font-weight="400" text-anchor="start" fill="#486079">Concurrent requests</text>
+<rect x="286" y="117" width="12" height="12" rx="2" fill="#365fb5"/>
+<text x="304" y="130" font-size="16" font-weight="700" text-anchor="start" fill="#365fb5">Original</text>
+<rect x="396" y="117" width="12" height="12" rx="2" fill="#007b70"/>
+<text x="414" y="130" font-size="16" font-weight="700" text-anchor="start" fill="#007b70">Batched</text>
+<text x="58" y="172" font-size="20" font-weight="700" text-anchor="start" fill="#132d42">1</text>
+<rect x="93" y="148" width="110.14" height="13" rx="3" fill="#365fb5"/>
+<text x="212.14" y="161" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">21.93</text>
+<rect x="93" y="168" width="111.09" height="13" rx="3" fill="#007b70"/>
+<text x="213.09" y="181" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">22.12</text>
+<text x="58" y="223" font-size="20" font-weight="700" text-anchor="start" fill="#132d42">2</text>
+<rect x="93" y="199" width="165.05" height="13" rx="3" fill="#365fb5"/>
+<text x="267.05" y="212" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">32.86</text>
+<rect x="93" y="219" width="218.63" height="13" rx="3" fill="#007b70"/>
+<text x="320.63" y="232" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">43.53</text>
+<text x="58" y="274" font-size="20" font-weight="700" text-anchor="start" fill="#132d42">3</text>
+<rect x="93" y="250" width="196.55" height="13" rx="3" fill="#365fb5"/>
+<text x="298.55" y="263" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">39.13</text>
+<rect x="93" y="270" width="324.0" height="13" rx="3" fill="#007b70"/>
+<text x="426.0" y="283" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">64.51</text>
+<rect x="552" y="65" width="500" height="244" rx="10" fill="white"/>
+<text x="570" y="100" font-size="22" font-weight="700" text-anchor="start" fill="#132d42">Decode P95 inter-token latency</text>
+<text x="1030" y="100" font-size="18" font-weight="700" text-anchor="end" fill="#486079">ms</text>
+<text x="570" y="130" font-size="16" font-weight="400" text-anchor="start" fill="#486079">Concurrent requests</text>
+<rect x="810" y="117" width="12" height="12" rx="2" fill="#365fb5"/>
+<text x="828" y="130" font-size="16" font-weight="700" text-anchor="start" fill="#365fb5">Original</text>
+<rect x="920" y="117" width="12" height="12" rx="2" fill="#007b70"/>
+<text x="938" y="130" font-size="16" font-weight="700" text-anchor="start" fill="#007b70">Batched</text>
+<text x="582" y="172" font-size="20" font-weight="700" text-anchor="start" fill="#132d42">1</text>
+<rect x="617" y="148" width="193.53" height="13" rx="3" fill="#365fb5"/>
+<text x="819.53" y="161" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">45.99</text>
+<rect x="617" y="168" width="192.36" height="13" rx="3" fill="#007b70"/>
+<text x="818.36" y="181" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">45.71</text>
+<text x="582" y="223" font-size="20" font-weight="700" text-anchor="start" fill="#132d42">2</text>
+<rect x="617" y="199" width="257.09" height="13" rx="3" fill="#365fb5"/>
+<text x="883.0899999999999" y="212" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">61.09</text>
+<rect x="617" y="219" width="194.54" height="13" rx="3" fill="#007b70"/>
+<text x="820.54" y="232" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">46.23</text>
+<text x="582" y="274" font-size="20" font-weight="700" text-anchor="start" fill="#132d42">3</text>
+<rect x="617" y="250" width="324.0" height="13" rx="3" fill="#365fb5"/>
+<text x="950.0" y="263" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">76.99</text>
+<rect x="617" y="270" width="196.6" height="13" rx="3" fill="#007b70"/>
+<text x="822.6" y="283" font-size="16" font-weight="700" text-anchor="start" fill="#132d42">46.71</text>
+<rect x="28" y="327" width="1024" height="321" rx="10" fill="white"/>
+<text x="48" y="364" font-size="23" font-weight="700" text-anchor="start" fill="#132d42">Mixed workload   /   One resident request and six arrivals</text>
+<text x="48" y="395" font-size="18" font-weight="400" text-anchor="start" fill="#486079">Five trials per policy. New requests must meet both TTFT ≤ 2 s and end-to-end time ≤ 10 s.</text>
+<text x="48" y="434" font-size="17" font-weight="700" text-anchor="start" fill="#486079">Policy</text>
+<text x="295" y="434" font-size="17" font-weight="700" text-anchor="start" fill="#486079">Resident P95</text>
+<text x="500" y="434" font-size="17" font-weight="700" text-anchor="start" fill="#486079">Total output</text>
+<text x="690" y="434" font-size="17" font-weight="700" text-anchor="start" fill="#486079">Median TTFT</text>
+<text x="885" y="434" font-size="17" font-weight="700" text-anchor="start" fill="#486079">New SLO hits</text>
+<rect x="40" y="447" width="1000" height="40" rx="5" fill="#edf3f8"/>
+<text x="48" y="475" font-size="19" font-weight="700" text-anchor="start" fill="#132d42">Original · FIFO</text>
+<text x="295" y="475" font-size="19" font-weight="700" text-anchor="start" fill="#007b70">532.03 ms</text>
+<text x="500" y="475" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">18.65 tok/s</text>
+<text x="690" y="475" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">0.69 s</text>
+<text x="885" y="475" font-size="19" font-weight="700" text-anchor="start" fill="#007b70">30 / 30</text>
+<rect x="40" y="493" width="1000" height="40" rx="5" fill="#edf3f8"/>
+<text x="48" y="521" font-size="19" font-weight="700" text-anchor="start" fill="#132d42">Batched · FIFO</text>
+<text x="295" y="521" font-size="19" font-weight="700" text-anchor="start" fill="#007b70">531.23 ms</text>
+<text x="500" y="521" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">21.38 tok/s</text>
+<text x="690" y="521" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">0.69 s</text>
+<text x="885" y="521" font-size="19" font-weight="700" text-anchor="start" fill="#007b70">30 / 30</text>
+<rect x="40" y="539" width="1000" height="40" rx="5" fill="#edf3f8"/>
+<text x="48" y="567" font-size="19" font-weight="700" text-anchor="start" fill="#132d42">Batched · Cap 16</text>
+<text x="295" y="567" font-size="19" font-weight="700" text-anchor="start" fill="#007b70">133.81 ms</text>
+<text x="500" y="567" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">16.92 tok/s</text>
+<text x="690" y="567" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">1.50 s</text>
+<text x="885" y="567" font-size="19" font-weight="700" text-anchor="start" fill="#007b70">25 / 30</text>
+<rect x="40" y="585" width="1000" height="40" rx="5" fill="#fdf0e4"/>
+<text x="48" y="613" font-size="19" font-weight="700" text-anchor="start" fill="#132d42">Batched · Deadline</text>
+<text x="295" y="613" font-size="19" font-weight="700" text-anchor="start" fill="#007b70">49.88 ms</text>
+<text x="500" y="613" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">13.64 tok/s</text>
+<text x="690" y="613" font-size="19" font-weight="400" text-anchor="start" fill="#132d42">3.81 s</text>
+<text x="885" y="613" font-size="19" font-weight="700" text-anchor="start" fill="#a03b09">0 / 30</text>
+<rect x="28" y="666" width="500" height="265" rx="10" fill="white"/>
+<text x="46" y="699" font-size="23" font-weight="700" text-anchor="start" fill="#132d42">KV format</text>
+<text x="46" y="727" font-size="17" font-weight="400" text-anchor="start" fill="#486079">FP32 compute  ·  2048 in / 32 forced steps</text>
+<text x="46" y="805" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">FP32</text>
+<text x="46" y="854" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">INT8 head</text>
+<text x="46" y="903" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">INT8 g32</text>
+<text x="174" y="765" font-size="16" font-weight="700" text-anchor="start" fill="#007b70">Cache · MiB</text>
+<rect x="174" y="785" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="174" y="785" width="82.0" height="22" rx="3" fill="#007b70"/>
+<text x="330" y="803" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">68.02</text>
+<rect x="174" y="834" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="174" y="834" width="38.15" height="22" rx="3" fill="#007b70"/>
+<text x="330" y="852" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">31.64</text>
+<rect x="174" y="883" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="174" y="883" width="39.76" height="22" rx="3" fill="#007b70"/>
+<text x="330" y="901" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">32.98</text>
+<text x="347" y="765" font-size="16" font-weight="700" text-anchor="start" fill="#365fb5">Decode · tok/s</text>
+<rect x="347" y="785" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="347" y="785" width="82.0" height="22" rx="3" fill="#365fb5"/>
+<text x="503" y="803" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">30.07</text>
+<rect x="347" y="834" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="347" y="834" width="77.09" height="22" rx="3" fill="#365fb5"/>
+<text x="503" y="852" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">28.27</text>
+<rect x="347" y="883" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="347" y="883" width="76.41" height="22" rx="3" fill="#365fb5"/>
+<text x="503" y="901" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">28.02</text>
+<rect x="552" y="666" width="500" height="265" rx="10" fill="white"/>
+<text x="570" y="699" font-size="23" font-weight="700" text-anchor="start" fill="#132d42">Model precision</text>
+<text x="570" y="727" font-size="17" font-weight="400" text-anchor="start" fill="#486079">Single request  ·  128 in / 65 out  ·  first series</text>
+<text x="570" y="805" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">FP32</text>
+<text x="570" y="854" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">BF16</text>
+<text x="570" y="903" font-size="18" font-weight="700" text-anchor="start" fill="#132d42">FP16</text>
+<text x="698" y="765" font-size="16" font-weight="700" text-anchor="start" fill="#007b70">Peak alloc. · MiB</text>
+<rect x="698" y="785" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="698" y="785" width="82.0" height="22" rx="3" fill="#007b70"/>
+<text x="854" y="803" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">3042.7</text>
+<rect x="698" y="834" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="698" y="834" width="42.23" height="22" rx="3" fill="#007b70"/>
+<text x="854" y="852" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">1567.0</text>
+<rect x="698" y="883" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="698" y="883" width="42.23" height="22" rx="3" fill="#007b70"/>
+<text x="854" y="901" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">1567.0</text>
+<text x="871" y="765" font-size="16" font-weight="700" text-anchor="start" fill="#365fb5">Decode · tok/s</text>
+<rect x="871" y="785" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="871" y="785" width="82.0" height="22" rx="3" fill="#365fb5"/>
+<text x="1027" y="803" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">30.96</text>
+<rect x="871" y="834" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="871" y="834" width="70.4" height="22" rx="3" fill="#365fb5"/>
+<text x="1027" y="852" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">26.58</text>
+<rect x="871" y="883" width="82" height="22" rx="3" fill="#eaf0f5"/>
+<rect x="871" y="883" width="68.35" height="22" rx="3" fill="#365fb5"/>
+<text x="1027" y="901" font-size="18" font-weight="700" text-anchor="end" fill="#132d42">25.81</text>
+<text x="28" y="958" font-size="17" font-weight="400" text-anchor="start" fill="#486079">Separate cache and precision tests use three runs. All bars start at zero and scale to their metric maximum.</text>
 </g></svg>
