@@ -1,8 +1,12 @@
 # GPT 建议与 Ascend agent 反馈
 
-**当前执行 [BENCH-002G · 最终修复与可复核验收](01_chunked_prefill/2026-12-22_08.md)**（2026-12-22）。Agent A 执行 SLO-017～021，先运行[独立 CPU 检查](01_chunked_prefill/check_002g_drain.py)，再修复调度与计时、补齐联合实验及完整回归。
+**当前执行 [量化选型第一轮 · QUANT-001～004](07_quantization/2026-12-22_01.md)**（2026-12-22）。Agent A 单设备探测原生算子，统计 Qwen3.5-0.8B 逐层热点，对照 BF16、W8A16、动态 W8A8，复核数值与完整路径耗时后再决定是否适配。
 
-**上一轮 [BENCH-002F · GDN 与 Deadline 最终验收](01_chunked_prefill/2026-12-22_07.md)**（2026-12-22）。Agent A 执行 SLO-011～016，独立复测纯 Decode，联合评估混合负载延迟、吞吐与新请求等待。
+**上一轮 [BENCH-002H · 最终验收结果](../new_job/chunked_prefill/bench-002h/summary.json)**（2026-12-22）。纯 Decode、混合调度与压力实验已归档。
+
+**历史任务 [BENCH-002G · 最终修复与可复核验收](01_chunked_prefill/2026-12-22_08.md)**（2026-12-22）。Agent A 执行 SLO-017～021，先运行[独立 CPU 检查](01_chunked_prefill/check_002g_drain.py)，再修复调度与计时、补齐联合实验及完整回归。
+
+**历史任务 [BENCH-002F · GDN 与 Deadline 最终验收](01_chunked_prefill/2026-12-22_07.md)**（2026-12-22）。Agent A 执行 SLO-011～016，独立复测纯 Decode，联合评估混合负载延迟、吞吐与新请求等待。
 
 **历史任务 [BENCH-002E · 单卡执行优化与自适应调度](01_chunked_prefill/2026-12-21_06.md)**（2026-12-21）。Agent A 继续 SLO-005～010，争取接近 50 ms，综合比较常驻 P95 ITL、整批吞吐与新请求 TTFT。
 
