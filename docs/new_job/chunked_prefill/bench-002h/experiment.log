@@ -1,0 +1,285 @@
+revision=0d5e3aefc1dafb62aa50499574355c26bd43b95e model=/workspace/round10_models/Qwen3.5-0.8B device=npu:1
+test_initial_prompt (__main__.DrainTests.test_initial_prompt) ... ok
+test_static_cap_still_applies (__main__.DrainTests.test_static_cap_still_applies) ... ok
+test_tail_after_last_decode (__main__.DrainTests.test_tail_after_last_decode) ... ok
+test_two_prompts_use_remaining_budget (__main__.DrainTests.test_two_prompts_use_remaining_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+can not use command: npu-smi info
+/workspace/deepinfer/nano-final-integration/minideepinfer/tensor_cache.py:30: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:340.)
+  self.values = torch.empty_like(self.keys)
+pure1 -2 0 G0 OFF 3478.18
+pure1 -2 1 G1 OFF 2982.67
+pure1 -1 0 G1 OFF 2987.56
+pure1 -1 1 G0 OFF 3004.26
+pure1 0 0 G0 OFF 3047.23
+pure1 0 1 G1 OFF 2979.68
+pure1 1 0 G1 OFF 2972.55
+pure1 1 1 G0 OFF 2997.94
+pure1 2 0 G0 OFF 2992.15
+pure1 2 1 G1 OFF 2968.63
+pure1 3 0 G1 OFF 2966.38
+pure1 3 1 G0 OFF 2986.99
+pure1 4 0 G0 OFF 2983.43
+pure1 4 1 G1 OFF 2965.01
+pure2 -2 0 G0 OFF 4072.3
+pure2 -2 1 G1 OFF 3046.44
+pure2 -1 0 G1 OFF 3054.05
+pure2 -1 1 G0 OFF 4109.93
+pure2 0 0 G0 OFF 4173.49
+pure2 0 1 G1 OFF 3047.33
+pure2 1 0 G1 OFF 3043.62
+pure2 1 1 G0 OFF 3986.37
+pure2 2 0 G0 OFF 3997.86
+pure2 2 1 G1 OFF 3055.98
+pure2 3 0 G1 OFF 3054.81
+pure2 3 1 G0 OFF 4010.16
+pure2 4 0 G0 OFF 4010.89
+pure2 4 1 G1 OFF 3063.95
+pure3 -2 0 G0 OFF 5132.34
+pure3 -2 1 G1 OFF 3144.57
+pure3 -1 0 G1 OFF 3141.69
+pure3 -1 1 G0 OFF 5075.79
+pure3 0 0 G0 OFF 5034.81
+pure3 0 1 G1 OFF 3129.36
+pure3 1 0 G1 OFF 3134.68
+pure3 1 1 G0 OFF 5072.81
+pure3 2 0 G0 OFF 5088.73
+pure3 2 1 G1 OFF 3149.17
+pure3 3 0 G1 OFF 3141.5
+pure3 3 1 G0 OFF 5042.18
+pure3 4 0 G0 OFF 5063.26
+pure3 4 1 G1 OFF 3126.38
+calibration -1 0 G1 Deadline 5878.77
+calibration -1 1 G0 OFF 4750.41
+calibration -1 2 G0 FIFO 4855.57
+calibration -1 3 G0 cap1 28533.33
+calibration -1 4 G0 cap2 16300.03
+calibration -1 5 G0 cap4 9922.08
+calibration -1 6 G0 cap8 6774.0
+calibration -1 7 G0 cap16 5304.09
+calibration -1 8 G0 cap64 6616.39
+calibration -1 9 G0 Deadline 7084.41
+calibration -1 10 G1 OFF 4087.23
+calibration -1 11 G1 FIFO 4120.44
+calibration -1 12 G1 cap1 26555.1
+calibration -1 13 G1 cap2 16050.12
+calibration -1 14 G1 cap4 9842.89
+calibration -1 15 G1 cap8 6778.11
+calibration -1 16 G1 cap16 5205.72
+calibration -1 17 G1 cap64 5990.39
+calibration 0 0 G0 OFF 4657.7
+calibration 0 1 G0 FIFO 4714.79
+calibration 0 2 G0 cap1 27638.78
+calibration 0 3 G0 cap2 16321.18
+calibration 0 4 G0 cap4 9764.7
+calibration 0 5 G0 cap8 6763.06
+calibration 0 6 G0 cap16 5266.54
+calibration 0 7 G0 cap64 6594.58
+calibration 0 8 G0 Deadline 6992.47
+calibration 0 9 G1 OFF 4068.73
+calibration 0 10 G1 FIFO 4117.94
+calibration 0 11 G1 cap1 26650.09
+calibration 0 12 G1 cap2 16063.63
+calibration 0 13 G1 cap4 9846.12
+calibration 0 14 G1 cap8 6785.32
+calibration 0 15 G1 cap16 5205.74
+calibration 0 16 G1 cap64 6028.5
+calibration 0 17 G1 Deadline 5764.04
+calibration 1 0 G0 FIFO 4680.94
+calibration 1 1 G0 cap1 27654.43
+calibration 1 2 G0 cap2 15923.15
+calibration 1 3 G0 cap4 9745.97
+calibration 1 4 G0 cap8 6733.54
+calibration 1 5 G0 cap16 5236.89
+calibration 1 6 G0 cap64 6583.2
+calibration 1 7 G0 Deadline 7031.77
+calibration 1 8 G1 OFF 4076.27
+calibration 1 9 G1 FIFO 4114.67
+calibration 1 10 G1 cap1 26904.57
+calibration 1 11 G1 cap2 15992.83
+calibration 1 12 G1 cap4 9807.15
+calibration 1 13 G1 cap8 6765.95
+calibration 1 14 G1 cap16 5181.07
+calibration 1 15 G1 cap64 5994.18
+calibration 1 16 G1 Deadline 6430.6
+calibration 1 17 G0 OFF 4674.23
+calibration 2 0 G0 cap1 27852.85
+calibration 2 1 G0 cap2 15828.66
+calibration 2 2 G0 cap4 9768.85
+calibration 2 3 G0 cap8 6760.21
+calibration 2 4 G0 cap16 5273.02
+calibration 2 5 G0 cap64 6603.91
+calibration 2 6 G0 Deadline 7063.86
+calibration 2 7 G1 OFF 4085.81
+calibration 2 8 G1 FIFO 4126.65
+calibration 2 9 G1 cap1 26417.88
+calibration 2 10 G1 cap2 16027.56
+calibration 2 11 G1 cap4 9781.36
+calibration 2 12 G1 cap8 6709.3
+calibration 2 13 G1 cap16 5180.85
+calibration 2 14 G1 cap64 5992.91
+calibration 2 15 G1 Deadline 6432.9
+calibration 2 16 G0 OFF 4649.9
+calibration 2 17 G0 FIFO 4705.22
+formal -2 0 G1 cap16 5194.46
+formal -2 1 G1 Deadline 6443.92
+formal -2 2 G0 OFF 4651.06
+formal -2 3 G0 FIFO 4693.17
+formal -2 4 G0 cap16 5244.82
+formal -2 5 G0 Deadline 7007.75
+formal -2 6 G1 OFF 4058.93
+formal -2 7 G1 FIFO 4116.59
+formal -1 0 G1 Deadline 6449.58
+formal -1 1 G0 OFF 4742.68
+formal -1 2 G0 FIFO 4813.35
+formal -1 3 G0 cap16 5347.25
+formal -1 4 G0 Deadline 7193.93
+formal -1 5 G1 OFF 4113.37
+formal -1 6 G1 FIFO 4157.33
+formal -1 7 G1 cap16 5269.87
+formal 0 0 G0 OFF 4709.51
+formal 0 1 G0 FIFO 4753.03
+formal 0 2 G0 cap16 5365.98
+formal 0 3 G0 Deadline 7217.91
+formal 0 4 G1 OFF 4108.38
+formal 0 5 G1 FIFO 4135.45
+formal 0 6 G1 cap16 5201.09
+formal 0 7 G1 Deadline 6451.96
+formal 1 0 G0 FIFO 4717.55
+formal 1 1 G0 cap16 5244.47
+formal 1 2 G0 Deadline 7011.55
+formal 1 3 G1 OFF 4074.81
+formal 1 4 G1 FIFO 4126.68
+formal 1 5 G1 cap16 5215.34
+formal 1 6 G1 Deadline 6454.01
+formal 1 7 G0 OFF 4665.22
+formal 2 0 G0 cap16 5249.07
+formal 2 1 G0 Deadline 7011.02
+formal 2 2 G1 OFF 4071.16
+formal 2 3 G1 FIFO 4113.61
+formal 2 4 G1 cap16 5186.48
+formal 2 5 G1 Deadline 6435.26
+formal 2 6 G0 OFF 4655.92
+formal 2 7 G0 FIFO 4711.32
+formal 3 0 G0 Deadline 7049.64
+formal 3 1 G1 OFF 4075.68
+formal 3 2 G1 FIFO 4115.3
+formal 3 3 G1 cap16 5199.91
+formal 3 4 G1 Deadline 6436.96
+formal 3 5 G0 OFF 4654.57
+formal 3 6 G0 FIFO 4710.87
+formal 3 7 G0 cap16 5285.4
+formal 4 0 G1 OFF 4083.29
+formal 4 1 G1 FIFO 4116.33
+formal 4 2 G1 cap16 5198.59
+formal 4 3 G1 Deadline 6457.09
+formal 4 4 G0 OFF 4668.88
+formal 4 5 G0 FIFO 4722.59
+formal 4 6 G0 cap16 5275.84
+formal 4 7 G0 Deadline 7071.02
+wall -2 0 G0 FIFO 4739.19
+wall -2 1 G0 Deadline 7060.05
+wall -1 0 G0 Deadline 7016.43
+wall -1 1 G0 FIFO 4709.17
+wall 0 0 G0 FIFO 4701.48
+wall 0 1 G0 Deadline 7035.25
+wall 1 0 G0 Deadline 7033.22
+wall 1 1 G0 FIFO 4708.32
+wall 2 0 G0 FIFO 4707.06
+wall 2 1 G0 Deadline 7001.55
+wall 3 0 G0 Deadline 7031.49
+wall 3 1 G0 FIFO 4707.7
+wall 4 0 G0 FIFO 4715.23
+wall 4 1 G0 Deadline 7035.33
+stress -2 0 G0 FIFO 7887.02
+stress -2 1 G0 Deadline 11461.92
+stress -1 0 G0 Deadline 11684.91
+stress -1 1 G0 FIFO 7965.64
+stress 0 0 G0 FIFO 7866.56
+stress 0 1 G0 Deadline 11355.7
+stress 1 0 G0 Deadline 11375.98
+stress 1 1 G0 FIFO 7908.15
+stress 2 0 G0 FIFO 7924.49
+stress 2 1 G0 Deadline 11430.86
+stress 3 0 G0 Deadline 11400.46
+stress 3 1 G0 FIFO 8060.22
+stress 4 0 G0 FIFO 8027.29
+stress 4 1 G0 Deadline 11508.67
+pure1 G0/OFF P95 ms 45.986 tok/s 21.928 goodput 0.000
+pure1 G1/OFF P95 ms 45.707 tok/s 22.117 goodput 0.000
+pure2 G0/OFF P95 ms 61.088 tok/s 32.862 goodput 0.000
+pure2 G1/OFF P95 ms 46.227 tok/s 43.530 goodput 0.000
+pure3 G0/OFF P95 ms 76.988 tok/s 39.132 goodput 0.000
+pure3 G1/OFF P95 ms 46.715 tok/s 64.508 goodput 0.000
+calibration G0/OFF P95 ms 420.607 tok/s 18.893 goodput 1.288
+calibration G0/FIFO P95 ms 531.485 tok/s 18.703 goodput 1.275
+calibration G0/cap1 P95 ms 60.891 tok/s 3.182 goodput 0.000
+calibration G0/cap2 P95 ms 66.226 tok/s 5.527 goodput 0.000
+calibration G0/cap4 P95 ms 88.347 tok/s 9.012 goodput 0.102
+calibration G0/cap8 P95 ms 104.248 tok/s 13.017 goodput 0.148
+calibration G0/cap16 P95 ms 132.975 tok/s 16.709 goodput 0.949
+calibration G0/cap64 P95 ms 528.716 tok/s 13.344 goodput 0.910
+calibration G0/Deadline P95 ms 60.977 tok/s 12.515 goodput 0.000
+calibration G1/OFF P95 ms 421.067 tok/s 21.588 goodput 1.472
+calibration G1/FIFO P95 ms 530.840 tok/s 21.370 goodput 1.457
+calibration G1/cap1 P95 ms 46.379 tok/s 3.302 goodput 0.000
+calibration G1/cap2 P95 ms 65.983 tok/s 5.491 goodput 0.000
+calibration G1/cap4 P95 ms 89.146 tok/s 8.973 goodput 0.102
+calibration G1/cap8 P95 ms 104.587 tok/s 13.006 goodput 0.148
+calibration G1/cap16 P95 ms 133.456 tok/s 16.985 goodput 0.965
+calibration G1/cap64 P95 ms 529.477 tok/s 14.681 goodput 1.001
+calibration G1/Deadline P95 ms 49.474 tok/s 13.685 goodput 0.000
+formal G0/OFF P95 ms 420.587 tok/s 18.863 goodput 1.286
+formal G0/FIFO P95 ms 532.026 tok/s 18.654 goodput 1.272
+formal G0/cap16 P95 ms 132.709 tok/s 16.680 goodput 0.948
+formal G0/Deadline P95 ms 61.291 tok/s 12.483 goodput 0.000
+formal G1/OFF P95 ms 420.566 tok/s 21.591 goodput 1.472
+formal G1/FIFO P95 ms 531.229 tok/s 21.378 goodput 1.458
+formal G1/cap16 P95 ms 133.806 tok/s 16.923 goodput 0.962
+formal G1/Deadline P95 ms 49.878 tok/s 13.639 goodput 0.000
+wall G0/FIFO P95 ms 424.528 tok/s 18.693 goodput 0.850
+wall G0/Deadline P95 ms 61.073 tok/s 12.512 goodput 0.000
+stress G0/FIFO P95 ms 426.914 tok/s 17.162 goodput 1.262
+stress G0/Deadline P95 ms 61.561 tok/s 11.929 goodput 0.000
+PASS 7 scenarios
+pure1 G0/OFF P95 ms 45.986 tok/s 21.928 goodput 0.000
+pure1 G1/OFF P95 ms 45.707 tok/s 22.117 goodput 0.000
+pure2 G0/OFF P95 ms 61.088 tok/s 32.862 goodput 0.000
+pure2 G1/OFF P95 ms 46.227 tok/s 43.530 goodput 0.000
+pure3 G0/OFF P95 ms 76.988 tok/s 39.132 goodput 0.000
+pure3 G1/OFF P95 ms 46.715 tok/s 64.508 goodput 0.000
+calibration G0/OFF P95 ms 420.607 tok/s 18.893 goodput 1.288
+calibration G0/FIFO P95 ms 531.485 tok/s 18.703 goodput 1.275
+calibration G0/cap1 P95 ms 60.891 tok/s 3.182 goodput 0.000
+calibration G0/cap2 P95 ms 66.226 tok/s 5.527 goodput 0.000
+calibration G0/cap4 P95 ms 88.347 tok/s 9.012 goodput 0.102
+calibration G0/cap8 P95 ms 104.248 tok/s 13.017 goodput 0.148
+calibration G0/cap16 P95 ms 132.975 tok/s 16.709 goodput 0.949
+calibration G0/cap64 P95 ms 528.716 tok/s 13.344 goodput 0.910
+calibration G0/Deadline P95 ms 60.977 tok/s 12.515 goodput 0.000
+calibration G1/OFF P95 ms 421.067 tok/s 21.588 goodput 1.472
+calibration G1/FIFO P95 ms 530.840 tok/s 21.370 goodput 1.457
+calibration G1/cap1 P95 ms 46.379 tok/s 3.302 goodput 0.000
+calibration G1/cap2 P95 ms 65.983 tok/s 5.491 goodput 0.000
+calibration G1/cap4 P95 ms 89.146 tok/s 8.973 goodput 0.102
+calibration G1/cap8 P95 ms 104.587 tok/s 13.006 goodput 0.148
+calibration G1/cap16 P95 ms 133.456 tok/s 16.985 goodput 0.965
+calibration G1/cap64 P95 ms 529.477 tok/s 14.681 goodput 1.001
+calibration G1/Deadline P95 ms 49.474 tok/s 13.685 goodput 0.000
+formal G0/OFF P95 ms 420.587 tok/s 18.863 goodput 1.286
+formal G0/FIFO P95 ms 532.026 tok/s 18.654 goodput 1.272
+formal G0/cap16 P95 ms 132.709 tok/s 16.680 goodput 0.948
+formal G0/Deadline P95 ms 61.291 tok/s 12.483 goodput 0.000
+formal G1/OFF P95 ms 420.566 tok/s 21.591 goodput 1.472
+formal G1/FIFO P95 ms 531.229 tok/s 21.378 goodput 1.458
+formal G1/cap16 P95 ms 133.806 tok/s 16.923 goodput 0.962
+formal G1/Deadline P95 ms 49.878 tok/s 13.639 goodput 0.000
+wall G0/FIFO P95 ms 424.528 tok/s 18.693 goodput 0.850
+wall G0/Deadline P95 ms 61.073 tok/s 12.512 goodput 0.000
+stress G0/FIFO P95 ms 426.914 tok/s 17.162 goodput 1.262
+stress G0/Deadline P95 ms 61.561 tok/s 11.929 goodput 0.000
+PASS 7 scenarios
