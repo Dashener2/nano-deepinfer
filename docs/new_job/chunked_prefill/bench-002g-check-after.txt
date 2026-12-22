@@ -1,0 +1,28 @@
+can not use command: npu-smi info
+test_initial_prompt (__main__.DrainTests.test_initial_prompt) ... ok
+test_static_cap_still_applies (__main__.DrainTests.test_static_cap_still_applies) ... ok
+test_tail_after_last_decode (__main__.DrainTests.test_tail_after_last_decode) ... FAIL
+test_two_prompts_use_remaining_budget (__main__.DrainTests.test_two_prompts_use_remaining_budget) ... FAIL
+
+======================================================================
+FAIL: test_tail_after_last_decode (__main__.DrainTests.test_tail_after_last_decode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/docs/GPT_suggestions/01_chunked_prefill/check_002g_drain.py", line 67, in test_tail_after_last_decode
+    self.assertEqual(amount, min(128, 192 - done), batch)
+AssertionError: 95 != 128 : [('prefill', 95)]
+
+======================================================================
+FAIL: test_two_prompts_use_remaining_budget (__main__.DrainTests.test_two_prompts_use_remaining_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/deepinfer/nano-final-integration/docs/GPT_suggestions/01_chunked_prefill/check_002g_drain.py", line 46, in test_two_prompts_use_remaining_budget
+    self.check_prefill(engine, 128)
+  File "/workspace/deepinfer/nano-final-integration/docs/GPT_suggestions/01_chunked_prefill/check_002g_drain.py", line 35, in check_prefill
+    self.assertEqual(sum(n for _, n in batch), expected, batch)
+AssertionError: 96 != 128 : [('prefill', 96)]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=2)

@@ -1,0 +1,10 @@
+can not use command: npu-smi info
+test_initial_prompt (__main__.DrainTests.test_initial_prompt) ... ok
+test_static_cap_still_applies (__main__.DrainTests.test_static_cap_still_applies) ... ok
+test_tail_after_last_decode (__main__.DrainTests.test_tail_after_last_decode) ... ok
+test_two_prompts_use_remaining_budget (__main__.DrainTests.test_two_prompts_use_remaining_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
