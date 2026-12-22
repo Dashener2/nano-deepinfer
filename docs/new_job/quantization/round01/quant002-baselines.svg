@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" font-family="sans-serif" fill="#172b4d">
+<rect width="1100" height="640" fill="white"/>
+<text x="25" y="30" font-size="22" font-weight="bold">QUANT-002 FP32 vs BF16 paired baselines</text>
+<text x="25" y="70" font-size="15" font-weight="bold">ITL P95 (ms)</text>
+<line x1="210" y1="205" x2="1050" y2="205" stroke="#ccd6e2"/>
+<text x="25" y="102" font-size="13">single128</text>
+<rect x="210" y="80" width="325.68" height="14" fill="#3a7ca5"/>
+<text x="541.68" y="91" font-size="11">45.36</text>
+<rect x="210" y="97" width="391.40" height="14" fill="#d9822b"/>
+<text x="607.40" y="108" font-size="11">54.51</text>
+<text x="25" y="142" font-size="13">batch3_128</text>
+<rect x="210" y="120" width="555.27" height="14" fill="#3a7ca5"/>
+<text x="771.27" y="131" font-size="11">77.33</text>
+<rect x="210" y="137" width="680.00" height="14" fill="#d9822b"/>
+<text x="896.00" y="148" font-size="11">94.70</text>
+<text x="25" y="182" font-size="13">single2048</text>
+<rect x="210" y="160" width="338.35" height="14" fill="#3a7ca5"/>
+<text x="554.35" y="171" font-size="11">47.12</text>
+<rect x="210" y="177" width="406.29" height="14" fill="#d9822b"/>
+<text x="622.29" y="188" font-size="11">56.58</text>
+<rect x="790" y="72" width="12" height="12" fill="#3a7ca5"/><text x="808" y="83" font-size="11">FP32</text>
+<rect x="880" y="72" width="12" height="12" fill="#d9822b"/><text x="898" y="83" font-size="11">BF16</text>
+<text x="25" y="245" font-size="15" font-weight="bold">Steady decode tok/s</text>
+<line x1="210" y1="380" x2="1050" y2="380" stroke="#ccd6e2"/>
+<text x="25" y="277" font-size="13">single128</text>
+<rect x="210" y="255" width="387.72" height="14" fill="#3a7ca5"/>
+<text x="603.72" y="266" font-size="11">22.19</text>
+<rect x="210" y="272" width="321.96" height="14" fill="#d9822b"/>
+<text x="537.96" y="283" font-size="11">18.42</text>
+<text x="25" y="317" font-size="13">batch3_128</text>
+<rect x="210" y="295" width="680.00" height="14" fill="#3a7ca5"/>
+<text x="896.00" y="306" font-size="11">38.91</text>
+<rect x="210" y="312" width="555.87" height="14" fill="#d9822b"/>
+<text x="771.87" y="323" font-size="11">31.81</text>
+<text x="25" y="357" font-size="13">single2048</text>
+<rect x="210" y="335" width="372.13" height="14" fill="#3a7ca5"/>
+<text x="588.13" y="346" font-size="11">21.29</text>
+<rect x="210" y="352" width="310.84" height="14" fill="#d9822b"/>
+<text x="526.84" y="363" font-size="11">17.79</text>
+<rect x="790" y="247" width="12" height="12" fill="#3a7ca5"/><text x="808" y="258" font-size="11">FP32</text>
+<rect x="880" y="247" width="12" height="12" fill="#d9822b"/><text x="898" y="258" font-size="11">BF16</text>
+<text x="25" y="420" font-size="15" font-weight="bold">TTFT (ms)</text>
+<line x1="210" y1="555" x2="1050" y2="555" stroke="#ccd6e2"/>
+<text x="25" y="452" font-size="13">single128</text>
+<rect x="210" y="430" width="41.61" height="14" fill="#3a7ca5"/>
+<text x="257.61" y="441" font-size="11">508.91</text>
+<rect x="210" y="447" width="42.17" height="14" fill="#d9822b"/>
+<text x="258.17" y="458" font-size="11">515.74</text>
+<text x="25" y="492" font-size="13">batch3_128</text>
+<rect x="210" y="470" width="120.58" height="14" fill="#3a7ca5"/>
+<text x="336.58" y="481" font-size="11">1474.85</text>
+<rect x="210" y="487" width="121.91" height="14" fill="#d9822b"/>
+<text x="337.91" y="498" font-size="11">1491.18</text>
+<text x="25" y="532" font-size="13">single2048</text>
+<rect x="210" y="510" width="665.59" height="14" fill="#3a7ca5"/>
+<text x="881.59" y="521" font-size="11">8141.10</text>
+<rect x="210" y="527" width="680.00" height="14" fill="#d9822b"/>
+<text x="896.00" y="538" font-size="11">8317.36</text>
+<rect x="790" y="422" width="12" height="12" fill="#3a7ca5"/><text x="808" y="433" font-size="11">FP32</text>
+<rect x="880" y="422" width="12" height="12" fill="#d9822b"/><text x="898" y="433" font-size="11">BF16</text>
+<text x="25" y="620" font-size="12">Five formal AB/BA pairs per scenario and dtype; profiling off; timing includes synchronous delivery and drain.</text></svg>

@@ -1,0 +1,4 @@
+can not use command: npu-smi info
+can not use command: npu-smi info
+/tmp/tf5121-venv/bin/python
+3.11.15 5.12.1 2.10.0+cpu 2.10.0

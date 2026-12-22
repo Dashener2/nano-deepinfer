@@ -1,0 +1,2838 @@
+{
+  "task": "QUANT-001",
+  "environment": {
+    "python": "3.11.15",
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0",
+    "device": "npu:1",
+    "device_name": "Ascend910_9382",
+    "threads": 1,
+    "cann": "9.0.0",
+    "mapping": null
+  },
+  "model": "/workspace/round10_models/Qwen3.5-0.8B",
+  "device": "npu:1",
+  "commands": [],
+  "functions": {
+    "npu_dynamic_quant": {
+      "available": true,
+      "doc_present": true,
+      "schema": null
+    },
+    "npu_quant_matmul": {
+      "available": true,
+      "doc_present": true,
+      "schema": null
+    },
+    "npu_weight_quant_batchmatmul": {
+      "available": true,
+      "doc_present": true,
+      "schema": null
+    },
+    "npu_transpose_quant_batchmatmul": {
+      "available": true,
+      "doc_present": true,
+      "schema": null
+    },
+    "npu_quantize": {
+      "available": true,
+      "doc_present": true,
+      "schema": null
+    },
+    "npu_quant_matmul_dequant": {
+      "available": true,
+      "doc_present": false,
+      "schema": null
+    }
+  },
+  "runs": [
+    {
+      "name": "npu_dynamic_quant",
+      "args": {
+        "x": {
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 1,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": null,
+      "metrics": null,
+      "elapsed_ms": 0.2696812152862549,
+      "outputs": [
+        {
+          "dtype": "torch.int8",
+          "shape": [
+            1,
+            64
+          ],
+          "finite": true,
+          "min": -109.0,
+          "max": 127.0,
+          "mean": 0.546875,
+          "sha256": "27e7d3ff0aea3552b15b255505f612d7448e015f0feab860205d4e2da642d862",
+          "sample": [
+            14.0,
+            -4.0,
+            -14.0,
+            38.0,
+            -92.0,
+            38.0,
+            -21.0,
+            -12.0
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "shape": [
+            1
+          ],
+          "finite": true,
+          "min": 0.020546259358525276,
+          "max": 0.020546259358525276,
+          "mean": 0.020546259358525276,
+          "sha256": "0cc24c6cf3cfbbec5e31e2d1948da9f1cb7d4a36eb6c1a3113cc00b78d90e23c",
+          "sample": [
+            0.020546259358525276
+          ]
+        }
+      ],
+      "output_dtype": "torch.int8",
+      "output_shape": [
+        1,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "27e7d3ff0aea3552b15b255505f612d7448e015f0feab860205d4e2da642d862"
+    },
+    {
+      "name": "npu_quant_matmul_w8a8",
+      "args": {
+        "x1": {
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "wq[N,K].transpose(0,1)",
+        "scale": {
+          "shape": [
+            64
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "output_dtype": "torch.bfloat16"
+      },
+      "shapes": {
+        "M": 1,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          64
+        ],
+        "finite": true,
+        "min": -88.0,
+        "max": 145.0,
+        "mean": -4.027130126953125,
+        "sha256": "81aa33cf117a20176da09c15007ca6e15ee7899134470602fcfc4662b70539e4",
+        "sample": [
+          -1.125,
+          -0.60546875,
+          -4.65625,
+          -2.515625,
+          -2.53125,
+          8.375,
+          0.90234375,
+          -8.75
+        ]
+      },
+      "metrics": {
+        "shape": [
+          1,
+          64
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "mean_abs": 0.0,
+        "relative_max": 0.0,
+        "cosine": 1.0,
+        "first_difference": null,
+        "worst_flat_index": 0,
+        "worst_row": 0,
+        "worst_col": 0,
+        "finite": true
+      },
+      "elapsed_ms": 18.784910440444946,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "81aa33cf117a20176da09c15007ca6e15ee7899134470602fcfc4662b70539e4"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_w8a16",
+      "args": {
+        "x": {
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "wq[N,K].transpose(0,1)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 1,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          64
+        ],
+        "finite": true,
+        "min": -88.0,
+        "max": 145.0,
+        "mean": -3.9986343383789062,
+        "sha256": "89c5b618b4066b2416fba8a6d71b69207177bad14a810ea56718a25f12d92843",
+        "sample": [
+          -1.1171875,
+          -0.60546875,
+          -4.65625,
+          -2.515625,
+          -2.515625,
+          8.4375,
+          0.9140625,
+          -8.6875
+        ]
+      },
+      "metrics": {
+        "shape": [
+          1,
+          64
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.5,
+        "rmse": 0.06952308863401413,
+        "mean_abs": 0.01837158203125,
+        "relative_max": 0.007462686393409967,
+        "cosine": 0.9999983310699463,
+        "first_difference": 1,
+        "worst_flat_index": 60,
+        "worst_row": 0,
+        "worst_col": 60,
+        "finite": true
+      },
+      "elapsed_ms": 4.338392987847328,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "89c5b618b4066b2416fba8a6d71b69207177bad14a810ea56718a25f12d92843"
+    },
+    {
+      "name": "explicit_dequant_bf16_gemm",
+      "args": {
+        "x": {
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "w_dequant": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 1,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          64
+        ],
+        "finite": true,
+        "min": -88.0,
+        "max": 145.0,
+        "mean": -3.9816970825195312,
+        "sha256": "d53c82a32824d385806013fa7bf64c994b99f2cd5feee95cc10a25d5304bbfb9",
+        "sample": [
+          -1.109375,
+          -0.60546875,
+          -4.625,
+          -2.515625,
+          -2.53125,
+          8.4375,
+          0.921875,
+          -8.6875
+        ]
+      },
+      "metrics": {
+        "shape": [
+          1,
+          64
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.5,
+        "rmse": 0.11637315899133682,
+        "mean_abs": 0.056671142578125,
+        "relative_max": 0.4251207709312439,
+        "cosine": 0.9999956488609314,
+        "first_difference": 0,
+        "worst_flat_index": 38,
+        "worst_row": 0,
+        "worst_col": 38,
+        "finite": true
+      },
+      "elapsed_ms": 11.07409130781889,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "d53c82a32824d385806013fa7bf64c994b99f2cd5feee95cc10a25d5304bbfb9"
+    },
+    {
+      "name": "npu_quant_matmul_wrong_layout",
+      "args": {
+        "x1": {
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "wq[N,K] (wrong orientation)",
+        "scale": {
+          "shape": [
+            64
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 1,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          64
+        ],
+        "finite": true,
+        "min": -91.0,
+        "max": 71.0,
+        "mean": -3.5626220703125,
+        "sha256": "1158552572625a64d5374d21d9f67e1510a2933e5516e2fe8d37021b51b8581a",
+        "sample": [
+          2.609375,
+          0.96484375,
+          14.5,
+          -12.1875,
+          2.734375,
+          2.109375,
+          1.1796875,
+          -1.3203125
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 0.48839021474123,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "1158552572625a64d5374d21d9f67e1510a2933e5516e2fe8d37021b51b8581a"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_wrong_layout",
+      "args": {
+        "x": {
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "wq[N,K] (wrong orientation)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 1,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          64
+        ],
+        "finite": true,
+        "min": -91.5,
+        "max": 70.5,
+        "mean": -3.56414794921875,
+        "sha256": "52598c895114e7963b07bd1e425bc5f47cafafac736ee75d6144d4a4e3e1046b",
+        "sample": [
+          2.640625,
+          0.953125,
+          14.5625,
+          -12.1875,
+          2.734375,
+          2.078125,
+          1.09375,
+          -1.3359375
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 170.9632072597742,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "52598c895114e7963b07bd1e425bc5f47cafafac736ee75d6144d4a4e3e1046b"
+    },
+    {
+      "name": "npu_dynamic_quant",
+      "args": {
+        "x": {
+          "shape": [
+            2,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 2,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": null,
+      "metrics": null,
+      "elapsed_ms": 0.08493289351463318,
+      "outputs": [
+        {
+          "dtype": "torch.int8",
+          "shape": [
+            2,
+            64
+          ],
+          "finite": true,
+          "min": -95.0,
+          "max": 127.0,
+          "mean": 3.25,
+          "sha256": "c1c1aeedcee7034ca6b31a33a95a8b24bb790bbf780d23caa95938529f9cf0b1",
+          "sample": [
+            35.0,
+            9.0,
+            127.0,
+            -55.0,
+            59.0,
+            -43.0,
+            22.0,
+            -28.0
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "shape": [
+            2
+          ],
+          "finite": true,
+          "min": 0.02300688996911049,
+          "max": 0.024483267217874527,
+          "mean": 0.023745078593492508,
+          "sha256": "a3520fb10aece0b0ae190c8aed783fbd65c7d5f8ef674f0b0a54182d4192bfef",
+          "sample": [
+            0.024483267217874527,
+            0.02300688996911049
+          ]
+        }
+      ],
+      "output_dtype": "torch.int8",
+      "output_shape": [
+        2,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "c1c1aeedcee7034ca6b31a33a95a8b24bb790bbf780d23caa95938529f9cf0b1"
+    },
+    {
+      "name": "npu_quant_matmul_w8a8",
+      "args": {
+        "x1": {
+          "shape": [
+            2,
+            64
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "wq[N,K].transpose(0,1)",
+        "scale": {
+          "shape": [
+            64
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "output_dtype": "torch.bfloat16"
+      },
+      "shapes": {
+        "M": 2,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          64
+        ],
+        "finite": true,
+        "min": -141.0,
+        "max": 101.0,
+        "mean": -3.9151611328125,
+        "sha256": "a4e45d01ed0e838826a6c1fb03569d13d1cdb587973e3e67e0870d76502a158e",
+        "sample": [
+          0.94140625,
+          -5.5625,
+          3.859375,
+          2.046875,
+          0.8203125,
+          1.421875,
+          -5.46875,
+          -13.8125
+        ]
+      },
+      "metrics": {
+        "shape": [
+          2,
+          64
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "mean_abs": 0.0,
+        "relative_max": 0.0,
+        "cosine": 1.0,
+        "first_difference": null,
+        "worst_flat_index": 0,
+        "worst_row": 0,
+        "worst_col": 0,
+        "finite": true
+      },
+      "elapsed_ms": 0.46745873987674713,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        2,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "a4e45d01ed0e838826a6c1fb03569d13d1cdb587973e3e67e0870d76502a158e"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_w8a16",
+      "args": {
+        "x": {
+          "shape": [
+            2,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "wq[N,K].transpose(0,1)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 2,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          64
+        ],
+        "finite": true,
+        "min": -141.0,
+        "max": 100.5,
+        "mean": -3.91961669921875,
+        "sha256": "ff082284e0861f525a2489e3a661dd53e30f0f047072e5d69d8caf07c11ca3fe",
+        "sample": [
+          0.9296875,
+          -5.53125,
+          3.828125,
+          2.03125,
+          0.8359375,
+          1.3359375,
+          -5.5625,
+          -13.75
+        ]
+      },
+      "metrics": {
+        "shape": [
+          2,
+          64
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.25,
+        "rmse": 0.0591374933719635,
+        "mean_abs": 0.022247314453125,
+        "relative_max": 0.00699300691485405,
+        "cosine": 0.9999990463256836,
+        "first_difference": 7,
+        "worst_flat_index": 31,
+        "worst_row": 0,
+        "worst_col": 31,
+        "finite": true
+      },
+      "elapsed_ms": 0.3187628462910652,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        2,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "ff082284e0861f525a2489e3a661dd53e30f0f047072e5d69d8caf07c11ca3fe"
+    },
+    {
+      "name": "explicit_dequant_bf16_gemm",
+      "args": {
+        "x": {
+          "shape": [
+            2,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "w_dequant": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 2,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          64
+        ],
+        "finite": true,
+        "min": -141.0,
+        "max": 100.5,
+        "mean": -3.927978515625,
+        "sha256": "d8755e8d49e71e6eac23713d354ff375327f835ee49b7d484bbd1591a0cfa24f",
+        "sample": [
+          0.93359375,
+          -5.53125,
+          3.8125,
+          2.03125,
+          0.81640625,
+          1.3359375,
+          -5.5625,
+          -13.8125
+        ]
+      },
+      "metrics": {
+        "shape": [
+          2,
+          64
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.5,
+        "rmse": 0.07806622982025146,
+        "mean_abs": 0.031768798828125,
+        "relative_max": 0.12738853693008423,
+        "cosine": 0.999998152256012,
+        "first_difference": 0,
+        "worst_flat_index": 94,
+        "worst_row": 1,
+        "worst_col": 30,
+        "finite": true
+      },
+      "elapsed_ms": 0.23280922323465347,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        2,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "d8755e8d49e71e6eac23713d354ff375327f835ee49b7d484bbd1591a0cfa24f"
+    },
+    {
+      "name": "npu_quant_matmul_wrong_layout",
+      "args": {
+        "x1": {
+          "shape": [
+            2,
+            64
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "wq[N,K] (wrong orientation)",
+        "scale": {
+          "shape": [
+            64
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 2,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          64
+        ],
+        "finite": true,
+        "min": -139.0,
+        "max": 94.5,
+        "mean": -7.061187744140625,
+        "sha256": "e17eb42315d9ec30594a50b9617f9ae00b439d31b25dddfd30185485a6b0a1ab",
+        "sample": [
+          2.234375,
+          2.015625,
+          4.3125,
+          -3.078125,
+          1.015625,
+          8.5625,
+          6.625,
+          19.0
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 0.4180464893579483,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        2,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "e17eb42315d9ec30594a50b9617f9ae00b439d31b25dddfd30185485a6b0a1ab"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_wrong_layout",
+      "args": {
+        "x": {
+          "shape": [
+            2,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "wq[N,K] (wrong orientation)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 2,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2,
+          64
+        ],
+        "finite": true,
+        "min": -139.0,
+        "max": 94.0,
+        "mean": -7.069619655609131,
+        "sha256": "f7f36414461fed101f0b0df40981a0e92f62e5eb1ed94acdbedc40ebbcf5039e",
+        "sample": [
+          2.25,
+          2.03125,
+          4.25,
+          -3.03125,
+          1.0078125,
+          8.5,
+          6.625,
+          18.875
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 0.3688950091600418,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        2,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "f7f36414461fed101f0b0df40981a0e92f62e5eb1ed94acdbedc40ebbcf5039e"
+    },
+    {
+      "name": "npu_dynamic_quant",
+      "args": {
+        "x": {
+          "shape": [
+            128,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 128,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": null,
+      "metrics": null,
+      "elapsed_ms": 0.07413327693939209,
+      "outputs": [
+        {
+          "dtype": "torch.int8",
+          "shape": [
+            128,
+            64
+          ],
+          "finite": true,
+          "min": -127.0,
+          "max": 127.0,
+          "mean": 0.3382568359375,
+          "sha256": "80bfcf624629779521141a9160d2ec415abefd70cd09b0b97435e86dca96bb79",
+          "sample": [
+            -23.0,
+            60.0,
+            28.0,
+            -21.0,
+            38.0,
+            -28.0,
+            24.0,
+            -27.0
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "shape": [
+            128
+          ],
+          "finite": true,
+          "min": 0.012918307445943356,
+          "max": 0.028051180765032768,
+          "mean": 0.020127182826399803,
+          "sha256": "bf5bc96309ee1a16ce77ec5b85a894c8f62595127503982dbf92b90b8408a04e",
+          "sample": [
+            0.022145669907331467,
+            0.019069882109761238,
+            0.01993110217154026,
+            0.028051180765032768,
+            0.017101377248764038,
+            0.017839567735791206,
+            0.01636318862438202,
+            0.016978345811367035
+          ]
+        }
+      ],
+      "output_dtype": "torch.int8",
+      "output_shape": [
+        128,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "80bfcf624629779521141a9160d2ec415abefd70cd09b0b97435e86dca96bb79"
+    },
+    {
+      "name": "npu_quant_matmul_w8a8",
+      "args": {
+        "x1": {
+          "shape": [
+            128,
+            64
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "wq[N,K].transpose(0,1)",
+        "scale": {
+          "shape": [
+            64
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            128
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "output_dtype": "torch.bfloat16"
+      },
+      "shapes": {
+        "M": 128,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          128,
+          64
+        ],
+        "finite": true,
+        "min": -185.0,
+        "max": 183.0,
+        "mean": 0.1525697112083435,
+        "sha256": "3a5ceec7a83d51d0b3f0f7375193fb3713ddddae1fcc169a3ed2d7c92c7dc09c",
+        "sample": [
+          2.8125,
+          5.65625,
+          -1.078125,
+          -2.5,
+          13.375,
+          -7.03125,
+          -10.25,
+          -0.5703125
+        ]
+      },
+      "metrics": {
+        "shape": [
+          128,
+          64
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.03125,
+        "rmse": 0.0003452669770922512,
+        "mean_abs": 3.814697265625e-06,
+        "relative_max": 0.006289307959377766,
+        "cosine": 1.000001072883606,
+        "first_difference": 4552,
+        "worst_flat_index": 4552,
+        "worst_row": 71,
+        "worst_col": 8,
+        "finite": true
+      },
+      "elapsed_ms": 0.6875880062580109,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        128,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "3a5ceec7a83d51d0b3f0f7375193fb3713ddddae1fcc169a3ed2d7c92c7dc09c"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_w8a16",
+      "args": {
+        "x": {
+          "shape": [
+            128,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "wq[N,K].transpose(0,1)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 128,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          128,
+          64
+        ],
+        "finite": true,
+        "min": -185.0,
+        "max": 183.0,
+        "mean": 0.15727892518043518,
+        "sha256": "c8a4176b03b0d707857863afee6c5bfe8252837ad8c87fcd71dd7b4cc31efc40",
+        "sample": [
+          2.796875,
+          5.6875,
+          -1.0546875,
+          -2.515625,
+          13.4375,
+          -7.03125,
+          -10.3125,
+          -0.55078125
+        ]
+      },
+      "metrics": {
+        "shape": [
+          128,
+          64
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 1.0,
+        "rmse": 0.10716920346021652,
+        "mean_abs": 0.049976229667663574,
+        "relative_max": 13.017167091369629,
+        "cosine": 0.9999971985816956,
+        "first_difference": 1,
+        "worst_flat_index": 4345,
+        "worst_row": 67,
+        "worst_col": 57,
+        "finite": true
+      },
+      "elapsed_ms": 0.3732852637767792,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        128,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "c8a4176b03b0d707857863afee6c5bfe8252837ad8c87fcd71dd7b4cc31efc40"
+    },
+    {
+      "name": "explicit_dequant_bf16_gemm",
+      "args": {
+        "x": {
+          "shape": [
+            128,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "w_dequant": {
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 128,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          128,
+          64
+        ],
+        "finite": true,
+        "min": -185.0,
+        "max": 183.0,
+        "mean": 0.15664935111999512,
+        "sha256": "af0cd7e8709fb664a50e08e72714f0fad95adb385526413a9163f3fb7f9f3a23",
+        "sample": [
+          2.796875,
+          5.65625,
+          -1.0625,
+          -2.5,
+          13.4375,
+          -7.03125,
+          -10.25,
+          -0.54296875
+        ]
+      },
+      "metrics": {
+        "shape": [
+          128,
+          64
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 1.0,
+        "rmse": 0.09167493879795074,
+        "mean_abs": 0.039600446820259094,
+        "relative_max": 5.90128755569458,
+        "cosine": 0.9999983310699463,
+        "first_difference": 3,
+        "worst_flat_index": 2353,
+        "worst_row": 36,
+        "worst_col": 49,
+        "finite": true
+      },
+      "elapsed_ms": 0.21836906671524048,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        128,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "af0cd7e8709fb664a50e08e72714f0fad95adb385526413a9163f3fb7f9f3a23"
+    },
+    {
+      "name": "npu_quant_matmul_wrong_layout",
+      "args": {
+        "x1": {
+          "shape": [
+            128,
+            64
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "wq[N,K] (wrong orientation)",
+        "scale": {
+          "shape": [
+            64
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            128
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 128,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          128,
+          64
+        ],
+        "finite": true,
+        "min": -318.0,
+        "max": 203.0,
+        "mean": -0.7635234594345093,
+        "sha256": "f86a23ec34c742c3e4cff833a3540bdb67ecafa721c7c9d1e3fe345fed523279",
+        "sample": [
+          3.25,
+          3.21875,
+          4.53125,
+          2.125,
+          -3.265625,
+          0.5078125,
+          10.75,
+          -6.40625
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 0.6753476336598396,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        128,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "f86a23ec34c742c3e4cff833a3540bdb67ecafa721c7c9d1e3fe345fed523279"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_wrong_layout",
+      "args": {
+        "x": {
+          "shape": [
+            128,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "wq[N,K] (wrong orientation)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 128,
+        "K": 64,
+        "N": 64
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          128,
+          64
+        ],
+        "finite": true,
+        "min": -318.0,
+        "max": 202.0,
+        "mean": -0.765734851360321,
+        "sha256": "b25ba0dd3692218924b29a781832c71c39aa0dada7ef023744fcb092cda040d6",
+        "sample": [
+          3.265625,
+          3.171875,
+          4.53125,
+          2.171875,
+          -3.28125,
+          0.4765625,
+          10.875,
+          -6.46875
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 0.3734249621629715,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        128,
+        64
+      ],
+      "output_finite": true,
+      "output_sha256": "b25ba0dd3692218924b29a781832c71c39aa0dada7ef023744fcb092cda040d6"
+    },
+    {
+      "name": "npu_dynamic_quant",
+      "args": {
+        "x": {
+          "shape": [
+            3,
+            17
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            17,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 3,
+        "K": 17,
+        "N": 13
+      },
+      "success": true,
+      "error": null,
+      "output": null,
+      "metrics": null,
+      "elapsed_ms": 0.07460266351699829,
+      "outputs": [
+        {
+          "dtype": "torch.int8",
+          "shape": [
+            3,
+            17
+          ],
+          "finite": true,
+          "min": -122.0,
+          "max": 127.0,
+          "mean": 1.9215686321258545,
+          "sha256": "8a2a0c65536572b523fa24824f9616b2e69e9d74346c84dbc418e458ad25ade5",
+          "sample": [
+            58.0,
+            -75.0,
+            0.0,
+            59.0,
+            127.0,
+            56.0,
+            2.0,
+            -11.0
+          ]
+        },
+        {
+          "dtype": "torch.float32",
+          "shape": [
+            3
+          ],
+          "finite": true,
+          "min": 0.017839567735791206,
+          "max": 0.023622047156095505,
+          "mean": 0.019890092313289642,
+          "sha256": "5ad3ac17781ed2762aa802aa0cdf0aefed72f340d95c5607c89858a251b7e82a",
+          "sample": [
+            0.023622047156095505,
+            0.017839567735791206,
+            0.018208662047982216
+          ]
+        }
+      ],
+      "output_dtype": "torch.int8",
+      "output_shape": [
+        3,
+        17
+      ],
+      "output_finite": true,
+      "output_sha256": "8a2a0c65536572b523fa24824f9616b2e69e9d74346c84dbc418e458ad25ade5"
+    },
+    {
+      "name": "npu_quant_matmul_w8a8",
+      "args": {
+        "x1": {
+          "shape": [
+            3,
+            17
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            17,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "wq[N,K].transpose(0,1)",
+        "scale": {
+          "shape": [
+            13
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            3
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "output_dtype": "torch.bfloat16"
+      },
+      "shapes": {
+        "M": 3,
+        "K": 17,
+        "N": 13
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3,
+          13
+        ],
+        "finite": true,
+        "min": -64.5,
+        "max": 38.0,
+        "mean": -0.5295660495758057,
+        "sha256": "1e5653dc6fc807b0109d6203b6507cb9d3664901ad5276faa081edbd003a5536",
+        "sample": [
+          -0.173828125,
+          2.296875,
+          2.421875,
+          -19.625,
+          4.65625,
+          4.53125,
+          14.6875,
+          -40.0
+        ]
+      },
+      "metrics": {
+        "shape": [
+          3,
+          13
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "mean_abs": 0.0,
+        "relative_max": 0.0,
+        "cosine": 0.9999999403953552,
+        "first_difference": null,
+        "worst_flat_index": 0,
+        "worst_row": 0,
+        "worst_col": 0,
+        "finite": true
+      },
+      "elapsed_ms": 0.38604624569416046,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        3,
+        13
+      ],
+      "output_finite": true,
+      "output_sha256": "1e5653dc6fc807b0109d6203b6507cb9d3664901ad5276faa081edbd003a5536"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_w8a16",
+      "args": {
+        "x": {
+          "shape": [
+            3,
+            17
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            17,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "wq[N,K].transpose(0,1)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 3,
+        "K": 17,
+        "N": 13
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3,
+          13
+        ],
+        "finite": true,
+        "min": -64.5,
+        "max": 38.25,
+        "mean": -0.5366836786270142,
+        "sha256": "113e7571501d2e5f435e2e8bf451c69af94325e4eecb6000616f52f207e80c30",
+        "sample": [
+          -0.1767578125,
+          2.296875,
+          2.390625,
+          -19.625,
+          4.6875,
+          4.5625,
+          14.625,
+          -40.25
+        ]
+      },
+      "metrics": {
+        "shape": [
+          3,
+          13
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.25,
+        "rmse": 0.057794369757175446,
+        "mean_abs": 0.026605067774653435,
+        "relative_max": 0.029999999329447746,
+        "cosine": 0.9999954700469971,
+        "first_difference": 0,
+        "worst_flat_index": 10,
+        "worst_row": 0,
+        "worst_col": 10,
+        "finite": true
+      },
+      "elapsed_ms": 0.44626835733652115,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        3,
+        13
+      ],
+      "output_finite": true,
+      "output_sha256": "113e7571501d2e5f435e2e8bf451c69af94325e4eecb6000616f52f207e80c30"
+    },
+    {
+      "name": "explicit_dequant_bf16_gemm",
+      "args": {
+        "x": {
+          "shape": [
+            3,
+            17
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            17,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "w_dequant": {
+          "shape": [
+            13,
+            17
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            17,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 3,
+        "K": 17,
+        "N": 13
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3,
+          13
+        ],
+        "finite": true,
+        "min": -65.0,
+        "max": 38.0,
+        "mean": -0.5630759000778198,
+        "sha256": "6a3d18a2ca6a752a96056678e806f281f416735c1801129b4a617112e0246fe4",
+        "sample": [
+          -0.173828125,
+          2.3125,
+          2.375,
+          -19.75,
+          4.65625,
+          4.5625,
+          14.625,
+          -40.25
+        ]
+      },
+      "metrics": {
+        "shape": [
+          3,
+          13
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.5,
+        "rmse": 0.08887176215648651,
+        "mean_abs": 0.03186348080635071,
+        "relative_max": 0.23404255509376526,
+        "cosine": 0.9999908208847046,
+        "first_difference": 0,
+        "worst_flat_index": 35,
+        "worst_row": 2,
+        "worst_col": 9,
+        "finite": true
+      },
+      "elapsed_ms": 0.22076908499002457,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        3,
+        13
+      ],
+      "output_finite": true,
+      "output_sha256": "6a3d18a2ca6a752a96056678e806f281f416735c1801129b4a617112e0246fe4"
+    },
+    {
+      "name": "npu_quant_matmul_wrong_layout",
+      "args": {
+        "x1": {
+          "shape": [
+            3,
+            17
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            17,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "wq[N,K] (wrong orientation)",
+        "scale": {
+          "shape": [
+            13
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            3
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 3,
+        "K": 17,
+        "N": 13
+      },
+      "success": false,
+      "error": "npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-12-22-10:57:19 (PID:213214, Device:1, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 213214] 2026-12-22-10:57:19.974.478 AclNN_Parameter_Error(EZ1001): Input the size of x1's k dimension and size of x2's k dimension should be same, but x1's is 17, x2's is 13.\n",
+      "output": null,
+      "metrics": null,
+      "error_type": "RuntimeError"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_wrong_layout",
+      "args": {
+        "x": {
+          "shape": [
+            3,
+            17
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            17,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "wq[N,K] (wrong orientation)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 3,
+        "K": 17,
+        "N": 13
+      },
+      "success": false,
+      "error": "The k of x and weight should be equal. but x_k_dim is 17, weight_k_dim is 13\n[ERROR] 2026-12-22-10:57:19 (PID:213214, Device:1, RankID:-1) ERR01001 OPS invalid parameter",
+      "output": null,
+      "metrics": null,
+      "error_type": "RuntimeError"
+    },
+    {
+      "name": "npu_quant_matmul_nonaligned_1x17x13",
+      "args": {
+        "shapes": [
+          1,
+          17,
+          13
+        ]
+      },
+      "shapes": {
+        "M": 1,
+        "K": 17,
+        "N": 13
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          13
+        ],
+        "finite": true,
+        "min": -5.625,
+        "max": 1.3515625,
+        "mean": -1.1082857847213745,
+        "sha256": "c825d688a6a77244f0d68d760bf3da02b84516832a9b676a65b8a162b793de29",
+        "sample": [
+          -1.4765625,
+          -2.84375,
+          1.3515625,
+          0.34375,
+          0.10009765625,
+          -1.0078125,
+          -1.421875,
+          -5.625
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 0.423346646130085,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        13
+      ],
+      "output_finite": true,
+      "output_sha256": "c825d688a6a77244f0d68d760bf3da02b84516832a9b676a65b8a162b793de29"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_nonaligned_1x17x13",
+      "args": {
+        "shapes": [
+          1,
+          17,
+          13
+        ]
+      },
+      "shapes": {
+        "M": 1,
+        "K": 17,
+        "N": 13
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          13
+        ],
+        "finite": true,
+        "min": -5.625,
+        "max": 1.34375,
+        "mean": -1.1069711446762085,
+        "sha256": "6c16b985d3b508c321588164bdd2966fd87a44e94423a6165b8a380fb9024422",
+        "sample": [
+          -1.4765625,
+          -2.84375,
+          1.34375,
+          0.32421875,
+          0.15234375,
+          -1.0078125,
+          -1.421875,
+          -5.625
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 0.3666551783680916,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        13
+      ],
+      "output_finite": true,
+      "output_sha256": "6c16b985d3b508c321588164bdd2966fd87a44e94423a6165b8a380fb9024422"
+    },
+    {
+      "name": "npu_quant_matmul_nonaligned_3x33x19",
+      "args": {
+        "shapes": [
+          3,
+          33,
+          19
+        ]
+      },
+      "shapes": {
+        "M": 3,
+        "K": 33,
+        "N": 19
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3,
+          19
+        ],
+        "finite": true,
+        "min": -11.6875,
+        "max": 13.0,
+        "mean": -0.5106651186943054,
+        "sha256": "2a4ac903a8248215b1287971bcd6be3873cf69da0d437c858f1910eeaf06a738",
+        "sample": [
+          -6.3125,
+          -1.640625,
+          -5.3125,
+          -0.55859375,
+          11.25,
+          6.5625,
+          -4.75,
+          -10.0625
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 0.39870571345090866,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        3,
+        19
+      ],
+      "output_finite": true,
+      "output_sha256": "2a4ac903a8248215b1287971bcd6be3873cf69da0d437c858f1910eeaf06a738"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_nonaligned_3x33x19",
+      "args": {
+        "shapes": [
+          3,
+          33,
+          19
+        ]
+      },
+      "shapes": {
+        "M": 3,
+        "K": 33,
+        "N": 19
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3,
+          19
+        ],
+        "finite": true,
+        "min": -11.75,
+        "max": 13.0,
+        "mean": -0.5116373896598816,
+        "sha256": "52e0ffe7023ee9901809d63c1061afc49bd550157469c0daa0aecff2c67169ad",
+        "sample": [
+          -6.3125,
+          -1.6484375,
+          -5.28125,
+          -0.56640625,
+          11.25,
+          6.5625,
+          -4.75,
+          -10.0625
+        ]
+      },
+      "metrics": null,
+      "elapsed_ms": 0.4283171147108078,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        3,
+        19
+      ],
+      "output_finite": true,
+      "output_sha256": "52e0ffe7023ee9901809d63c1061afc49bd550157469c0daa0aecff2c67169ad"
+    },
+    {
+      "name": "npu_dynamic_quant_wrong_input_dtype",
+      "args": {
+        "x": {
+          "shape": [
+            2,
+            64
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 2,
+        "K": 64,
+        "N": 0
+      },
+      "success": false,
+      "error": "dynamic_quant_run_aclnn:../third_party/op-plugin/op_plugin/ops/opapi/DynamicQuantKernelNpuOpApi.cpp:129 NPU function error: call aclnnDynamicQuantV2 failed, error code is 161002\n[ERROR] 2026-12-22-10:57:19 (PID:213214, Device:1, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 213214] 2026-12-22-10:57:19.984.859 AclNN_Parameter_Error(EZ1001): Tensor dynamicQuantParams.x not implemented for DT_FLOAT, should be in dtype support list [DT_FLOAT16,DT_BFLOAT16,].\n        TraceBack (most recent call last):\n        invalid dtype.\n",
+      "output": null,
+      "metrics": null,
+      "error_type": "RuntimeError"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_wrong_scale_dtype",
+      "args": {
+        "x": {
+          "shape": [
+            2,
+            64
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            64,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "scale_dtype": "torch.float32"
+      },
+      "shapes": {
+        "M": 2,
+        "K": 64,
+        "N": 64
+      },
+      "success": false,
+      "error": "npu_weight_quant_batchmatmul:../third_party/op-plugin/op_plugin/ops/opapi/WeightQuantBatchMatmulV2KernelNpuOpApi.cpp:114 NPU function error: call aclnnWeightQuantBatchMatmulV2 failed, error code is 161002\n[ERROR] 2026-12-22-10:57:19 (PID:213214, Device:1, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 213214] 2026-12-22-10:57:19.985.814 AclNN_Parameter_Error(EZ1001): Tensor antiquantScale not implemented for DT_FLOAT, should be in dtype support list [DT_FLOAT16,DT_BFLOAT16,DT_UINT64,DT_INT64,].\n",
+      "output": null,
+      "metrics": null,
+      "error_type": "RuntimeError"
+    },
+    {
+      "name": "npu_quant_matmul_real_ffn_M1",
+      "args": {
+        "x1": {
+          "shape": [
+            1,
+            1024
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            1024,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "real gate_proj[N,K].transpose(0,1)",
+        "scale": {
+          "shape": [
+            3584
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 1,
+        "K": 1024,
+        "N": 3584
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3584
+        ],
+        "finite": true,
+        "min": -2.28125,
+        "max": 2.84375,
+        "mean": -0.15385326743125916,
+        "sha256": "8f3ff6370edf186f9c8d5795f8fc4fb966fd1170fc3f0b7ea7d89669ac35d48c",
+        "sample": [
+          -0.49609375,
+          0.21484375,
+          -1.2421875,
+          -0.078125,
+          -1.59375,
+          1.609375,
+          0.2109375,
+          0.87109375
+        ]
+      },
+      "metrics": {
+        "shape": [
+          1,
+          3584
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "mean_abs": 0.0,
+        "relative_max": 0.0,
+        "cosine": 1.000001072883606,
+        "first_difference": null,
+        "worst_flat_index": 0,
+        "worst_row": 0,
+        "worst_col": 0,
+        "finite": true
+      },
+      "elapsed_ms": 0.49570947885513306,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        3584
+      ],
+      "output_finite": true,
+      "output_sha256": "8f3ff6370edf186f9c8d5795f8fc4fb966fd1170fc3f0b7ea7d89669ac35d48c"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_real_ffn_M1",
+      "args": {
+        "x": {
+          "shape": [
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            1024,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "real gate_proj[N,K].transpose(0,1)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 1,
+        "K": 1024,
+        "N": 3584
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3584
+        ],
+        "finite": true,
+        "min": -2.265625,
+        "max": 2.828125,
+        "mean": -0.1539297252893448,
+        "sha256": "5ee0a3dccf5b29745fa1ce6a58cb2cec02a50882e91f60b48669c007aab62269",
+        "sample": [
+          -0.498046875,
+          0.2177734375,
+          -1.2265625,
+          -0.07763671875,
+          -1.6015625,
+          1.6015625,
+          0.2001953125,
+          0.8828125
+        ]
+      },
+      "metrics": {
+        "shape": [
+          1,
+          3584
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.015625,
+        "rmse": 0.0012443135492503643,
+        "mean_abs": 0.0004972416209056973,
+        "relative_max": 0.08407079428434372,
+        "cosine": 0.9999964237213135,
+        "first_difference": 11,
+        "worst_flat_index": 695,
+        "worst_row": 0,
+        "worst_col": 695,
+        "finite": true
+      },
+      "elapsed_ms": 0.5284510552883148,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        3584
+      ],
+      "output_finite": true,
+      "output_sha256": "5ee0a3dccf5b29745fa1ce6a58cb2cec02a50882e91f60b48669c007aab62269"
+    },
+    {
+      "name": "explicit_dequant_real_ffn_M1",
+      "args": {
+        "x": {
+          "shape": [
+            1,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            1024,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "w_dequant": "real gate_proj dequant BF16"
+      },
+      "shapes": {
+        "M": 1,
+        "K": 1024,
+        "N": 3584
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3584
+        ],
+        "finite": true,
+        "min": -2.265625,
+        "max": 2.84375,
+        "mean": -0.15400372445583344,
+        "sha256": "615631f55eb01469487c208e52b42da6e7615a4457432b38d70d85d97f9ffa94",
+        "sample": [
+          -0.5,
+          0.216796875,
+          -1.2265625,
+          -0.07763671875,
+          -1.6015625,
+          1.6015625,
+          0.2001953125,
+          0.8828125
+        ]
+      },
+      "metrics": {
+        "shape": [
+          1,
+          3584
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.0078125,
+        "rmse": 0.0009648936684243381,
+        "mean_abs": 0.0004854181024711579,
+        "relative_max": 0.6871508359909058,
+        "cosine": 0.9999979734420776,
+        "first_difference": 0,
+        "worst_flat_index": 592,
+        "worst_row": 0,
+        "worst_col": 592,
+        "finite": true
+      },
+      "elapsed_ms": 0.3536641597747803,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        1,
+        3584
+      ],
+      "output_finite": true,
+      "output_sha256": "615631f55eb01469487c208e52b42da6e7615a4457432b38d70d85d97f9ffa94"
+    },
+    {
+      "name": "npu_quant_matmul_real_ffn_M128",
+      "args": {
+        "x1": {
+          "shape": [
+            128,
+            1024
+          ],
+          "dtype": "torch.int8",
+          "stride": [
+            1024,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "x2": "real gate_proj[N,K].transpose(0,1)",
+        "scale": {
+          "shape": [
+            3584
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "pertoken_scale": {
+          "shape": [
+            128
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        }
+      },
+      "shapes": {
+        "M": 128,
+        "K": 1024,
+        "N": 3584
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          128,
+          3584
+        ],
+        "finite": true,
+        "min": -5.84375,
+        "max": 4.96875,
+        "mean": -0.3774697780609131,
+        "sha256": "5fc00b2c90d9752e50dbbce4132a2b8d9a1ba1d0340fbfa7ffcc57273885bd6e",
+        "sample": [
+          -0.49609375,
+          0.21484375,
+          -1.2421875,
+          -0.078125,
+          -1.59375,
+          1.609375,
+          0.2109375,
+          0.87109375
+        ]
+      },
+      "metrics": {
+        "shape": [
+          128,
+          3584
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.0078125,
+        "rmse": 2.4505532564944588e-05,
+        "mean_abs": 1.3083987937534403e-07,
+        "relative_max": 1.0,
+        "cosine": 0.9999634623527527,
+        "first_difference": 12554,
+        "worst_flat_index": 143266,
+        "worst_row": 39,
+        "worst_col": 3490,
+        "finite": true
+      },
+      "elapsed_ms": 0.6623370572924614,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        128,
+        3584
+      ],
+      "output_finite": true,
+      "output_sha256": "5fc00b2c90d9752e50dbbce4132a2b8d9a1ba1d0340fbfa7ffcc57273885bd6e"
+    },
+    {
+      "name": "npu_weight_quant_batchmatmul_real_ffn_M128",
+      "args": {
+        "x": {
+          "shape": [
+            128,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            1024,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "weight": "real gate_proj[N,K].transpose(0,1)",
+        "antiquant_scale": "scale[N] bf16"
+      },
+      "shapes": {
+        "M": 128,
+        "K": 1024,
+        "N": 3584
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          128,
+          3584
+        ],
+        "finite": true,
+        "min": -5.84375,
+        "max": 4.9375,
+        "mean": -0.37716490030288696,
+        "sha256": "c8e2847e5758f00be91cba65910d237849eda9d303ec5043993a7e10f0945ac7",
+        "sample": [
+          -0.5,
+          0.2177734375,
+          -1.2265625,
+          -0.07763671875,
+          -1.6015625,
+          1.6015625,
+          0.19921875,
+          0.8828125
+        ]
+      },
+      "metrics": {
+        "shape": [
+          128,
+          3584
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.03125,
+        "rmse": 0.0017944598803296685,
+        "mean_abs": 0.0008766554528847337,
+        "relative_max": 317.60870361328125,
+        "cosine": 0.9999584555625916,
+        "first_difference": 0,
+        "worst_flat_index": 125445,
+        "worst_row": 35,
+        "worst_col": 5,
+        "finite": true
+      },
+      "elapsed_ms": 0.466848723590374,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        128,
+        3584
+      ],
+      "output_finite": true,
+      "output_sha256": "c8e2847e5758f00be91cba65910d237849eda9d303ec5043993a7e10f0945ac7"
+    },
+    {
+      "name": "explicit_dequant_real_ffn_M128",
+      "args": {
+        "x": {
+          "shape": [
+            128,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            1024,
+            1
+          ],
+          "contiguous": true,
+          "device": "npu:1"
+        },
+        "w_dequant": "real gate_proj dequant BF16"
+      },
+      "shapes": {
+        "M": 128,
+        "K": 1024,
+        "N": 3584
+      },
+      "success": true,
+      "error": null,
+      "output": {
+        "dtype": "torch.bfloat16",
+        "shape": [
+          128,
+          3584
+        ],
+        "finite": true,
+        "min": -5.84375,
+        "max": 4.9375,
+        "mean": -0.3774186968803406,
+        "sha256": "1ae203c48cfd0467502f1eb836068e5bfa9c1b6b94dfe0b55e498f94ddc96286",
+        "sample": [
+          -0.5,
+          0.216796875,
+          -1.2265625,
+          -0.07763671875,
+          -1.6015625,
+          1.6015625,
+          0.2001953125,
+          0.8828125
+        ]
+      },
+      "metrics": {
+        "shape": [
+          128,
+          3584
+        ],
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "max_abs": 0.03125,
+        "rmse": 0.0011728592216968536,
+        "mean_abs": 0.0004764748737215996,
+        "relative_max": 404.478271484375,
+        "cosine": 0.9999614953994751,
+        "first_difference": 0,
+        "worst_flat_index": 143365,
+        "worst_row": 40,
+        "worst_col": 5,
+        "finite": true
+      },
+      "elapsed_ms": 0.1990078017115593,
+      "output_dtype": "torch.bfloat16",
+      "output_shape": [
+        128,
+        3584
+      ],
+      "output_finite": true,
+      "output_sha256": "1ae203c48cfd0467502f1eb836068e5bfa9c1b6b94dfe0b55e498f94ddc96286"
+    }
+  ],
+  "support_matrix": [
+    {
+      "route": "npu_dynamic_quant",
+      "status": "PASS",
+      "classification": "native activation quantization (per-token INT8)",
+      "native_mul_event": false,
+      "attempted_runs": 4,
+      "successful_runs": 4,
+      "notes": "BF16 input -> INT8 activation + FP32 per-token scale"
+    },
+    {
+      "route": "npu_quant_matmul_w8a8",
+      "status": "PASS",
+      "classification": "native INT8xINT8 matmul with output scale",
+      "native_mul_event": true,
+      "attempted_runs": 6,
+      "successful_runs": 6,
+      "notes": "INT8 x1, INT8 x2 [K,N], scale[N], pertoken_scale[M], BF16 output"
+    },
+    {
+      "route": "npu_weight_quant_batchmatmul_w8a16",
+      "status": "PASS",
+      "classification": "native weight-quantized dequant matmul; not INT8xINT8",
+      "native_mul_event": true,
+      "attempted_runs": 6,
+      "successful_runs": 6,
+      "notes": "BF16 x, INT8 weight [K,N], BF16 per-channel antiquant_scale"
+    },
+    {
+      "route": "explicit_dequant_bf16_gemm",
+      "status": "PASS",
+      "classification": "explicit floating recovery/reference only; not native quantization",
+      "native_mul_event": false,
+      "attempted_runs": 6,
+      "successful_runs": 6,
+      "notes": "dequantize weights then run BF16 GEMM; retained only for numerical comparison"
+    },
+    {
+      "route": "wrong_layout_or_scale_controls",
+      "status": "EXPECTED_REJECTION",
+      "classification": "negative controls",
+      "native_mul_event": null,
+      "attempted_runs": 10,
+      "rejected_runs": 4,
+      "notes": "wrong weight orientation, wrong scale dtype and reversed scale are recorded"
+    }
+  ],
+  "trace_summaries": {
+    "npu_dynamic_quant": {
+      "ok": true,
+      "path": "/tmp/quant_round01_traces/dynamic_quant.json",
+      "size": 6673,
+      "sha256": "c4fb005a836e4c4fb0dded7355c521d50c97e591dfe443163ec9c20332b7b6c5",
+      "categories": {
+        "cpu_op": 8,
+        "": 5
+      },
+      "interesting": {
+        "aclnnDynamicQuantV2": {
+          "count": 2,
+          "us": 74.53999999999999,
+          "cat": "cpu_op"
+        },
+        "npu::npu_dynamic_quant": {
+          "count": 2,
+          "us": 195.14,
+          "cat": "cpu_op"
+        },
+        "aclnnDynamicQuantV2_DynamicQuant_DynamicQuant": {
+          "count": 2,
+          "us": 7.959,
+          "cat": ""
+        }
+      },
+      "event_total": 13
+    },
+    "npu_quant_matmul_w8a8": {
+      "ok": true,
+      "path": "/tmp/quant_round01_traces/quant_matmul.json",
+      "size": 8497,
+      "sha256": "6e0ab0df267726d3ca66f44d0060b360cc244c329925b5385afc07d3fb4de708",
+      "categories": {
+        "cpu_op": 18,
+        "": 5
+      },
+      "interesting": {
+        "aclnnQuantMatmulV5": {
+          "count": 2,
+          "us": 279.96,
+          "cat": "cpu_op"
+        },
+        "npu::npu_quant_matmul": {
+          "count": 2,
+          "us": 1672.15,
+          "cat": "cpu_op"
+        },
+        "aclnnQuantMatmulV5_QuantBatchMatmulV3_QuantBatchMatmulV3": {
+          "count": 2,
+          "us": 26.399,
+          "cat": ""
+        }
+      },
+      "event_total": 23
+    },
+    "npu_weight_quant_batchmatmul_w8a16": {
+      "ok": true,
+      "path": "/tmp/quant_round01_traces/weight_quant_batchmatmul.json",
+      "size": 11992,
+      "sha256": "cfa3c1ca65ba865dbe2c70fd390f3f67641943f7ce2f357240a5d34db6124afd",
+      "categories": {
+        "cpu_op": 24,
+        "": 11
+      },
+      "interesting": {
+        "aclnnInplaceCopy": {
+          "count": 2,
+          "us": 99.82000000000001,
+          "cat": "cpu_op"
+        },
+        "aten::copy_": {
+          "count": 2,
+          "us": 156.83,
+          "cat": "cpu_op"
+        },
+        "aten::_to_copy": {
+          "count": 2,
+          "us": 228.03,
+          "cat": "cpu_op"
+        },
+        "aclnnWeightQuantBatchMatmulV2": {
+          "count": 2,
+          "us": 216.25,
+          "cat": "cpu_op"
+        },
+        "npu::npu_weight_quant_batchmatmul": {
+          "count": 2,
+          "us": 845.34,
+          "cat": "cpu_op"
+        },
+        "aclnnInplaceCopy_CastAiCore_Cast": {
+          "count": 2,
+          "us": 2.58,
+          "cat": ""
+        },
+        "aclnnWeightQuantBatchMatmulV2_WeightQuantBatchMatmulV2_WeightQuantBatchMatmulV2": {
+          "count": 2,
+          "us": 45.998000000000005,
+          "cat": ""
+        }
+      },
+      "event_total": 35
+    },
+    "explicit_dequant": {
+      "ok": true,
+      "path": "/tmp/quant_round01_traces/explicit_dequant.json",
+      "size": 20733,
+      "sha256": "52af3bee3d29c4336eb922d9d8d9e2bc0938b1954ce28d552acd660b8bfb70cd",
+      "categories": {
+        "cpu_op": 48,
+        "": 23
+      },
+      "interesting": {
+        "aclnnInplaceCopy": {
+          "count": 4,
+          "us": 186.27,
+          "cat": "cpu_op"
+        },
+        "aten::copy_": {
+          "count": 4,
+          "us": 285.37,
+          "cat": "cpu_op"
+        },
+        "aten::_to_copy": {
+          "count": 4,
+          "us": 426.58,
+          "cat": "cpu_op"
+        },
+        "aclnnMatmul": {
+          "count": 2,
+          "us": 125.56,
+          "cat": "cpu_op"
+        },
+        "aten::matmul": {
+          "count": 2,
+          "us": 660.69,
+          "cat": "cpu_op"
+        },
+        "aclnnInplaceCopy_CastAiCore_Cast": {
+          "count": 4,
+          "us": 33.778000000000006,
+          "cat": ""
+        },
+        "aclnnMatmul_MatMulCommon_MatMulV2": {
+          "count": 2,
+          "us": 15.92,
+          "cat": ""
+        }
+      },
+      "event_total": 71
+    }
+  },
+  "axis_sensitivity": {
+    "correct_max_abs": 2.5,
+    "wrong_scale_max_abs": 426.1171875,
+    "ratio": 170.446875,
+    "passed": true,
+    "correct_scale_shape": [
+      64
+    ],
+    "wrong_scale_transform": "reverse channel scale vector",
+    "wrong_shape_control_max_abs": 2.5
+  },
+  "source_sha256": {
+    "benchmarks/quantization/__init__.py": "59d06e6b72cf9117a6c3a8c4500a28f87f01917e58606aed86e053b24fcafa50",
+    "benchmarks/quantization/probe.py": "27d5c934931b7bbdd437c03ee8820a6f1e9345c4959c46660f6c6e6c93b02780",
+    "minideepinfer/model_runner.py": "24a6095333635a4427f849b95cc577b944c24f8eda10b37752578c5e710eea88",
+    "minideepinfer/models/qwen3_5.py": "7d681dc54cdb5214b19dc0fc854b9a3522142216145f4d426d442d2bc00bb761"
+  },
+  "model_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "model_weight_sha256": {
+    "model.safetensors-00001-of-00001.safetensors": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
+  },
+  "workload_sha256": "1a766afd19f03b442afe66b516de76f4aae22fa30d806bbd71e2ed07e5fa816d"
+}

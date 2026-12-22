@@ -149,10 +149,11 @@ def main() -> None:
 
 ## 结论
 
-**建议暂缓进入整模 Dynamic W8A8 适配。** 在 Ascend 910C、Qwen3.5-0.8B 真实权重和真实 FFN 输入上，原生 INT8 路径确实执行，但在 `gate_proj`、`up_proj`、`down_proj` 的 M=1～512 全部 33 个真实形状格中没有出现对 BF16 的正向完整耗时交叉点。所有 NV 路径的 BF16/候选完整耗时比中位数均小于 1；W8A8 完整路径还包含每轮激活量化，慢于 W8A8 核心。W8A16 与 W8A8 数值在冻结容差内通过，但性能不通过推荐条件。
+**建议暂缓进入整模 Dynamic W8A8 适配。** 在 Ascend 910C、Qwen3.5-0.8B 真实权重和真实 FFN 输入上，原生 INT8 路径确实执行，但在 `gate_proj`、`up_proj`、`down_proj` 的 M=1～512 全部 33 个真实形状格中没有出现对 BF16 的正向完整耗时交叉点。所有 NV 路径的 BF16/候选完整耗时比中位数均小于 1；W8A8 完整路径还包含每轮激活量化，慢于 W8A8 核心。原生 W8A16/W8A8 与对齐参考的计算和输出 cast 在冻结容差内通过，但 22 个 `down_proj` W8A8 格子在相对 BF16 的预先固定推荐阈值下余弦不通过，且全部量化路径性能不通过推荐条件。
 
 ## 环境与协议
 
+- 冻结实现与测试提交：`56e50469caa0698f3f1e8dce6f7f5749c1555b59`；原始 JSON 内记录各测量源码文件的 SHA-256。
 - 模型：`/workspace/round10_models/Qwen3.5-0.8B`，原始 BF16 权重，FP32 递推状态保留，greedy，EOS 关闭，CPU 单线程，`OMP_NUM_THREADS=1`、`torch.set_num_threads(1)`，KV 不量化，GDN 批量开关固定关闭。
 - 设备：单张 Ascend 910C，逻辑 `npu:1`；真实执行记录见 `results/quant001-probe.json` 与 `results/quant002-baseline.json` 的环境字段。
 - 源码与权重摘要：各原始 JSON 保存 `source_sha256`、配置和 `*.safetensors` SHA-256；权重和原始捕获激活不入库，捕获激活留在服务器 `/tmp/quant_round01_inputs/layer0_ffn_inputs.pt`。

@@ -1,0 +1,22 @@
+{
+  "missing_M3": {
+    "rejected": true,
+    "error": "quant003 matrix is incomplete"
+  },
+  "wrong_warmup": {
+    "rejected": true,
+    "error": "('gate_proj', 1)/BF16: warmup records"
+  },
+  "fake_native_hit": {
+    "rejected": true,
+    "error": "W8A8 native device event not evidenced"
+  },
+  "wrong_denominator": {
+    "rejected": true,
+    "error": "single128/float32: steady_decode_tps mismatch 24.57598075101947 != 22.34180068274497"
+  },
+  "tampered_scale": {
+    "rejected": true,
+    "error": "hand sw scale mismatch"
+  }
+}

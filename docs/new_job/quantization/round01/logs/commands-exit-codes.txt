@@ -1,0 +1,13 @@
+# QUANT-001..004 commands and exit codes (container /workspace/deepinfer/nano-quant-001)
+python3 -B -m benchmarks.quantization.probe --model /workspace/round10_models/Qwen3.5-0.8B --device npu:1 --output docs/new_job/quantization/round01/results/quant001-probe.json  # exit 0
+python3 -B -m benchmarks.quantization.reference --model /workspace/round10_models/Qwen3.5-0.8B --device npu:1 --output docs/new_job/quantization/round01/results/quant004-reference.json --npu  # exit 0
+python3 -B -m benchmarks.quantization.baseline --model /workspace/round10_models/Qwen3.5-0.8B --device npu:1 --output docs/new_job/quantization/round01/results/quant002-baseline.json  # exit 0
+python3 -B -m benchmarks.quantization.profile --model /workspace/round10_models/Qwen3.5-0.8B --device npu:1 --dtype float32 --output docs/new_job/quantization/round01/results/quant002-profile-float32.json  # exit 0
+python3 -B -m benchmarks.quantization.profile --model /workspace/round10_models/Qwen3.5-0.8B --device npu:1 --dtype bfloat16 --output docs/new_job/quantization/round01/results/quant002-profile-bfloat16.json  # exit 0
+python3 -B -m benchmarks.quantization.bench --model /workspace/round10_models/Qwen3.5-0.8B --device npu:1 --output docs/new_job/quantization/round01/results/quant003-bench.json --csv docs/new_job/quantization/round01/results/quant003-results.csv  # exit 0
+python3 -B -m benchmarks.quantization.report  # exit 0
+python3 -B -m benchmarks.quantization.verify --results docs/new_job/quantization/round01/results  # exit 0
+python3 -B -m benchmarks.quantization.verify --results docs/new_job/quantization/round01/results --self-test-corruptions  # exit 0
+/tmp/tf5121-venv/bin/python -B -m unittest tests.test_quant_reference tests.test_quant_verify -v  # exit 0 (7 tests OK)
+/tmp/tf5121-venv/bin/python -B -m unittest tests.test_qwen3_5 tests.test_model tests.test_batch_model tests.test_arrivals_time -v  # exit 0 (38 tests OK)
+/tmp/tf5121-venv/bin/python -B -m unittest discover -s tests -v  # exit 0 (417 tests OK, skipped=2) with GIT_DIR/GIT_WORK_TREE supplied
