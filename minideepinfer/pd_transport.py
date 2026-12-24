@@ -143,10 +143,13 @@ class Layout:
             table = getattr(cache,name)
             if contiguous is not None and bulk:
                 start, end, reverse = contiguous
-                value = src[name]
                 if reverse:
-                    value = value.flip(1)
-                table[:, start:end].copy_(value)
+                    if table.dtype == torch.int8:
+                        table.index_copy_(1, index, src[name])
+                    else:
+                        table[:, start:end].copy_(src[name].flip(1))
+                else:
+                    table[:, start:end].copy_(src[name])
             elif bulk:
                 table.index_copy_(1,index,src[name])
             else:

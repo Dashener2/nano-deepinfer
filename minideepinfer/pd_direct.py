@@ -89,7 +89,7 @@ class Endpoint:
                 raise ValueError('duplicate reservation')
         layout = Layout(self.runner,len(prompt))
         ticket = layout.ticket(self.model_id,rid,gen,source,self.rank,limit,eos)
-        slots = self.pool.reserve(rid,len(prompt)+limit-1)[::-1]
+        slots = self.pool.reserve(rid,len(prompt)+limit-1)
         if self.validate:
             self.reference(rid,prompt,limit,tuple(self.capacity-1-s for s in slots))
         with self.state_lock:

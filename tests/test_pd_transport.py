@@ -98,7 +98,14 @@ class PDTransportTests(unittest.TestCase):
         layout=Layout(source,8); buf=torch.empty(layout.size,dtype=torch.int8)
         layout.pack(source,'r',tuple(range(8)),buf)
         layout.restore(target,'r',tuple(range(8)),buf,scale_check='combined')
-        source.cache.key_scales.zero_()
+        src_slots=tuple(range(7,-1,-1)); dst_slots=tuple(range(15,7,-1))
+        source._prefixes={'r':PrefixState(src_slots,True)}
+        target._prefixes={}; target.cache.linear_states.clear(); target.cache.keys.zero_(); target.cache.values.zero_()
+        layout.pack(source,'r',src_slots,buf)
+        layout.restore(target,'r',dst_slots,buf,scale_check='combined')
+        self.assertTrue(torch.equal(target.cache.keys[:,list(dst_slots)],source.cache.keys[:,list(src_slots)]))
+        self.assertTrue(torch.equal(target.cache.key_scales[:,list(dst_slots)],source.cache.key_scales[:,list(src_slots)]))
+        source.cache.key_scales.zero_(); source._prefixes={'r':PrefixState(tuple(range(8)),True)}
         layout.pack(source,'r',tuple(range(8)),buf)
         for mode in ('combined','legacy'):
             target._prefixes={};target.cache.linear_states.clear()
