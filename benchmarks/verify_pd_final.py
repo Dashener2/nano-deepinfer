@@ -123,8 +123,12 @@ def check_trial(doc, t, label):
         check_trial_times(t)
 
 def compute_aggregates(trials):
+    # Warmups are deliberately excluded from all formal performance aggregates.
+    # They may include communicator/stream/cache construction and are evidence
+    # of readiness only, never a measured repetition.
+    formal_trials = [t for t in trials if not t.get('warmup', False)]
     by = defaultdict(list)
-    for t in trials:
+    for t in formal_trials:
         by[(t['fmt'], t['case'], t['backend'])].append(t)
     out = {}
     for key, ts in sorted(by.items()):
