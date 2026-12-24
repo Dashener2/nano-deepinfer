@@ -1,0 +1,31 @@
+can not use command: npu-smi info
+can not use command: npu-smi info
+test_pack_restore_descriptor_and_reuse (tests.test_pd_transport.PDTransportTests.test_pack_restore_descriptor_and_reuse) ... ok
+test_slab_lifecycle_and_ticket (tests.test_pd_transport.PDTransportTests.test_slab_lifecycle_and_ticket) ... ok
+test_int8_bytes_and_scales_follow_destination_slots (tests.test_pd_codec.PdCodecTests.test_int8_bytes_and_scales_follow_destination_slots) ... ok
+test_reject_malformed_scale_before_import (tests.test_pd_codec.PdCodecTests.test_reject_malformed_scale_before_import) ... ok
+test_roundtrip_and_malformed_packets (tests.test_pd_codec.PdCodecTests.test_roundtrip_and_malformed_packets) ... ok
+test_all_expected_cancellations_can_pass_without_output_claims (tests.test_pd_runtime.PdAllCancelledTests.test_all_expected_cancellations_can_pass_without_output_claims) ... ok
+test_decode_runner_failure_marks_request_failed_and_reclaims (tests.test_pd_runtime.PdBoundaryFailureTests.test_decode_runner_failure_marks_request_failed_and_reclaims) ... ok
+test_budget_admission_and_drain_without_double_count (tests.test_pd_runtime.PdBoundaryTests.test_budget_admission_and_drain_without_double_count) ... ok
+test_decode_capacity_and_duplicate_reservations_are_rejected (tests.test_pd_runtime.PdBoundaryTests.test_decode_capacity_and_duplicate_reservations_are_rejected) ... ok
+test_max_new_one_and_first_token_eos (tests.test_pd_runtime.PdBoundaryTests.test_max_new_one_and_first_token_eos) ... ok
+test_cancelled_request_keeps_budget_until_ack_then_next_proceeds (tests.test_pd_runtime.PdCancelBudgetTests.test_cancelled_request_keeps_budget_until_ack_then_next_proceeds) ... ok
+test_cancel_before_arrival_never_submits (tests.test_pd_runtime.PdCancelOrderingTests.test_cancel_before_arrival_never_submits) ... ok
+test_event_table_isolates_cancelling_requests (tests.test_pd_runtime.PdCancelOrderingTests.test_event_table_isolates_cancelling_requests) ... ok
+test_import_failure_with_sync_failure_isolates_resources (tests.test_pd_runtime.PdCancelOrderingTests.test_import_failure_with_sync_failure_isolates_resources) ... ok
+test_copy_failure_after_first_write_does_not_set_prefix (tests.test_pd_runtime.PdPartialImportTests.test_copy_failure_after_first_write_does_not_set_prefix) ... ok
+test_release_gate_keeps_staging_budget_until_ack (tests.test_pd_runtime.PdReleaseBudgetTests.test_release_gate_keeps_staging_budget_until_ack) ... ok
+test_cancel_before_or_during_transfer_cleans_both_sides (tests.test_pd_runtime.PdRuntimeTests.test_cancel_before_or_during_transfer_cleans_both_sides) ... ok
+test_import_rejects_bad_state_and_decodes_on_noncontiguous_slots (tests.test_pd_runtime.PdRuntimeTests.test_import_rejects_bad_state_and_decodes_on_noncontiguous_slots) ... ok
+test_multiple_requests_match_local_reference_and_clean (tests.test_pd_runtime.PdRuntimeTests.test_multiple_requests_match_local_reference_and_clean) ... ok
+test_cancelling_retry_is_blocked (tests.test_pd_runtime.PdUnsafeWorkerTests.test_cancelling_retry_is_blocked) ... ok
+test_unsafe_decode_rejects_later_reserve (tests.test_pd_runtime.PdUnsafeWorkerTests.test_unsafe_decode_rejects_later_reserve) ... ok
+test_unsafe_failure_promotes_worker_health (tests.test_pd_runtime.PdUnsafeWorkerTests.test_unsafe_failure_promotes_worker_health) ... ok
+test_export_copies_only_the_computed_prefix (tests.test_pd.PdTests.test_export_copies_only_the_computed_prefix) ... ok
+test_imported_state_matches_local_prefill_and_decode (tests.test_pd.PdTests.test_imported_state_matches_local_prefill_and_decode) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.718s
+
+OK
