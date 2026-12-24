@@ -125,6 +125,55 @@ class Endpoint:
         self.pending[rid] = ticket
         return dict(ticket=ticket,first=first,packet=packet,begin=t,ready=ready,packed=packed,posted=clock())
 
+    def produce_batch(self, items):
+        prepared = []
+        for rid, ticket, prompt in items:
+            layout = Layout(self.runner, len(prompt))
+            if layout.ticket(self.model_id, rid, ticket.generation, self.rank, ticket.target,
+                             ticket.limit, ticket.eos) != ticket:
+                raise ValueError('incompatible reservation')
+            slots = self.pool.reserve(rid, ticket.length + ticket.limit - 1)
+            prepared.append(dict(rid=rid, ticket=ticket, prompt=prompt, layout=layout,
+                                 slots=slots, req=Request(rid, prompt, 2), begin=clock(),
+                                 first=None, ready=None))
+        pending = list(prepared)
+        while pending:
+            steps, active = [], []
+            remaining = 1024
+            for item in pending:
+                pos = item['req'].num_cached_tokens
+                chunk = min(self.budget, remaining, len(item['prompt']) - pos)
+                if chunk <= 0:
+                    continue
+                step = plan_step(item['req'], item['slots'], pos, chunk)
+                steps.append(step); active.append(item)
+                remaining -= len(step.input_ids)
+                if remaining <= 0:
+                    break
+            if not steps:
+                break
+            logits = self.runner.forward_batch(tuple(steps))
+            for i, (step, item) in enumerate(zip(steps, active)):
+                item['req'].num_cached_tokens += len(step.input_ids)
+                if item['req'].num_cached_tokens >= len(item['prompt']):
+                    item['first'] = int(logits[i][-1].argmax())
+                    item['ready'] = clock()
+            pending = [x for x in pending if x['req'].num_cached_tokens < len(x['prompt'])]
+        results = []
+        for item in prepared:
+            rid = item['rid']; ticket = item['ticket']
+            buf = self.channel.slabs.acquire(ticket)
+            item['layout'].pack(self.runner, rid, item['slots'], buf,
+                                bulk=self.backend == 'hccl_p2p')
+            self.default_stream.synchronize()
+            packed = clock()
+            self.channel.post(ticket, buf, send=True, wait_current=True)
+            self.pending[rid] = ticket
+            results.append(dict(ticket=ticket, first=item['first'], packet=None,
+                                begin=item['begin'], ready=item['ready'],
+                                packed=packed, posted=clock()))
+        return results
+
     def release_source(self,ticket):
         rid = ticket.request
         if self.pending.get(rid)!=ticket:
@@ -236,7 +285,11 @@ class Endpoint:
 
     def step(self,out):
         with self.state_lock:
-            active_items = tuple(self.active.values())
+            active_items = tuple((r,s,t) for r,s,t in self.active.values()
+                                 if len(r.output_ids) < r.max_new_tokens
+                                 and r.num_cached_tokens < len(s))
+        if not active_items:
+            return
         plans = tuple(plan_step(r,s,r.num_cached_tokens,1,r.output_ids[-1]) for r,s,_ in active_items)
         rows = self.runner.forward_batch(plans)
         self._sync_decode()
@@ -266,7 +319,8 @@ class Endpoint:
             out.put(('token',rid,(token,done,error,len(rows))))
 
 
-def worker(rank,devices,np,model,capacity,budget,store,inbox,out,timeout,profile):
+def worker(rank,devices,np,model,capacity,budget,store,inbox,out,timeout,profile,
+           prefill_batch=0, prefill_batch_wait=0.0):
     try:
         torch.set_num_threads(1)
         device = devices[rank]
@@ -370,6 +424,7 @@ def worker(rank,devices,np,model,capacity,budget,store,inbox,out,timeout,profile
         reader_thread.start()
         comm_thread.start()
         decode_thread.start()
+        deferred = []
         try:
             while True:
                 try:
@@ -391,15 +446,18 @@ def worker(rank,devices,np,model,capacity,budget,store,inbox,out,timeout,profile
                     if ticket.limit == 1 or first == ticket.eos:
                         ep.retire(rid)
                     continue
-                try:
-                    cmd, rid, args = ctrl_q.get(timeout=0.0005 if ep.active else 0.05)
-                except queue.Empty:
-                    if ep.active and ep.validate and not stop_evt.is_set():
-                        with ep.decode_lock:
-                            if ep.active:
-                                with torch.npu.stream(ep.decode_stream):
-                                    ep.step(out)
-                    continue
+                if deferred:
+                    cmd, rid, args = deferred.pop(0)
+                else:
+                    try:
+                        cmd, rid, args = ctrl_q.get(timeout=0.0005 if ep.active else 0.05)
+                    except queue.Empty:
+                        if ep.active and ep.validate and not stop_evt.is_set():
+                            with ep.decode_lock:
+                                if ep.active:
+                                    with torch.npu.stream(ep.decode_stream):
+                                        ep.step(out)
+                        continue
                 if cmd == 'stop':
                     break
                 if cmd == 'wakeup':
@@ -413,9 +471,27 @@ def worker(rank,devices,np,model,capacity,budget,store,inbox,out,timeout,profile
                 elif cmd == 'reserve':
                     out.put(('reserved', rid, ep.reserve(rid, *args)))
                 elif cmd == 'produce':
-                    result = ep.produce(*args)
-                    out.put(('packed', rid, result))
-                    del result
+                    if prefill_batch > 1 and rank < np:
+                        items = [(rid, *args)]
+                        if prefill_batch_wait > 0:
+                            time.sleep(prefill_batch_wait)
+                        while len(items) < prefill_batch:
+                            try:
+                                c = ctrl_q.get_nowait()
+                            except queue.Empty:
+                                break
+                            if c[0] == 'produce':
+                                items.append((c[1], *c[2]))
+                            else:
+                                deferred.append(c); break
+                        results = ep.produce_batch(items)
+                        for (rrid, _, _), result in zip(items, results):
+                            out.put(('packed', rrid, result))
+                        del results
+                    else:
+                        result = ep.produce(*args)
+                        out.put(('packed', rid, result))
+                        del result
                 elif cmd == 'receive':
                     result = ep.receive(*args)
                     out.put(('imported', rid, result))
@@ -474,7 +550,8 @@ class PDSession:
     Once a send is posted, cancellation drains the matching receive before recycling
     either lease. Any transport failure poisons the session, never retries in place.
     """
-    def __init__(self,model,devices,np=1,capacity=8192,budget=32,timeout=180,profile=None):
+    def __init__(self,model,devices,np=1,capacity=8192,budget=32,timeout=180,profile=None,
+                 prefill_batch=0,prefill_batch_wait=0.0):
         if not 0<np<len(devices) or len(set(devices))!=len(devices) or budget<1:
             raise ValueError('invalid PD topology')
         self.np,self.capacity,self.timeout = np,capacity,timeout
@@ -485,7 +562,7 @@ class PDSession:
         self.out = ctx.Queue()
         self.queues = [ctx.Queue() for _ in devices]
         self.ps = [ctx.Process(target=worker,args=(rank,devices,np,model,capacity,budget,
-                   self.tmp.name+'/store',q,self.out,timeout,profile),daemon=True)
+                   self.tmp.name+'/store',q,self.out,timeout,profile,prefill_batch,prefill_batch_wait),daemon=True)
                    for rank,q in enumerate(self.queues)]
         try:
             for p in self.ps:
@@ -556,9 +633,12 @@ class PDSession:
             raise
 
     def _run(self,work,fmt='fp32',backend='host_staging',validate=False,cancel_after=None,
-             cancel_stage=None, fault_stage=None):
+             cancel_stage=None, fault_stage=None, time_scale=1.0, idle_skip=False,
+             observation_window_ms=None):
         if backend not in ('host_staging','hccl_rows','hccl_p2p'):
             raise ValueError('unknown PD transport')
+        if time_scale <= 0:
+            raise ValueError('time_scale must be positive')
         self.stage_events = []
         self.fault_stage = fault_stage
         self.fault_observed = None
@@ -570,14 +650,29 @@ class PDSession:
         self.broadcast('reset',(fmt,backend,validate))
         router = PDDecodeRouter({i:self.capacity for i in range(self.np,len(self.ps))})
         rows, tickets, busy, done, released, cancelled = {},{}, {},set(),set(),set()
-        start = clock()
-        deadline = start+int(self.timeout*1e9)
+        real_start = clock()
+        start = real_start
+        idle_offset = 0
+        real_deadline = real_start + int(self.timeout * 1e9)
+        def vnow():
+            return clock() + idle_offset
+        def scheduled(item):
+            return start + int(item['arrival_ms'] * time_scale * 1e6)
+        time_keys = ('begin','ready','packed','posted','recv_start','received','restored')
+        def vdata(data):
+            return {k: (v + idle_offset if k in time_keys else v) for k, v in data.items()}
         while pending or len(done)!=len(work) or len(released)!=len(work) or cancelled:
-            now = clock()
-            if now>=deadline:
+            now = vnow()
+            if clock() >= real_deadline:
                 raise TimeoutError('PD service deadline')
+            active_rows = any(rid not in done and rid not in cancelled for rid in rows)
+            if idle_skip and pending and not busy and not active_rows:
+                target = scheduled(pending[0])
+                if target > now:
+                    idle_offset += target - now
+                    now = target
             for w in list(pending):
-                arrival = start+int(w['arrival_ms']*1e6)
+                arrival = scheduled(w)
                 if now<arrival:
                     break
                 rid = w['name']
@@ -590,19 +685,22 @@ class PDSession:
                 dst = router.choose(rid,size)
                 self.generation += 1
                 busy[rid] = src,size
-                rows[rid] = dict(source=src,target=dst,arrival=arrival,submitted=clock(),
+                rows[rid] = dict(source=src,target=dst,arrival=arrival,submitted=vnow(),
                                  deliveries=[],tokens=[],generation=self.generation,
-                                 stage_events=[])
+                                 max_new_tokens=limit,context_tokens=length,
+                                 generated_tokens=limit,stage_events=[])
                 self.queues[dst].put(('reserve',rid,(self.generation,src,w['prompt_ids'],limit,w.get('eos_token_id'))))
                 pending.remove(w)
+            if not pending and not busy:
+                pass
             for rid,ms in (cancel_after or {}).items():
-                if rid in rows and rid not in done and now>=start+int(ms*1e6):
+                if rid in rows and rid not in done and vnow()>=start+int(ms*1e6):
                     rows[rid]['cancel_requested']=True
-            until = deadline
-            if pending and start+int(pending[0]['arrival_ms']*1e6)>now:
-                until = min(until,start+int(pending[0]['arrival_ms']*1e6))
+            until = real_deadline
+            if pending and scheduled(pending[0])>vnow():
+                until = min(until, scheduled(pending[0]) - idle_offset)
             if cancel_after:
-                until = min(until,now+2_000_000)
+                until = min(until,clock()+2_000_000)
             try:
                 event,rid,data = self.get(until)
             except TimeoutError:
@@ -617,8 +715,8 @@ class PDSession:
                 p.put(('produce',rid,(data,prompt)))
             elif event=='transfer_started':
                 if rid in rows:
-                    r['stage_events'].append(dict(stage='transfer_started', time=clock()))
-                    self.stage_events.append(dict(request=rid, stage='transfer_started', time=clock()))
+                    r['stage_events'].append(dict(stage='transfer_started', time=vnow()))
+                    self.stage_events.append(dict(request=rid, stage='transfer_started', time=vnow()))
                     if cancel_stage == 'during_transfer':
                         r['cancel_requested'] = True
                         r['cancel_stage'] = 'during_transfer'
@@ -631,9 +729,9 @@ class PDSession:
                 if data.pop('ticket')!=tickets[rid]:
                     raise ValueError('handoff mismatch')
                 packet = data.pop('packet')
-                r.update(data,size=tickets[rid].size,relay=clock())
-                r['stage_events'].append(dict(stage='source_packed', time=clock()))
-                self.stage_events.append(dict(request=rid, stage='source_packed', time=clock()))
+                r.update(vdata(data),size=tickets[rid].size,relay=vnow())
+                r['stage_events'].append(dict(stage='source_packed', time=vnow()))
+                self.stage_events.append(dict(request=rid, stage='source_packed', time=vnow()))
                 if cancel_stage == 'after_pack_before_receive':
                     r['cancel_requested'] = True
                     r['cancel_stage'] = 'after_pack_before_receive'
@@ -644,7 +742,7 @@ class PDSession:
                 d.put(('receive',rid,(tickets[rid],r['first'],packet)))
                 del packet
             elif event=='imported':
-                r.update(data,ack=clock())
+                r.update(vdata(data),ack=vnow())
                 r['stage_events'].append(dict(stage='target_restored', time=r['ack']))
                 self.stage_events.append(dict(request=rid, stage='target_restored', time=r['ack']))
                 if cancel_stage == 'after_restore_before_ack':
@@ -667,12 +765,12 @@ class PDSession:
             elif event=='released':
                 released.add(rid)
                 busy.pop(rid)
-                r.update(send=data,released=clock())
+                r.update(send=data,released=vnow())
             elif event=='token':
                 if rid in cancelled:
                     continue
                 token,last,err,batch = data
-                r['deliveries'].append(clock())
+                r['deliveries'].append(vnow())
                 r['tokens'].append(token)
                 r['max_batch'] = max(batch,r.get('max_batch',0))
                 if err is not None:
@@ -690,10 +788,13 @@ class PDSession:
                 router.release(rid)
             else:
                 raise RuntimeError(event)
-        end = clock()
+        end = vnow()
         resources = self.broadcast('snapshot')
         if not all(s['clean'] for s in resources.values()):
             raise RuntimeError('PD state leak')
         return dict(backend=backend,fmt=fmt,requests=rows,start=start,end=end,resources=resources,
                     routes=router.trace,validate=validate,stage_events=self.stage_events,
-                    fault_stage=self.fault_observed)
+                    fault_stage=self.fault_observed,time_scale=time_scale,idle_skip=idle_skip,
+                    observation_elapsed_s=(end-start)/1e9,
+                    real_elapsed_s=(clock()-real_start)/1e9,
+                    idle_skipped_s=idle_offset/1e9,observation_window_ms=observation_window_ms)

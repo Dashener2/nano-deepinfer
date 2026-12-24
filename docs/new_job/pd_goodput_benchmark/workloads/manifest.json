@@ -1,0 +1,465 @@
+{
+  "schema_version": 2,
+  "dataset": "AzureLLMInferenceTrace2024",
+  "token_seed": 2026,
+  "vocab_size": 248320,
+  "input_text_policy": "deterministic synthetic token IDs from Azure trace lengths; not real user text",
+  "capability": {
+    "cap_context": 4096,
+    "cap_generated": 512,
+    "cache_capacity": 8192,
+    "accepted": 13654342,
+    "accepted_fraction": 0.812579733207488,
+    "rejected_context_count": 3094484,
+    "rejected_generated_count": 43871,
+    "rejected_both": 10998,
+    "rejected_invalid": 0,
+    "reject_context_fraction": 0.18415497305800896,
+    "reject_generated_fraction": 0.002610794828161306,
+    "accepted_mean_context": 1647.6074527794894,
+    "accepted_mean_generated": 19.72733772158336,
+    "accepted_context": {
+      "n": 13654342,
+      "mean": 1647.6074527794894,
+      "std": 1073.0442047523075,
+      "min": 1,
+      "max": 4096,
+      "p50": 1538,
+      "p90": 3208,
+      "p95": 3585,
+      "p99": 3978
+    },
+    "accepted_generated": {
+      "n": 13654342,
+      "mean": 19.72733772158336,
+      "std": 42.30406045597036,
+      "min": 1,
+      "max": 512,
+      "p50": 8,
+      "p90": 43,
+      "p95": 76,
+      "p99": 229
+    },
+    "rejected_context_distribution": {
+      "n": 3105482,
+      "mean": 6320.1846241581825,
+      "std": 1324.8009056941228,
+      "min": 4097,
+      "max": 7743,
+      "p50": 6571,
+      "p90": 7684,
+      "p95": 7686,
+      "p99": 7686
+    },
+    "rejected_generated_distribution": {
+      "n": 54869,
+      "mean": 928.4056935610272,
+      "std": 583.3596876723143,
+      "min": 513,
+      "max": 5000,
+      "p50": 781,
+      "p90": 1472,
+      "p95": 1500,
+      "p99": 4503
+    },
+    "bias_note": "Requests outside context/generated capability are counted and never silently dropped; accepted stream is shorter on average than raw production trace."
+  },
+  "cache_capacity": 8192,
+  "eos_disabled": true,
+  "greedy": true,
+  "files": {
+    "code-w0.json.gz": {
+      "kind": "code",
+      "window": "w0",
+      "requests": 512,
+      "source_sha256": "71de5c55cbc35f8f1ed0b6b7806b4cd1e9764b0058469725a6aac98023a1448f",
+      "workload_content_sha256": "d4153c99290f29b4418ac921e418e343bbf53f0148bca67ea4fef4fcea8660ef",
+      "file_sha256": "92aefed36ad08d2fa6bef36a75cd84daa678d264159683e47d52818ea088a320",
+      "source_lines": [
+        2,
+        610
+      ],
+      "selected_span_ms": 23007.981,
+      "mean_context": 1809.416015625,
+      "mean_generated": 20.494140625,
+      "filtered": {
+        "requested_offset_s": 0,
+        "requested_start": "2024-05-10T00:00:00.009930+00:00",
+        "requested_end": "2024-05-10T01:00:00.009930+00:00",
+        "rows_in_window": 77544,
+        "selected": 512,
+        "reject_context": 13659,
+        "reject_generated": 242,
+        "reject_invalid": 0,
+        "window_start": "2024-05-10T00:00:00.009930+00:00",
+        "selected_first": "2024-05-10 00:00:00.009930+00:00",
+        "selected_last": "2024-05-10 00:00:23.017911+00:00",
+        "requests": 512
+      }
+    },
+    "code-w1.json.gz": {
+      "kind": "code",
+      "window": "w1",
+      "requests": 512,
+      "source_sha256": "71de5c55cbc35f8f1ed0b6b7806b4cd1e9764b0058469725a6aac98023a1448f",
+      "workload_content_sha256": "c08743d6ec500b125c96c87169fea54d430c56ab9b479a36678f0559b36f32c4",
+      "file_sha256": "010775cd987f8283a5d3d58b185ed202cd2a3a17e9b3d7effff37cf0167a0ebe",
+      "source_lines": [
+        3459928,
+        3460543
+      ],
+      "selected_span_ms": 35001.675,
+      "mean_context": 1559.91015625,
+      "mean_generated": 21.365234375,
+      "filtered": {
+        "requested_offset_s": 172800,
+        "requested_start": "2024-05-12T00:00:00.009930+00:00",
+        "requested_end": "2024-05-12T01:00:00.009930+00:00",
+        "rows_in_window": 47255,
+        "selected": 512,
+        "reject_context": 6764,
+        "reject_generated": 122,
+        "reject_invalid": 0,
+        "window_start": "2024-05-12T00:00:00.009930+00:00",
+        "selected_first": "2024-05-12 00:00:00.017020+00:00",
+        "selected_last": "2024-05-12 00:00:35.018695+00:00",
+        "requests": 512
+      }
+    },
+    "code-w2.json.gz": {
+      "kind": "code",
+      "window": "w2",
+      "requests": 512,
+      "source_sha256": "71de5c55cbc35f8f1ed0b6b7806b4cd1e9764b0058469725a6aac98023a1448f",
+      "workload_content_sha256": "6c7d00dc6e6cfae0dc6299a96d691a7f05254a31e6e708fa6a5dcc558ee4c312",
+      "file_sha256": "0a41386371d834d5fb3dd559640abdab0a73c12e11df0787ca5be875f74b9919",
+      "source_lines": [
+        7326879,
+        7327521
+      ],
+      "selected_span_ms": 22792.226,
+      "mean_context": 1723.033203125,
+      "mean_generated": 21.91015625,
+      "filtered": {
+        "requested_offset_s": 345600,
+        "requested_start": "2024-05-14T00:00:00.009930+00:00",
+        "requested_end": "2024-05-14T01:00:00.009930+00:00",
+        "rows_in_window": 100911,
+        "selected": 512,
+        "reject_context": 19456,
+        "reject_generated": 302,
+        "reject_invalid": 0,
+        "window_start": "2024-05-14T00:00:00.009930+00:00",
+        "selected_first": "2024-05-14 00:00:00.047423+00:00",
+        "selected_last": "2024-05-14 00:00:22.839649+00:00",
+        "requests": 512
+      }
+    },
+    "conversation-w0.json.gz": {
+      "kind": "conversation",
+      "window": "w0",
+      "requests": 512,
+      "source_sha256": "a0cc9b969a9bbf0fd811802cbf4323edd3a209ace791e3799ad4f9207f213941",
+      "workload_content_sha256": "b3638e21cf3a8b4a09b4cf1549d1cbcc0ed8f37af0c6517ee0ce137df2bd7b70",
+      "file_sha256": "b809fe448b2ef785171af1bc571966fef31f4b42fc7c37098f15483839083f13",
+      "source_lines": [
+        2,
+        572
+      ],
+      "selected_span_ms": 21654.259,
+      "mean_context": 1299.310546875,
+      "mean_generated": 95.591796875,
+      "filtered": {
+        "requested_offset_s": 0,
+        "requested_start": "2024-05-12T00:00:00.001163+00:00",
+        "requested_end": "2024-05-12T01:00:00.001163+00:00",
+        "rows_in_window": 91156,
+        "selected": 512,
+        "reject_context": 7733,
+        "reject_generated": 2744,
+        "reject_invalid": 0,
+        "window_start": "2024-05-12T00:00:00.001163+00:00",
+        "selected_first": "2024-05-12 00:00:00.001163+00:00",
+        "selected_last": "2024-05-12 00:00:21.655422+00:00",
+        "requests": 512
+      }
+    },
+    "conversation-w1.json.gz": {
+      "kind": "conversation",
+      "window": "w1",
+      "requests": 512,
+      "source_sha256": "a0cc9b969a9bbf0fd811802cbf4323edd3a209ace791e3799ad4f9207f213941",
+      "workload_content_sha256": "926bac492cde2eed718a82a50f0f5e317da11eac1b44f5ee1b3c2f3af6214fcd",
+      "file_sha256": "314be1a102f1d1dd0963e85ccc934b6d336592fe0347798940ec2bb5bebbcecc",
+      "source_lines": [
+        7079226,
+        7079799
+      ],
+      "selected_span_ms": 11966.333,
+      "mean_context": 1206.591796875,
+      "mean_generated": 80.5234375,
+      "filtered": {
+        "requested_offset_s": 172800,
+        "requested_start": "2024-05-14T00:00:00.001163+00:00",
+        "requested_end": "2024-05-14T01:00:00.001163+00:00",
+        "rows_in_window": 174957,
+        "selected": 512,
+        "reject_context": 19297,
+        "reject_generated": 3244,
+        "reject_invalid": 0,
+        "window_start": "2024-05-14T00:00:00.001163+00:00",
+        "selected_first": "2024-05-14 00:00:00.045074+00:00",
+        "selected_last": "2024-05-14 00:00:12.011407+00:00",
+        "requests": 512
+      }
+    },
+    "conversation-w2.json.gz": {
+      "kind": "conversation",
+      "window": "w2",
+      "requests": 512,
+      "source_sha256": "a0cc9b969a9bbf0fd811802cbf4323edd3a209ace791e3799ad4f9207f213941",
+      "workload_content_sha256": "90155ad84649e9c897850f7e8ac0d72e0a99b63eac554251caeb1c3d75be55bb",
+      "file_sha256": "42d34fa9a28f67ed9f4c8783e929439ee643e6a2b4dc4d8b4967212c63f37d41",
+      "source_lines": [
+        16274275,
+        16274849
+      ],
+      "selected_span_ms": 13995.853,
+      "mean_context": 1197.15234375,
+      "mean_generated": 77.373046875,
+      "filtered": {
+        "requested_offset_s": 345600,
+        "requested_start": "2024-05-16T00:00:00.001163+00:00",
+        "requested_end": "2024-05-16T01:00:00.001163+00:00",
+        "rows_in_window": 161745,
+        "selected": 512,
+        "reject_context": 18583,
+        "reject_generated": 3069,
+        "reject_invalid": 0,
+        "window_start": "2024-05-16T00:00:00.001163+00:00",
+        "selected_first": "2024-05-16 00:00:00.001566+00:00",
+        "selected_last": "2024-05-16 00:00:13.997419+00:00",
+        "requests": 512
+      }
+    },
+    "mixed-w0.json.gz": {
+      "kind": "mixed",
+      "window": "w0",
+      "requests": 512,
+      "ratio": "1:1_code:conversation",
+      "source_components": [
+        "code-w0",
+        "conversation-w0"
+      ],
+      "source_sha256s": [
+        "71de5c55cbc35f8f1ed0b6b7806b4cd1e9764b0058469725a6aac98023a1448f",
+        "a0cc9b969a9bbf0fd811802cbf4323edd3a209ace791e3799ad4f9207f213941"
+      ],
+      "workload_content_sha256": "ab3512b194984c315661fe249f5e153bce36c44199259eb2015e4a2e1d9d986f",
+      "file_sha256": "54b2525c99283c1fb71987c6b70257ffb3846ebfd74dc5c10e13f68db0cadfb7",
+      "source_lines": {
+        "code": [
+          2,
+          301
+        ],
+        "conversation": [
+          2,
+          287
+        ]
+      },
+      "selected_span_ms": 11897.286,
+      "mean_context": 1612.48046875,
+      "mean_generated": 64.69921875,
+      "filtered": {
+        "code": {
+          "requested_offset_s": 0,
+          "requested_start": "2024-05-10T00:00:00.009930+00:00",
+          "requested_end": "2024-05-10T01:00:00.009930+00:00",
+          "rows_in_window": 77544,
+          "selected": 512,
+          "reject_context": 13659,
+          "reject_generated": 242,
+          "reject_invalid": 0,
+          "window_start": "2024-05-10T00:00:00.009930+00:00",
+          "selected_first": "2024-05-10 00:00:00.009930+00:00",
+          "selected_last": "2024-05-10 00:00:23.017911+00:00",
+          "requests": 512
+        },
+        "conversation": {
+          "requested_offset_s": 0,
+          "requested_start": "2024-05-12T00:00:00.001163+00:00",
+          "requested_end": "2024-05-12T01:00:00.001163+00:00",
+          "rows_in_window": 91156,
+          "selected": 512,
+          "reject_context": 7733,
+          "reject_generated": 2744,
+          "reject_invalid": 0,
+          "window_start": "2024-05-12T00:00:00.001163+00:00",
+          "selected_first": "2024-05-12 00:00:00.001163+00:00",
+          "selected_last": "2024-05-12 00:00:21.655422+00:00",
+          "requests": 512
+        }
+      }
+    },
+    "mixed-w1.json.gz": {
+      "kind": "mixed",
+      "window": "w1",
+      "requests": 512,
+      "ratio": "1:1_code:conversation",
+      "source_components": [
+        "code-w1",
+        "conversation-w1"
+      ],
+      "source_sha256s": [
+        "71de5c55cbc35f8f1ed0b6b7806b4cd1e9764b0058469725a6aac98023a1448f",
+        "a0cc9b969a9bbf0fd811802cbf4323edd3a209ace791e3799ad4f9207f213941"
+      ],
+      "workload_content_sha256": "c0178e932452030b66206b24876cc4a471c7e919897760fb760283c7959674a1",
+      "file_sha256": "ac4b99b3e6d8d27097e1e43421534f8c7b3b5929c021c391195d387b7951bf50",
+      "source_lines": {
+        "code": [
+          3459928,
+          3460240
+        ],
+        "conversation": [
+          7079226,
+          7079509
+        ]
+      },
+      "selected_span_ms": 16751.438,
+      "mean_context": 1314.26953125,
+      "mean_generated": 56.0,
+      "filtered": {
+        "code": {
+          "requested_offset_s": 172800,
+          "requested_start": "2024-05-12T00:00:00.009930+00:00",
+          "requested_end": "2024-05-12T01:00:00.009930+00:00",
+          "rows_in_window": 47255,
+          "selected": 512,
+          "reject_context": 6764,
+          "reject_generated": 122,
+          "reject_invalid": 0,
+          "window_start": "2024-05-12T00:00:00.009930+00:00",
+          "selected_first": "2024-05-12 00:00:00.017020+00:00",
+          "selected_last": "2024-05-12 00:00:35.018695+00:00",
+          "requests": 512
+        },
+        "conversation": {
+          "requested_offset_s": 172800,
+          "requested_start": "2024-05-14T00:00:00.001163+00:00",
+          "requested_end": "2024-05-14T01:00:00.001163+00:00",
+          "rows_in_window": 174957,
+          "selected": 512,
+          "reject_context": 19297,
+          "reject_generated": 3244,
+          "reject_invalid": 0,
+          "window_start": "2024-05-14T00:00:00.001163+00:00",
+          "selected_first": "2024-05-14 00:00:00.045074+00:00",
+          "selected_last": "2024-05-14 00:00:12.011407+00:00",
+          "requests": 512
+        }
+      }
+    },
+    "mixed-w2.json.gz": {
+      "kind": "mixed",
+      "window": "w2",
+      "requests": 512,
+      "ratio": "1:1_code:conversation",
+      "source_components": [
+        "code-w2",
+        "conversation-w2"
+      ],
+      "source_sha256s": [
+        "71de5c55cbc35f8f1ed0b6b7806b4cd1e9764b0058469725a6aac98023a1448f",
+        "a0cc9b969a9bbf0fd811802cbf4323edd3a209ace791e3799ad4f9207f213941"
+      ],
+      "workload_content_sha256": "9ba77c3d9d9217bf4e9e3d76c3e6f33e10d7921d6f5ac676316efc91ba1b9afb",
+      "file_sha256": "1bc09289d4b33f36924dfd3d877d8edfbb6669d2be8114e38d85aad00a18eb53",
+      "source_lines": {
+        "code": [
+          7326879,
+          7327211
+        ],
+        "conversation": [
+          16274275,
+          16274563
+        ]
+      },
+      "selected_span_ms": 12539.46,
+      "mean_context": 1378.96484375,
+      "mean_generated": 45.501953125,
+      "filtered": {
+        "code": {
+          "requested_offset_s": 345600,
+          "requested_start": "2024-05-14T00:00:00.009930+00:00",
+          "requested_end": "2024-05-14T01:00:00.009930+00:00",
+          "rows_in_window": 100911,
+          "selected": 512,
+          "reject_context": 19456,
+          "reject_generated": 302,
+          "reject_invalid": 0,
+          "window_start": "2024-05-14T00:00:00.009930+00:00",
+          "selected_first": "2024-05-14 00:00:00.047423+00:00",
+          "selected_last": "2024-05-14 00:00:22.839649+00:00",
+          "requests": 512
+        },
+        "conversation": {
+          "requested_offset_s": 345600,
+          "requested_start": "2024-05-16T00:00:00.001163+00:00",
+          "requested_end": "2024-05-16T01:00:00.001163+00:00",
+          "rows_in_window": 161745,
+          "selected": 512,
+          "reject_context": 18583,
+          "reject_generated": 3069,
+          "reject_invalid": 0,
+          "window_start": "2024-05-16T00:00:00.001163+00:00",
+          "selected_first": "2024-05-16 00:00:00.001566+00:00",
+          "selected_last": "2024-05-16 00:00:13.997419+00:00",
+          "requests": 512
+        }
+      }
+    },
+    "synthetic-prefill_heavy_1024_32.json.gz": {
+      "kind": "synthetic",
+      "window": "prefill_heavy_1024_32",
+      "shape": "prefill_heavy_1024_32",
+      "requests": 128,
+      "workload_content_sha256": "37ee4172d8a95c8f34998093bb9d3df49a03188ebf83a60f889f782008df433f",
+      "file_sha256": "56dbd7e21d53604217d9aade0e57ac822c98078cb0e8a45f995385da4cc49051",
+      "mean_context": 1024,
+      "mean_generated": 32,
+      "source_sha256": null,
+      "source_lines": null,
+      "selected_span_ms": 2512.116,
+      "filtered": {}
+    },
+    "synthetic-balanced_256_128.json.gz": {
+      "kind": "synthetic",
+      "window": "balanced_256_128",
+      "shape": "balanced_256_128",
+      "requests": 128,
+      "workload_content_sha256": "8986e690d3bfde726e38b061b8ec2355bf753a6bdfff380be3b37805e21078ef",
+      "file_sha256": "30bee9dd022471f8446d5ca61161f0cd36bad00719b44d8a8b5172edd295e4fd",
+      "mean_context": 256,
+      "mean_generated": 128,
+      "source_sha256": null,
+      "source_lines": null,
+      "selected_span_ms": 2512.116,
+      "filtered": {}
+    },
+    "synthetic-decode_heavy_64_256.json.gz": {
+      "kind": "synthetic",
+      "window": "decode_heavy_64_256",
+      "shape": "decode_heavy_64_256",
+      "requests": 128,
+      "workload_content_sha256": "28f77ee341e071eef51aabb8f371d026e0d6697ba37d47fdd7015135d08cc471",
+      "file_sha256": "39da38e9a1feaabfc9873e088f168a44fe33f615687e45d3f7b8fcc7fe4f44f5",
+      "mean_context": 64,
+      "mean_generated": 256,
+      "source_sha256": null,
+      "source_lines": null,
+      "selected_span_ms": 2512.116,
+      "filtered": {}
+    }
+  }
+}
