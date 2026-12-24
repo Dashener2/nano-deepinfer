@@ -1,0 +1,17 @@
+PASS
+{
+  "trials": 44,
+  "groups": 11,
+  "phases": [
+    "smoke",
+    "stage1",
+    "stage3",
+    "synthetic"
+  ],
+  "topologies": [
+    "1P3D",
+    "2P2D",
+    "3P1D",
+    "4colocated"
+  ]
+}

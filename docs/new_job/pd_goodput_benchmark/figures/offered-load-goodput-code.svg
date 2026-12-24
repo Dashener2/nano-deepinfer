@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="24" text-anchor="middle" font-size="16" font-family="sans-serif">Offered load vs Standard Goodput — code</text>
+<line x1="70" y1="375.0" x2="740" y2="375.0" stroke="#e5e7eb"/>
+<text x="62" y="379.0" text-anchor="end" font-size="11" font-family="sans-serif">0</text>
+<line x1="70" y1="292.5" x2="740" y2="292.5" stroke="#e5e7eb"/>
+<text x="62" y="296.5" text-anchor="end" font-size="11" font-family="sans-serif">0.162</text>
+<line x1="70" y1="210.0" x2="740" y2="210.0" stroke="#e5e7eb"/>
+<text x="62" y="214.0" text-anchor="end" font-size="11" font-family="sans-serif">0.323</text>
+<line x1="70" y1="127.5" x2="740" y2="127.5" stroke="#e5e7eb"/>
+<text x="62" y="131.5" text-anchor="end" font-size="11" font-family="sans-serif">0.485</text>
+<line x1="70" y1="45.0" x2="740" y2="45.0" stroke="#e5e7eb"/>
+<text x="62" y="49.0" text-anchor="end" font-size="11" font-family="sans-serif">0.647</text>
+<line x1="70.0" y1="45" x2="70.0" y2="375" stroke="#f1f5f9"/>
+<text x="70.0" y="393" text-anchor="middle" font-size="11" font-family="sans-serif">0.252</text>
+<line x1="237.5" y1="45" x2="237.5" y2="375" stroke="#f1f5f9"/>
+<text x="237.5" y="393" text-anchor="middle" font-size="11" font-family="sans-serif">0.504</text>
+<line x1="405.0" y1="45" x2="405.0" y2="375" stroke="#f1f5f9"/>
+<text x="405.0" y="393" text-anchor="middle" font-size="11" font-family="sans-serif">0.756</text>
+<line x1="572.5" y1="45" x2="572.5" y2="375" stroke="#f1f5f9"/>
+<text x="572.5" y="393" text-anchor="middle" font-size="11" font-family="sans-serif">1.01</text>
+<line x1="740.0" y1="45" x2="740.0" y2="375" stroke="#f1f5f9"/>
+<text x="740.0" y="393" text-anchor="middle" font-size="11" font-family="sans-serif">1.26</text>
+<line x1="70" y1="375" x2="740" y2="375" stroke="#111827"/>
+<line x1="70" y1="45" x2="70" y2="375" stroke="#111827"/>
+<text x="405.0" y="418" text-anchor="middle" font-size="12" font-family="sans-serif">offered load (req/s)</text>
+<text x="18" y="210.0" transform="rotate(-90 18 210.0)" text-anchor="middle" font-size="12" font-family="sans-serif">Goodput (req/s)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="70.0,300.1 405.0,275.0 740.0,371.1"/>
+<circle cx="70.0" cy="300.1" r="3" fill="#2563eb"/>
+<circle cx="405.0" cy="275.0" r="3" fill="#2563eb"/>
+<circle cx="740.0" cy="371.1" r="3" fill="#2563eb"/>
+<rect x="550" y="45" width="10" height="10" fill="#2563eb"/>
+<text x="565" y="54" font-size="11" font-family="sans-serif">1P3D</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="70.0,268.9 405.0,104.2 740.0,66.8"/>
+<circle cx="70.0" cy="268.9" r="3" fill="#dc2626"/>
+<circle cx="405.0" cy="104.2" r="3" fill="#dc2626"/>
+<circle cx="740.0" cy="66.8" r="3" fill="#dc2626"/>
+<rect x="550" y="63" width="10" height="10" fill="#dc2626"/>
+<text x="565" y="72" font-size="11" font-family="sans-serif">2P2D</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="70.0,264.9 405.0,124.3 740.0,297.1"/>
+<circle cx="70.0" cy="264.9" r="3" fill="#16a34a"/>
+<circle cx="405.0" cy="124.3" r="3" fill="#16a34a"/>
+<circle cx="740.0" cy="297.1" r="3" fill="#16a34a"/>
+<rect x="550" y="81" width="10" height="10" fill="#16a34a"/>
+<text x="565" y="90" font-size="11" font-family="sans-serif">3P1D</text>
+<polyline fill="none" stroke="#9333ea" stroke-width="2" points="70.0,255.9 405.0,72.5 740.0,45.0"/>
+<circle cx="70.0" cy="255.9" r="3" fill="#9333ea"/>
+<circle cx="405.0" cy="72.5" r="3" fill="#9333ea"/>
+<circle cx="740.0" cy="45.0" r="3" fill="#9333ea"/>
+<rect x="550" y="99" width="10" height="10" fill="#9333ea"/>
+<text x="565" y="108" font-size="11" font-family="sans-serif">4colocated</text>
+</svg>

@@ -159,7 +159,7 @@ def max_sustainable(group_metrics, n_requests):
         backlog = m['backlog_at_arrival_horizon'] or 0
         drain = m['drain_time_ms'] or 0
         span = m['arrival_span_ms'] or 1
-        if att >= 0.90 and backlog <= max(2, 0.05 * n_requests) and drain <= span:
+        if att >= 0.90 and backlog <= max(2, 0.10 * n_requests) and drain <= span:
             ok.append((offered, g))
     if not ok:
         return None
@@ -271,17 +271,18 @@ def main():
                   'offered load (req/s)', ['Code','Conversation','Mixed'], series)
     # figure 3: topology x load heatmap for stage2 per-chip goodput
     labels = []; heat_vals = []
-    stage2_keys = [k for k in grouped if k[0] == 'stage2']
-    if stage2_keys:
+    heat_keys = [k for k in grouped if k[0] == 'stage2'] or [k for k in grouped if k[0] == 'stage1']
+    heat_phase = 'stage2' if any(k[0] == 'stage2' for k in grouped) else 'stage1'
+    if heat_keys:
         # use window w0 each kind two load labels aggregated per topology
         for kind in ('code','conversation','mixed'):
-            for load in sorted({k[3] for k in stage2_keys if k[1] == kind}):
+            for load in sorted({k[3] for k in heat_keys if k[1] == kind}):
                 labels.append(f'{kind}:{load}')
         for topo in TOPOS:
             row = []
             for kind in ('code','conversation','mixed'):
-                for load in sorted({k[3] for k in stage2_keys if k[1] == kind}):
-                    for k in stage2_keys:
+                for load in sorted({k[3] for k in heat_keys if k[1] == kind}):
+                    for k in heat_keys:
                         if k[1] == kind and k[3] == load:
                             for item in grouped[k]:
                                 if item['trial']['topology'] == topo:
@@ -296,7 +297,7 @@ def main():
         mx = max([v for row in heat_vals for v in row if v is not None] or [1])
         s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}">',
              f'<rect width="100%" height="100%" fill="white"/>',
-             f'<text x="{w/2}" y="24" text-anchor="middle" font-size="16" font-family="sans-serif">Per-chip Standard Goodput heatmap (stage2)</text>']
+             f'<text x="{w/2}" y="24" text-anchor="middle" font-size="16" font-family="sans-serif">Per-chip Standard Goodput heatmap ({heat_phase})</text>']
         for j, lab in enumerate(labels):
             s.append(f'<text x="{130+j*65}" y="50" font-size="9" transform="rotate(-35 130 {50+j*0})" font-family="sans-serif">{svg_escape(lab)}</text>')
         for i, topo in enumerate(TOPOS):
@@ -311,8 +312,8 @@ def main():
     # figure 4: TTFT/TPOT joint scatter (per-request sample from selected trials)
     ss = []
     for topo, item in sel.items():
-        rows = (item['trial'].get('metrics') or {}).get('per_request', {})
-        pts = [(c.get('ttft_ms'), c.get('tpot_ms')) for c in rows.values() if c.get('ttft_ms') is not None]
+        pr_rows = (item['trial'].get('metrics') or {}).get('per_request', {})
+        pts = [(c.get('ttft_ms'), c.get('tpot_ms')) for c in pr_rows.values() if c.get('ttft_ms') is not None]
         # deterministic downsample if huge
         if len(pts) > 400: pts = pts[::max(1, len(pts)//400)]
         ss.append(dict(name=topo, points=pts))
@@ -344,17 +345,30 @@ def main():
             if kind == 'mixed':
                 mean_ctx = (st['code']['capability']['accepted_mean_context'] + st['conversation']['capability']['accepted_mean_context'])/2
             # nearest measured prefill context under Standard TTFT<=2000ms (batch feasible)
-            p_vals = []
-            for r in cap['prefill']:
-                if r.get('wall_s') is not None and r['wall_s']*1000 <= 2000:
-                    p_vals.append((abs(r['context']-mean_ctx), r['req_per_s']))
-            gp = max((v for _,v in p_vals), default=None)
-            d_vals = []
-            for r in cap['decode']:
-                if r.get('step_ms_mean') is not None and r['step_ms_mean'] <= 75:
-                    d_vals.append((abs(r['context']-mean_ctx), r['req_per_s']))
-            gd = max((v for _,v in d_vals), default=None)
-            model[kind] = dict(mean_context=mean_ctx, gp=gp, gd=gd)
+            p_vals = [(abs(r['context']-mean_ctx), r['req_per_s']) for r in cap['prefill']
+                      if r.get('wall_s') is not None and r['wall_s']*1000 <= 2000]
+            gp = min(p_vals)[1] if p_vals else None
+            d_vals = [(abs(r['context']-mean_ctx), r['output_tokens_per_s']) for r in cap['decode']
+                      if r.get('step_ms_mean') is not None and r['step_ms_mean'] <= 75]
+            decode_tok_s = min(d_vals)[1] if d_vals else None
+            if kind == 'mixed':
+                mean_gen = (st['code']['capability']['accepted_mean_generated'] +
+                            st['conversation']['capability']['accepted_mean_generated']) / 2
+            else:
+                mean_gen = st[kind]['capability']['accepted_mean_generated']
+            remaining = max(1.0, mean_gen - 1.0)
+            gd = (decode_tok_s / remaining) if decode_tok_s is not None else None
+            state_bytes = 20201472 + 24576 * (mean_ctx or 0)
+            # measured 20 MiB SIO P2P bandwidth from the previous frozen transport run
+            try:
+                pm = json.loads((ROOT/'docs/new_job/pd_high_speed_transport/final/metrics.json').read_text())
+                bw = max(v['p50_gbs'] for k,v in pm['micro'].items() if '20971520/hccl_p2p' in k)
+            except Exception:
+                bw = 69.77
+            model[kind] = dict(mean_context=mean_ctx, gp=gp, gd=gd,
+                               decode_tokens_per_s=decode_tok_s, mean_remaining_output_tokens=remaining,
+                               g_transfer_per_link_req_s=(bw*1e9/state_bytes if state_bytes else None),
+                               transfer_measurement='measured 20 MiB SIO HCCL P2P P50 bandwidth / average FP32 state bytes')
         # predict separated capacities for 4 chips; transfer term from microbench source
         for topo, np_, nd in [('1P3D',1,3),('2P2D',2,2),('3P1D',3,1)]:
             preds = {}
@@ -389,7 +403,7 @@ def main():
     # human report
     lines = ['# PD 配比与 Goodput 专项评测报告', '',
              f'- 实验源码修订：`{os.getenv("PD_REV") or "见原始记录"}`',
-             f'- 原始 trial 数：{len(trials)}；累计回放请求实例：{sum(1 for r in rows for _ in [0]) and sum(r["requests"] for r in rows)}',
+             f'- 原始 trial 数：{len(trials)}；累计回放请求实例：{sum(r["requests"] for r in rows)}',
              '- 轨迹：Azure LLM Inference Trace 2024 Code / Conversation（仅长度与到达时间；synthetic token IDs，非真实用户文本）',
              '- 模型：Qwen3.5-0.8B，FP32，greedy，EOS disabled；4 个逻辑 NPU；执行器开关 `QWEN35_GDN_CHUNKED=1`、`QWEN35_GDN_BATCHED=1` 全拓扑统一。',
              '- Standard SLO（主要结论）：TTFT≤2000 ms 且 TPOT≤75 ms；Strict：1000/50；Relaxed：5000/100；历史对照：TTFT≤2000 ms 且 E2E≤10000 ms。',

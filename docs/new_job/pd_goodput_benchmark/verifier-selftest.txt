@@ -1,0 +1,7 @@
+REJECT ok: wrong_backend -> VerificationError: 4colocated: wrong backend host_staging
+REJECT ok: missing_source_hash -> VerificationError: source code hash manifest missing
+REJECT ok: hardcoded_clean -> VerificationError: 4colocated: rank 0 not clean
+REJECT ok: missing_tokens -> VerificationError: mixed-w0-0000: token/delivery count mismatch
+REJECT ok: wrong_ttft -> VerificationError: 4colocated/mixed-w0-0000: per-request ttft_ms mismatch
+REJECT ok: tampered_slo -> VerificationError: 4colocated: SLO count mismatch standard
+SELF-TEST PASS: corruptions rejected
