@@ -1,6 +1,7 @@
 """PD direct data plane. Only the fixed-size ticket travels via Python IPC."""
 from dataclasses import dataclass
 from math import prod
+import threading
 import time
 
 import torch
@@ -74,16 +75,36 @@ class Layout:
             raise ValueError('invalid PD slots')
         return torch.tensor(ids,device=runner.device,dtype=torch.long)
 
+    def _slot_range(self,slots):
+        ids = tuple(slots[:self.length])
+        if not ids:
+            return None
+        lo, hi = min(ids), max(ids)
+        if hi - lo + 1 != self.length:
+            return None
+        if ids == tuple(range(lo, hi + 1)):
+            return lo, hi + 1, False
+        if ids == tuple(range(hi, lo - 1, -1)):
+            return lo, hi + 1, True
+        return None
+
     @torch.no_grad()
-    def pack(self,runner,rid,slots,buffer,*,bulk=True):
+    def pack(self,runner,rid,slots,buffer,*,bulk=True,fast_path=True):
         cache = runner.cache
         index = self._slots(runner,slots)
         dest = self.views(buffer)
         if runner._prefixes.get(rid)!=PrefixState(tuple(slots[:self.length]),True):
             raise ValueError('incomplete or stale PD prefix')
+        contiguous = self._slot_range(slots) if fast_path else None
         for name in self.tables:
             table = getattr(cache,name)
-            if bulk:
+            if contiguous is not None and bulk:
+                start, end, reverse = contiguous
+                value = table[:, start:end]
+                if reverse:
+                    value = value.flip(1)
+                dest[name].copy_(value)
+            elif bulk:
                 torch.index_select(table,1,index,out=dest[name])
             else:
                 for i,src in enumerate(table):
@@ -100,19 +121,33 @@ class Layout:
                     dest[name][i].copy_(t)
 
     @torch.no_grad()
-    def restore(self,runner,rid,slots,buffer,*,bulk=True):
+    def restore(self,runner,rid,slots,buffer,*,bulk=True,fast_path=True,scale_check='combined'):
         cache = runner.cache
         src = self.views(buffer)
         index = self._slots(runner,slots)
         if rid in runner._prefixes or any(key[0]==rid for key in cache.linear_states):
             raise ValueError('duplicate import')
         if cache.quantized:
-            scales = [src[k] for k in ('key_scales','value_scales')]
-            if not bool(torch.stack([(torch.isfinite(s) & (s>0)).all() for s in scales]).all()):
-                raise ValueError('invalid PD scales')
+            if scale_check == 'legacy':
+                scales = [src[k] for k in ('key_scales','value_scales')]
+                if not bool(torch.stack([(torch.isfinite(s) & (s>0)).all() for s in scales]).all()):
+                    raise ValueError('invalid PD scales')
+            else:
+                ks, vs = src['key_scales'], src['value_scales']
+                valid = (torch.isfinite(ks) & (ks > 0) &
+                         torch.isfinite(vs) & (vs > 0))
+                if not bool(valid.all()):
+                    raise ValueError('invalid PD scales')
+        contiguous = self._slot_range(slots) if fast_path else None
         for name in self.tables:
             table = getattr(cache,name)
-            if bulk:
+            if contiguous is not None and bulk:
+                start, end, reverse = contiguous
+                value = src[name]
+                if reverse:
+                    value = value.flip(1)
+                table[:, start:end].copy_(value)
+            elif bulk:
                 table.index_copy_(1,index,src[name])
             else:
                 for i,t in enumerate(table):
@@ -152,32 +187,40 @@ class HCCLChannel:
         self.slabs = Slabs(device,limit)
         self.stream = torch.npu.Stream(device=device)
         self.pending = {}
+        self.lock = threading.RLock()
 
-    def post(self,ticket,buffer,*,send):
-        if ticket in self.pending or ticket not in self.slabs.live or buffer.data_ptr()!=self.slabs.live[ticket].data_ptr():
-            raise RuntimeError('invalid transfer lease')
-        if buffer.numel()!=ticket.size or buffer.dtype!=torch.int8 or dist.get_rank()!=(ticket.source if send else ticket.target):
-            raise ValueError('invalid wire contract')
-        a,b = [torch.npu.Event(enable_timing=True) for _ in range(2)]
-        self.stream.wait_stream(torch.npu.current_stream())
-        with torch.npu.stream(self.stream):
-            a.record()
-            t = time.perf_counter_ns()
-            work = dist.isend(buffer,ticket.target) if send else dist.irecv(buffer,ticket.source)
-            launch = time.perf_counter_ns()-t
-            self.pending[ticket] = work,a,b,launch
+    def post(self,ticket,buffer,*,send,wait_current=True):
+        with self.lock:
+            if ticket in self.pending or ticket not in self.slabs.live or buffer.data_ptr()!=self.slabs.live[ticket].data_ptr():
+                raise RuntimeError('invalid transfer lease')
+            if buffer.numel()!=ticket.size or buffer.dtype!=torch.int8 or dist.get_rank()!=(ticket.source if send else ticket.target):
+                raise ValueError('invalid wire contract')
+            a,b = [torch.npu.Event(enable_timing=True) for _ in range(2)]
+            if wait_current:
+                self.stream.wait_stream(torch.npu.current_stream())
+            tag = ticket.source * 1000000 + ticket.generation
+            with torch.npu.stream(self.stream):
+                a.record()
+                t = time.perf_counter_ns()
+                work = (dist.isend(buffer,ticket.target,tag=tag) if send
+                        else dist.irecv(buffer,ticket.source,tag=tag))
+                launch = time.perf_counter_ns()-t
+                self.pending[ticket] = work,a,b,launch
 
     def finish(self,ticket):
-        work,a,b,launch = self.pending[ticket]
+        with self.lock:
+            work,a,b,launch = self.pending[ticket]
         t = time.perf_counter_ns()
         with torch.npu.stream(self.stream):
             work.wait()
             b.record()
         b.synchronize()
-        del self.pending[ticket]
+        with self.lock:
+            self.pending.pop(ticket, None)
         return dict(launch_ns=launch,wait_ns=time.perf_counter_ns()-t,event_ms=a.elapsed_time(b))
 
     def release(self,ticket):
-        if ticket in self.pending:
-            raise RuntimeError('in-flight PD buffer')
-        self.slabs.release(ticket)
+        with self.lock:
+            if ticket in self.pending:
+                raise RuntimeError('in-flight PD buffer')
+            self.slabs.release(ticket)

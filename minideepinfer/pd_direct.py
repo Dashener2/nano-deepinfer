@@ -8,6 +8,8 @@ from pathlib import Path
 import queue
 import resource
 import tempfile
+import threading
+import time
 from time import perf_counter_ns as clock
 import traceback
 
@@ -43,6 +45,11 @@ class Endpoint:
         self.rank,self.device,self.model = rank,device,model
         self.capacity,self.budget,self.model_id = capacity,budget,model_id
         self.channel = HCCLChannel(device,capacity)
+        self.default_stream = torch.npu.current_stream(device)
+        self.decode_stream = torch.npu.Stream(device=device)
+        self.restore_stream = torch.npu.Stream(device=device)
+        self.decode_lock = threading.RLock()
+        self.state_lock = threading.RLock()
         self.pool = SlotPool(capacity)
         self.active,self.reserved,self.pending = {},{},{}
         self.refs = {}
@@ -63,21 +70,30 @@ class Endpoint:
                 self.pool.free_count==self.capacity and (not hasattr(self,'runner') or
                 (not self.runner.cache.linear_states and not self.runner._prefixes)))
 
+    def _sync_decode(self):
+        if getattr(self.runner.device, 'type', None) == 'npu':
+            self.decode_stream.synchronize()
+        else:
+            self.runner.synchronize()
+
     def reference(self,rid,prompt,limit,slots):
-        # Diagnostic only. Build an independent prefix in sequential slots at D.
+        # Diagnostic only. Complete it before communication starts.
         ref = self.shadow
         first = prefill(ref,rid,prompt,slots,self.budget)
+        self.default_stream.synchronize()
         self.refs[rid] = slots,first
 
     def reserve(self,rid,gen,source,prompt,limit,eos):
-        if rid in self.active or rid in self.reserved:
-            raise ValueError('duplicate reservation')
+        with self.state_lock:
+            if rid in self.active or rid in self.reserved:
+                raise ValueError('duplicate reservation')
         layout = Layout(self.runner,len(prompt))
         ticket = layout.ticket(self.model_id,rid,gen,source,self.rank,limit,eos)
         slots = self.pool.reserve(rid,len(prompt)+limit-1)[::-1]
         if self.validate:
             self.reference(rid,prompt,limit,tuple(self.capacity-1-s for s in slots))
-        self.reserved[rid] = ticket,slots,layout
+        with self.state_lock:
+            self.reserved[rid] = ticket,slots,layout
         return ticket
 
     def produce(self,ticket,prompt):
@@ -102,10 +118,10 @@ class Endpoint:
             if state['nbytes']!=ticket.size:
                 raise RuntimeError('payload accounting mismatch')
             packet = encode_state(state)
-        self.runner.synchronize()
+        self.default_stream.synchronize()
         packed = clock()
         if direct:
-            self.channel.post(ticket,buf,send=True)
+            self.channel.post(ticket,buf,send=True,wait_current=True)
         self.pending[rid] = ticket
         return dict(ticket=ticket,first=first,packet=packet,begin=t,ready=ready,packed=packed,posted=clock())
 
@@ -122,29 +138,9 @@ class Endpoint:
         del self.pending[rid]
         return stats
 
-    def receive(self,ticket,first,packet):
+    def _finish_restore(self,ticket,first,slots,layout,t0,received,stats):
         rid = ticket.request
-        expected,slots,layout = self.reserved[rid]
-        if ticket!=expected or type(first)!=int or not 0<=first<self.model.config.vocab_size:
-            raise ValueError('invalid transfer ticket/token')
-        t = clock()
-        stats = {}
-        if self.backend=='host_staging':
-            state = decode_state(packet)
-            received = clock()
-            if state['first_token']!=first or state['eos_token_id']!=ticket.eos:
-                raise ValueError('wrong token metadata')
-            import_state(self.runner,state,rid,slots,model_id=self.model_id,prompt_len=ticket.length,
-                         max_new_tokens=ticket.limit,handoff_id=str(ticket.generation))
-        else:
-            if packet is not None:
-                raise ValueError('unexpected host payload')
-            buf = self.channel.slabs.acquire(ticket)
-            self.channel.post(ticket,buf,send=False)
-            stats = self.channel.finish(ticket)
-            received = clock()
-            layout.restore(self.runner,rid,slots,buf,bulk=self.backend=='hccl_p2p')
-        self.runner.synchronize()
+        self.restore_stream.synchronize()
         restored = clock()
         checked = None
         if self.validate:
@@ -161,35 +157,98 @@ class Endpoint:
                 raise RuntimeError('restored state mismatch')
         req = Request(rid,(0,)*ticket.length,ticket.limit,ticket.eos,
                       output_ids=[first],num_cached_tokens=ticket.length)
-        self.active[rid] = req,slots,ticket
-        del self.reserved[rid]
-        return dict(recv_start=t,received=received,restored=restored,recv=stats,
+        with self.state_lock:
+            self.active[rid] = req,slots,ticket
+            del self.reserved[rid]
+        return dict(recv_start=t0,received=received,restored=restored,recv=stats,
                     state_checks=checked,slot_bounds=[slots[0],slots[ticket.length-1]])
 
+    def receive(self,ticket,first,packet):
+        rid = ticket.request
+        with self.state_lock:
+            expected,slots,layout = self.reserved[rid]
+        if ticket!=expected or type(first)!=int or not 0<=first<self.model.config.vocab_size:
+            raise ValueError('invalid transfer ticket/token')
+        t = clock()
+        stats = {}
+        if self.backend=='host_staging':
+            state = decode_state(packet)
+            received = clock()
+            if state['first_token']!=first or state['eos_token_id']!=ticket.eos:
+                raise ValueError('wrong token metadata')
+            with torch.npu.stream(self.restore_stream):
+                import_state(self.runner,state,rid,slots,model_id=self.model_id,prompt_len=ticket.length,
+                             max_new_tokens=ticket.limit,handoff_id=str(ticket.generation))
+        else:
+            if packet is not None:
+                raise ValueError('unexpected host payload')
+            buf = self.channel.slabs.acquire(ticket)
+            self.channel.post(ticket,buf,send=False,wait_current=False)
+            stats = self.channel.finish(ticket)
+            received = clock()
+            with torch.npu.stream(self.restore_stream):
+                layout.restore(self.runner,rid,slots,buf,bulk=self.backend=='hccl_p2p')
+        return self._finish_restore(ticket,first,slots,layout,t,received,stats)
+
+    def receive_hccl_finish(self,ticket,first,buf,stats,t0,received):
+        rid = ticket.request
+        with self.state_lock:
+            if rid not in self.reserved:
+                raise RuntimeError('receive without reservation')
+            expected,slots,layout = self.reserved[rid]
+        if ticket!=expected or type(first)!=int or not 0<=first<self.model.config.vocab_size:
+            raise ValueError('invalid transfer ticket/token')
+        with torch.npu.stream(self.restore_stream):
+            layout.restore(self.runner,rid,slots,buf,bulk=True)
+        return self._finish_restore(ticket,first,slots,layout,t0,received,stats)
+
+    def receive_hccl_fast_complete(self,ticket,first,slots,stats,t0,received,restored):
+        rid = ticket.request
+        with self.state_lock:
+            expected, expected_slots, _ = self.reserved[rid]
+            if ticket != expected or tuple(expected_slots) != tuple(slots):
+                raise ValueError('reservation changed during receive')
+            if type(first)!=int or not 0<=first<self.model.config.vocab_size:
+                raise ValueError('invalid transfer ticket/token')
+            req = Request(rid,(0,)*ticket.length,ticket.limit,ticket.eos,
+                          output_ids=[first],num_cached_tokens=ticket.length)
+            self.active[rid] = req,slots,ticket
+            del self.reserved[rid]
+        return dict(recv_start=t0,received=received,restored=restored,recv=stats,
+                    state_checks=0,slot_bounds=[slots[0],slots[ticket.length-1]])
+
     def retire(self,rid):
-        req,_,ticket = self.active.pop(rid)
-        self.runner.synchronize()
-        self.runner.release(rid)
-        self.pool.release(rid)
-        if self.validate:
-            self.shadow.release(rid)
-            del self.refs[rid]
-        if self.backend!='host_staging':
-            self.channel.release(ticket)
-        return req.output_ids
+        with self.decode_lock:
+            with self.state_lock:
+                entry = self.active.pop(rid,None)
+            if entry is None:
+                return None
+            req,_,ticket = entry
+            self._sync_decode()
+            self.runner.release(rid)
+            self.pool.release(rid)
+            if self.validate:
+                self.shadow.release(rid)
+                del self.refs[rid]
+            if self.backend!='host_staging':
+                self.channel.release(ticket)
+            return req.output_ids
 
     def step(self,out):
-        plans = tuple(plan_step(r,s,r.num_cached_tokens,1,r.output_ids[-1]) for r,s,_ in self.active.values())
+        with self.state_lock:
+            active_items = tuple(self.active.values())
+        plans = tuple(plan_step(r,s,r.num_cached_tokens,1,r.output_ids[-1]) for r,s,_ in active_items)
         rows = self.runner.forward_batch(plans)
-        self.runner.synchronize()
+        self._sync_decode()
         if self.validate:
             # Independent local prefill, identical active Decode shape. A token
             # may be used in the next step only after matching both argmaxes.
             refs = self.shadow.forward_batch(tuple(plan_step(r,self.refs[r.request_id][0],
-                r.num_cached_tokens,1,r.output_ids[-1]) for r,_,_ in self.active.values()))
+                r.num_cached_tokens,1,r.output_ids[-1]) for r,_,_ in active_items))
         for i,(plan,y) in enumerate(zip(plans,rows)):
             rid = plan.request_id
-            req = self.active[rid][0]
+            with self.state_lock:
+                req = self.active[rid][0]
             error = None
             if self.validate and len(req.output_ids)==1:
                 ref = refs[i][-1]
@@ -227,63 +286,185 @@ def worker(rank,devices,np,model,capacity,budget,store,inbox,out,timeout,profile
                 dist.barrier()
         torch.npu.synchronize()
         ep = Endpoint(rank,runner.model,device,capacity,budget,model_identity(model))
+        # Materialize all custom streams/events during startup, not first handoff.
+        warm = torch.zeros(8, device=device, dtype=torch.int8)
+        for stream in (ep.channel.stream, ep.restore_stream, ep.decode_stream):
+            with torch.npu.stream(stream):
+                warm.add_(1)
+            stream.synchronize()
         out.put(('ready',rank,dict(pid=os.getpid(),model=ep.model_id,device=device)))
         prof = None
-        while True:
-            try:
-                cmd,rid,args = inbox.get(block=not ep.active)
-            except queue.Empty:
-                ep.step(out)
-                continue
-            if cmd=='stop':
-                break
-            if cmd=='reset':
-                fmt,backend,validate = args
-                ep.reset(fmt,backend,validate)
-                out.put(('reset',rank,None))
-            elif cmd=='reserve':
-                out.put(('reserved',rid,ep.reserve(rid,*args)))
-            elif cmd=='produce':
-                result = ep.produce(*args)
-                out.put(('packed',rid,result))
-                del result
-            elif cmd=='receive':
-                result = ep.receive(*args)
-                out.put(('imported',rid,result))
-                if args[0].limit==1 or args[1]==args[0].eos:
-                    ep.retire(rid)
-            elif cmd=='ack':
-                out.put(('released',rid,ep.release_source(args)))
-            elif cmd=='cancel':
-                if rid in ep.active:
-                    ep.retire(rid)
-                out.put(('cancelled',rid,None))
-            elif cmd=='snapshot':
-                if ep.refs or (ep.shadow and (ep.shadow._prefixes or ep.shadow.cache.linear_states)):
-                    raise RuntimeError('reference state leak')
-                res = usage()
-                res.update(cpu_s=res['cpu_s']-ep.initial['cpu_s'],peak=torch.npu.max_memory_allocated(),
-                           clean=ep.clean(),slab_bytes=sum(map(len,ep.channel.slabs.free)))
-                out.put(('snapshot',rank,res))
-            elif cmd=='profile':
-                import torch_npu.profiler as api
-                if args:
-                    prof = api.profile(activities=[api.ProfilerActivity.CPU,api.ProfilerActivity.NPU],record_shapes=True)
-                    prof.__enter__()
+        ctrl_q = queue.Queue()
+        rx_q = queue.Queue()
+        ready_q = queue.Queue()
+        stop_evt = threading.Event()
+        backend_box = ['host_staging']
+
+        def reader():
+            while not stop_evt.is_set():
+                try:
+                    item = inbox.get(timeout=0.05)
+                except queue.Empty:
+                    continue
+                if item[0] == 'stop':
+                    stop_evt.set()
+                    ctrl_q.put(item)
+                elif item[0] == 'receive' and backend_box[0] == 'hccl_p2p':
+                    rx_q.put(item)
                 else:
-                    prof.__exit__(None,None,None)
-                    prof.export_chrome_trace(f'{profile}-{rank}.json')
-                out.put(('profile',rank,None))
-            elif cmd=='fail':
-                raise RuntimeError('injected worker failure')
-            else:
-                raise ValueError(cmd)
-            del args
+                    ctrl_q.put(item)
+
+        def comm():
+            while not stop_evt.is_set():
+                try:
+                    _, rid, args = rx_q.get(timeout=0.05)
+                except queue.Empty:
+                    continue
+                try:
+                    ticket, first, packet = args
+                    if packet is not None:
+                        raise ValueError('unexpected host payload')
+                    t0 = clock()
+                    buf = ep.channel.slabs.acquire(ticket)
+                    ep.channel.post(ticket, buf, send=False, wait_current=False)
+                    out.put(('transfer_started', rid, None))
+                    stats = ep.channel.finish(ticket)
+                    received = clock()
+                    if not ep.validate:
+                        with ep.state_lock:
+                            if rid not in ep.reserved:
+                                raise RuntimeError('receive without reservation')
+                            expected, slots, layout = ep.reserved[rid]
+                        if ticket != expected:
+                            raise ValueError('reservation changed during receive')
+                        with torch.npu.stream(ep.restore_stream):
+                            layout.restore(ep.runner, rid, slots, buf, bulk=True)
+                            restore_event = torch.npu.Event(enable_timing=True)
+                            restore_event.record()
+                        restore_event.synchronize()
+                        restored = clock()
+                        ready_q.put(('p2p_fast_ready', rid,
+                                     (ticket, first, slots, stats, t0, received, restored)))
+                    else:
+                        ready_q.put(('p2p_ready', rid, (ticket, first, buf, stats, t0, received)))
+                    ctrl_q.put(('wakeup', None, None))
+                except Exception as error:
+                    ready_q.put(('p2p_error', rid, f'{type(error).__name__}: {error}'))
+                    ctrl_q.put(('wakeup', None, None))
+
+        def decode_loop():
+            while not stop_evt.is_set():
+                with ep.state_lock:
+                    active = bool(ep.active)
+                if not active or ep.validate:
+                    time.sleep(0.0005)
+                    continue
+                with ep.decode_lock:
+                    if ep.active and not ep.validate:
+                        with torch.npu.stream(ep.decode_stream):
+                            ep.step(out)
+
+        reader_thread = threading.Thread(target=reader, daemon=True)
+        comm_thread = threading.Thread(target=comm, daemon=True)
+        decode_thread = threading.Thread(target=decode_loop, daemon=True)
+        reader_thread.start()
+        comm_thread.start()
+        decode_thread.start()
+        try:
+            while True:
+                try:
+                    ready = ready_q.get_nowait()
+                except queue.Empty:
+                    ready = None
+                if ready is not None:
+                    kind, rid, data = ready
+                    if kind == 'p2p_error':
+                        raise RuntimeError(data)
+                    if kind == 'p2p_fast_ready':
+                        ticket, first, slots, stats, t0, received, restored = data
+                        result = ep.receive_hccl_fast_complete(ticket, first, slots, stats,
+                                                               t0, received, restored)
+                    else:
+                        ticket, first, buf, stats, t0, received = data
+                        result = ep.receive_hccl_finish(ticket, first, buf, stats, t0, received)
+                    out.put(('imported', rid, result))
+                    if ticket.limit == 1 or first == ticket.eos:
+                        ep.retire(rid)
+                    continue
+                try:
+                    cmd, rid, args = ctrl_q.get(timeout=0.0005 if ep.active else 0.05)
+                except queue.Empty:
+                    if ep.active and ep.validate and not stop_evt.is_set():
+                        with ep.decode_lock:
+                            if ep.active:
+                                with torch.npu.stream(ep.decode_stream):
+                                    ep.step(out)
+                    continue
+                if cmd == 'stop':
+                    break
+                if cmd == 'wakeup':
+                    continue
+                if cmd == 'reset':
+                    fmt, backend, validate = args
+                    with ep.decode_lock:
+                        backend_box[0] = backend
+                        ep.reset(fmt, backend, validate)
+                    out.put(('reset', rank, None))
+                elif cmd == 'reserve':
+                    out.put(('reserved', rid, ep.reserve(rid, *args)))
+                elif cmd == 'produce':
+                    result = ep.produce(*args)
+                    out.put(('packed', rid, result))
+                    del result
+                elif cmd == 'receive':
+                    result = ep.receive(*args)
+                    out.put(('imported', rid, result))
+                    if args[0].limit == 1 or args[1] == args[0].eos:
+                        ep.retire(rid)
+                elif cmd == 'ack':
+                    out.put(('released', rid, ep.release_source(args)))
+                elif cmd == 'cancel':
+                    if rid in ep.active:
+                        ep.retire(rid)
+                    elif rid in ep.reserved:
+                        with ep.state_lock:
+                            expected, slots, _ = ep.reserved.pop(rid)
+                        ep.pool.release(rid)
+                    out.put(('cancelled', rid, None))
+                elif cmd == 'snapshot':
+                    if ep.refs or (ep.shadow and (ep.shadow._prefixes or ep.shadow.cache.linear_states)):
+                        raise RuntimeError('reference state leak')
+                    res = usage()
+                    res.update(cpu_s=res['cpu_s'] - ep.initial['cpu_s'],
+                               peak=torch.npu.max_memory_allocated(),
+                               clean=ep.clean(),
+                               slab_bytes=sum(map(len, ep.channel.slabs.free)))
+                    out.put(('snapshot', rank, res))
+                elif cmd == 'profile':
+                    import torch_npu.profiler as api
+                    if args:
+                        prof = api.profile(activities=[api.ProfilerActivity.CPU, api.ProfilerActivity.NPU],
+                                           record_shapes=True)
+                        prof.__enter__()
+                    else:
+                        prof.__exit__(None, None, None)
+                        prof.export_chrome_trace(f'{profile}-{rank}.json')
+                    out.put(('profile', rank, None))
+                elif cmd == 'fail':
+                    raise RuntimeError('injected worker failure')
+                else:
+                    raise ValueError(cmd)
+                del args
+        finally:
+            stop_evt.set()
+            reader_thread.join(timeout=1)
+            comm_thread.join(timeout=1)
+            decode_thread.join(timeout=2)
         if not ep.clean():
             raise RuntimeError('abandoned state')
         dist.destroy_process_group()
     except BaseException:
-        out.put(('error',rank,traceback.format_exc()))
+        out.put(('error', rank, traceback.format_exc()))
         raise
 
 
@@ -374,9 +555,13 @@ class PDSession:
             self.close(abort=True)
             raise
 
-    def _run(self,work,fmt='fp32',backend='host_staging',validate=False,cancel_after=None):
+    def _run(self,work,fmt='fp32',backend='host_staging',validate=False,cancel_after=None,
+             cancel_stage=None, fault_stage=None):
         if backend not in ('host_staging','hccl_rows','hccl_p2p'):
             raise ValueError('unknown PD transport')
+        self.stage_events = []
+        self.fault_stage = fault_stage
+        self.fault_observed = None
         pending = sorted(work,key=lambda item:item['arrival_ms'])
         if not work or len({w['name'] for w in work})!=len(work):
             raise ValueError('empty or duplicate workload')
@@ -406,7 +591,8 @@ class PDSession:
                 self.generation += 1
                 busy[rid] = src,size
                 rows[rid] = dict(source=src,target=dst,arrival=arrival,submitted=clock(),
-                                 deliveries=[],tokens=[],generation=self.generation)
+                                 deliveries=[],tokens=[],generation=self.generation,
+                                 stage_events=[])
                 self.queues[dst].put(('reserve',rid,(self.generation,src,w['prompt_ids'],limit,w.get('eos_token_id'))))
                 pending.remove(w)
             for rid,ms in (cancel_after or {}).items():
@@ -429,15 +615,45 @@ class PDSession:
                 tickets[rid]=data
                 prompt = next(w['prompt_ids'] for w in work if w['name']==rid)
                 p.put(('produce',rid,(data,prompt)))
+            elif event=='transfer_started':
+                if rid in rows:
+                    r['stage_events'].append(dict(stage='transfer_started', time=clock()))
+                    self.stage_events.append(dict(request=rid, stage='transfer_started', time=clock()))
+                    if cancel_stage == 'during_transfer':
+                        r['cancel_requested'] = True
+                        r['cancel_stage'] = 'during_transfer'
+                    if fault_stage == 'during_transfer' and self.fault_observed is None:
+                        self.fault_observed = 'during_transfer'
+                        r['fault_stage'] = 'during_transfer'
+                        self.queues[r['target']].put(('fail', rid, None))
+                continue
             elif event=='packed':
                 if data.pop('ticket')!=tickets[rid]:
                     raise ValueError('handoff mismatch')
                 packet = data.pop('packet')
                 r.update(data,size=tickets[rid].size,relay=clock())
+                r['stage_events'].append(dict(stage='source_packed', time=clock()))
+                self.stage_events.append(dict(request=rid, stage='source_packed', time=clock()))
+                if cancel_stage == 'after_pack_before_receive':
+                    r['cancel_requested'] = True
+                    r['cancel_stage'] = 'after_pack_before_receive'
+                if fault_stage == 'after_source_pack' and self.fault_observed is None:
+                    self.fault_observed = 'after_source_pack'
+                    r['fault_stage'] = 'after_source_pack'
+                    p.put(('fail', rid, None))
                 d.put(('receive',rid,(tickets[rid],r['first'],packet)))
                 del packet
             elif event=='imported':
                 r.update(data,ack=clock())
+                r['stage_events'].append(dict(stage='target_restored', time=r['ack']))
+                self.stage_events.append(dict(request=rid, stage='target_restored', time=r['ack']))
+                if cancel_stage == 'after_restore_before_ack':
+                    r['cancel_requested'] = True
+                    r['cancel_stage'] = 'after_restore_before_ack'
+                if fault_stage == 'after_target_restore' and self.fault_observed is None:
+                    self.fault_observed = 'after_target_restore'
+                    r['fault_stage'] = 'after_target_restore'
+                    d.put(('fail', rid, None))
                 p.put(('ack',rid,tickets[rid]))
                 if r.get('cancel_requested'):
                     cancelled.add(rid)
@@ -479,4 +695,5 @@ class PDSession:
         if not all(s['clean'] for s in resources.values()):
             raise RuntimeError('PD state leak')
         return dict(backend=backend,fmt=fmt,requests=rows,start=start,end=end,resources=resources,
-                    routes=router.trace,validate=validate)
+                    routes=router.trace,validate=validate,stage_events=self.stage_events,
+                    fault_stage=self.fault_observed)

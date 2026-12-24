@@ -299,6 +299,62 @@ def parent_death_probe(options):
         parent.join(5)
 
 
+
+def run_direct_transport(model_directory, p_device, d_device, capacity, budget,
+                         output, kv_format, transport, cancel_after=None):
+    """Integrated explicit data-plane backend; host_staging remains the legacy path."""
+    from transformers import AutoTokenizer
+    from .pd_direct import PDSession
+    tokenizer = AutoTokenizer.from_pretrained(model_directory, local_files_only=True)
+    work = workload(tokenizer)
+    session = PDSession(model_directory, [p_device, d_device], np=1,
+                        capacity=capacity, budget=budget, timeout=300)
+    report = session.run(work, fmt=kv_format, backend=transport, validate=True,
+                         cancel_after=cancel_after)
+    resources = {str(k): v for k, v in report.get("resources", {}).items()}
+    rows = {}
+    for name, row in report["requests"].items():
+        cancelled = bool(row.get("cancelled"))
+        clean_source = bool(resources.get(str(row.get("source")), {}).get("clean", False))
+        clean_target = bool(resources.get(str(row.get("target")), {}).get("clean", False))
+        rows[name] = dict(
+            status="cancelled" if cancelled else "finished",
+            finish="cancelled" if cancelled else "length",
+            output=list(row.get("tokens", [])),
+            output_match=None if cancelled else bool(report.get("validate", False)),
+            numerical_logits_checked=bool(report.get("validate", False)) and not cancelled,
+            first_logits_max_abs=row.get("logit_error"),
+            state_checks=row.get("state_checks"),
+            release_ack=bool(row.get("released") is not None),
+            clean=bool(clean_source and clean_target),
+            source=row.get("source"), target=row.get("target"),
+            handoff_ms=((row.get("restored", row.get("ack", 0)) - row.get("ready", 0)) / 1e6
+                        if row.get("restored") else None),
+            transfer_ms=(row.get("recv", {}).get("event_ms") if row.get("recv") else None),
+            first_delivery_ms=((row["deliveries"][0] - row["arrival"]) / 1e6
+                               if row.get("deliveries") else None),
+            e2e_ms=((row["deliveries"][-1] - row["arrival"]) / 1e6
+                    if row.get("deliveries") else None),
+            delivered_tokens=len(row.get("tokens", [])),
+        )
+    session.close()
+    report.update(
+        backend=transport, transport_path=transport, transport=transport, dtype="float32",
+        p_device=p_device, d_device=d_device, kv_format=kv_format,
+        protocol_version=2 if kv_format != "fp32" else 1,
+        requests=rows,
+        passed=all(row["status"] in ("finished", "cancelled") and row["clean"]
+                   and (row["output_match"] is not False) for row in rows.values()),
+        outputs_match_reference=all(row["output_match"] is not False for row in rows.values()),
+        numerical_logits_checked=all(row["numerical_logits_checked"] for row in rows.values()),
+        clean_prefill=bool(resources.get("0", {}).get("clean", False)),
+        clean_decode=bool(resources.get("1", {}).get("clean", False)),
+        workers_stopped=True,
+        scope="integrated PDSession HCCL P2P data plane; source and target payloads stay on NPU",
+    )
+    write_report(output, report)
+    return report
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
@@ -318,9 +374,17 @@ def main():
     parser.add_argument('--fault-stage', choices=('before_ready_prefill', 'before_ready_decode',
                         'after_import_before_ack', 'cancel_sent', 'prefill_cancel_ack', 'after_finished',
                         'parent_death_after_import', 'before_cancel', 'duplicate_fault', 'after_prefill_export'))
+    parser.add_argument('--transport', choices=('host_staging', 'hccl_p2p'), default='host_staging')
     parser.add_argument("--output", type=Path, default=Path("outputs/pd-process.json"))
     args = parser.parse_args()
     cancel_after = {args.cancel: args.cancel_after_ms} if args.cancel else None
+    if args.transport == "hccl_p2p":
+        result = run_direct_transport(args.model, args.p_device, args.d_device,
+                                      args.capacity, args.budget, args.output,
+                                      args.kv_format, args.transport, cancel_after)
+        print(f"backend={result['backend']} passed={result['passed']} clean="
+              f"{result['clean_prefill'] and result['clean_decode']}")
+        return 0 if result.get("passed") else 1
     if args.fault_stage == 'parent_death_after_import':
         result = parent_death_probe(dict(model_directory=args.model, p_device=args.p_device,
                                  d_device=args.d_device, capacity=args.capacity, budget=args.budget,
@@ -332,6 +396,9 @@ def main():
                  args.max_inflight, args.max_inflight_bytes, args.output, cancel_after,
                  args.capacity_stress, args.corrupt_state, args.fault_worker,
                  args.fault_after_ms, args.fault_stage, kv_format=args.kv_format)
+    report['backend'] = 'host_staging'
+    report['transport'] = 'host_staging'
+    write_report(args.output, report)
     for name, row in report["requests"].items():
         print(f"{name}: {row['status']} tokens={row['output_tokens']} "
               f"match={row.get('output_match')} logits={row.get('first_logits_max_abs')} "
