@@ -1,0 +1,390 @@
+{
+  "kind": "pd_final",
+  "revision": "ad053c1fcd23fce391d32ae611284c93a5aa1555",
+  "source_sha256": {
+    "minideepinfer/pd_transport.py": "5a6f0260ba5f6e48db78c17c8db4bc6c81a2c2a6491644f0772775b10f9aa6eb",
+    "minideepinfer/pd_direct.py": "d257e244facf692464e944128692516ce5f40fbfa14946939f4ee2d7040477ee",
+    "minideepinfer/pd_process.py": "3e10be24f8739153aad45c0f54c7d69dee6d86f2b4b2d9f0e52eb658389b9504",
+    "minideepinfer/pd_runtime.py": "fd285707c6d3011a824645e3df9161ce3a02676d49a6d27db39e6170c98aa08d",
+    "minideepinfer/pd_state.py": "6739f567e0c35df5643c22b62a62d07b450eafa02c0fde57ac46d2ae8b38f900",
+    "minideepinfer/verify_pd_process.py": "fd7d005c1974781de13503885289151ccfe0e41096b60197cf8b14189cf5a20d",
+    "benchmarks/pd_final.py": "6e8511882f89e83f35b9914c9d9e646d077df9781a5f4d598e245d611f016d8c"
+  },
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "model": "/model",
+  "devices": [
+    "npu:0",
+    "npu:1"
+  ],
+  "np": 1,
+  "capacity": 8192,
+  "budget": 32,
+  "formats": [
+    "fp32",
+    "int8_head",
+    "int8_group"
+  ],
+  "lengths": [
+    "96"
+  ],
+  "backends": [
+    "host_staging",
+    "hccl_p2p"
+  ],
+  "model_config": {
+    "hidden_size": 1024,
+    "num_hidden_layers": 24,
+    "num_attention_heads": 8,
+    "num_key_value_heads": 2,
+    "head_dim": 256,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "linear_conv_kernel_dim": 4,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ]
+  },
+  "model_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "cases": {
+    "96": [
+      {
+        "name": "single",
+        "prompt_ids": [
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13,
+          357,
+          16401,
+          11525,
+          14760,
+          421,
+          1528,
+          321,
+          9257,
+          22440,
+          1345,
+          279,
+          829,
+          7320,
+          11525,
+          8211,
+          279,
+          1727,
+          1622,
+          13,
+          220,
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13,
+          357,
+          16401,
+          11525,
+          14760,
+          421,
+          1528,
+          321,
+          9257,
+          22440,
+          1345,
+          279,
+          829,
+          7320,
+          11525,
+          8211,
+          279,
+          1727,
+          1622,
+          13,
+          220,
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13,
+          357,
+          16401,
+          11525,
+          14760,
+          421,
+          1528,
+          321,
+          9257,
+          22440,
+          1345,
+          279,
+          829,
+          7320,
+          11525,
+          8211,
+          279,
+          1727,
+          1622,
+          13,
+          220,
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13
+        ],
+        "max_new_tokens": 8,
+        "eos_token_id": null,
+        "arrival_ms": 0
+      }
+    ]
+  },
+  "trials": [],
+  "negative": [
+    {
+      "fmt": "fp32",
+      "stage": "after_source_pack",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "stage_events": [
+        {
+          "request": "single",
+          "stage": "source_packed",
+          "time": 5455977149485704
+        }
+      ],
+      "fault_stage": "after_source_pack",
+      "exits": [
+        -15,
+        -15
+      ]
+    },
+    {
+      "fmt": "fp32",
+      "stage": "during_transfer",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "stage_events": [
+        {
+          "request": "single",
+          "stage": "source_packed",
+          "time": 5455987788013780
+        },
+        {
+          "request": "single",
+          "stage": "transfer_started",
+          "time": 5455988326613415
+        }
+      ],
+      "fault_stage": "during_transfer",
+      "exits": [
+        -15,
+        -15
+      ]
+    },
+    {
+      "fmt": "fp32",
+      "stage": "after_target_restore",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "stage_events": [
+        {
+          "request": "single",
+          "stage": "source_packed",
+          "time": 5455998927512649
+        },
+        {
+          "request": "single",
+          "stage": "transfer_started",
+          "time": 5455999462734805
+        },
+        {
+          "request": "single",
+          "stage": "target_restored",
+          "time": 5455999469406521
+        }
+      ],
+      "fault_stage": "after_target_restore",
+      "exits": [
+        -15,
+        -15
+      ]
+    },
+    {
+      "fmt": "int8_head",
+      "stage": "after_source_pack",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "stage_events": [
+        {
+          "request": "single",
+          "stage": "source_packed",
+          "time": 5456010712388788
+        }
+      ],
+      "fault_stage": "after_source_pack",
+      "exits": [
+        -15,
+        -15
+      ]
+    },
+    {
+      "fmt": "int8_head",
+      "stage": "during_transfer",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "stage_events": [
+        {
+          "request": "single",
+          "stage": "source_packed",
+          "time": 5456021439654688
+        },
+        {
+          "request": "single",
+          "stage": "transfer_started",
+          "time": 5456021973302300
+        }
+      ],
+      "fault_stage": "during_transfer",
+      "exits": [
+        -15,
+        -15
+      ]
+    },
+    {
+      "fmt": "int8_head",
+      "stage": "after_target_restore",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "stage_events": [
+        {
+          "request": "single",
+          "stage": "source_packed",
+          "time": 5456032750445559
+        },
+        {
+          "request": "single",
+          "stage": "transfer_started",
+          "time": 5456033276391855
+        },
+        {
+          "request": "single",
+          "stage": "target_restored",
+          "time": 5456033296040308
+        }
+      ],
+      "fault_stage": "after_target_restore",
+      "exits": [
+        -15,
+        -15
+      ]
+    },
+    {
+      "fmt": "int8_group",
+      "stage": "after_source_pack",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "stage_events": [
+        {
+          "request": "single",
+          "stage": "source_packed",
+          "time": 5456043929709995
+        }
+      ],
+      "fault_stage": "after_source_pack",
+      "exits": [
+        -15,
+        -15
+      ]
+    },
+    {
+      "fmt": "int8_group",
+      "stage": "during_transfer",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "stage_events": [
+        {
+          "request": "single",
+          "stage": "source_packed",
+          "time": 5456055047935687
+        },
+        {
+          "request": "single",
+          "stage": "transfer_started",
+          "time": 5456055579207145
+        }
+      ],
+      "fault_stage": "during_transfer",
+      "exits": [
+        -15,
+        -15
+      ]
+    },
+    {
+      "fmt": "int8_group",
+      "stage": "after_target_restore",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "stage_events": [
+        {
+          "request": "single",
+          "stage": "source_packed",
+          "time": 5456066377015832
+        },
+        {
+          "request": "single",
+          "stage": "transfer_started",
+          "time": 5456066954655926
+        },
+        {
+          "request": "single",
+          "stage": "target_restored",
+          "time": 5456066977100641
+        }
+      ],
+      "fault_stage": "after_target_restore",
+      "exits": [
+        -15,
+        -15
+      ]
+    }
+  ],
+  "torch_npu": "2.10.0",
+  "cann": "9.0.0",
+  "exits": [
+    -15,
+    -15
+  ],
+  "finished": 1798103344.342013
+}

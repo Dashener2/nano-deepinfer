@@ -1,0 +1,49 @@
+can not use command: npu-smi info
+test_pack_restore_descriptor_and_reuse (tests.test_pd_transport.PDTransportTests.test_pack_restore_descriptor_and_reuse) ... ok
+test_reverse_and_noncontiguous_slots (tests.test_pd_transport.PDTransportTests.test_reverse_and_noncontiguous_slots) ... ok
+test_scale_validation_combined_and_legacy (tests.test_pd_transport.PDTransportTests.test_scale_validation_combined_and_legacy) ... ok
+test_slab_lifecycle_and_ticket (tests.test_pd_transport.PDTransportTests.test_slab_lifecycle_and_ticket) ... ok
+test_int8_bytes_and_scales_follow_destination_slots (tests.test_pd_codec.PdCodecTests.test_int8_bytes_and_scales_follow_destination_slots) ... ok
+test_reject_malformed_scale_before_import (tests.test_pd_codec.PdCodecTests.test_reject_malformed_scale_before_import) ... ok
+test_roundtrip_and_malformed_packets (tests.test_pd_codec.PdCodecTests.test_roundtrip_and_malformed_packets) ... ok
+test_all_expected_cancellations_can_pass_without_output_claims (tests.test_pd_runtime.PdAllCancelledTests.test_all_expected_cancellations_can_pass_without_output_claims) ... ok
+test_decode_runner_failure_marks_request_failed_and_reclaims (tests.test_pd_runtime.PdBoundaryFailureTests.test_decode_runner_failure_marks_request_failed_and_reclaims) ... ok
+test_budget_admission_and_drain_without_double_count (tests.test_pd_runtime.PdBoundaryTests.test_budget_admission_and_drain_without_double_count) ... ok
+test_decode_capacity_and_duplicate_reservations_are_rejected (tests.test_pd_runtime.PdBoundaryTests.test_decode_capacity_and_duplicate_reservations_are_rejected) ... ok
+test_max_new_one_and_first_token_eos (tests.test_pd_runtime.PdBoundaryTests.test_max_new_one_and_first_token_eos) ... ok
+test_cancelled_request_keeps_budget_until_ack_then_next_proceeds (tests.test_pd_runtime.PdCancelBudgetTests.test_cancelled_request_keeps_budget_until_ack_then_next_proceeds) ... ok
+test_cancel_before_arrival_never_submits (tests.test_pd_runtime.PdCancelOrderingTests.test_cancel_before_arrival_never_submits) ... ok
+test_event_table_isolates_cancelling_requests (tests.test_pd_runtime.PdCancelOrderingTests.test_event_table_isolates_cancelling_requests) ... ok
+test_import_failure_with_sync_failure_isolates_resources (tests.test_pd_runtime.PdCancelOrderingTests.test_import_failure_with_sync_failure_isolates_resources) ... ok
+test_copy_failure_after_first_write_does_not_set_prefix (tests.test_pd_runtime.PdPartialImportTests.test_copy_failure_after_first_write_does_not_set_prefix) ... ok
+test_release_gate_keeps_staging_budget_until_ack (tests.test_pd_runtime.PdReleaseBudgetTests.test_release_gate_keeps_staging_budget_until_ack) ... ok
+test_cancel_before_or_during_transfer_cleans_both_sides (tests.test_pd_runtime.PdRuntimeTests.test_cancel_before_or_during_transfer_cleans_both_sides) ... ok
+test_import_rejects_bad_state_and_decodes_on_noncontiguous_slots (tests.test_pd_runtime.PdRuntimeTests.test_import_rejects_bad_state_and_decodes_on_noncontiguous_slots) ... ok
+test_multiple_requests_match_local_reference_and_clean (tests.test_pd_runtime.PdRuntimeTests.test_multiple_requests_match_local_reference_and_clean) ... ok
+test_cancelling_retry_is_blocked (tests.test_pd_runtime.PdUnsafeWorkerTests.test_cancelling_retry_is_blocked) ... ok
+test_unsafe_decode_rejects_later_reserve (tests.test_pd_runtime.PdUnsafeWorkerTests.test_unsafe_decode_rejects_later_reserve) ... ok
+test_unsafe_failure_promotes_worker_health (tests.test_pd_runtime.PdUnsafeWorkerTests.test_unsafe_failure_promotes_worker_health) ... ok
+test_export_copies_only_the_computed_prefix (tests.test_pd.PdTests.test_export_copies_only_the_computed_prefix) ... ok
+test_imported_state_matches_local_prefill_and_decode (tests.test_pd.PdTests.test_imported_state_matches_local_prefill_and_decode) ... ok
+test_process_exit_and_fault_order (tests.test_pd_process_matrix.ProcessMatrix.test_process_exit_and_fault_order) ... skipped 'requires two NPUs and PD_MODEL'
+test_failed_process_isolated_and_request_fails_over (tests.test_pd_process_proxy.RoutedDecodeProxyTests.test_failed_process_isolated_and_request_fails_over) ... ok
+test_no_capacity_becomes_reserved_rejection_and_events_are_tagged (tests.test_pd_process_proxy.RoutedDecodeProxyTests.test_no_capacity_becomes_reserved_rejection_and_events_are_tagged) ... ok
+test_routes_and_releases_through_selected_process (tests.test_pd_process_proxy.RoutedDecodeProxyTests.test_routes_and_releases_through_selected_process) ... ok
+test_failed_worker_isolated_and_requests_fail_over (tests.test_pd_router.PDDecodeRouterTests.test_failed_worker_isolated_and_requests_fail_over) ... ok
+test_filters_workers_without_capacity (tests.test_pd_router.PDDecodeRouterTests.test_filters_workers_without_capacity) ... ok
+test_release_restores_capacity_and_is_idempotent (tests.test_pd_router.PDDecodeRouterTests.test_release_restores_capacity_and_is_idempotent) ... ok
+test_routes_to_least_used_healthy_worker (tests.test_pd_router.PDDecodeRouterTests.test_routes_to_least_used_healthy_worker) ... ok
+test_unknown_worker_and_invalid_capacity_are_rejected (tests.test_pd_router.PDDecodeRouterTests.test_unknown_worker_and_invalid_capacity_are_rejected) ... ok
+test_1p3d_filters_full_targets (tests.test_pd_topology.TopologyControllerTests.test_1p3d_filters_full_targets) ... ok
+test_2p1d_balances_prefill_and_single_decode (tests.test_pd_topology.TopologyControllerTests.test_2p1d_balances_prefill_and_single_decode) ... ok
+test_2p2d_routes_capacity_and_failover (tests.test_pd_topology.TopologyControllerTests.test_2p2d_routes_capacity_and_failover) ... ok
+test_4colocated_has_four_prefill_targets (tests.test_pd_topology.TopologyControllerTests.test_4colocated_has_four_prefill_targets) ... ok
+test_all_topologies_pass_control_plane_with_two_devices_blocked_physical (tests.test_pd_topology_matrix.TopologyMatrixTests.test_all_topologies_pass_control_plane_with_two_devices_blocked_physical) ... ok
+test_four_devices_unblocks_topology_preflight (tests.test_pd_topology_matrix.TopologyMatrixTests.test_four_devices_unblocks_topology_preflight) ... ok
+test_balances_prefill_requests_and_releases_owner (tests.test_pd_prefill_proxy.RoutedPrefillProxyTests.test_balances_prefill_requests_and_releases_owner) ... ok
+test_failed_prefill_isolated (tests.test_pd_prefill_proxy.RoutedPrefillProxyTests.test_failed_prefill_isolated) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.771s
+
+OK (skipped=1)

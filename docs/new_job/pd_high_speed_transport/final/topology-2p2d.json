@@ -1,0 +1,1403 @@
+{
+  "kind": "pd_final",
+  "revision": "ad053c1fcd23fce391d32ae611284c93a5aa1555",
+  "source_sha256": {
+    "minideepinfer/pd_transport.py": "5a6f0260ba5f6e48db78c17c8db4bc6c81a2c2a6491644f0772775b10f9aa6eb",
+    "minideepinfer/pd_direct.py": "d257e244facf692464e944128692516ce5f40fbfa14946939f4ee2d7040477ee",
+    "minideepinfer/pd_process.py": "3e10be24f8739153aad45c0f54c7d69dee6d86f2b4b2d9f0e52eb658389b9504",
+    "minideepinfer/pd_runtime.py": "fd285707c6d3011a824645e3df9161ce3a02676d49a6d27db39e6170c98aa08d",
+    "minideepinfer/pd_state.py": "6739f567e0c35df5643c22b62a62d07b450eafa02c0fde57ac46d2ae8b38f900",
+    "minideepinfer/verify_pd_process.py": "fd7d005c1974781de13503885289151ccfe0e41096b60197cf8b14189cf5a20d",
+    "benchmarks/pd_final.py": "6e8511882f89e83f35b9914c9d9e646d077df9781a5f4d598e245d611f016d8c"
+  },
+  "python": "3.11.15",
+  "torch": "2.10.0+cpu",
+  "model": "/model",
+  "devices": [
+    "npu:0",
+    "npu:1",
+    "npu:2",
+    "npu:3"
+  ],
+  "np": 2,
+  "capacity": 8192,
+  "budget": 32,
+  "formats": [
+    "fp32",
+    "int8_head",
+    "int8_group"
+  ],
+  "lengths": [
+    "mixed"
+  ],
+  "backends": [
+    "host_staging",
+    "hccl_p2p"
+  ],
+  "model_config": {
+    "hidden_size": 1024,
+    "num_hidden_layers": 24,
+    "num_attention_heads": 8,
+    "num_key_value_heads": 2,
+    "head_dim": 256,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "linear_conv_kernel_dim": 4,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ]
+  },
+  "model_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "cases": {
+    "mixed": [
+      {
+        "name": "A",
+        "prompt_ids": [
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13,
+          357,
+          16401,
+          11525,
+          14760,
+          421,
+          1528,
+          321,
+          9257,
+          22440,
+          1345,
+          279,
+          829,
+          7320,
+          11525,
+          8211,
+          279,
+          1727,
+          1622,
+          13,
+          220,
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13,
+          357,
+          16401,
+          11525,
+          14760,
+          421,
+          1528,
+          321,
+          9257,
+          22440,
+          1345,
+          279,
+          829,
+          7320,
+          11525,
+          8211,
+          279,
+          1727,
+          1622,
+          13,
+          220,
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13,
+          357,
+          16401,
+          11525,
+          14760,
+          421,
+          1528,
+          321,
+          9257,
+          22440,
+          1345,
+          279,
+          829,
+          7320,
+          11525,
+          8211,
+          279,
+          1727,
+          1622,
+          13,
+          220,
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13
+        ],
+        "max_new_tokens": 12,
+        "eos_token_id": null,
+        "arrival_ms": 0
+      },
+      {
+        "name": "B",
+        "prompt_ids": [
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13,
+          357,
+          16401,
+          11525,
+          14760,
+          421,
+          1528,
+          321,
+          9257,
+          22440,
+          1345,
+          279,
+          829,
+          7320,
+          11525,
+          8211,
+          279,
+          1727,
+          1622,
+          13,
+          220,
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13,
+          357,
+          16401,
+          11525,
+          14760,
+          421,
+          1528,
+          321,
+          9257,
+          22440,
+          1345,
+          279,
+          829,
+          7320,
+          11525,
+          8211,
+          279,
+          1727,
+          1622,
+          13,
+          220,
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279
+        ],
+        "max_new_tokens": 10,
+        "eos_token_id": null,
+        "arrival_ms": 0
+      },
+      {
+        "name": "C",
+        "prompt_ids": [
+          32,
+          829,
+          7320,
+          11525,
+          55288,
+          279,
+          9640,
+          1528,
+          13,
+          357,
+          16401,
+          11525,
+          14760,
+          421,
+          1528,
+          321,
+          9257,
+          22440,
+          1345,
+          279,
+          829,
+          7320,
+          11525,
+          8211,
+          279,
+          1727,
+          1622,
+          13,
+          220,
+          32,
+          829,
+          7320
+        ],
+        "max_new_tokens": 8,
+        "eos_token_id": null,
+        "arrival_ms": 300
+      }
+    ]
+  },
+  "trials": [
+    {
+      "fmt": "fp32",
+      "backend": "hccl_p2p",
+      "case": "mixed",
+      "group": 0,
+      "position": 0,
+      "warmup": false,
+      "start": 5456185790804067,
+      "end": 5456187497110600,
+      "requests": {
+        "A": {
+          "source": 0,
+          "target": 2,
+          "generation": 1,
+          "state_bytes": 22560768,
+          "state_checks": 0,
+          "logits_max_abs": null,
+          "tokens": [
+            357,
+            16401,
+            11525,
+            14760,
+            421,
+            1528,
+            321,
+            9257,
+            22440,
+            1345,
+            279,
+            829
+          ],
+          "deliveries": [
+            5456186924500295,
+            5456187108688707,
+            5456187148946653,
+            5456187187313025,
+            5456187225106823,
+            5456187262571078,
+            5456187300564545,
+            5456187338138265,
+            5456187377390981,
+            5456187417280743,
+            5456187457163045,
+            5456187497106179
+          ],
+          "arrival": 5456185790804067,
+          "submitted": 5456185790831978,
+          "ready": 5456186311270700,
+          "packed": 5456186313827612,
+          "posted": 5456186314163685,
+          "relay": 5456186314371394,
+          "recv_start": 5456186314612383,
+          "received": 5456186918921923,
+          "restored": 5456186924265806,
+          "ack": 5456186924500295,
+          "released": 5456186925680682,
+          "cancelled": false,
+          "cancel_stage": null,
+          "stage_events": [
+            {
+              "stage": "source_packed",
+              "time": 5456186314372944
+            },
+            {
+              "stage": "transfer_started",
+              "time": 5456186918387051
+            },
+            {
+              "stage": "target_restored",
+              "time": 5456186924500295
+            }
+          ],
+          "recv": {
+            "launch_ns": 246040,
+            "wait_ns": 659566,
+            "event_ms": 0.8326799869537354
+          },
+          "send": {
+            "launch_ns": 101804,
+            "wait_ns": 486919,
+            "event_ms": 610.9548950195312
+          },
+          "handoff_ms": 612.995106,
+          "transfer_ms": 604.30954,
+          "ready_to_ack_ms": 613.229595,
+          "ttft_ms": 1133.696228,
+          "e2e_ms": 1706.302112,
+          "itl_p95_ms": 184.188412,
+          "itl_max_ms": 184.188412,
+          "output_tokens": 12,
+          "max_batch": 1
+        },
+        "B": {
+          "source": 1,
+          "target": 3,
+          "generation": 2,
+          "state_bytes": 21774336,
+          "state_checks": 0,
+          "logits_max_abs": null,
+          "tokens": [
+            9640,
+            1528,
+            13,
+            357,
+            16401,
+            11525,
+            14760,
+            421,
+            1528,
+            321
+          ],
+          "deliveries": [
+            5456186762996979,
+            5456187055788815,
+            5456187107459998,
+            5456187154399851,
+            5456187199196539,
+            5456187243995717,
+            5456187288744623,
+            5456187333260940,
+            5456187381829238,
+            5456187419548594
+          ],
+          "arrival": 5456185790804067,
+          "submitted": 5456185790856869,
+          "ready": 5456186175173008,
+          "packed": 5456186177449189,
+          "posted": 5456186177789402,
+          "relay": 5456186178140766,
+          "recv_start": 5456186178303173,
+          "received": 5456186757592024,
+          "restored": 5456186762814592,
+          "ack": 5456186762996979,
+          "released": 5456186764106664,
+          "cancelled": false,
+          "cancel_stage": null,
+          "stage_events": [
+            {
+              "stage": "source_packed",
+              "time": 5456186178143196
+            },
+            {
+              "stage": "transfer_started",
+              "time": 5456186756951818
+            },
+            {
+              "stage": "target_restored",
+              "time": 5456186762996979
+            }
+          ],
+          "recv": {
+            "launch_ns": 157656,
+            "wait_ns": 744650,
+            "event_ms": 0.7851399779319763
+          },
+          "send": {
+            "launch_ns": 114555,
+            "wait_ns": 327763,
+            "event_ms": 585.6640625
+          },
+          "handoff_ms": 587.641584,
+          "transfer_ms": 579.288851,
+          "ready_to_ack_ms": 587.823971,
+          "ttft_ms": 972.192912,
+          "e2e_ms": 1628.744527,
+          "itl_p95_ms": 292.791836,
+          "itl_max_ms": 292.791836,
+          "output_tokens": 10,
+          "max_batch": 2
+        },
+        "C": {
+          "source": 1,
+          "target": 3,
+          "generation": 3,
+          "state_bytes": 20987904,
+          "state_checks": 0,
+          "logits_max_abs": null,
+          "tokens": [
+            11525,
+            55288,
+            279,
+            9640,
+            1528,
+            13,
+            357,
+            16401
+          ],
+          "deliveries": [
+            5456186765101613,
+            5456187107650835,
+            5456187154535657,
+            5456187199352865,
+            5456187244145873,
+            5456187288887139,
+            5456187333395135,
+            5456187382537737
+          ],
+          "arrival": 5456186090804067,
+          "submitted": 5456186091318331,
+          "ready": 5456186289313813,
+          "packed": 5456186289877776,
+          "posted": 5456186290131566,
+          "relay": 5456186290262471,
+          "recv_start": 5456186762837743,
+          "received": 5456186764158406,
+          "restored": 5456186764985689,
+          "ack": 5456186765101613,
+          "released": 5456186765568962,
+          "cancelled": false,
+          "cancel_stage": null,
+          "stage_events": [
+            {
+              "stage": "source_packed",
+              "time": 5456186290264191
+            },
+            {
+              "stage": "transfer_started",
+              "time": 5456186763501849
+            },
+            {
+              "stage": "target_restored",
+              "time": 5456186765101613
+            }
+          ],
+          "recv": {
+            "launch_ns": 90984,
+            "wait_ns": 792552,
+            "event_ms": 0.8307999968528748
+          },
+          "send": {
+            "launch_ns": 75613,
+            "wait_ns": 165057,
+            "event_ms": 475.26824951171875
+          },
+          "handoff_ms": 475.671876,
+          "transfer_ms": 1.320663,
+          "ready_to_ack_ms": 475.7878,
+          "ttft_ms": 674.297546,
+          "e2e_ms": 1291.73367,
+          "itl_p95_ms": 342.549222,
+          "itl_max_ms": 342.549222,
+          "output_tokens": 8,
+          "max_batch": 2
+        }
+      },
+      "resources": {
+        "0": {
+          "rss_high_kib": 6251764,
+          "cpu_s": 1.3756699999999995,
+          "peak": 3314024960,
+          "clean": true,
+          "slab_bytes": 22560768
+        },
+        "1": {
+          "rss_high_kib": 6253996,
+          "cpu_s": 1.1840650000000004,
+          "peak": 3343087616,
+          "clean": true,
+          "slab_bytes": 42762240
+        },
+        "2": {
+          "rss_high_kib": 6252168,
+          "cpu_s": 1.6248969999999998,
+          "peak": 3275475456,
+          "clean": true,
+          "slab_bytes": 22560768
+        },
+        "3": {
+          "rss_high_kib": 6254136,
+          "cpu_s": 1.9747219999999999,
+          "peak": 3315499520,
+          "clean": true,
+          "slab_bytes": 42762240
+        }
+      },
+      "routes": [
+        {
+          "event": "routed",
+          "request_id": "A",
+          "worker": 2,
+          "slots": 107
+        },
+        {
+          "event": "routed",
+          "request_id": "B",
+          "worker": 3,
+          "slots": 73
+        },
+        {
+          "event": "routed",
+          "request_id": "C",
+          "worker": 3,
+          "slots": 39
+        },
+        {
+          "event": "released",
+          "request_id": "C",
+          "worker": 3,
+          "slots": 39
+        },
+        {
+          "event": "released",
+          "request_id": "B",
+          "worker": 3,
+          "slots": 73
+        },
+        {
+          "event": "released",
+          "request_id": "A",
+          "worker": 2,
+          "slots": 107
+        }
+      ],
+      "validate": false,
+      "stage_events": [
+        {
+          "request": "B",
+          "stage": "source_packed",
+          "time": 5456186178144566
+        },
+        {
+          "request": "C",
+          "stage": "source_packed",
+          "time": 5456186290264951
+        },
+        {
+          "request": "A",
+          "stage": "source_packed",
+          "time": 5456186314373514
+        },
+        {
+          "request": "B",
+          "stage": "transfer_started",
+          "time": 5456186756954018
+        },
+        {
+          "request": "B",
+          "stage": "target_restored",
+          "time": 5456186762996979
+        },
+        {
+          "request": "C",
+          "stage": "transfer_started",
+          "time": 5456186763502649
+        },
+        {
+          "request": "C",
+          "stage": "target_restored",
+          "time": 5456186765101613
+        },
+        {
+          "request": "A",
+          "stage": "transfer_started",
+          "time": 5456186918389731
+        },
+        {
+          "request": "A",
+          "stage": "target_restored",
+          "time": 5456186924500295
+        }
+      ],
+      "total_tokens": 30,
+      "elapsed_s": 1.706306533,
+      "np": 2
+    },
+    {
+      "fmt": "int8_head",
+      "backend": "hccl_p2p",
+      "case": "mixed",
+      "group": 0,
+      "position": 0,
+      "warmup": false,
+      "start": 5456187500271636,
+      "end": 5456188402435593,
+      "requests": {
+        "A": {
+          "source": 0,
+          "target": 2,
+          "generation": 4,
+          "state_bytes": 20800512,
+          "state_checks": 0,
+          "logits_max_abs": null,
+          "tokens": [
+            357,
+            16401,
+            11525,
+            14760,
+            421,
+            1528,
+            321,
+            9257,
+            22440,
+            1345,
+            279,
+            829
+          ],
+          "deliveries": [
+            5456187919684625,
+            5456187990791454,
+            5456188033512549,
+            5456188073135710,
+            5456188113234140,
+            5456188153516588,
+            5456188193428551,
+            5456188235023421,
+            5456188276221036,
+            5456188317660630,
+            5456188360872084,
+            5456188402430503
+          ],
+          "arrival": 5456187500271636,
+          "submitted": 5456187500295657,
+          "ready": 5456187860583527,
+          "packed": 5456187897801542,
+          "posted": 5456187898109594,
+          "relay": 5456187898285051,
+          "recv_start": 5456187898517541,
+          "received": 5456187900496480,
+          "restored": 5456187919394994,
+          "ack": 5456187919684625,
+          "released": 5456187920406194,
+          "cancelled": false,
+          "cancel_stage": null,
+          "stage_events": [
+            {
+              "stage": "source_packed",
+              "time": 5456187898287331
+            },
+            {
+              "stage": "transfer_started",
+              "time": 5456187899998740
+            },
+            {
+              "stage": "target_restored",
+              "time": 5456187919684625
+            }
+          ],
+          "recv": {
+            "launch_ns": 117765,
+            "wait_ns": 615424,
+            "event_ms": 0.5705999732017517
+          },
+          "send": {
+            "launch_ns": 91724,
+            "wait_ns": 229789,
+            "event_ms": 21.96980094909668
+          },
+          "handoff_ms": 58.811467,
+          "transfer_ms": 1.978939,
+          "ready_to_ack_ms": 59.101098,
+          "ttft_ms": 419.412989,
+          "e2e_ms": 902.158867,
+          "itl_p95_ms": 71.106829,
+          "itl_max_ms": 71.106829,
+          "output_tokens": 12,
+          "max_batch": 1
+        },
+        "B": {
+          "source": 1,
+          "target": 3,
+          "generation": 5,
+          "state_bytes": 20600832,
+          "state_checks": 0,
+          "logits_max_abs": null,
+          "tokens": [
+            9640,
+            1528,
+            13,
+            357,
+            16401,
+            11525,
+            14760,
+            421,
+            1528,
+            321
+          ],
+          "deliveries": [
+            5456187814708286,
+            5456187893505051,
+            5456187934612031,
+            5456187986268023,
+            5456188038613632,
+            5456188091249903,
+            5456188143706137,
+            5456188195882349,
+            5456188248408466,
+            5456188300724574
+          ],
+          "arrival": 5456187500271636,
+          "submitted": 5456187500317178,
+          "ready": 5456187757598556,
+          "packed": 5456187792357614,
+          "posted": 5456187792689057,
+          "relay": 5456187792941267,
+          "recv_start": 5456187793290211,
+          "received": 5456187794555771,
+          "restored": 5456187814523008,
+          "ack": 5456187814708286,
+          "released": 5456187924424295,
+          "cancelled": false,
+          "cancel_stage": null,
+          "stage_events": [
+            {
+              "stage": "source_packed",
+              "time": 5456187792944457
+            },
+            {
+              "stage": "transfer_started",
+              "time": 5456187793988009
+            },
+            {
+              "stage": "target_restored",
+              "time": 5456187814708286
+            }
+          ],
+          "recv": {
+            "launch_ns": 138325,
+            "wait_ns": 701858,
+            "event_ms": 0.633400022983551
+          },
+          "send": {
+            "launch_ns": 113304,
+            "wait_ns": 595484,
+            "event_ms": 131.12266540527344
+          },
+          "handoff_ms": 56.924452,
+          "transfer_ms": 1.26556,
+          "ready_to_ack_ms": 57.10973,
+          "ttft_ms": 314.43665,
+          "e2e_ms": 800.452938,
+          "itl_p95_ms": 78.796765,
+          "itl_max_ms": 78.796765,
+          "output_tokens": 10,
+          "max_batch": 2
+        },
+        "C": {
+          "source": 1,
+          "target": 3,
+          "generation": 6,
+          "state_bytes": 20401152,
+          "state_checks": 0,
+          "logits_max_abs": null,
+          "tokens": [
+            11525,
+            55288,
+            279,
+            9640,
+            1528,
+            13,
+            357,
+            16401
+          ],
+          "deliveries": [
+            5456187928242497,
+            5456187986413879,
+            5456188038752128,
+            5456188091386979,
+            5456188143851323,
+            5456188196051356,
+            5456188248763510,
+            5456188300973324
+          ],
+          "arrival": 5456187800271636,
+          "submitted": 5456187801211277,
+          "ready": 5456187922320781,
+          "packed": 5456187923049070,
+          "posted": 5456187923389213,
+          "relay": 5456187923609082,
+          "recv_start": 5456187923771139,
+          "received": 5456187925432005,
+          "restored": 5456187927946915,
+          "ack": 5456187928242497,
+          "released": 5456187928902073,
+          "cancelled": false,
+          "cancel_stage": null,
+          "stage_events": [
+            {
+              "stage": "source_packed",
+              "time": 5456187923610542
+            },
+            {
+              "stage": "transfer_started",
+              "time": 5456187924722357
+            },
+            {
+              "stage": "target_restored",
+              "time": 5456187928242497
+            }
+          ],
+          "recv": {
+            "launch_ns": 223629,
+            "wait_ns": 703278,
+            "event_ms": 0.8728799819946289
+          },
+          "send": {
+            "launch_ns": 131475,
+            "wait_ns": 142926,
+            "event_ms": 5.369100093841553
+          },
+          "handoff_ms": 5.626134,
+          "transfer_ms": 1.660866,
+          "ready_to_ack_ms": 5.921716,
+          "ttft_ms": 127.970861,
+          "e2e_ms": 500.701688,
+          "itl_p95_ms": 58.171382,
+          "itl_max_ms": 58.171382,
+          "output_tokens": 8,
+          "max_batch": 2
+        }
+      },
+      "resources": {
+        "0": {
+          "rss_high_kib": 6251764,
+          "cpu_s": 0.6697349999999993,
+          "peak": 3186379776,
+          "clean": true,
+          "slab_bytes": 22560768
+        },
+        "1": {
+          "rss_high_kib": 6253996,
+          "cpu_s": 0.6878890000000002,
+          "peak": 3213869568,
+          "clean": true,
+          "slab_bytes": 42762240
+        },
+        "3": {
+          "rss_high_kib": 6254136,
+          "cpu_s": 0.9168120000000002,
+          "peak": 3165313536,
+          "clean": true,
+          "slab_bytes": 42762240
+        },
+        "2": {
+          "rss_high_kib": 6252168,
+          "cpu_s": 0.8833110000000008,
+          "peak": 3124222464,
+          "clean": true,
+          "slab_bytes": 22560768
+        }
+      },
+      "routes": [
+        {
+          "event": "routed",
+          "request_id": "A",
+          "worker": 2,
+          "slots": 107
+        },
+        {
+          "event": "routed",
+          "request_id": "B",
+          "worker": 3,
+          "slots": 73
+        },
+        {
+          "event": "routed",
+          "request_id": "C",
+          "worker": 3,
+          "slots": 39
+        },
+        {
+          "event": "released",
+          "request_id": "B",
+          "worker": 3,
+          "slots": 73
+        },
+        {
+          "event": "released",
+          "request_id": "C",
+          "worker": 3,
+          "slots": 39
+        },
+        {
+          "event": "released",
+          "request_id": "A",
+          "worker": 2,
+          "slots": 107
+        }
+      ],
+      "validate": false,
+      "stage_events": [
+        {
+          "request": "B",
+          "stage": "source_packed",
+          "time": 5456187792946307
+        },
+        {
+          "request": "B",
+          "stage": "transfer_started",
+          "time": 5456187793988879
+        },
+        {
+          "request": "B",
+          "stage": "target_restored",
+          "time": 5456187814708286
+        },
+        {
+          "request": "A",
+          "stage": "source_packed",
+          "time": 5456187898288101
+        },
+        {
+          "request": "A",
+          "stage": "transfer_started",
+          "time": 5456187899999430
+        },
+        {
+          "request": "A",
+          "stage": "target_restored",
+          "time": 5456187919684625
+        },
+        {
+          "request": "C",
+          "stage": "source_packed",
+          "time": 5456187923611082
+        },
+        {
+          "request": "C",
+          "stage": "transfer_started",
+          "time": 5456187924722857
+        },
+        {
+          "request": "C",
+          "stage": "target_restored",
+          "time": 5456187928242497
+        }
+      ],
+      "total_tokens": 30,
+      "elapsed_s": 0.902163957,
+      "np": 2
+    },
+    {
+      "fmt": "int8_group",
+      "backend": "hccl_p2p",
+      "case": "mixed",
+      "group": 0,
+      "position": 0,
+      "warmup": false,
+      "start": 5456188407448283,
+      "end": 5456189228151804,
+      "requests": {
+        "A": {
+          "source": 0,
+          "target": 2,
+          "generation": 7,
+          "state_bytes": 20865024,
+          "state_checks": 0,
+          "logits_max_abs": null,
+          "tokens": [
+            357,
+            16401,
+            11525,
+            14760,
+            421,
+            1528,
+            321,
+            9257,
+            22440,
+            1345,
+            279,
+            829
+          ],
+          "deliveries": [
+            5456188784016933,
+            5456188824728508,
+            5456188865885651,
+            5456188905868666,
+            5456188945790660,
+            5456188986099809,
+            5456189026638627,
+            5456189066847361,
+            5456189107272665,
+            5456189147393416,
+            5456189187686277,
+            5456189228148494
+          ],
+          "arrival": 5456188407448283,
+          "submitted": 5456188407467024,
+          "ready": 5456188778571796,
+          "packed": 5456188779269804,
+          "posted": 5456188779612257,
+          "relay": 5456188779775484,
+          "recv_start": 5456188779934570,
+          "received": 5456188782105997,
+          "restored": 5456188783867197,
+          "ack": 5456188784016933,
+          "released": 5456188784735562,
+          "cancelled": false,
+          "cancel_stage": null,
+          "stage_events": [
+            {
+              "stage": "source_packed",
+              "time": 5456188779777064
+            },
+            {
+              "stage": "transfer_started",
+              "time": 5456188780655839
+            },
+            {
+              "stage": "target_restored",
+              "time": 5456188784016933
+            }
+          ],
+          "recv": {
+            "launch_ns": 146136,
+            "wait_ns": 1605165,
+            "event_ms": 1.615440011024475
+          },
+          "send": {
+            "launch_ns": 142206,
+            "wait_ns": 215168,
+            "event_ms": 4.9134202003479
+          },
+          "handoff_ms": 5.295401,
+          "transfer_ms": 2.171427,
+          "ready_to_ack_ms": 5.445137,
+          "ttft_ms": 376.56865,
+          "e2e_ms": 820.700211,
+          "itl_p95_ms": 41.157143,
+          "itl_max_ms": 41.157143,
+          "output_tokens": 12,
+          "max_batch": 1
+        },
+        "B": {
+          "source": 1,
+          "target": 3,
+          "generation": 8,
+          "state_bytes": 20643840,
+          "state_checks": 0,
+          "logits_max_abs": null,
+          "tokens": [
+            9640,
+            1528,
+            13,
+            357,
+            16401,
+            11525,
+            14760,
+            421,
+            1528,
+            321
+          ],
+          "deliveries": [
+            5456188642480644,
+            5456188685209799,
+            5456188727370972,
+            5456188770440821,
+            5456188813968538,
+            5456188853686214,
+            5456188900258563,
+            5456188946388934,
+            5456188992754884,
+            5456189039335293
+          ],
+          "arrival": 5456188407448283,
+          "submitted": 5456188407489105,
+          "ready": 5456188638989375,
+          "packed": 5456188639526596,
+          "posted": 5456188639813748,
+          "relay": 5456188639954473,
+          "recv_start": 5456188640235214,
+          "received": 5456188641167742,
+          "restored": 5456188642328418,
+          "ack": 5456188642480644,
+          "released": 5456188642962803,
+          "cancelled": false,
+          "cancel_stage": null,
+          "stage_events": [
+            {
+              "stage": "source_packed",
+              "time": 5456188639956493
+            },
+            {
+              "stage": "transfer_started",
+              "time": 5456188640767836
+            },
+            {
+              "stage": "target_restored",
+              "time": 5456188642480644
+            }
+          ],
+          "recv": {
+            "launch_ns": 91354,
+            "wait_ns": 512200,
+            "event_ms": 0.5192199945449829
+          },
+          "send": {
+            "launch_ns": 106094,
+            "wait_ns": 183937,
+            "event_ms": 2.9868600368499756
+          },
+          "handoff_ms": 3.339043,
+          "transfer_ms": 0.932528,
+          "ready_to_ack_ms": 3.491269,
+          "ttft_ms": 235.032361,
+          "e2e_ms": 631.88701,
+          "itl_p95_ms": 46.580409,
+          "itl_max_ms": 46.580409,
+          "output_tokens": 10,
+          "max_batch": 2
+        },
+        "C": {
+          "source": 1,
+          "target": 3,
+          "generation": 9,
+          "state_bytes": 20422656,
+          "state_checks": 0,
+          "logits_max_abs": null,
+          "tokens": [
+            11525,
+            55288,
+            279,
+            9640,
+            1528,
+            13,
+            357,
+            16401
+          ],
+          "deliveries": [
+            5456188826237998,
+            5456188900384298,
+            5456188946531869,
+            5456188992886980,
+            5456189039482839,
+            5456189075276448,
+            5456189111048566,
+            5456189146932868
+          ],
+          "arrival": 5456188707448283,
+          "submitted": 5456188708409785,
+          "ready": 5456188822748249,
+          "packed": 5456188823299571,
+          "posted": 5456188823541791,
+          "relay": 5456188823632384,
+          "recv_start": 5456188823760979,
+          "received": 5456188824564601,
+          "restored": 5456188826048701,
+          "ack": 5456188826237998,
+          "released": 5456188826794740,
+          "cancelled": false,
+          "cancel_stage": null,
+          "stage_events": [
+            {
+              "stage": "source_packed",
+              "time": 5456188823633774
+            },
+            {
+              "stage": "transfer_started",
+              "time": 5456188824420746
+            },
+            {
+              "stage": "target_restored",
+              "time": 5456188826237998
+            }
+          ],
+          "recv": {
+            "launch_ns": 127125,
+            "wait_ns": 362444,
+            "event_ms": 0.4582799971103668
+          },
+          "send": {
+            "launch_ns": 67812,
+            "wait_ns": 160517,
+            "event_ms": 3.051179885864258
+          },
+          "handoff_ms": 3.300452,
+          "transfer_ms": 0.803622,
+          "ready_to_ack_ms": 3.489749,
+          "ttft_ms": 118.789715,
+          "e2e_ms": 439.484585,
+          "itl_p95_ms": 74.1463,
+          "itl_max_ms": 74.1463,
+          "output_tokens": 8,
+          "max_batch": 2
+        }
+      },
+      "resources": {
+        "0": {
+          "rss_high_kib": 6251764,
+          "cpu_s": 0.7310690000000015,
+          "peak": 3193978880,
+          "clean": true,
+          "slab_bytes": 22560768
+        },
+        "1": {
+          "rss_high_kib": 6253996,
+          "cpu_s": 0.607314999999998,
+          "peak": 3214179840,
+          "clean": true,
+          "slab_bytes": 42762240
+        },
+        "3": {
+          "rss_high_kib": 6254136,
+          "cpu_s": 0.8635359999999999,
+          "peak": 3172851200,
+          "clean": true,
+          "slab_bytes": 42762240
+        },
+        "2": {
+          "rss_high_kib": 6252168,
+          "cpu_s": 0.7932319999999979,
+          "peak": 3131821568,
+          "clean": true,
+          "slab_bytes": 22560768
+        }
+      },
+      "routes": [
+        {
+          "event": "routed",
+          "request_id": "A",
+          "worker": 2,
+          "slots": 107
+        },
+        {
+          "event": "routed",
+          "request_id": "B",
+          "worker": 3,
+          "slots": 73
+        },
+        {
+          "event": "routed",
+          "request_id": "C",
+          "worker": 3,
+          "slots": 39
+        },
+        {
+          "event": "released",
+          "request_id": "B",
+          "worker": 3,
+          "slots": 73
+        },
+        {
+          "event": "released",
+          "request_id": "C",
+          "worker": 3,
+          "slots": 39
+        },
+        {
+          "event": "released",
+          "request_id": "A",
+          "worker": 2,
+          "slots": 107
+        }
+      ],
+      "validate": false,
+      "stage_events": [
+        {
+          "request": "B",
+          "stage": "source_packed",
+          "time": 5456188639957173
+        },
+        {
+          "request": "B",
+          "stage": "transfer_started",
+          "time": 5456188640768536
+        },
+        {
+          "request": "B",
+          "stage": "target_restored",
+          "time": 5456188642480644
+        },
+        {
+          "request": "A",
+          "stage": "source_packed",
+          "time": 5456188779777574
+        },
+        {
+          "request": "A",
+          "stage": "transfer_started",
+          "time": 5456188780656399
+        },
+        {
+          "request": "A",
+          "stage": "target_restored",
+          "time": 5456188784016933
+        },
+        {
+          "request": "C",
+          "stage": "source_packed",
+          "time": 5456188823634254
+        },
+        {
+          "request": "C",
+          "stage": "transfer_started",
+          "time": 5456188824421306
+        },
+        {
+          "request": "C",
+          "stage": "target_restored",
+          "time": 5456188826237998
+        }
+      ],
+      "total_tokens": 30,
+      "elapsed_s": 0.820703521,
+      "np": 2
+    }
+  ],
+  "negative": [],
+  "torch_npu": "2.10.0",
+  "cann": "9.0.0",
+  "exits": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "finished": 1798103474.6585848
+}

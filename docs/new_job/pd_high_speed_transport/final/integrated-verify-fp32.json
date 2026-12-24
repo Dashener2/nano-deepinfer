@@ -1,0 +1,212 @@
+{
+  "backend": "hccl_p2p",
+  "fmt": "fp32",
+  "requests": {
+    "A": {
+      "status": "finished",
+      "finish": "length",
+      "output": [
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321,
+        9257,
+        22440,
+        1345,
+        279,
+        829
+      ],
+      "output_match": true,
+      "numerical_logits_checked": true,
+      "first_logits_max_abs": 0.0,
+      "state_checks": 38,
+      "release_ack": true,
+      "clean": true,
+      "source": 0,
+      "target": 1,
+      "handoff_ms": 542.302599,
+      "transfer_ms": 1.5024000406265259,
+      "first_delivery_ms": 1528.379809,
+      "e2e_ms": 2673.68107,
+      "delivered_tokens": 12
+    },
+    "B": {
+      "status": "finished",
+      "finish": "length",
+      "output": [
+        9640,
+        1528,
+        13,
+        357,
+        16401,
+        11525,
+        14760,
+        421,
+        1528,
+        321
+      ],
+      "output_match": true,
+      "numerical_logits_checked": true,
+      "first_logits_max_abs": 0.0,
+      "state_checks": 38,
+      "release_ack": true,
+      "clean": true,
+      "source": 0,
+      "target": 1,
+      "handoff_ms": 330.777643,
+      "transfer_ms": 0.6317200064659119,
+      "first_delivery_ms": 1532.972894,
+      "e2e_ms": 2536.042775,
+      "delivered_tokens": 10
+    },
+    "C": {
+      "status": "finished",
+      "finish": "length",
+      "output": [
+        11525,
+        55288,
+        279,
+        9640,
+        1528,
+        13,
+        357,
+        16401
+      ],
+      "output_match": true,
+      "numerical_logits_checked": true,
+      "first_logits_max_abs": 0.0,
+      "state_checks": 38,
+      "release_ack": true,
+      "clean": true,
+      "source": 0,
+      "target": 1,
+      "handoff_ms": 229.226685,
+      "transfer_ms": 0.34724000096321106,
+      "first_delivery_ms": 1237.88607,
+      "e2e_ms": 2054.926988,
+      "delivered_tokens": 8
+    }
+  },
+  "start": 5456294943615226,
+  "end": 5456297617301346,
+  "resources": {
+    "0": {
+      "rss_high_kib": 6258880,
+      "cpu_s": 1.7465570000000001,
+      "peak": 3228563968,
+      "clean": true,
+      "slab_bytes": 65323008
+    },
+    "1": {
+      "rss_high_kib": 6258260,
+      "cpu_s": 3.9108290000000014,
+      "peak": 3301581824,
+      "clean": true,
+      "slab_bytes": 65323008
+    }
+  },
+  "routes": [
+    {
+      "event": "routed",
+      "request_id": "A",
+      "worker": 1,
+      "slots": 107
+    },
+    {
+      "event": "routed",
+      "request_id": "B",
+      "worker": 1,
+      "slots": 73
+    },
+    {
+      "event": "routed",
+      "request_id": "C",
+      "worker": 1,
+      "slots": 39
+    },
+    {
+      "event": "released",
+      "request_id": "C",
+      "worker": 1,
+      "slots": 39
+    },
+    {
+      "event": "released",
+      "request_id": "B",
+      "worker": 1,
+      "slots": 73
+    },
+    {
+      "event": "released",
+      "request_id": "A",
+      "worker": 1,
+      "slots": 107
+    }
+  ],
+  "validate": true,
+  "stage_events": [
+    {
+      "request": "A",
+      "stage": "source_packed",
+      "time": 5456295926030540
+    },
+    {
+      "request": "B",
+      "stage": "source_packed",
+      "time": 5456296142893559
+    },
+    {
+      "request": "C",
+      "stage": "source_packed",
+      "time": 5456296249195138
+    },
+    {
+      "request": "A",
+      "stage": "transfer_started",
+      "time": 5456296460122560
+    },
+    {
+      "request": "B",
+      "stage": "transfer_started",
+      "time": 5456296462098749
+    },
+    {
+      "request": "C",
+      "stage": "transfer_started",
+      "time": 5456296463034276
+    },
+    {
+      "request": "A",
+      "stage": "target_restored",
+      "time": 5456296471995035
+    },
+    {
+      "request": "B",
+      "stage": "target_restored",
+      "time": 5456296476588120
+    },
+    {
+      "request": "C",
+      "stage": "target_restored",
+      "time": 5456296481501296
+    }
+  ],
+  "fault_stage": null,
+  "transport_path": "hccl_p2p",
+  "transport": "hccl_p2p",
+  "dtype": "float32",
+  "p_device": "npu:0",
+  "d_device": "npu:1",
+  "kv_format": "fp32",
+  "protocol_version": 1,
+  "passed": true,
+  "outputs_match_reference": true,
+  "numerical_logits_checked": true,
+  "clean_prefill": true,
+  "clean_decode": true,
+  "workers_stopped": true,
+  "scope": "integrated PDSession HCCL P2P data plane; source and target payloads stay on NPU"
+}
