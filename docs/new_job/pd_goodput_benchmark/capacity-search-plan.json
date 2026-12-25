@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "status": "completed but small-sample; capacity boundary estimates require multi-window/512 replication",
+  "reference_capacity_rps": 1.0,
+  "slo": {
+    "strict": {
+      "ttft_ms": 1000,
+      "tpot_ms": 50
+    },
+    "standard": {
+      "ttft_ms": 2000,
+      "tpot_ms": 75
+    },
+    "relaxed": {
+      "ttft_ms": 5000,
+      "tpot_ms": 100
+    },
+    "historical": {
+      "ttft_ms": 2000,
+      "e2e_ms": 10000
+    }
+  },
+  "smoke_plan": [
+    {
+      "kind": "mixed",
+      "window": "w0",
+      "load_label": "smoke",
+      "target_rps": 0.5,
+      "limit": 32
+    }
+  ],
+  "scan_plan": [
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "cap-0.05",
+      "target_rps": 0.05,
+      "limit": 16
+    },
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "cap-0.10",
+      "target_rps": 0.1,
+      "limit": 16
+    },
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "cap-0.15",
+      "target_rps": 0.15,
+      "limit": 16
+    },
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "cap-0.20",
+      "target_rps": 0.2,
+      "limit": 16
+    },
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "cap-0.25",
+      "target_rps": 0.25,
+      "limit": 16
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "cap-0.05",
+      "target_rps": 0.05,
+      "limit": 16
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "cap-0.10",
+      "target_rps": 0.1,
+      "limit": 16
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "cap-0.15",
+      "target_rps": 0.15,
+      "limit": 16
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "cap-0.20",
+      "target_rps": 0.2,
+      "limit": 16
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "cap-0.25",
+      "target_rps": 0.25,
+      "limit": 16
+    },
+    {
+      "kind": "mixed",
+      "window": "w0",
+      "load_label": "cap-0.05",
+      "target_rps": 0.05,
+      "limit": 16
+    },
+    {
+      "kind": "mixed",
+      "window": "w0",
+      "load_label": "cap-0.10",
+      "target_rps": 0.1,
+      "limit": 16
+    },
+    {
+      "kind": "mixed",
+      "window": "w0",
+      "load_label": "cap-0.15",
+      "target_rps": 0.15,
+      "limit": 16
+    },
+    {
+      "kind": "mixed",
+      "window": "w0",
+      "load_label": "cap-0.20",
+      "target_rps": 0.2,
+      "limit": 16
+    },
+    {
+      "kind": "mixed",
+      "window": "w0",
+      "load_label": "cap-0.25",
+      "target_rps": 0.25,
+      "limit": 16
+    }
+  ],
+  "scan_limit_requests": 16,
+  "reference_capacity_definition": "common reference offered request rate at the Standard SLO boundary; fractions 25/50/75/90/100/125% are scaled from this value; all topologies replay the same time-scaled frozen workload.",
+  "prescan_note": "16-request adaptive pre-scan covered 0.133..3.2 req/s; 4colocated passed Standard near 1.0 req/s, 3P1D sustained ~2.1 req/s in the pre-scan, 1P3D saturated below 1.0 req/s. Final formal runs replay frozen windows.",
+  "stage1_plan": [
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "s1-low",
+      "target_rps": 0.25,
+      "limit": 128
+    },
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "s1-mid",
+      "target_rps": 0.75,
+      "limit": 128
+    },
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "s1-high",
+      "target_rps": 1.25,
+      "limit": 128
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "s1-low",
+      "target_rps": 0.25,
+      "limit": 128
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "s1-mid",
+      "target_rps": 0.75,
+      "limit": 128
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "s1-high",
+      "target_rps": 1.25,
+      "limit": 128
+    }
+  ],
+  "stage2_plan": [
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "s2-75",
+      "target_rps": 0.75
+    },
+    {
+      "kind": "code",
+      "window": "w1",
+      "load_label": "s2-75",
+      "target_rps": 0.75
+    },
+    {
+      "kind": "code",
+      "window": "w2",
+      "load_label": "s2-75",
+      "target_rps": 0.75
+    },
+    {
+      "kind": "code",
+      "window": "w0",
+      "load_label": "s2-100",
+      "target_rps": 1.0
+    },
+    {
+      "kind": "code",
+      "window": "w1",
+      "load_label": "s2-100",
+      "target_rps": 1.0
+    },
+    {
+      "kind": "code",
+      "window": "w2",
+      "load_label": "s2-100",
+      "target_rps": 1.0
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "s2-75",
+      "target_rps": 0.75
+    },
+    {
+      "kind": "conversation",
+      "window": "w1",
+      "load_label": "s2-75",
+      "target_rps": 0.75
+    },
+    {
+      "kind": "conversation",
+      "window": "w2",
+      "load_label": "s2-75",
+      "target_rps": 0.75
+    },
+    {
+      "kind": "conversation",
+      "window": "w0",
+      "load_label": "s2-100",
+      "target_rps": 1.0
+    },
+    {
+      "kind": "conversation",
+      "window": "w1",
+      "load_label": "s2-100",
+      "target_rps": 1.0
+    },
+    {
+      "kind": "conversation",
+      "window": "w2",
+      "load_label": "s2-100",
+      "target_rps": 1.0
+    }
+  ],
+  "stage3_plan": [
+    {
+      "kind": "mixed",
+      "window": "w0",
+      "load_label": "s3-100",
+      "target_rps": 1.0,
+      "limit": 512
+    },
+    {
+      "kind": "mixed",
+      "window": "w1",
+      "load_label": "s3-75",
+      "target_rps": 0.75,
+      "limit": 512
+    }
+  ],
+  "synthetic_plan": [
+    {
+      "kind": "synthetic",
+      "window": "prefill_heavy_1024_32",
+      "load_label": "syn-prefill_heavy_1024_32",
+      "target_rps": 1.0,
+      "limit": 128
+    },
+    {
+      "kind": "synthetic",
+      "window": "balanced_256_128",
+      "load_label": "syn-balanced_256_128",
+      "target_rps": 1.0,
+      "limit": 128
+    },
+    {
+      "kind": "synthetic",
+      "window": "decode_heavy_64_256",
+      "load_label": "syn-decode_heavy_64_256",
+      "target_rps": 1.0,
+      "limit": 128
+    }
+  ],
+  "capacity_search_assignment": "1P3D,2P2D",
+  "assignment": "all four topologies on main physical group logical npu:0..3",
+  "topologies": [
+    "1P3D",
+    "2P2D",
+    "3P1D",
+    "4colocated"
+  ],
+  "target_rates_rps": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25
+  ],
+  "request_count_per_trial": 16,
+  "windows": [
+    "w0 only"
+  ]
+}

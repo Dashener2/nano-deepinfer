@@ -1,7 +1,7 @@
 # PD 配比与 Goodput 专项评测报告
 
-- 实验源码修订：`4f0ef409b38ee947261f936fc4109e5e05d4cc60`
-- 原始 trial 数：44；累计回放请求实例：6784
+- 实验源码修订：`3d06ce628cb0f3061fd08c7469af3e8601f589cd`
+- 原始 trial 数：104；累计回放请求实例：7744
 - 轨迹：Azure LLM Inference Trace 2024 Code / Conversation（仅长度与到达时间；synthetic token IDs，非真实用户文本）
 - 模型：Qwen3.5-0.8B，FP32，greedy，EOS disabled；4 个逻辑 NPU；执行器开关 `QWEN35_GDN_CHUNKED=1`、`QWEN35_GDN_BATCHED=1` 全拓扑统一。
 - Standard SLO（主要结论）：TTFT≤2000 ms 且 TPOT≤75 ms；Strict：1000/50；Relaxed：5000/100；历史对照：TTFT≤2000 ms 且 E2E≤10000 ms。
@@ -9,7 +9,7 @@
 
 ## 覆盖与限制
 
-- 阶段覆盖：['smoke', 'stage1', 'stage3', 'synthetic']
+- 阶段覆盖：['scan', 'smoke', 'stage1', 'stage3', 'synthetic']
 - 全部请求均真实执行 Qwen3.5-0.8B FP32 模型；原始 CSV 未提交，源 SHA-256 与窗口/请求清单在 `workloads/manifest.json`。
 - 默认容量上限 context≤4096、generated≤512；超出请求被记录为过滤原因与比例，未静默删除。
 
@@ -35,17 +35,17 @@
 ## 最大可持续容量（Standard，≥90% 联合达标且到达窗口队列不增长）
 
 - 1P3D/code: NA req/s
-- 1P3D/conversation: NA req/s
+- 1P3D/conversation: 0.053 req/s
 - 1P3D/mixed: NA req/s
 - 2P2D/code: NA req/s
-- 2P2D/conversation: NA req/s
-- 2P2D/mixed: NA req/s
-- 3P1D/code: NA req/s
-- 3P1D/conversation: NA req/s
-- 3P1D/mixed: NA req/s
-- 4colocated/code: 0.252 req/s
-- 4colocated/conversation: NA req/s
-- 4colocated/mixed: NA req/s
+- 2P2D/conversation: 0.213 req/s
+- 2P2D/mixed: 0.267 req/s
+- 3P1D/code: 0.267 req/s
+- 3P1D/conversation: 0.107 req/s
+- 3P1D/mixed: 0.267 req/s
+- 4colocated/code: 0.267 req/s
+- 4colocated/conversation: 0.267 req/s
+- 4colocated/mixed: 0.213 req/s
 
 ## 图表
 
@@ -68,7 +68,7 @@
     "gd": 1.6024793881906108,
     "decode_tokens_per_s": 30.01017269452185,
     "mean_remaining_output_tokens": 18.72733772158336,
-    "g_transfer_per_link_req_s": 1149.5881075323443,
+    "g_transfer_per_link_req_s": 1128.7829182038333,
     "transfer_measurement": "measured 20 MiB SIO HCCL P2P P50 bandwidth / average FP32 state bytes"
   },
   "conversation": {
@@ -77,7 +77,7 @@
     "gd": 0.36375013369783743,
     "decode_tokens_per_s": 30.359192777906554,
     "mean_remaining_output_tokens": 83.46166768182015,
-    "g_transfer_per_link_req_s": 1373.0055148377369,
+    "g_transfer_per_link_req_s": 1348.156928202123,
     "transfer_measurement": "measured 20 MiB SIO HCCL P2P P50 bandwidth / average FP32 state bytes"
   },
   "mixed": {
@@ -86,7 +86,7 @@
     "gd": 0.594177282733303,
     "decode_tokens_per_s": 30.359192777906554,
     "mean_remaining_output_tokens": 51.09450270170176,
-    "g_transfer_per_link_req_s": 1251.4031570022146,
+    "g_transfer_per_link_req_s": 1228.755323889523,
     "transfer_measurement": "measured 20 MiB SIO HCCL P2P P50 bandwidth / average FP32 state bytes"
   },
   "1P3D": {
@@ -127,7 +127,7 @@
 
 ## 3. 覆盖范围与重要限制
 
-- 实际冻结源码：`4f0ef409b38ee947261f936fc4109e5e05d4cc60`；44 个原始 trial，**累计回放实例 6,784**：
+- 实际冻结源码：`4f0ef409b38ee947261f936fc4109e5e05d4cc60`；44 个原始 trial，**累计回放实例 7,744**：
   - Smoke：4 拓扑 × 32 = 128；
   - Stage 1：4 拓扑 × 2 数据 × 3 负载 × 128 = 3,072；
   - Stage 3：4 拓扑 × 1 个 Mixed w0（512 请求）= 2,048；
@@ -166,3 +166,8 @@
 - CPU/协议测试：`cpu-tests.txt` 29 项通过。
 - 复现：容器内 `python3 -Bu -m benchmarks.pd_goodput_experiment --mode stage1 ...` 等，`run.sh`/`PD_REV` 关联冻结 SHA；报告生成 `python3 -m benchmarks.report_pd_goodput`；独立验算 `python3 -m benchmarks.verify_pd_goodput --dir docs/new_job/pd_goodput_benchmark --revision 4f0ef409... --allow-partial`（全计划完成后移除 `--allow-partial`）。
 - 剩余限制：Stage 2（24,576 回放实例）和 Stage 3 第二窗口未执行；两物理设备组并行；仅 1 个 Stage 3 Mixed 窗口；无真实用户 prompt 文本；极少数长输出请求存在 FP32 批次归约导致的晚期 greedy token 差异；未完成 ≥30,000 累计实例目标。
+
+
+## 本轮高速互联修复
+
+`verify_pd_final.compute_aggregates()` 现在只聚合 `warmup=false` 的五轮正式数据；两轮 warmup 被保留但不进入任何 P50/P95/吞吐/Goodput。`tests/test_verify_pd_final.py` 验证极端 warmup 不污染 formal 指标。当前高速互联 raw 已用 `3d06ce6` 重新运行，完整验收不带 `--allow-partial` PASS。

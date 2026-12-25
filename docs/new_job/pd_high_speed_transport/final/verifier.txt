@@ -1,0 +1,29 @@
+PASS
+{
+  "revision": "3d06ce628cb0f3061fd08c7469af3e8601f589cd",
+  "correctness": {
+    "trials": 54,
+    "combinations": 54,
+    "state_checks": 2596,
+    "max_logit_error": 0.0
+  },
+  "cancellation": {
+    "stages": [
+      "after_pack_before_receive",
+      "after_restore_before_ack",
+      "during_transfer"
+    ],
+    "trials": 9
+  },
+  "fault": {
+    "stages": [
+      "after_source_pack",
+      "after_target_restore",
+      "during_transfer"
+    ],
+    "negative": 9
+  },
+  "performance_cases": 54,
+  "micro": 40,
+  "topology": 4
+}

@@ -1,8 +1,9 @@
 PASS
 {
-  "trials": 44,
-  "groups": 11,
+  "trials": 104,
+  "groups": 26,
   "phases": [
+    "scan",
     "smoke",
     "stage1",
     "stage3",

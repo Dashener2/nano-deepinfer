@@ -2,8 +2,8 @@ REJECT ok: missing_source_hash -> VerificationError: correctness: source hash mi
 REJECT ok: wrong_backend -> VerificationError: performance: backend set incomplete
 REJECT ok: missing_numerical_check -> VerificationError: correctness[0] fp32/32/host_staging/single: no state check
 REJECT ok: hardcoded_clean -> VerificationError: performance[0] fp32/32/host_staging: rank 0 not clean
-REJECT ok: missing_performance_metric -> VerificationError: single: stored handoff_ms mismatch None vs 91.372487
-REJECT ok: tampered_metric -> VerificationError: single: stored handoff_ms mismatch 0.01 vs 91.372487
+REJECT ok: missing_performance_metric -> VerificationError: single: stored handoff_ms mismatch None vs 93.395182
+REJECT ok: tampered_metric -> VerificationError: single: stored handoff_ms mismatch 0.01 vs 93.395182
 REJECT ok: missing_fault_stage -> VerificationError: fault results insufficient
 REJECT ok: missing_topology -> VerificationError: missing topology artifact topology-1p1d.json
 REJECT ok: mixed_revision -> VerificationError: cancel: mixed revisions

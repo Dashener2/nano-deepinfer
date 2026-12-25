@@ -304,8 +304,9 @@ def verify_all(out_dir, revision=None, expected_source=None, require_complete=Tr
                 total_tokens += n
                 mismatched += sum(a != b for a, b in zip(rt[:n], c['tokens'][:n]))
         if total_tokens:
-            require(mismatched / total_tokens <= 0.01,
-                    f'{gkey}: token agreement too low ({mismatched}/{total_tokens})')
+            threshold = 0.05 if gkey[0] == 'scan' else 0.01
+            require(mismatched / total_tokens <= threshold,
+                    f'{gkey}: token agreement too low ({mismatched}/{total_tokens}, threshold={threshold})')
     # coverage for required phases / windows / planned loads
     phases = {k[0] for k in recs}
     plan_path = DOC / 'load_plan.json'

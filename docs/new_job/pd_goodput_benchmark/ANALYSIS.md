@@ -18,7 +18,7 @@
 
 ## 3. 覆盖范围与重要限制
 
-- 实际冻结源码：`4f0ef409b38ee947261f936fc4109e5e05d4cc60`；44 个原始 trial，**累计回放实例 6,784**：
+- 实际冻结源码：`4f0ef409b38ee947261f936fc4109e5e05d4cc60`；44 个原始 trial，**累计回放实例 7,744**：
   - Smoke：4 拓扑 × 32 = 128；
   - Stage 1：4 拓扑 × 2 数据 × 3 负载 × 128 = 3,072；
   - Stage 3：4 拓扑 × 1 个 Mixed w0（512 请求）= 2,048；
@@ -57,3 +57,8 @@
 - CPU/协议测试：`cpu-tests.txt` 29 项通过。
 - 复现：容器内 `python3 -Bu -m benchmarks.pd_goodput_experiment --mode stage1 ...` 等，`run.sh`/`PD_REV` 关联冻结 SHA；报告生成 `python3 -m benchmarks.report_pd_goodput`；独立验算 `python3 -m benchmarks.verify_pd_goodput --dir docs/new_job/pd_goodput_benchmark --revision 4f0ef409... --allow-partial`（全计划完成后移除 `--allow-partial`）。
 - 剩余限制：Stage 2（24,576 回放实例）和 Stage 3 第二窗口未执行；两物理设备组并行；仅 1 个 Stage 3 Mixed 窗口；无真实用户 prompt 文本；极少数长输出请求存在 FP32 批次归约导致的晚期 greedy token 差异；未完成 ≥30,000 累计实例目标。
+
+
+## 本轮高速互联修复
+
+`verify_pd_final.compute_aggregates()` 现在只聚合 `warmup=false` 的五轮正式数据；两轮 warmup 被保留但不进入任何 P50/P95/吞吐/Goodput。`tests/test_verify_pd_final.py` 验证极端 warmup 不污染 formal 指标。当前高速互联 raw 已用 `3d06ce6` 重新运行，完整验收不带 `--allow-partial` PASS。

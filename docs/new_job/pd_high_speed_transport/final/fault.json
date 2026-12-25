@@ -1,9 +1,9 @@
 {
   "kind": "pd_final",
-  "revision": "ad053c1fcd23fce391d32ae611284c93a5aa1555",
+  "revision": "3d06ce628cb0f3061fd08c7469af3e8601f589cd",
   "source_sha256": {
     "minideepinfer/pd_transport.py": "5a6f0260ba5f6e48db78c17c8db4bc6c81a2c2a6491644f0772775b10f9aa6eb",
-    "minideepinfer/pd_direct.py": "d257e244facf692464e944128692516ce5f40fbfa14946939f4ee2d7040477ee",
+    "minideepinfer/pd_direct.py": "338e126f55023c4ab99960f33f7e698cf595a754487d67e845523a42b3d78874",
     "minideepinfer/pd_process.py": "3e10be24f8739153aad45c0f54c7d69dee6d86f2b4b2d9f0e52eb658389b9504",
     "minideepinfer/pd_runtime.py": "fd285707c6d3011a824645e3df9161ce3a02676d49a6d27db39e6170c98aa08d",
     "minideepinfer/pd_state.py": "6739f567e0c35df5643c22b62a62d07b450eafa02c0fde57ac46d2ae8b38f900",
@@ -184,12 +184,12 @@
     {
       "fmt": "fp32",
       "stage": "after_source_pack",
-      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 530, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
       "stage_events": [
         {
           "request": "single",
           "stage": "source_packed",
-          "time": 5455977149485704
+          "time": 5483968693076427
         }
       ],
       "fault_stage": "after_source_pack",
@@ -201,17 +201,17 @@
     {
       "fmt": "fp32",
       "stage": "during_transfer",
-      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 530, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
       "stage_events": [
         {
           "request": "single",
           "stage": "source_packed",
-          "time": 5455987788013780
+          "time": 5483979505738622
         },
         {
           "request": "single",
           "stage": "transfer_started",
-          "time": 5455988326613415
+          "time": 5483980048698412
         }
       ],
       "fault_stage": "during_transfer",
@@ -223,22 +223,22 @@
     {
       "fmt": "fp32",
       "stage": "after_target_restore",
-      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 530, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
       "stage_events": [
         {
           "request": "single",
           "stage": "source_packed",
-          "time": 5455998927512649
+          "time": 5483991051081416
         },
         {
           "request": "single",
           "stage": "transfer_started",
-          "time": 5455999462734805
+          "time": 5483991592083007
         },
         {
           "request": "single",
           "stage": "target_restored",
-          "time": 5455999469406521
+          "time": 5483991599643242
         }
       ],
       "fault_stage": "after_target_restore",
@@ -250,12 +250,12 @@
     {
       "fmt": "int8_head",
       "stage": "after_source_pack",
-      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 530, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
       "stage_events": [
         {
           "request": "single",
           "stage": "source_packed",
-          "time": 5456010712388788
+          "time": 5484002619042143
         }
       ],
       "fault_stage": "after_source_pack",
@@ -267,17 +267,17 @@
     {
       "fmt": "int8_head",
       "stage": "during_transfer",
-      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 530, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
       "stage_events": [
         {
           "request": "single",
           "stage": "source_packed",
-          "time": 5456021439654688
+          "time": 5484013358749553
         },
         {
           "request": "single",
           "stage": "transfer_started",
-          "time": 5456021973302300
+          "time": 5484013915284567
         }
       ],
       "fault_stage": "during_transfer",
@@ -289,22 +289,22 @@
     {
       "fmt": "int8_head",
       "stage": "after_target_restore",
-      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 530, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
       "stage_events": [
         {
           "request": "single",
           "stage": "source_packed",
-          "time": 5456032750445559
+          "time": 5484025004060969
         },
         {
           "request": "single",
           "stage": "transfer_started",
-          "time": 5456033276391855
+          "time": 5484025534997102
         },
         {
           "request": "single",
           "stage": "target_restored",
-          "time": 5456033296040308
+          "time": 5484025555177705
         }
       ],
       "fault_stage": "after_target_restore",
@@ -316,12 +316,12 @@
     {
       "fmt": "int8_group",
       "stage": "after_source_pack",
-      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 530, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
       "stage_events": [
         {
           "request": "single",
           "stage": "source_packed",
-          "time": 5456043929709995
+          "time": 5484036488977949
         }
       ],
       "fault_stage": "after_source_pack",
@@ -333,17 +333,17 @@
     {
       "fmt": "int8_group",
       "stage": "during_transfer",
-      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 530, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
       "stage_events": [
         {
           "request": "single",
           "stage": "source_packed",
-          "time": 5456055047935687
+          "time": 5484047185114307
         },
         {
           "request": "single",
           "stage": "transfer_started",
-          "time": 5456055579207145
+          "time": 5484047717674288
         }
       ],
       "fault_stage": "during_transfer",
@@ -355,22 +355,22 @@
     {
       "fmt": "int8_group",
       "stage": "after_target_restore",
-      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 454, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
+      "error": "RuntimeError: Traceback (most recent call last):\n  File \"/work/minideepinfer/pd_direct.py\", line 530, in worker\n    raise RuntimeError('injected worker failure')\nRuntimeError: injected worker failure\n",
       "stage_events": [
         {
           "request": "single",
           "stage": "source_packed",
-          "time": 5456066377015832
+          "time": 5484058894349115
         },
         {
           "request": "single",
           "stage": "transfer_started",
-          "time": 5456066954655926
+          "time": 5484059441375746
         },
         {
           "request": "single",
           "stage": "target_restored",
-          "time": 5456066977100641
+          "time": 5484059461657730
         }
       ],
       "fault_stage": "after_target_restore",
@@ -386,5 +386,5 @@
     -15,
     -15
   ],
-  "finished": 1798103344.342013
+  "finished": 1798131336.8420448
 }
